@@ -88,6 +88,9 @@ enum SearchScope: Hashable { case allMail, thisFolder }
 
 @MainActor
 final class Store: ObservableObject {
+    /// The app's one store, shared by the window and the background mail check.
+    static let app = Store()
+
     @Published var accounts: [AccountState] = []
     @Published var problem: String?
 
