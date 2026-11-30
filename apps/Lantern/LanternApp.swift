@@ -8,7 +8,7 @@ import BackgroundTasks
 
 @main
 struct LanternApp: App {
-    @StateObject private var store = Store()
+    @StateObject private var store = Store.app
     #if os(macOS)
     @NSApplicationDelegateAdaptor(ScreenshotAppDelegate.self) private var screenshots
     #else
@@ -69,11 +69,9 @@ struct LanternApp: App {
                 WatchLink.shared.start(store)
             }
         }
-        .backgroundTask(.appRefresh(Self.refreshTask)) {
-            Self.scheduleRefresh()
-            await store.backgroundCheck()
-            await InstantAlerts.shared.sync(store)
-        }
+        // The background mail check is registered in PushAppDelegate (MailRefresh), not with SwiftUI's
+        // .backgroundTask: that finished the task off the main thread, and UIKit then aborted while updating the
+        // app's snapshot if the app was being opened at the same moment (TestFlight 279 crash, 30 Nov).
         #endif
     }
 
