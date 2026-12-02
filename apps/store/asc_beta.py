@@ -31,10 +31,11 @@ for g in groups:
     kind = "internal" if a.get("isInternalGroup") else "external"
     print("=" * 80)
     print(f"Group: {a.get('name')} ({kind})")
-    builds = call(f"/v1/betaGroups/{g['id']}/builds?limit=10&sort=-uploadedDate")["data"] if not a.get("isInternalGroup") else []
+    builds = call(f"/v1/betaGroups/{g['id']}/builds?limit=50")["data"] if not a.get("isInternalGroup") else []
     if kind == "external" and not builds:
         print("  No builds added to this group yet")
-    for b in builds:
+    builds.sort(key=lambda b: int(b["attributes"].get("version") or 0), reverse=True)
+    for b in builds[:8]:
         v = b["attributes"].get("version")
         try:
             sub = call(f"/v1/builds/{b['id']}/betaAppReviewSubmission")["data"]
