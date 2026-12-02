@@ -7,6 +7,7 @@ enum JMAPError: LocalizedError {
     case badServer
     case signIn
     case http(Int)
+    case refused(Int, String)
     case method(String, String?)
     case missing(String)
     case notFound
@@ -17,6 +18,7 @@ enum JMAPError: LocalizedError {
         case .badServer: return "That doesn't look like a JMAP server address."
         case .signIn: return "The server didn't accept that sign in. Check the token or app password and try again."
         case .http(let code): return "The server answered with an error (\(code)). Try again in a moment."
+        case .refused(let code, let why): return "The server answered with an error (\(code): \(why))."
         case .method(let type, let detail): return "The server couldn't do that (\(type)\(detail.map { ": \($0)" } ?? ""))."
         case .missing(let what): return "The server left out \(what)."
         case .notFound: return "Couldn't find a JMAP server for that email address. Enter the server's address instead."
@@ -162,7 +164,7 @@ final class JMAPClient: @unchecked Sendable {
         let (data, response) = try await http.data(for: request(sessionURL), delegate: KeepSignIn(from: sessionURL, header: JMAPAuth.header(token)))
         let code = (response as? HTTPURLResponse)?.statusCode ?? 0
         if code == 401 || code == 403 { throw JMAPError.signIn }
-        guard code == 200 else { throw JMAPError.http(code) }
+        guard code == 200 else { throw Self.failure(code, data) }
         guard var s = try? JSONDecoder().decode(JMAPSession.self, from: data) else { throw JMAPError.badServer }
         // Stalwart gives addresses relative to the session (apiUrl "/jmap/"); Fastmail gives full ones.
         let base = response.url ?? sessionURL
@@ -180,15 +182,50 @@ final class JMAPClient: @unchecked Sendable {
         return s
     }
 
+    /// At most four requests to this server at once: Stalwart's default limit (Faivelo uses it), and plenty for the
+    /// app. A server that allows more is simply asked a little less at a time.
+    private let gate = RequestGate(limit: 4)
+
+    /// The type of a JMAP request level problem (RFC 8620 3.6.1), such as urn:ietf:params:jmap:error:limit.
+    static func problemType(_ data: Data) -> String? {
+        (try? JSONSerialization.jsonObject(with: data) as? [String: Any])?["type"] as? String
+    }
+
+    /// An error that says why, when the server explains (RFC 7807 problem details), or just the code when it doesn't.
+    static func failure(_ code: Int, _ data: Data) -> JMAPError {
+        guard let root = try? JSONSerialization.jsonObject(with: data) as? [String: Any] else { return .http(code) }
+        let type = (root["type"] as? String).flatMap { $0 == "about:blank" ? nil : $0.split(separator: ":").last.map(String.init) }
+        let why = [type, root["limit"] as? String, root["detail"] as? String ?? root["title"] as? String]
+            .compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: ", ")
+        return why.isEmpty ? .http(code) : .refused(code, why)
+    }
+
     /// One round trip with any number of method calls. Returns each call's arguments by its call id.
     func call(_ calls: [[Any]], using: [String] = [JMAPClient.core, JMAPClient.mail]) async throws -> [String: [String: Any]] {
         if session == nil { try await connect() }
         guard let s = session, let url = URL(string: s.apiUrl) else { throw JMAPError.badServer }
         let body = try JSONSerialization.data(withJSONObject: ["using": using, "methodCalls": calls])
-        let (data, response) = try await http.data(for: request(url, method: "POST", body: body))
-        let code = (response as? HTTPURLResponse)?.statusCode ?? 0
-        if code == 401 || code == 403 { throw JMAPError.signIn }
-        guard code == 200 else { throw JMAPError.http(code) }
+        // Servers cap how many requests may run at once (Faivelo and Stalwart's default: 4). Keep within it, and if
+        // the server still says we're over a limit (400 "limit", or 429), wait a moment and try again.
+        var data = Data()
+        var attempt = 0
+        while true {
+            await gate.enter()
+            let answer: (Data, URLResponse)
+            do { answer = try await http.data(for: request(url, method: "POST", body: body)) }
+            catch { await gate.leave(); throw error }
+            await gate.leave()
+            data = answer.0
+            let code = (answer.1 as? HTTPURLResponse)?.statusCode ?? 0
+            if code == 401 || code == 403 { throw JMAPError.signIn }
+            if code == 200 { break }
+            attempt += 1
+            if attempt < 4, code == 429 || (code == 400 && Self.problemType(data)?.hasSuffix("limit") == true) {
+                try await Task.sleep(nanoseconds: UInt64(attempt) * 1_000_000_000)
+                continue
+            }
+            throw Self.failure(code, data)
+        }
         guard let root = try JSONSerialization.jsonObject(with: data) as? [String: Any],
               let responses = root["methodResponses"] as? [[Any]] else { throw JMAPError.missing("an answer") }
         var out: [String: [String: Any]] = [:]
@@ -630,5 +667,24 @@ enum Quote {
             kept.append(line)
         }
         return kept.joined(separator: "\n").trimmingCharacters(in: .whitespacesAndNewlines)
+    }
+}
+
+/// Lets at most `limit` requests to one server run at the same time; the rest wait their turn.
+actor RequestGate {
+    private let limit: Int
+    private var running = 0
+    private var waiting: [CheckedContinuation<Void, Never>] = []
+
+    init(limit: Int) { self.limit = limit }
+
+    func enter() async {
+        if running < limit { running += 1; return }
+        await withCheckedContinuation { waiting.append($0) }
+    }
+
+    func leave() {
+        if waiting.isEmpty { running = max(0, running - 1) }
+        else { waiting.removeFirst().resume() }   // the slot passes straight to the next in line
     }
 }
