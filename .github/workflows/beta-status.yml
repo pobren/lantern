@@ -1,0 +1,21 @@
+# Prints JMAP Connect's TestFlight groups, builds, Beta App Review state and tester counts (apps/store/asc_beta.py). Read only.
+name: TestFlight groups
+
+on:
+  push:
+    paths: ["apps/store/asc_beta.py", ".github/workflows/beta-status.yml"]
+  workflow_dispatch:
+
+jobs:
+  groups:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[beta status]')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install --quiet pyjwt cryptography requests
+      - name: Read TestFlight groups from App Store Connect
+        env:
+          ASC_KEY: ${{ secrets.ASC_KEY }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+        run: python3 apps/store/asc_beta.py
