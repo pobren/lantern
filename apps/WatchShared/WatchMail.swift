@@ -164,7 +164,7 @@ final class WatchJMAP: @unchecked Sendable {
         guard let api else { throw WatchError.failed("No server") }
         var using = ["urn:ietf:params:jmap:core", "urn:ietf:params:jmap:mail"]
         if submission { using.append("urn:ietf:params:jmap:submission") }
-        let body = try JSONSerialization.data(withJSONObject: ["using": using, "methodCalls": calls])
+        let body = try JSONSerialization.data(withJSONObject: ["using": using, "methodCalls": calls], options: [.withoutEscapingSlashes])
         let (data, res) = try await http.data(for: request(api, body: body))
         let code = (res as? HTTPURLResponse)?.statusCode ?? 0
         if code == 401 || code == 403 { throw WatchError.signIn }
@@ -197,7 +197,7 @@ final class WatchJMAP: @unchecked Sendable {
             ["Mailbox/get", ["accountId": acc, "ids": [inbox], "properties": ["unreadEmails"]], "m"],
         ])
         let list = (r["g"]?["list"] as? [[String: Any]]) ?? []
-        let data = try JSONSerialization.data(withJSONObject: list)
+        let data = try JSONSerialization.data(withJSONObject: list, options: [.withoutEscapingSlashes])
         var emails = try JSONDecoder().decode([WatchEmail].self, from: data)
         for i in emails.indices { emails[i].account = account.id }
         let unread = ((r["m"]?["list"] as? [[String: Any]])?.first?["unreadEmails"] as? Int) ?? emails.filter(\.unread).count

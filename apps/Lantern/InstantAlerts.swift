@@ -194,7 +194,7 @@ final class InstantAlerts: ObservableObject {
             req.setValue("application/json", forHTTPHeaderField: "Content-Type")
             req.httpBody = try? JSONSerialization.data(withJSONObject: [
                 "using": [JMAPClient.core], "methodCalls": [["PushSubscription/set", ["destroy": [r.subscriptionId]], "d"]],
-            ])
+            ], options: [.withoutEscapingSlashes])
             _ = try? await URLSession.shared.data(for: req)
         }
         _ = try? await relay("v1/delete", r)
@@ -206,7 +206,7 @@ final class InstantAlerts: ObservableObject {
     private func register(_ device: String) async throws -> [String: Any] {
         var req = URLRequest(url: Self.relay.appending(path: "v1/register"))
         req.httpMethod = "POST"
-        req.httpBody = try JSONSerialization.data(withJSONObject: ["device": device, "sandbox": Self.sandbox])
+        req.httpBody = try JSONSerialization.data(withJSONObject: ["device": device, "sandbox": Self.sandbox], options: [.withoutEscapingSlashes])
         return try await send(req)
     }
 
@@ -215,7 +215,7 @@ final class InstantAlerts: ObservableObject {
         var req = URLRequest(url: Self.relay.appending(path: path))
         req.httpMethod = method
         req.setValue("Bearer \(r.relayId).\(r.relaySecret)", forHTTPHeaderField: "Authorization")
-        if method == "POST" { req.httpBody = try JSONSerialization.data(withJSONObject: body) }
+        if method == "POST" { req.httpBody = try JSONSerialization.data(withJSONObject: body, options: [.withoutEscapingSlashes]) }
         return try await send(req)
     }
 
@@ -284,7 +284,7 @@ enum AlertActions {
             req.setValue("application/json", forHTTPHeaderField: "Content-Type")
             req.httpBody = try? JSONSerialization.data(withJSONObject: [
                 "using": ["urn:ietf:params:jmap:core", "urn:ietf:params:jmap:mail"], "methodCalls": calls,
-            ])
+            ], options: [.withoutEscapingSlashes])
             guard let (data, _) = try? await URLSession.shared.data(for: req),
                   let root = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
                   let list = root["methodResponses"] as? [[Any]] else { return [:] }

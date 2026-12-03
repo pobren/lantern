@@ -82,7 +82,7 @@ enum NewMail {
                 ["Email/get", ["accountId": acct, "#ids": ["resultOf": "q", "name": "Email/query", "path": "/ids"],
                                "properties": ["from", "subject", "receivedAt", "mailboxIds"]], "g"],
             ],
-        ])
+        ], options: [.withoutEscapingSlashes])
         let (data, response) = try await URLSession.shared.data(for: req)
         guard (response as? HTTPURLResponse)?.statusCode == 200,
               let root = try JSONSerialization.jsonObject(with: data) as? [String: Any],

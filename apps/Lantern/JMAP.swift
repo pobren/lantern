@@ -204,7 +204,7 @@ final class JMAPClient: @unchecked Sendable {
     func call(_ calls: [[Any]], using: [String] = [JMAPClient.core, JMAPClient.mail]) async throws -> [String: [String: Any]] {
         if session == nil { try await connect() }
         guard let s = session, let url = URL(string: s.apiUrl) else { throw JMAPError.badServer }
-        let body = try JSONSerialization.data(withJSONObject: ["using": using, "methodCalls": calls])
+        let body = try JSONSerialization.data(withJSONObject: ["using": using, "methodCalls": calls], options: [.withoutEscapingSlashes])
         // Servers cap how many requests may run at once (Faivelo and Stalwart's default: 4). Keep within it, and if
         // the server still says we're over a limit (400 "limit", or 429), wait a moment and try again.
         var data = Data()
@@ -244,7 +244,7 @@ final class JMAPClient: @unchecked Sendable {
 
     static func decode<T: Decodable>(_ type: T.Type, from value: Any?) throws -> T {
         guard let value else { throw JMAPError.missing("data") }
-        let data = try JSONSerialization.data(withJSONObject: value)
+        let data = try JSONSerialization.data(withJSONObject: value, options: [.withoutEscapingSlashes])
         return try JSONDecoder().decode(T.self, from: data)
     }
 
