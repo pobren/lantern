@@ -10,6 +10,7 @@ import Foundation
 import UIKit
 import CryptoKit
 import UserNotifications
+import BackgroundTasks
 
 @MainActor
 final class InstantAlerts: ObservableObject {
@@ -26,10 +27,10 @@ final class InstantAlerts: ObservableObject {
         case relay(Int), paused, noAppleAddress, refused(String), noCode
         var errorDescription: String? {
             switch self {
-            case .relay(let code): "The alerts relay didn't answer (\(code)). Try again later."
+            case .relay(let code): String(localized: "The alerts relay didn't answer (\(code)). Try again later.")
             case .paused: "Instant alerts are paused for now. New mail is still checked in the background."
             case .noAppleAddress: "Apple didn't give this device a push address. Check notifications are on for JMAP Connect in the Settings app."
-            case .refused(let why): "Your mail server turned down the request: \(why)"
+            case .refused(let why): String(localized: "Your mail server turned down the request: \(why)")
             case .noCode: "Your mail server didn't confirm in time. Try turning instant alerts off and on again."
             }
         }
@@ -268,15 +269,41 @@ enum AlertActions {
     static let category = "newMail"
     static let archive = "archive"
     static let read = "read"
+    static let reply = "reply"
 
     static func register() {
-        let archiveButton = UNNotificationAction(identifier: archive, title: "Archive", options: [],
+        // Reply first: on Apple Watch it offers dictation, scribble and suggested replies.
+        let replyButton = UNTextInputNotificationAction(identifier: reply, title: String(localized: "Reply"), options: [],
+                                                        icon: UNNotificationActionIcon(systemImageName: "arrowshape.turn.up.left"),
+                                                        textInputButtonTitle: String(localized: "Send"), textInputPlaceholder: String(localized: "Your reply"))
+        let archiveButton = UNNotificationAction(identifier: archive, title: String(localized: "Archive"), options: [],
                                                  icon: UNNotificationActionIcon(systemImageName: "archivebox"))
-        let readButton = UNNotificationAction(identifier: read, title: "Mark as read", options: [],
+        let readButton = UNNotificationAction(identifier: read, title: String(localized: "Mark as read"), options: [],
                                               icon: UNNotificationActionIcon(systemImageName: "envelope.open"))
         UNUserNotificationCenter.current().setNotificationCategories([
-            UNNotificationCategory(identifier: category, actions: [archiveButton, readButton], intentIdentifiers: []),
+            UNNotificationCategory(identifier: category, actions: [replyButton, archiveButton, readButton], intentIdentifiers: []),
         ])
+    }
+
+    /// Sends a reply typed on an alert (on the iPhone or the Watch), without opening the app. Returns why it didn't go.
+    static func send(reply text: String, account: String, email: String) async -> String? {
+        let words = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !words.isEmpty else { return nil }
+        let saved = UserDefaults.standard.data(forKey: "accounts").flatMap { try? JSONDecoder().decode([Account].self, from: $0) } ?? []
+        guard let a = saved.first(where: { $0.id == account }), let secret = Keychain.read(a.id) else {
+            return String(localized: "Open JMAP Connect to reply.")
+        }
+        let client = WatchJMAP(WatchAccount(id: a.id, label: a.label, session: a.sessionURL)) { force in
+            try await FastmailOAuth.header(secret, force: force)
+        }
+        do {
+            let e = try await client.email(email)
+            let pad = await MainActor.run { UIDevice.current.userInterfaceIdiom == .pad }
+            try await client.reply(to: e, text: words, from: pad ? "iPad" : "iPhone")
+            return nil
+        } catch {
+            return error.localizedDescription
+        }
     }
 
     static func run(_ action: String, account: String, email: String) async {
@@ -319,14 +346,56 @@ enum AlertActions {
     }
 }
 
-/// Hands Apple's push address for this device to InstantAlerts.
+/// Hands Apple's push address for this device to InstantAlerts, and registers the background mail check.
 final class PushAppDelegate: NSObject, UIApplicationDelegate {
+    func application(_ application: UIApplication,
+                     didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil) -> Bool {
+        MailRefresh.register()
+        return true
+    }
+
     func application(_ application: UIApplication, didRegisterForRemoteNotificationsWithDeviceToken deviceToken: Data) {
         Task { @MainActor in InstantAlerts.shared.gotDeviceToken(deviceToken) }
     }
 
     func application(_ application: UIApplication, didFailToRegisterForRemoteNotificationsWithError error: Error) {
         Task { @MainActor in InstantAlerts.shared.deviceTokenFailed() }
+    }
+}
+
+/// The background mail check iOS runs now and then. Everything here, including telling iOS the check is done,
+/// happens on the main thread: UIKit updates the app's snapshot when a check ends and aborts if that is off it.
+@MainActor
+final class MailRefresh {
+    private let task: BGTask
+    private var work: Task<Void, Never>?
+    private var finished = false
+
+    private init(_ task: BGTask) { self.task = task }
+
+    nonisolated static func register() {
+        BGTaskScheduler.shared.register(forTaskWithIdentifier: LanternApp.refreshTask, using: .main) { task in
+            MainActor.assumeIsolated { MailRefresh(task).start() }
+        }
+    }
+
+    private func start() {
+        LanternApp.scheduleRefresh()
+        task.expirationHandler = { [self] in
+            DispatchQueue.main.async { MainActor.assumeIsolated { self.finish(false) } }
+        }
+        work = Task { @MainActor in
+            await Store.app.backgroundCheck()
+            await InstantAlerts.shared.sync(Store.app)
+            finish(true)
+        }
+    }
+
+    private func finish(_ ok: Bool) {
+        guard !finished else { return }
+        finished = true
+        if !ok { work?.cancel() }
+        task.setTaskCompleted(success: ok)
     }
 }
 #endif

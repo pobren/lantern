@@ -90,6 +90,10 @@ enum Notifier {
 }
 
 /// Shows notifications even while Lantern is open.
+// Main actor on purpose: iOS calls the completion handler behind these async methods on whatever thread the
+// method finishes on, and UIKit aborts (updating the app's snapshot) if that isn't the main thread. Tapping an
+// alert to open the app crashed TestFlight 279 and 282 this way.
+@MainActor
 final class NotificationDelegate: NSObject, UNUserNotificationCenterDelegate {
     static let shared = NotificationDelegate()
 
@@ -102,13 +106,24 @@ final class NotificationDelegate: NSObject, UNUserNotificationCenterDelegate {
         let info = response.notification.request.content.userInfo
         guard let account = info["account"] as? String, let email = info["email"] as? String else { return }
         #if os(iOS)
+        if response.actionIdentifier == AlertActions.reply, let typed = response as? UNTextInputNotificationResponse {
+            if let problem = await AlertActions.send(reply: typed.userText, account: account, email: email) {
+                // It didn't go: say so, and keep what they wrote so it isn't lost.
+                let c = UNMutableNotificationContent()
+                c.title = String(localized: "Your reply didn't send")
+                c.body = problem + "\n\n" + typed.userText
+                c.userInfo = ["account": account, "email": email]
+                try? await center.add(UNNotificationRequest(identifier: "reply-failed-" + email, content: c, trigger: nil))
+            }
+            return
+        }
         if response.actionIdentifier == AlertActions.archive || response.actionIdentifier == AlertActions.read {
             await AlertActions.run(response.actionIdentifier, account: account, email: email)
             return
         }
         #endif
         guard response.actionIdentifier == UNNotificationDefaultActionIdentifier else { return }
-        await MainActor.run { AlertRouter.shared.pending = MessageRef(account: account, email: email) }
+        AlertRouter.shared.pending = MessageRef(account: account, email: email)
     }
 }
 
