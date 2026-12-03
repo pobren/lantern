@@ -215,7 +215,9 @@ final class Store: ObservableObject {
         }
         else if !kind.sessionURL.isEmpty { sessions.append(kind.sessionURL) }
         else if let domain = email.split(separator: "@").last.map(String.init)?.lowercased(), email.contains("@"), domain.contains(".") {
-            sessions = ["https://\(domain)/.well-known/jmap", "https://mail.\(domain)/.well-known/jmap", "https://jmap.\(domain)/.well-known/jmap"]
+            // The domain's _jmap._tcp record first (how Faivelo points your own domain at its server), then the usual guesses.
+            sessions = await SRV.jmapSessions(for: domain)
+            sessions += ["https://\(domain)/.well-known/jmap", "https://mail.\(domain)/.well-known/jmap", "https://jmap.\(domain)/.well-known/jmap"]
         }
         guard !sessions.isEmpty else { throw JMAPError.needServer }
         try await add(kind: kind, sessions: sessions, secret: secret, typedEmail: email)
@@ -224,13 +226,22 @@ final class Store: ObservableObject {
     /// Tries each possible session address in turn. A wrong password stops at once: the server was found.
     private func add(kind: ServerKind, sessions: [String], secret: String, typedEmail: String = "") async throws {
         var lastError: Error = JMAPError.badServer
+        var refusal: Error?
         for session in sessions {
             guard let url = URL(string: session) else { continue }
             let client = JMAPClient(sessionURL: url, token: secret)
             let s: JMAPSession
             do { s = try await client.connect() }
             catch JMAPError.signIn { throw JMAPError.signIn }
-            catch { lastError = error; continue }
+            catch {
+                // A server that was found but refused (anything but "not found") says more than "couldn't find one".
+                var code = 0
+                if case JMAPError.refused(let c, _) = error { code = c }
+                if case JMAPError.http(let c) = error { code = c }
+                if code != 0, code != 404, refusal == nil { refusal = error }
+                lastError = error
+                continue
+            }
             let found = client.finalSessionURL?.absoluteString ?? session
             let account = Account(id: UUID().uuidString, kind: found.contains("/api/ext/jmap/") ? ServerKind.mailApp.id : kind.id, sessionURL: found,
                                   username: Self.accountName(server: s.username, typed: typedEmail))
@@ -246,6 +257,7 @@ final class Store: ObservableObject {
             await reloadList()
             return
         }
+        if let refusal { throw refusal }
         throw sessions.count > 1 ? JMAPError.notFound : lastError
     }
 
