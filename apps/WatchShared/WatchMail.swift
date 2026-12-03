@@ -231,7 +231,7 @@ final class WatchJMAP: @unchecked Sendable {
         guard let api else { throw WatchError.failed("No server") }
         var using = ["urn:ietf:params:jmap:core", "urn:ietf:params:jmap:mail"]
         if submission { using.append("urn:ietf:params:jmap:submission") }
-        let body = try JSONSerialization.data(withJSONObject: ["using": using, "methodCalls": calls])
+        let body = try JSONSerialization.data(withJSONObject: ["using": using, "methodCalls": calls], options: [.withoutEscapingSlashes])
         let (data, res) = try await send(api, body: body)
         let code = (res as? HTTPURLResponse)?.statusCode ?? 0
         guard code == 200, let root = try JSONSerialization.jsonObject(with: data) as? [String: Any],
