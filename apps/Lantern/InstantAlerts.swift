@@ -10,6 +10,7 @@ import Foundation
 import UIKit
 import CryptoKit
 import UserNotifications
+import BackgroundTasks
 
 @MainActor
 final class InstantAlerts: ObservableObject {
@@ -185,12 +186,18 @@ final class InstantAlerts: ObservableObject {
         throw Failure.noCode
     }
 
+    /// Stops alerts for an account that's being removed (before a Fastmail sign in is ended, so the token still works).
+    func forget(_ accountId: String) async {
+        if let r = PushRecords.read(accountId) { await turnOff(r) }
+    }
+
     /// Stops alerts for one account: Fastmail stops posting, the relay forgets the device, and the record goes.
     private func turnOff(_ r: PushRecord) async {
         if let url = URL(string: r.apiURL) {
             var req = URLRequest(url: url)
             req.httpMethod = "POST"
-            req.setValue(JMAPAuth.header(r.token), forHTTPHeaderField: "Authorization")
+            // A Fastmail sign in (OAuth) gets a fresh access token first; API tokens are used as they are.
+            req.setValue((try? await FastmailOAuth.header(r.token)) ?? JMAPAuth.header(r.token), forHTTPHeaderField: "Authorization")
             req.setValue("application/json", forHTTPHeaderField: "Content-Type")
             req.httpBody = try? JSONSerialization.data(withJSONObject: [
                 "using": [JMAPClient.core], "methodCalls": [["PushSubscription/set", ["destroy": [r.subscriptionId]], "d"]],
@@ -280,7 +287,8 @@ enum AlertActions {
             var req = URLRequest(url: url)
             req.httpMethod = "POST"
             req.timeoutInterval = 20
-            req.setValue(JMAPAuth.header(r.token), forHTTPHeaderField: "Authorization")
+            // A Fastmail sign in (OAuth) gets a fresh access token first; API tokens are used as they are.
+            req.setValue((try? await FastmailOAuth.header(r.token)) ?? JMAPAuth.header(r.token), forHTTPHeaderField: "Authorization")
             req.setValue("application/json", forHTTPHeaderField: "Content-Type")
             req.httpBody = try? JSONSerialization.data(withJSONObject: [
                 "using": ["urn:ietf:params:jmap:core", "urn:ietf:params:jmap:mail"], "methodCalls": calls,
@@ -312,14 +320,56 @@ enum AlertActions {
     }
 }
 
-/// Hands Apple's push address for this device to InstantAlerts.
+/// Hands Apple's push address for this device to InstantAlerts, and registers the background mail check.
 final class PushAppDelegate: NSObject, UIApplicationDelegate {
+    func application(_ application: UIApplication,
+                     didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil) -> Bool {
+        MailRefresh.register()
+        return true
+    }
+
     func application(_ application: UIApplication, didRegisterForRemoteNotificationsWithDeviceToken deviceToken: Data) {
         Task { @MainActor in InstantAlerts.shared.gotDeviceToken(deviceToken) }
     }
 
     func application(_ application: UIApplication, didFailToRegisterForRemoteNotificationsWithError error: Error) {
         Task { @MainActor in InstantAlerts.shared.deviceTokenFailed() }
+    }
+}
+
+/// The background mail check iOS runs now and then. Everything here, including telling iOS the check is done,
+/// happens on the main thread: UIKit updates the app's snapshot when a check ends and aborts if that is off it.
+@MainActor
+final class MailRefresh {
+    private let task: BGTask
+    private var work: Task<Void, Never>?
+    private var finished = false
+
+    private init(_ task: BGTask) { self.task = task }
+
+    nonisolated static func register() {
+        BGTaskScheduler.shared.register(forTaskWithIdentifier: LanternApp.refreshTask, using: .main) { task in
+            MainActor.assumeIsolated { MailRefresh(task).start() }
+        }
+    }
+
+    private func start() {
+        LanternApp.scheduleRefresh()
+        task.expirationHandler = { [self] in
+            DispatchQueue.main.async { MainActor.assumeIsolated { self.finish(false) } }
+        }
+        work = Task { @MainActor in
+            await Store.app.backgroundCheck()
+            await InstantAlerts.shared.sync(Store.app)
+            finish(true)
+        }
+    }
+
+    private func finish(_ ok: Bool) {
+        guard !finished else { return }
+        finished = true
+        if !ok { work?.cancel() }
+        task.setTaskCompleted(success: ok)
     }
 }
 #endif
