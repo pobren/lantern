@@ -70,7 +70,7 @@ struct InvitationCard: View {
             Label("This event has been cancelled.", systemImage: "calendar.badge.minus").font(.callout).foregroundStyle(.red)
         case "REPLY":
             if let p = event?.attendees.first {
-                Label("\(p.label) \(Self.said(p.status)).", systemImage: "envelope.badge").font(.callout).foregroundStyle(.secondary)
+                Label(Self.said(p.status, p.label), systemImage: "envelope.badge").font(.callout).foregroundStyle(.secondary)
             }
         default:
             if let me, let s = state {
@@ -95,12 +95,13 @@ struct InvitationCard: View {
         }
     }
 
-    static func said(_ status: String) -> String {
+    /// "Sam accepted.", written whole so each language can put the name where it goes.
+    static func said(_ status: String, _ who: String) -> String {
         switch status {
-        case "ACCEPTED": return "accepted"
-        case "DECLINED": return "declined"
-        case "TENTATIVE": return "said maybe"
-        default: return "replied"
+        case "ACCEPTED": return String(localized: "\(who) accepted.")
+        case "DECLINED": return String(localized: "\(who) declined.")
+        case "TENTATIVE": return String(localized: "\(who) said maybe.")
+        default: return String(localized: "\(who) replied.")
         }
     }
 
