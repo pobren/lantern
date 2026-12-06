@@ -201,8 +201,10 @@ def fill(platform):
 
     # Screenshots: replace each set with the current files (a new version keeps the last version's unless asked).
     sets = {s["attributes"]["screenshotDisplayType"]: s["id"] for s in call("GET", f"/v1/appStoreVersionLocalizations/{loc['id']}/appScreenshotSets")["data"]}
-    for display, prefix in ({} if L.get("keepScreenshots") else L["screenshots"][platform]).items():
+    for display, prefix in L["screenshots"][platform].items():
         files = sorted(f for f in os.listdir(SHOTS) if f.startswith(prefix) and f.endswith(".png"))
+        if L.get("keepScreenshots") and display in sets and call("GET", f"/v1/appScreenshotSets/{sets[display]}/appScreenshots")["data"]:
+            continue  # a new version keeps the last version's screenshots; only missing sets are filled
         if display in sets:
             for old in call("GET", f"/v1/appScreenshotSets/{sets[display]}/appScreenshots")["data"]:
                 call("DELETE", f"/v1/appScreenshots/{old['id']}")

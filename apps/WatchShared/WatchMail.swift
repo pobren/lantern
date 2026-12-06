@@ -60,7 +60,8 @@ enum WatchAccounts {
         return list
     }
 
-    static var sample: Bool { read("sample") != nil }
+    /// -JCDemo is the screenshot workflow's launch argument: sample mail on a simulator with no iPhone.
+    static var sample: Bool { read("sample") != nil || ProcessInfo.processInfo.arguments.contains("-JCDemo") }
 
     static func token(_ id: String) -> String? { read("token." + id).flatMap { String(data: $0, encoding: .utf8) } }
 

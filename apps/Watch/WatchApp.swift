@@ -171,9 +171,10 @@ final class WatchStore: NSObject, ObservableObject, WCSessionDelegate {
 struct InboxView: View {
     @EnvironmentObject var mail: WatchStore
     @Environment(\.scenePhase) private var phase
+    @State private var path: [WatchEmail] = []
 
     var body: some View {
-        NavigationStack {
+        NavigationStack(path: $path) {
             Group {
                 if !mail.hasMail {
                     ScrollView {
@@ -217,7 +218,14 @@ struct InboxView: View {
             .navigationTitle(mail.unread > 0 ? "Inbox (\(mail.unread))" : "Inbox")
             .navigationDestination(for: WatchEmail.self) { e in MessageView(email: e) }
         }
-        .task { await mail.refresh() }
+        .task {
+            await mail.refresh()
+            // Screenshot workflow: -JCScreen email opens the first sample email.
+            let args = ProcessInfo.processInfo.arguments
+            if let i = args.firstIndex(of: "-JCScreen"), i + 1 < args.count, args[i + 1] == "email", let first = mail.emails.first {
+                path = [first]
+            }
+        }
         .onChange(of: phase) { _, now in if now == .active { Task { await mail.refresh() } } }
     }
 }
