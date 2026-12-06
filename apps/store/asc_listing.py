@@ -48,7 +48,9 @@ print("App", APP, "primary language", LOCALE)
 # App level: name, subtitle, privacy policy, categories.
 def app_info():
     infos = call("GET", f"/v1/apps/{APP}/appInfos")["data"]
-    info = next((i for i in infos if i["attributes"].get("appStoreState") in ("PREPARE_FOR_SUBMISSION", "DEVELOPER_REJECTED", "REJECTED", None)), infos[0])
+    # The live app info is locked; an update gets its own editable copy (Apple now calls the field "state").
+    live = ("READY_FOR_SALE", "READY_FOR_DISTRIBUTION", "PENDING_DEVELOPER_RELEASE", "WAITING_FOR_REVIEW", "IN_REVIEW", "ACCEPTED")
+    info = next((i for i in infos if (i["attributes"].get("state") or i["attributes"].get("appStoreState")) not in live), infos[0])
     call("PATCH", f"/v1/appInfos/{info['id']}", {"data": {"type": "appInfos", "id": info["id"], "relationships": {
         "primaryCategory": {"data": {"type": "appCategories", "id": L["primaryCategory"]}},
         "secondaryCategory": {"data": {"type": "appCategories", "id": L["secondaryCategory"]}}}}})
