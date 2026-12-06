@@ -2,9 +2,9 @@
 # shows up before any TestFlight build. Runs on pushes to the 1.1 branches (offline mail, then offline plus instant alerts).
 name: Build check
 
+# Mac minutes cost money once the repo is private, so this runs only by hand or on a commit tagged [build check].
 on:
   push:
-    branches: ["claude/project-thread-31gnao", "claude/project-thread-h9exug", "claude/project-thread-z1fj2h"]
     paths: ["apps/**", ".github/workflows/build-check.yml"]
   workflow_dispatch:
 
@@ -14,6 +14,7 @@ concurrency:
 
 jobs:
   build:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[build check]')
     runs-on: macos-26
     timeout-minutes: 40
     defaults:
