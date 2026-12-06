@@ -751,5 +751,21 @@
   "width=device-width, initial-scale=1": "width=device-width, initial-scale=1",
   "with attachments": "עם קבצים מצורפים",
   "you read": "קראת",
-  "⌘↩ to send": "⌘↩ לשליחה"
+  "⌘↩ to send": "⌘↩ לשליחה",
+  "Checking": "בודק",
+  "Fastmail didn't accept that token. Copy it again from Fastmail and paste the whole token.": "Fastmail לא קיבל את האסימון הזה. העתק אותו שוב מ‑Fastmail והדבק את האסימון במלואו.",
+  "Fastmail didn't accept this sign in. Remove the account in Settings, then add it again with Sign in with Fastmail.": "Fastmail לא קיבל את ההתחברות הזו. הסר את החשבון ב״הגדרות״ ואז הוסף אותו שוב עם ״התחברות עם Fastmail״.",
+  "Kept in your Keychain, and in iCloud Keychain so your other devices don't ask again.": "נשמר במחזיק המפתחות שלך ובמחזיק המפתחות של iCloud, כדי שהמכשירים האחרים שלך לא ישאלו שוב.",
+  "Make a new token with only Masked Email ticked, and copy it": "צור אסימון חדש שבו מסומן רק Masked Email, והעתק אותו",
+  "Masked Email token": "אסימון Masked Email",
+  "Open Fastmail settings": "פתח את הגדרות Fastmail",
+  "Open Fastmail's API tokens page": "פתח את דף אסימוני ה‑API ב‑Fastmail",
+  "Paste it here and press Turn on": "הדבק אותו כאן ולחץ ״הפעל״",
+  "Paste the token from Fastmail first.": "הדבק קודם את האסימון מ‑Fastmail.",
+  "Sign in with Fastmail doesn't include Masked Email yet, so we ask for this once. The token can only make and change masked addresses: it can't read or send your mail.": "״התחברות עם Fastmail״ עדיין לא כוללת את Masked Email, לכן אנחנו מבקשים זאת פעם אחת. האסימון יכול רק ליצור ולשנות כתובות מוסוות: הוא לא יכול לקרוא או לשלוח את הדואר שלך.",
+  "Stop using the Masked Email token": "הפסק להשתמש באסימון Masked Email",
+  "That token doesn't have Masked Email ticked. Make a new token in Fastmail with Masked Email ticked.": "באסימון הזה Masked Email לא מסומן. צור ב‑Fastmail אסימון חדש שבו Masked Email מסומן.",
+  "That token is for %@. Make one while signed in to this account in Fastmail.": "האסימון הזה שייך ל‑%@. צור אחד כשאתה מחובר לחשבון הזה ב‑Fastmail.",
+  "This sign in can't make masked addresses. Close Masked Email and open it again to turn it on.": "ההתחברות הזו לא יכולה ליצור כתובות מוסוות. סגור את Masked Email ופתח אותו שוב כדי להפעיל אותו.",
+  "Turn on Masked Email": "הפעל את Masked Email"
 }

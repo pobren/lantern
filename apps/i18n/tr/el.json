@@ -701,5 +701,21 @@
   "width=device-width, initial-scale=1": "width=device-width, initial-scale=1",
   "with attachments": "με συνημμένα",
   "you read": "διαβάζετε",
-  "⌘↩ to send": "⌘↩ για αποστολή"
+  "⌘↩ to send": "⌘↩ για αποστολή",
+  "Checking": "Έλεγχος",
+  "Fastmail didn't accept that token. Copy it again from Fastmail and paste the whole token.": "Το Fastmail δεν δέχτηκε αυτό το token. Αντιγράψτε το ξανά από το Fastmail και επικολλήστε ολόκληρο το token.",
+  "Fastmail didn't accept this sign in. Remove the account in Settings, then add it again with Sign in with Fastmail.": "Το Fastmail δεν δέχτηκε αυτή τη σύνδεση. Αφαιρέστε τον λογαριασμό στις Ρυθμίσεις και προσθέστε τον ξανά με Σύνδεση με Fastmail.",
+  "Kept in your Keychain, and in iCloud Keychain so your other devices don't ask again.": "Φυλάσσεται στην κλειδοθήκη σας και στην κλειδοθήκη iCloud, ώστε οι άλλες συσκευές σας να μην το ζητήσουν ξανά.",
+  "Make a new token with only Masked Email ticked, and copy it": "Δημιουργήστε νέο token μόνο με το Masked Email επιλεγμένο και αντιγράψτε το",
+  "Masked Email token": "Token Masked Email",
+  "Open Fastmail settings": "Άνοιγμα ρυθμίσεων Fastmail",
+  "Open Fastmail's API tokens page": "Ανοίξτε τη σελίδα tokens API του Fastmail",
+  "Paste it here and press Turn on": "Επικολλήστε το εδώ και πατήστε Ενεργοποίηση",
+  "Paste the token from Fastmail first.": "Επικολλήστε πρώτα το token από το Fastmail.",
+  "Sign in with Fastmail doesn't include Masked Email yet, so we ask for this once. The token can only make and change masked addresses: it can't read or send your mail.": "Η Σύνδεση με Fastmail δεν περιλαμβάνει ακόμη το Masked Email, γι’ αυτό το ζητάμε μία φορά. Το token μπορεί μόνο να δημιουργεί και να αλλάζει κρυφές διευθύνσεις: δεν μπορεί να διαβάσει ή να στείλει τα email σας.",
+  "Stop using the Masked Email token": "Διακοπή χρήσης του token Masked Email",
+  "That token doesn't have Masked Email ticked. Make a new token in Fastmail with Masked Email ticked.": "Αυτό το token δεν έχει επιλεγμένο το Masked Email. Δημιουργήστε νέο token στο Fastmail με το Masked Email επιλεγμένο.",
+  "That token is for %@. Make one while signed in to this account in Fastmail.": "Αυτό το token είναι για %@. Δημιουργήστε ένα ενώ είστε συνδεδεμένοι σε αυτόν τον λογαριασμό στο Fastmail.",
+  "This sign in can't make masked addresses. Close Masked Email and open it again to turn it on.": "Αυτή η σύνδεση δεν μπορεί να δημιουργήσει κρυφές διευθύνσεις. Κλείστε το Masked Email και ανοίξτε το ξανά για να το ενεργοποιήσετε.",
+  "Turn on Masked Email": "Ενεργοποίηση Masked Email"
 }

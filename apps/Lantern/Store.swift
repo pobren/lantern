@@ -236,6 +236,7 @@ final class Store: ObservableObject {
             let s: JMAPSession
             do { s = try await client.connect() }
             catch JMAPError.signIn { throw JMAPError.signIn }
+            catch JMAPError.fastmailSignIn { throw JMAPError.fastmailSignIn }
             catch {
                 // A server that was found but refused (anything but "not found") says more than "couldn't find one".
                 var code = 0
@@ -341,6 +342,7 @@ final class Store: ObservableObject {
             }
         }
         CalendarModel.forget(accountId: state.id)
+        MaskedKey.forget(accountId: state.id)
         Keychain.delete(state.id)
         accounts.removeAll { $0.id == state.id }
         if case .mailbox(let account, _) = folder, account == state.id { folder = .allInboxes }

@@ -671,5 +671,21 @@
   "width=device-width, initial-scale=1": "width=device-width, initial-scale=1",
   "with attachments": "mellékletekkel",
   "you read": "elolvasva",
-  "⌘↩ to send": "⌘↩ a küldéshez"
+  "⌘↩ to send": "⌘↩ a küldéshez",
+  "Checking": "Ellenőrzés",
+  "Fastmail didn't accept that token. Copy it again from Fastmail and paste the whole token.": "A Fastmail nem fogadta el ezt a tokent. Másold ki újra a Fastmailből, és illeszd be a teljes tokent.",
+  "Fastmail didn't accept this sign in. Remove the account in Settings, then add it again with Sign in with Fastmail.": "A Fastmail nem fogadta el ezt a bejelentkezést. Távolítsd el a fiókot a Beállításokban, majd add hozzá újra a Bejelentkezés Fastmaillel lehetőséggel.",
+  "Kept in your Keychain, and in iCloud Keychain so your other devices don't ask again.": "A kulcskarikádban és az iCloud-kulcskarikában tároljuk, így a többi eszközöd nem kérdezi újra.",
+  "Make a new token with only Masked Email ticked, and copy it": "Hozz létre egy új tokent, amelyben csak a Masked Email van bejelölve, és másold ki",
+  "Masked Email token": "Masked Email-token",
+  "Open Fastmail settings": "Fastmail-beállítások megnyitása",
+  "Open Fastmail's API tokens page": "Nyisd meg a Fastmail API-tokenek oldalát",
+  "Paste it here and press Turn on": "Illeszd be ide, és nyomd meg a Bekapcsolás gombot",
+  "Paste the token from Fastmail first.": "Először illeszd be a tokent a Fastmailből.",
+  "Sign in with Fastmail doesn't include Masked Email yet, so we ask for this once. The token can only make and change masked addresses: it can't read or send your mail.": "A Bejelentkezés Fastmaillel még nem tartalmazza a Masked Emailt, ezért ezt egyszer elkérjük. A token csak maszkolt címeket tud létrehozni és módosítani: a leveleidet nem tudja olvasni vagy elküldeni.",
+  "Stop using the Masked Email token": "A Masked Email-token használatának leállítása",
+  "That token doesn't have Masked Email ticked. Make a new token in Fastmail with Masked Email ticked.": "Ebben a tokenben nincs bejelölve a Masked Email. Hozz létre a Fastmailben új tokent bejelölt Masked Emaillel.",
+  "That token is for %@. Make one while signed in to this account in Fastmail.": "Ez a token ehhez tartozik: %@. Hozz létre egyet, miközben ebbe a fiókba vagy bejelentkezve a Fastmailben.",
+  "This sign in can't make masked addresses. Close Masked Email and open it again to turn it on.": "Ezzel a bejelentkezéssel nem lehet maszkolt címeket létrehozni. Zárd be a Masked Emailt, és nyisd meg újra a bekapcsoláshoz.",
+  "Turn on Masked Email": "Masked Email bekapcsolása"
 }

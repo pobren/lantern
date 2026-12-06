@@ -1,5 +1,10 @@
 // Fastmail Masked Email: make a new private address for a website or a person, copy it, and turn old ones off.
 // Uses Fastmail's own JMAP extension (https://www.fastmail.com/dev/). The API token needs Masked Email access.
+//
+// Sign in with Fastmail can't include Masked Email yet: its scope is only for apps Fastmail has registered, and asking
+// for it gave "this request is invalid" (Paul's test 20 Nov 2026). So the Masked Email screen offers Turn on, which
+// asks once for an API token with only Masked Email ticked and keeps it beside the sign in (Paul, 6 Dec 2026, for 1.3).
+// The same works for an API token account whose token was made without Masked Email.
 
 import SwiftUI
 #if os(macOS)
@@ -59,6 +64,67 @@ extension JMAPClient {
     }
 }
 
+/// A separate API token just for Masked Email, kept beside an account whose own sign in can't make masked addresses.
+/// Kept in this device's Keychain at "<account id>.masked", and in iCloud Keychain so the person's other devices
+/// find it without pasting it again (the same as other saved API tokens, Paul 19 Nov).
+enum MaskedKey {
+    static func keychainId(_ accountId: String) -> String { accountId + ".masked" }
+
+    private static func saved(_ s: AccountState) -> SavedKeys.Saved {
+        SavedKeys.Saved(kind: "fastmail-masked", sessionURL: FastmailOAuth.sessionURL, username: s.account.username)
+    }
+
+    /// The account's Masked Email token: this device's, or one saved from another device.
+    static func token(_ s: AccountState) -> String? {
+        if let own = Keychain.read(keychainId(s.id)) { return own }
+        guard let synced = SavedKeys.token(saved(s)) else { return nil }
+        Keychain.save(keychainId(s.id), synced)
+        return synced
+    }
+
+    static func client(_ token: String) -> JMAPClient {
+        JMAPClient(sessionURL: URL(string: FastmailOAuth.sessionURL)!, token: token, needsMail: false)
+    }
+
+    /// Checks a pasted token can make masked addresses for this account, then keeps it. Returns the addresses.
+    static func turnOn(_ s: AccountState, token raw: String) async throws -> [MaskedAddress] {
+        let token = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !token.isEmpty else { throw Problem.empty }
+        let c = client(token)
+        let session: JMAPSession
+        do { session = try await c.connect() } catch JMAPError.signIn { throw Problem.refused }
+        guard session.primaryAccounts[JMAPClient.masked] != nil else { throw Problem.noMasked }
+        // A token from a different Fastmail login would make addresses there, not here.
+        let mine = s.client.session?.username ?? s.account.username
+        if !mine.isEmpty, session.username.lowercased() != mine.lowercased() { throw Problem.otherAccount(session.username) }
+        let list = try await c.maskedAddresses()
+        Keychain.save(keychainId(s.id), token)
+        if !s.account.username.isEmpty { SavedKeys.save(saved(s), token: token) }
+        return list
+    }
+
+    /// Stops using the Masked Email token on this device and in iCloud Keychain (the token itself stays in Fastmail).
+    static func turnOff(_ s: AccountState) {
+        Keychain.delete(keychainId(s.id))
+        SavedKeys.delete(saved(s))
+    }
+
+    /// When the account is removed. The iCloud copy stays, like the account's own saved key, so adding it back is one tap.
+    static func forget(accountId: String) { Keychain.delete(keychainId(accountId)) }
+
+    enum Problem: LocalizedError {
+        case empty, refused, noMasked, otherAccount(String)
+        var errorDescription: String? {
+            switch self {
+            case .empty: return "Paste the token from Fastmail first."
+            case .refused: return "Fastmail didn't accept that token. Copy it again from Fastmail and paste the whole token."
+            case .noMasked: return "That token doesn't have Masked Email ticked. Make a new token in Fastmail with Masked Email ticked."
+            case .otherAccount(let other): return String(localized: "That token is for \(other). Make one while signed in to this account in Fastmail.")
+            }
+        }
+    }
+}
+
 /// The list of masked addresses for one account, with a button to make a new one.
 struct MaskedEmailView: View {
     let state: AccountState
@@ -69,6 +135,11 @@ struct MaskedEmailView: View {
     @State private var making = false
     @State private var filter = ""
     @State private var copied: String?
+    /// The client that makes masked addresses: the account's own, or one with its separate Masked Email token.
+    @State private var client: JMAPClient?
+    /// The account's sign in can't make masked addresses and there's no separate token yet: show Turn on.
+    @State private var needsTurnOn = false
+    @State private var usesOwnKey = false
 
     private var shown: [MaskedAddress] {
         let f = filter.trimmingCharacters(in: .whitespaces).lowercased()
@@ -78,6 +149,30 @@ struct MaskedEmailView: View {
 
     var body: some View {
         NavigationStack {
+            if needsTurnOn {
+                MaskedTurnOnView(state: state) { got in
+                    list = got
+                    usesOwnKey = true
+                    client = MaskedKey.token(state).map(MaskedKey.client)
+                    problem = nil
+                    needsTurnOn = false
+                }
+                .toolbar {
+                    ToolbarItem(placement: .cancellationAction) {
+                        Button { dismiss() } label: { Label("Done", systemImage: "checkmark") }
+                    }
+                }
+            } else {
+                addresses
+            }
+        }
+        .task { await load() }
+        #if os(macOS)
+        .frame(minWidth: 520, minHeight: 520)
+        #endif
+    }
+
+    private var addresses: some View {
             List {
                 if let problem {
                     Label(problem, systemImage: "exclamationmark.triangle").foregroundStyle(.secondary)
@@ -103,22 +198,31 @@ struct MaskedEmailView: View {
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
                     Button { making = true } label: { Label("New masked address", systemImage: "plus") }
+                        .disabled(client == nil)
                 }
                 ToolbarItem(placement: .cancellationAction) {
                     Button { dismiss() } label: { Label("Done", systemImage: "checkmark") }
                 }
-            }
-            .sheet(isPresented: $making) {
-                NewMaskedView(state: state) { made in
-                    list.insert(made, at: 0)
-                    copy(made.email)
+                if usesOwnKey {
+                    ToolbarItem(placement: .secondaryAction) {
+                        Button(role: .destructive) {
+                            MaskedKey.turnOff(state)
+                            usesOwnKey = false
+                            client = nil
+                            list = []
+                            needsTurnOn = true
+                        } label: { Label("Stop using the Masked Email token", systemImage: "key.slash") }
+                    }
                 }
             }
-        }
-        .task { await load() }
-        #if os(macOS)
-        .frame(minWidth: 520, minHeight: 520)
-        #endif
+            .sheet(isPresented: $making) {
+                if let client {
+                    NewMaskedView(client: client) { made in
+                        list.insert(made, at: 0)
+                        copy(made.email)
+                    }
+                }
+            }
     }
 
     private func row(_ m: MaskedAddress) -> some View {
@@ -147,13 +251,45 @@ struct MaskedEmailView: View {
 
     private func load() async {
         loading = true
-        do { list = try await state.client.maskedAddresses(); problem = nil } catch { problem = Self.explain(error) }
-        loading = false
+        defer { loading = false }
+        // A separate Masked Email token, from this device or another one, comes first.
+        if let key = MaskedKey.token(state) {
+            let c = MaskedKey.client(key)
+            do {
+                list = try await c.maskedAddresses()
+                client = c
+                usesOwnKey = true
+                problem = nil
+                return
+            } catch JMAPError.signIn {
+                // Deleted in Fastmail: forget it and ask for a new one.
+                MaskedKey.turnOff(state)
+            } catch {
+                client = c
+                usesOwnKey = true
+                problem = error.localizedDescription
+                return
+            }
+        }
+        // Otherwise the account's own sign in, when it includes Masked Email.
+        do {
+            if state.client.session == nil { try await state.client.connect() }
+            if state.client.usesOAuth && state.client.capabilities[JMAPClient.masked] == nil {
+                needsTurnOn = true
+                return
+            }
+            list = try await state.client.maskedAddresses()
+            client = state.client
+            problem = nil
+        } catch {
+            if Self.lacksMasked(error) { needsTurnOn = true } else { problem = error.localizedDescription }
+        }
     }
 
     private func change(_ m: MaskedAddress, _ to: String) async {
+        guard let client else { return }
         do {
-            try await state.client.setMaskedState(m.id, to)
+            try await client.setMaskedState(m.id, to)
             if to == "deleted" { list.removeAll { $0.id == m.id } }
             else if let i = list.firstIndex(where: { $0.id == m.id }) { list[i].state = to }
         } catch { problem = Self.explain(error) }
@@ -169,19 +305,84 @@ struct MaskedEmailView: View {
         copied = text
     }
 
-    static func explain(_ error: Error) -> String {
+    /// Whether an error means this sign in can't make masked addresses (rather than, say, no network).
+    static func lacksMasked(_ error: Error) -> Bool {
+        if case JMAPError.signIn = error { return true }
         let text = error.localizedDescription
-        if text.localizedCaseInsensitiveContains("capability") || text.localizedCaseInsensitiveContains("forbidden")
-            || text.localizedCaseInsensitiveContains("Masked Email") {
-            return "Your Fastmail API token doesn't allow Masked Email. In Fastmail, make a new token with Masked Email ticked as well, then remove this account and add it again with the new token."
+        return text.localizedCaseInsensitiveContains("capability") || text.localizedCaseInsensitiveContains("forbidden")
+            || text.localizedCaseInsensitiveContains("Masked Email")
+    }
+
+    static func explain(_ error: Error) -> String {
+        lacksMasked(error)
+            ? String(localized: "This sign in can't make masked addresses. Close Masked Email and open it again to turn it on.")
+            : error.localizedDescription
+    }
+}
+
+/// Turn on: asks once for a Fastmail API token with only Masked Email ticked, checks it, and keeps it.
+struct MaskedTurnOnView: View {
+    let state: AccountState
+    let done: ([MaskedAddress]) -> Void
+    @State private var token = ""
+    @State private var working = false
+    @State private var problem: String?
+
+    /// Fastmail's API tokens page (Settings, Privacy & Security, Manage API tokens).
+    static let tokensPage = URL(string: "https://app.fastmail.com/settings/security/tokens")!
+
+    var body: some View {
+        Form {
+            Section {
+                Label("Open Fastmail's API tokens page", systemImage: "1.circle.fill")
+                Link(destination: Self.tokensPage) {
+                    Label("Open Fastmail settings", systemImage: "arrow.up.forward.app")
+                }
+                Label("Make a new token with only Masked Email ticked, and copy it", systemImage: "2.circle.fill")
+                Label("Paste it here and press Turn on", systemImage: "3.circle.fill")
+            } footer: {
+                Text("Sign in with Fastmail doesn't include Masked Email yet, so we ask for this once. The token can only make and change masked addresses: it can't read or send your mail.")
+            }
+            Section {
+                SecureField("Masked Email token", text: $token)
+                    #if os(iOS)
+                    .textInputAutocapitalization(.never)
+                    #endif
+                    .autocorrectionDisabled()
+                    .onSubmit { Task { await turnOn() } }
+                if let problem { Text(problem).foregroundStyle(.red).font(.callout) }
+                Button { Task { await turnOn() } } label: {
+                    Label(working ? "Checking" : "Turn on", systemImage: "theatermasks.fill")
+                }
+                .disabled(working || token.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+            } footer: {
+                Text("Kept in your Keychain, and in iCloud Keychain so your other devices don't ask again.")
+            }
         }
-        return text
+        .formStyle(.grouped)
+        .sheetHeader("Turn on Masked Email", icon: "theatermasks.fill", tint: .indigo,
+                     blurb: "A private address for each website, delivered to your inbox. Turn any of them off when the spam starts.")
+        .navigationTitle("Masked Email")
+    }
+
+    private func turnOn() async {
+        guard !working else { return }
+        working = true
+        defer { working = false }
+        do {
+            let list = try await MaskedKey.turnOn(state, token: token)
+            token = ""
+            problem = nil
+            done(list)
+        } catch {
+            problem = error.localizedDescription
+        }
     }
 }
 
 /// Makes a new masked address: a note to remember it by, and the website it's for.
 struct NewMaskedView: View {
-    let state: AccountState
+    let client: JMAPClient
     let made: (MaskedAddress) -> Void
     @Environment(\.dismiss) private var dismiss
     @State private var note = ""
@@ -212,7 +413,7 @@ struct NewMaskedView: View {
                         working = true
                         Task {
                             do {
-                                made(try await state.client.newMaskedAddress(description: note, website: website))
+                                made(try await client.newMaskedAddress(description: note, website: website))
                                 dismiss()
                             } catch { problem = MaskedEmailView.explain(error) }
                             working = false

@@ -671,5 +671,21 @@
   "width=device-width, initial-scale=1": "width=device-width, initial-scale=1",
   "with attachments": "带附件",
   "you read": "你的阅读率",
-  "⌘↩ to send": "⌘↩ 发送"
+  "⌘↩ to send": "⌘↩ 发送",
+  "Checking": "正在检查",
+  "Fastmail didn't accept that token. Copy it again from Fastmail and paste the whole token.": "Fastmail 不接受该令牌。请从 Fastmail 重新拷贝，并粘贴完整的令牌。",
+  "Fastmail didn't accept this sign in. Remove the account in Settings, then add it again with Sign in with Fastmail.": "Fastmail 不接受此次登录。请在“设置”中移除该账户，然后通过“使用 Fastmail 登录”重新添加。",
+  "Kept in your Keychain, and in iCloud Keychain so your other devices don't ask again.": "保存在你的钥匙串和 iCloud 钥匙串中，你的其他设备不会再次询问。",
+  "Make a new token with only Masked Email ticked, and copy it": "创建一个仅勾选 Masked Email 的新令牌，并拷贝它",
+  "Masked Email token": "Masked Email 令牌",
+  "Open Fastmail settings": "打开 Fastmail 设置",
+  "Open Fastmail's API tokens page": "打开 Fastmail 的 API 令牌页面",
+  "Paste it here and press Turn on": "粘贴到这里，然后按“打开”",
+  "Paste the token from Fastmail first.": "请先粘贴来自 Fastmail 的令牌。",
+  "Sign in with Fastmail doesn't include Masked Email yet, so we ask for this once. The token can only make and change masked addresses: it can't read or send your mail.": "“使用 Fastmail 登录”暂不包含 Masked Email，所以我们只询问这一次。此令牌只能创建和更改隐藏地址：无法读取或发送你的邮件。",
+  "Stop using the Masked Email token": "停止使用 Masked Email 令牌",
+  "That token doesn't have Masked Email ticked. Make a new token in Fastmail with Masked Email ticked.": "该令牌未勾选 Masked Email。请在 Fastmail 中创建一个勾选了 Masked Email 的新令牌。",
+  "That token is for %@. Make one while signed in to this account in Fastmail.": "该令牌属于 %@。请在 Fastmail 中登录此账户后再创建。",
+  "This sign in can't make masked addresses. Close Masked Email and open it again to turn it on.": "此次登录无法创建隐藏地址。请关闭 Masked Email 再重新打开以启用它。",
+  "Turn on Masked Email": "打开 Masked Email"
 }

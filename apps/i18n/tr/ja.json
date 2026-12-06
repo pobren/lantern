@@ -671,5 +671,21 @@
   "width=device-width, initial-scale=1": "width=device-width, initial-scale=1",
   "with attachments": "添付ファイルあり",
   "you read": "既読率",
-  "⌘↩ to send": "⌘↩で送信"
+  "⌘↩ to send": "⌘↩で送信",
+  "Checking": "確認中",
+  "Fastmail didn't accept that token. Copy it again from Fastmail and paste the whole token.": "Fastmailがそのトークンを受け付けませんでした。Fastmailからもう一度コピーして、トークン全体をペーストしてください。",
+  "Fastmail didn't accept this sign in. Remove the account in Settings, then add it again with Sign in with Fastmail.": "Fastmailがこのサインインを受け付けませんでした。「設定」でアカウントを削除してから、「Fastmailでサインイン」でもう一度追加してください。",
+  "Kept in your Keychain, and in iCloud Keychain so your other devices don't ask again.": "キーチェーンとiCloudキーチェーンに保存されるため、ほかのデバイスで再度聞かれることはありません。",
+  "Make a new token with only Masked Email ticked, and copy it": "Masked Emailだけにチェックを入れた新しいトークンを作成し、コピーします",
+  "Masked Email token": "Masked Emailトークン",
+  "Open Fastmail settings": "Fastmailの設定を開く",
+  "Open Fastmail's API tokens page": "FastmailのAPIトークンのページを開きます",
+  "Paste it here and press Turn on": "ここにペーストして「オンにする」を押します",
+  "Paste the token from Fastmail first.": "先にFastmailのトークンをペーストしてください。",
+  "Sign in with Fastmail doesn't include Masked Email yet, so we ask for this once. The token can only make and change masked addresses: it can't read or send your mail.": "「Fastmailでサインイン」にはまだMasked Emailが含まれていないため、一度だけお願いしています。このトークンでできるのはマスクアドレスの作成と変更だけで、メールを読んだり送信したりすることはできません。",
+  "Stop using the Masked Email token": "Masked Emailトークンの使用をやめる",
+  "That token doesn't have Masked Email ticked. Make a new token in Fastmail with Masked Email ticked.": "このトークンはMasked Emailにチェックが入っていません。FastmailでMasked Emailにチェックを入れた新しいトークンを作成してください。",
+  "That token is for %@. Make one while signed in to this account in Fastmail.": "このトークンは%@用です。Fastmailでこのアカウントにサインインした状態で作成してください。",
+  "This sign in can't make masked addresses. Close Masked Email and open it again to turn it on.": "このサインインではマスクアドレスを作成できません。Masked Emailを閉じてもう一度開くと、オンにできます。",
+  "Turn on Masked Email": "Masked Emailをオンにする"
 }

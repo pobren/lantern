@@ -683,5 +683,21 @@
   "width=device-width, initial-scale=1": "width=device-width, initial-scale=1",
   "with attachments": "liitteelliset",
   "you read": "luit",
-  "⌘↩ to send": "⌘↩ lähettää"
+  "⌘↩ to send": "⌘↩ lähettää",
+  "Checking": "Tarkistetaan",
+  "Fastmail didn't accept that token. Copy it again from Fastmail and paste the whole token.": "Fastmail ei hyväksynyt tunnusta. Kopioi se uudelleen Fastmailista ja liitä koko tunnus.",
+  "Fastmail didn't accept this sign in. Remove the account in Settings, then add it again with Sign in with Fastmail.": "Fastmail ei hyväksynyt tätä kirjautumista. Poista tili Asetuksista ja lisää se uudelleen valinnalla Kirjaudu Fastmaililla.",
+  "Kept in your Keychain, and in iCloud Keychain so your other devices don't ask again.": "Tallennetaan avainnippuusi ja iCloud-avainnippuun, jotta muut laitteesi eivät kysy uudelleen.",
+  "Make a new token with only Masked Email ticked, and copy it": "Luo uusi tunnus, jossa on valittuna vain Masked Email, ja kopioi se",
+  "Masked Email token": "Masked Email -tunnus",
+  "Open Fastmail settings": "Avaa Fastmailin asetukset",
+  "Open Fastmail's API tokens page": "Avaa Fastmailin API-tunnusten sivu",
+  "Paste it here and press Turn on": "Liitä se tähän ja paina Laita päälle",
+  "Paste the token from Fastmail first.": "Liitä ensin Fastmailin tunnus.",
+  "Sign in with Fastmail doesn't include Masked Email yet, so we ask for this once. The token can only make and change masked addresses: it can't read or send your mail.": "Kirjaudu Fastmaililla ei vielä sisällä Masked Emailia, joten kysymme tätä kerran. Tunnus voi vain luoda ja muuttaa naamioituja osoitteita: se ei voi lukea eikä lähettää sähköpostiasi.",
+  "Stop using the Masked Email token": "Lopeta Masked Email -tunnuksen käyttö",
+  "That token doesn't have Masked Email ticked. Make a new token in Fastmail with Masked Email ticked.": "Tunnuksessa ei ole valittuna Masked Emailia. Luo Fastmailissa uusi tunnus, jossa Masked Email on valittuna.",
+  "That token is for %@. Make one while signed in to this account in Fastmail.": "Tunnus on tilille %@. Luo tunnus, kun olet kirjautunut Fastmailissa tälle tilille.",
+  "This sign in can't make masked addresses. Close Masked Email and open it again to turn it on.": "Tällä kirjautumisella ei voi luoda naamioituja osoitteita. Sulje Masked Email ja avaa se uudelleen ottaaksesi sen käyttöön.",
+  "Turn on Masked Email": "Laita Masked Email päälle"
 }

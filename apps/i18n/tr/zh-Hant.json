@@ -671,5 +671,21 @@
   "width=device-width, initial-scale=1": "width=device-width, initial-scale=1",
   "with attachments": "含附件",
   "you read": "你的閱讀率",
-  "⌘↩ to send": "⌘↩ 傳送"
+  "⌘↩ to send": "⌘↩ 傳送",
+  "Checking": "正在檢查",
+  "Fastmail didn't accept that token. Copy it again from Fastmail and paste the whole token.": "Fastmail 不接受該權杖。請從 Fastmail 重新拷貝，並貼上完整的權杖。",
+  "Fastmail didn't accept this sign in. Remove the account in Settings, then add it again with Sign in with Fastmail.": "Fastmail 不接受此次登入。請在「設定」中移除該帳號，然後透過「使用 Fastmail 登入」重新加入。",
+  "Kept in your Keychain, and in iCloud Keychain so your other devices don't ask again.": "儲存在你的鑰匙圈和 iCloud 鑰匙圈中，你的其他裝置不會再次詢問。",
+  "Make a new token with only Masked Email ticked, and copy it": "建立一個僅勾選 Masked Email 的新權杖，並拷貝它",
+  "Masked Email token": "Masked Email 權杖",
+  "Open Fastmail settings": "打開 Fastmail 設定",
+  "Open Fastmail's API tokens page": "打開 Fastmail 的 API 權杖頁面",
+  "Paste it here and press Turn on": "貼到這裡，然後按「開啟」",
+  "Paste the token from Fastmail first.": "請先貼上來自 Fastmail 的權杖。",
+  "Sign in with Fastmail doesn't include Masked Email yet, so we ask for this once. The token can only make and change masked addresses: it can't read or send your mail.": "「使用 Fastmail 登入」尚未包含 Masked Email，所以我們只詢問這一次。此權杖只能建立和更改隱藏地址：無法讀取或傳送你的郵件。",
+  "Stop using the Masked Email token": "停止使用 Masked Email 權杖",
+  "That token doesn't have Masked Email ticked. Make a new token in Fastmail with Masked Email ticked.": "該權杖未勾選 Masked Email。請在 Fastmail 中建立一個勾選了 Masked Email 的新權杖。",
+  "That token is for %@. Make one while signed in to this account in Fastmail.": "該權杖屬於 %@。請在 Fastmail 中登入此帳號後再建立。",
+  "This sign in can't make masked addresses. Close Masked Email and open it again to turn it on.": "此次登入無法建立隱藏地址。請關閉 Masked Email 再重新打開以開啟它。",
+  "Turn on Masked Email": "開啟 Masked Email"
 }

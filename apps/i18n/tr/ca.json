@@ -671,5 +671,21 @@
   "width=device-width, initial-scale=1": "width=device-width, initial-scale=1",
   "with attachments": "amb fitxers adjunts",
   "you read": "has llegit",
-  "⌘↩ to send": "⌘↩ per enviar"
+  "⌘↩ to send": "⌘↩ per enviar",
+  "Checking": "S’està comprovant",
+  "Fastmail didn't accept that token. Copy it again from Fastmail and paste the whole token.": "Fastmail no ha acceptat aquest testimoni. Torna’l a copiar de Fastmail i enganxa el testimoni sencer.",
+  "Fastmail didn't accept this sign in. Remove the account in Settings, then add it again with Sign in with Fastmail.": "Fastmail no ha acceptat aquest inici de sessió. Elimina el compte a Configuració i torna’l a afegir amb Inicia la sessió amb Fastmail.",
+  "Kept in your Keychain, and in iCloud Keychain so your other devices don't ask again.": "Es desa al teu clauer i al clauer d’iCloud perquè els altres dispositius no ho tornin a demanar.",
+  "Make a new token with only Masked Email ticked, and copy it": "Crea un testimoni nou amb només Masked Email marcat i copia’l",
+  "Masked Email token": "Testimoni de Masked Email",
+  "Open Fastmail settings": "Obre la configuració de Fastmail",
+  "Open Fastmail's API tokens page": "Obre la pàgina de testimonis d’API de Fastmail",
+  "Paste it here and press Turn on": "Enganxa’l aquí i prem Activa",
+  "Paste the token from Fastmail first.": "Primer enganxa el testimoni de Fastmail.",
+  "Sign in with Fastmail doesn't include Masked Email yet, so we ask for this once. The token can only make and change masked addresses: it can't read or send your mail.": "Inicia la sessió amb Fastmail encara no inclou Masked Email, així que ho demanem una sola vegada. El testimoni només pot crear i canviar adreces emmascarades: no pot llegir ni enviar el teu correu.",
+  "Stop using the Masked Email token": "Deixa d’utilitzar el testimoni de Masked Email",
+  "That token doesn't have Masked Email ticked. Make a new token in Fastmail with Masked Email ticked.": "Aquest testimoni no té Masked Email marcat. Crea un testimoni nou a Fastmail amb Masked Email marcat.",
+  "That token is for %@. Make one while signed in to this account in Fastmail.": "Aquest testimoni és per a %@. Crea’n un amb la sessió iniciada en aquest compte a Fastmail.",
+  "This sign in can't make masked addresses. Close Masked Email and open it again to turn it on.": "Aquest inici de sessió no pot crear adreces emmascarades. Tanca Masked Email i torna’l a obrir per activar-lo.",
+  "Turn on Masked Email": "Activa Masked Email"
 }

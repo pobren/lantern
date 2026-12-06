@@ -6,6 +6,8 @@ import Foundation
 enum JMAPError: LocalizedError {
     case badServer
     case signIn
+    /// Signed in with Fastmail (OAuth) and Fastmail refused it: no token or password to check, so say what to do instead.
+    case fastmailSignIn
     case http(Int)
     case refused(Int, String)
     case method(String, String?)
@@ -17,6 +19,7 @@ enum JMAPError: LocalizedError {
         switch self {
         case .badServer: return "That doesn't look like a JMAP server address."
         case .signIn: return "The server didn't accept that sign in. Check the token or app password and try again."
+        case .fastmailSignIn: return "Fastmail didn't accept this sign in. Remove the account in Settings, then add it again with Sign in with Fastmail."
         case .http(let code): return String(localized: "The server answered with an error (\(code)). Try again in a moment.")
         case .refused(let code, let why): return String(localized: "The server answered with an error (\(code): \(why)).")
         case .method(let type, let detail): return "The server couldn't do that (\(type)\(detail.map { ": \($0)" } ?? ""))."
@@ -133,10 +136,13 @@ final class JMAPClient: @unchecked Sendable {
     private(set) var capabilities: [String: Any] = [:]
     private(set) var accountCapabilities: [String: Any] = [:]
     private let http: URLSession
+    /// False for a client that only makes Masked Email addresses (a Masked Email only API token has no mail account).
+    private let needsMail: Bool
 
-    init(sessionURL: URL, token: String) {
+    init(sessionURL: URL, token: String, needsMail: Bool = true) {
         self.sessionURL = sessionURL
         self.token = token
+        self.needsMail = needsMail
         let config = URLSessionConfiguration.default
         config.timeoutIntervalForRequest = 30
         config.httpAdditionalHeaders = ["Accept": "application/json"]
@@ -175,7 +181,7 @@ final class JMAPClient: @unchecked Sendable {
             (data, response) = try await http.data(for: first, delegate: KeepSignIn(from: sessionURL, header: first.value(forHTTPHeaderField: "Authorization") ?? ""))
             code = (response as? HTTPURLResponse)?.statusCode ?? 0
         }
-        if code == 401 || code == 403 { throw JMAPError.signIn }
+        if code == 401 || code == 403 { throw usesOAuth ? JMAPError.fastmailSignIn : JMAPError.signIn }
         guard code == 200 else { throw Self.failure(code, data) }
         guard var s = try? JSONDecoder().decode(JMAPSession.self, from: data) else { throw JMAPError.badServer }
         // Stalwart gives addresses relative to the session (apiUrl "/jmap/"); Fastmail gives full ones.
@@ -185,7 +191,9 @@ final class JMAPClient: @unchecked Sendable {
         s.downloadUrl = JMAPAuth.resolve(s.downloadUrl, against: base)
         s.uploadUrl = JMAPAuth.resolve(s.uploadUrl, against: base)
         s.eventSourceUrl = s.eventSourceUrl.map { JMAPAuth.resolve($0, against: base) }
-        guard let mailAccount = s.primaryAccounts[Self.mail] else { throw JMAPError.missing("a mail account") }
+        guard let mailAccount = s.primaryAccounts[Self.mail] ?? (needsMail ? nil : s.primaryAccounts.values.first) else {
+            throw JMAPError.missing("a mail account")
+        }
         if let raw = try? JSONSerialization.jsonObject(with: data) as? [String: Any] {
             capabilities = raw["capabilities"] as? [String: Any] ?? [:]
             accountCapabilities = ((raw["accounts"] as? [String: Any])?[mailAccount] as? [String: Any])?["accountCapabilities"] as? [String: Any] ?? [:]
@@ -232,7 +240,7 @@ final class JMAPClient: @unchecked Sendable {
             data = answer.0
             let code = (answer.1 as? HTTPURLResponse)?.statusCode ?? 0
             if code == 401 && usesOAuth && !refreshed { refreshed = true; continue }
-            if code == 401 || code == 403 { throw JMAPError.signIn }
+            if code == 401 || code == 403 { throw usesOAuth ? JMAPError.fastmailSignIn : JMAPError.signIn }
             if code == 200 { break }
             attempt += 1
             if attempt < 4, code == 429 || (code == 400 && Self.problemType(data)?.hasSuffix("limit") == true) {

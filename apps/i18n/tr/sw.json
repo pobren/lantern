@@ -671,5 +671,21 @@
   "width=device-width, initial-scale=1": "width=device-width, initial-scale=1",
   "with attachments": "zenye viambatisho",
   "you read": "umesoma",
-  "⌘↩ to send": "⌘↩ kutuma"
+  "⌘↩ to send": "⌘↩ kutuma",
+  "Checking": "Inakagua",
+  "Fastmail didn't accept that token. Copy it again from Fastmail and paste the whole token.": "Fastmail haikukubali tokeni hiyo. Inakili tena kutoka Fastmail na ubandike tokeni nzima.",
+  "Fastmail didn't accept this sign in. Remove the account in Settings, then add it again with Sign in with Fastmail.": "Fastmail haikukubali kuingia huku. Ondoa akaunti katika Mipangilio, kisha uiongeze tena kwa Ingia ukitumia Fastmail.",
+  "Kept in your Keychain, and in iCloud Keychain so your other devices don't ask again.": "Inahifadhiwa katika Keychain yako na iCloud Keychain, ili vifaa vyako vingine visiulize tena.",
+  "Make a new token with only Masked Email ticked, and copy it": "Unda tokeni mpya yenye Masked Email pekee imewekwa alama, kisha uinakili",
+  "Masked Email token": "Tokeni ya Masked Email",
+  "Open Fastmail settings": "Fungua mipangilio ya Fastmail",
+  "Open Fastmail's API tokens page": "Fungua ukurasa wa tokeni za API wa Fastmail",
+  "Paste it here and press Turn on": "Ibandike hapa kisha ubonyeze Washa",
+  "Paste the token from Fastmail first.": "Bandika tokeni kutoka Fastmail kwanza.",
+  "Sign in with Fastmail doesn't include Masked Email yet, so we ask for this once. The token can only make and change masked addresses: it can't read or send your mail.": "Ingia ukitumia Fastmail bado haijumuishi Masked Email, kwa hivyo tunaomba hii mara moja. Tokeni inaweza tu kuunda na kubadilisha anwani zilizofichwa: haiwezi kusoma wala kutuma barua pepe zako.",
+  "Stop using the Masked Email token": "Acha kutumia tokeni ya Masked Email",
+  "That token doesn't have Masked Email ticked. Make a new token in Fastmail with Masked Email ticked.": "Tokeni hiyo haina Masked Email iliyowekwa alama. Unda tokeni mpya katika Fastmail yenye Masked Email imewekwa alama.",
+  "That token is for %@. Make one while signed in to this account in Fastmail.": "Tokeni hiyo ni ya %@. Unda moja ukiwa umeingia kwenye akaunti hii katika Fastmail.",
+  "This sign in can't make masked addresses. Close Masked Email and open it again to turn it on.": "Kuingia huku hakuwezi kuunda anwani zilizofichwa. Funga Masked Email kisha uifungue tena ili kuiwasha.",
+  "Turn on Masked Email": "Washa Masked Email"
 }

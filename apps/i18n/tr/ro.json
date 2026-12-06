@@ -755,5 +755,21 @@
   "width=device-width, initial-scale=1": "width=device-width, initial-scale=1",
   "with attachments": "cu atașamente",
   "you read": "ai citit",
-  "⌘↩ to send": "⌘↩ pentru a trimite"
+  "⌘↩ to send": "⌘↩ pentru a trimite",
+  "Checking": "Se verifică",
+  "Fastmail didn't accept that token. Copy it again from Fastmail and paste the whole token.": "Fastmail nu a acceptat acel token. Copiază-l din nou din Fastmail și lipește tokenul întreg.",
+  "Fastmail didn't accept this sign in. Remove the account in Settings, then add it again with Sign in with Fastmail.": "Fastmail nu a acceptat această conectare. Elimină contul din Configurări, apoi adaugă-l din nou cu Conectează-te cu Fastmail.",
+  "Kept in your Keychain, and in iCloud Keychain so your other devices don't ask again.": "Păstrat în portchei și în Portchei iCloud, ca celelalte dispozitive să nu-l mai ceară.",
+  "Make a new token with only Masked Email ticked, and copy it": "Creează un token nou doar cu Masked Email bifat și copiază-l",
+  "Masked Email token": "Token Masked Email",
+  "Open Fastmail settings": "Deschide configurările Fastmail",
+  "Open Fastmail's API tokens page": "Deschide pagina de tokenuri API din Fastmail",
+  "Paste it here and press Turn on": "Lipește-l aici și apasă Activează",
+  "Paste the token from Fastmail first.": "Lipește mai întâi tokenul din Fastmail.",
+  "Sign in with Fastmail doesn't include Masked Email yet, so we ask for this once. The token can only make and change masked addresses: it can't read or send your mail.": "Conectarea cu Fastmail nu include încă Masked Email, așa că îl cerem o singură dată. Tokenul poate doar să creeze și să modifice adrese mascate: nu îți poate citi sau trimite e-mailurile.",
+  "Stop using the Masked Email token": "Nu mai folosi tokenul Masked Email",
+  "That token doesn't have Masked Email ticked. Make a new token in Fastmail with Masked Email ticked.": "Acel token nu are Masked Email bifat. Creează un token nou în Fastmail cu Masked Email bifat.",
+  "That token is for %@. Make one while signed in to this account in Fastmail.": "Acel token este pentru %@. Creează unul cât timp ești conectat la acest cont în Fastmail.",
+  "This sign in can't make masked addresses. Close Masked Email and open it again to turn it on.": "Această conectare nu poate crea adrese mascate. Închide Masked Email și deschide-l din nou pentru a-l activa.",
+  "Turn on Masked Email": "Activează Masked Email"
 }

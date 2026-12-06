@@ -671,5 +671,21 @@
   "width=device-width, initial-scale=1": "width=device-width, initial-scale=1",
   "with attachments": "첨부 파일 있음",
   "you read": "읽은 비율",
-  "⌘↩ to send": "⌘↩ 눌러 보내기"
+  "⌘↩ to send": "⌘↩ 눌러 보내기",
+  "Checking": "확인 중",
+  "Fastmail didn't accept that token. Copy it again from Fastmail and paste the whole token.": "Fastmail에서 해당 토큰을 받아들이지 않았습니다. Fastmail에서 다시 복사하여 토큰 전체를 붙여넣으십시오.",
+  "Fastmail didn't accept this sign in. Remove the account in Settings, then add it again with Sign in with Fastmail.": "Fastmail에서 이 로그인을 받아들이지 않았습니다. 설정에서 계정을 제거한 다음 Fastmail로 로그인으로 다시 추가하십시오.",
+  "Kept in your Keychain, and in iCloud Keychain so your other devices don't ask again.": "키체인과 iCloud 키체인에 보관되므로 다른 기기에서 다시 묻지 않습니다.",
+  "Make a new token with only Masked Email ticked, and copy it": "Masked Email만 선택한 새 토큰을 만들고 복사합니다",
+  "Masked Email token": "Masked Email 토큰",
+  "Open Fastmail settings": "Fastmail 설정 열기",
+  "Open Fastmail's API tokens page": "Fastmail의 API 토큰 페이지를 엽니다",
+  "Paste it here and press Turn on": "여기에 붙여넣고 켜기를 누릅니다",
+  "Paste the token from Fastmail first.": "먼저 Fastmail의 토큰을 붙여넣으십시오.",
+  "Sign in with Fastmail doesn't include Masked Email yet, so we ask for this once. The token can only make and change masked addresses: it can't read or send your mail.": "Fastmail로 로그인에는 아직 Masked Email이 포함되지 않아 한 번만 요청합니다. 이 토큰은 가려진 주소를 만들고 변경하는 것만 할 수 있으며, 메일을 읽거나 보낼 수 없습니다.",
+  "Stop using the Masked Email token": "Masked Email 토큰 사용 중단",
+  "That token doesn't have Masked Email ticked. Make a new token in Fastmail with Masked Email ticked.": "해당 토큰에는 Masked Email이 선택되어 있지 않습니다. Fastmail에서 Masked Email을 선택한 새 토큰을 만드십시오.",
+  "That token is for %@. Make one while signed in to this account in Fastmail.": "해당 토큰은 %@용입니다. Fastmail에서 이 계정으로 로그인한 상태에서 만드십시오.",
+  "This sign in can't make masked addresses. Close Masked Email and open it again to turn it on.": "이 로그인으로는 가려진 주소를 만들 수 없습니다. Masked Email을 닫고 다시 열어 켜십시오.",
+  "Turn on Masked Email": "Masked Email 켜기"
 }

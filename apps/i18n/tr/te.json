@@ -671,5 +671,21 @@
   "width=device-width, initial-scale=1": "width=device-width, initial-scale=1",
   "with attachments": "అటాచ్‌మెంట్‌లు ఉన్నవి",
   "you read": "మీరు చదివారు",
-  "⌘↩ to send": "పంపడానికి ⌘↩"
+  "⌘↩ to send": "పంపడానికి ⌘↩",
+  "Checking": "తనిఖీ చేస్తోంది",
+  "Fastmail didn't accept that token. Copy it again from Fastmail and paste the whole token.": "Fastmail ఆ టోకెన్‌ను అంగీకరించలేదు. దాన్ని Fastmail నుండి మళ్లీ కాపీ చేసి పూర్తి టోకెన్‌ను పేస్ట్ చేయండి.",
+  "Fastmail didn't accept this sign in. Remove the account in Settings, then add it again with Sign in with Fastmail.": "Fastmail ఈ సైన్ ఇన్‌ను అంగీకరించలేదు. సెట్టింగ్‌లలో ఖాతాను తీసివేసి, ఆపై Fastmailతో సైన్ ఇన్ చేయండి ద్వారా మళ్లీ జోడించండి.",
+  "Kept in your Keychain, and in iCloud Keychain so your other devices don't ask again.": "మీ కీచైన్‌లో మరియు iCloud కీచైన్‌లో ఉంచబడుతుంది, కాబట్టి మీ ఇతర పరికరాలు మళ్లీ అడగవు.",
+  "Make a new token with only Masked Email ticked, and copy it": "Masked Email మాత్రమే టిక్ చేసి కొత్త టోకెన్ చేసి, దాన్ని కాపీ చేయండి",
+  "Masked Email token": "Masked Email టోకెన్",
+  "Open Fastmail settings": "Fastmail సెట్టింగ్‌లు తెరవండి",
+  "Open Fastmail's API tokens page": "Fastmail API టోకెన్‌ల పేజీని తెరవండి",
+  "Paste it here and press Turn on": "దాన్ని ఇక్కడ పేస్ట్ చేసి ఆన్ చేయి నొక్కండి",
+  "Paste the token from Fastmail first.": "ముందుగా Fastmail నుండి టోకెన్‌ను పేస్ట్ చేయండి.",
+  "Sign in with Fastmail doesn't include Masked Email yet, so we ask for this once. The token can only make and change masked addresses: it can't read or send your mail.": "Fastmailతో సైన్ ఇన్ చేయండిలో ఇంకా Masked Email లేదు, కాబట్టి దీన్ని ఒకసారి అడుగుతాము. ఈ టోకెన్ దాచిన చిరునామాలను చేయగలదు, మార్చగలదు మాత్రమే: ఇది మీ మెయిల్‌ను చదవలేదు, పంపలేదు.",
+  "Stop using the Masked Email token": "Masked Email టోకెన్ వాడటం ఆపండి",
+  "That token doesn't have Masked Email ticked. Make a new token in Fastmail with Masked Email ticked.": "ఆ టోకెన్‌లో Masked Email టిక్ చేయలేదు. Fastmailలో Masked Email టిక్ చేసి కొత్త టోకెన్ చేయండి.",
+  "That token is for %@. Make one while signed in to this account in Fastmail.": "ఆ టోకెన్ %@ కోసం. Fastmailలో ఈ ఖాతాతో సైన్ ఇన్ అయి ఉండగా ఒకటి చేయండి.",
+  "This sign in can't make masked addresses. Close Masked Email and open it again to turn it on.": "ఈ సైన్ ఇన్ దాచిన చిరునామాలను చేయలేదు. దీన్ని ఆన్ చేయడానికి Masked Emailని మూసివేసి మళ్లీ తెరవండి.",
+  "Turn on Masked Email": "Masked Emailని ఆన్ చేయండి"
 }

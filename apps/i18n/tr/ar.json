@@ -811,5 +811,21 @@
   "width=device-width, initial-scale=1": "width=device-width, initial-scale=1",
   "with attachments": "بها مرفقات",
   "you read": "قرأت",
-  "⌘↩ to send": "⌘↩ للإرسال"
+  "⌘↩ to send": "⌘↩ للإرسال",
+  "Checking": "جارٍ التحقق",
+  "Fastmail didn't accept that token. Copy it again from Fastmail and paste the whole token.": "لم يقبل Fastmail ذلك الرمز. انسخه مجددًا من Fastmail والصق الرمز كاملًا.",
+  "Fastmail didn't accept this sign in. Remove the account in Settings, then add it again with Sign in with Fastmail.": "لم يقبل Fastmail تسجيل الدخول هذا. أزل الحساب من الإعدادات، ثم أضفه مجددًا عبر تسجيل الدخول باستخدام Fastmail.",
+  "Kept in your Keychain, and in iCloud Keychain so your other devices don't ask again.": "يُحفظ في سلسلة المفاتيح وسلسلة مفاتيح iCloud، حتى لا تسألك أجهزتك الأخرى مجددًا.",
+  "Make a new token with only Masked Email ticked, and copy it": "أنشئ رمزًا جديدًا مع تحديد Masked Email فقط، ثم انسخه",
+  "Masked Email token": "رمز Masked Email",
+  "Open Fastmail settings": "فتح إعدادات Fastmail",
+  "Open Fastmail's API tokens page": "افتح صفحة رموز API في Fastmail",
+  "Paste it here and press Turn on": "الصقه هنا واضغط تشغيل",
+  "Paste the token from Fastmail first.": "الصق الرمز من Fastmail أولًا.",
+  "Sign in with Fastmail doesn't include Masked Email yet, so we ask for this once. The token can only make and change masked addresses: it can't read or send your mail.": "لا يشمل تسجيل الدخول باستخدام Fastmail خدمة Masked Email بعد، لذا نطلب هذا مرة واحدة. يمكن لهذا الرمز إنشاء العناوين المقنّعة وتغييرها فقط: لا يمكنه قراءة بريدك أو إرساله.",
+  "Stop using the Masked Email token": "إيقاف استخدام رمز Masked Email",
+  "That token doesn't have Masked Email ticked. Make a new token in Fastmail with Masked Email ticked.": "لم يُحدَّد Masked Email في ذلك الرمز. أنشئ رمزًا جديدًا في Fastmail مع تحديد Masked Email.",
+  "That token is for %@. Make one while signed in to this account in Fastmail.": "ذلك الرمز خاص بـ %@. أنشئ رمزًا أثناء تسجيل الدخول إلى هذا الحساب في Fastmail.",
+  "This sign in can't make masked addresses. Close Masked Email and open it again to turn it on.": "لا يمكن لتسجيل الدخول هذا إنشاء عناوين مقنّعة. أغلق Masked Email وافتحه مجددًا لتشغيله.",
+  "Turn on Masked Email": "تشغيل Masked Email"
 }

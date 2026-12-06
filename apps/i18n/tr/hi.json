@@ -671,5 +671,21 @@
   "width=device-width, initial-scale=1": "width=device-width, initial-scale=1",
   "with attachments": "अटैचमेंट वाले",
   "you read": "आपने पढ़े",
-  "⌘↩ to send": "भेजने के लिए ⌘↩"
+  "⌘↩ to send": "भेजने के लिए ⌘↩",
+  "Checking": "जाँच हो रही है",
+  "Fastmail didn't accept that token. Copy it again from Fastmail and paste the whole token.": "Fastmail ने वह टोकन स्वीकार नहीं किया। उसे Fastmail से फिर कॉपी करें और पूरा टोकन पेस्ट करें।",
+  "Fastmail didn't accept this sign in. Remove the account in Settings, then add it again with Sign in with Fastmail.": "Fastmail ने यह साइन इन स्वीकार नहीं किया। सेटिंग्ज़ में अकाउंट हटाएँ, फिर Fastmail से साइन इन करें से उसे दोबारा जोड़ें।",
+  "Kept in your Keychain, and in iCloud Keychain so your other devices don't ask again.": "आपके कीचेन और iCloud कीचेन में रखा जाता है, ताकि आपके दूसरे डिवाइस दोबारा न पूछें।",
+  "Make a new token with only Masked Email ticked, and copy it": "केवल Masked Email चुनकर नया टोकन बनाएँ, और उसे कॉपी करें",
+  "Masked Email token": "Masked Email टोकन",
+  "Open Fastmail settings": "Fastmail सेटिंग्ज़ खोलें",
+  "Open Fastmail's API tokens page": "Fastmail का API टोकन पेज खोलें",
+  "Paste it here and press Turn on": "उसे यहाँ पेस्ट करें और चालू करें दबाएँ",
+  "Paste the token from Fastmail first.": "पहले Fastmail से टोकन पेस्ट करें।",
+  "Sign in with Fastmail doesn't include Masked Email yet, so we ask for this once. The token can only make and change masked addresses: it can't read or send your mail.": "Fastmail से साइन इन करें में अभी Masked Email शामिल नहीं है, इसलिए हम यह एक बार माँगते हैं। यह टोकन केवल छिपे पते बना और बदल सकता है: यह आपकी मेल न पढ़ सकता है, न भेज सकता है।",
+  "Stop using the Masked Email token": "Masked Email टोकन का उपयोग बंद करें",
+  "That token doesn't have Masked Email ticked. Make a new token in Fastmail with Masked Email ticked.": "उस टोकन में Masked Email चुना नहीं गया है। Fastmail में Masked Email चुनकर नया टोकन बनाएँ।",
+  "That token is for %@. Make one while signed in to this account in Fastmail.": "वह टोकन %@ के लिए है। Fastmail में इस अकाउंट से साइन इन रहते हुए एक बनाएँ।",
+  "This sign in can't make masked addresses. Close Masked Email and open it again to turn it on.": "यह साइन इन छिपे पते नहीं बना सकता। इसे चालू करने के लिए Masked Email बंद करके फिर खोलें।",
+  "Turn on Masked Email": "Masked Email चालू करें"
 }

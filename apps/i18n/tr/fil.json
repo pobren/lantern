@@ -671,5 +671,21 @@
   "width=device-width, initial-scale=1": "width=device-width, initial-scale=1",
   "with attachments": "may attachment",
   "you read": "nabasa mo",
-  "⌘↩ to send": "⌘↩ para ipadala"
+  "⌘↩ to send": "⌘↩ para ipadala",
+  "Checking": "Sinusuri",
+  "Fastmail didn't accept that token. Copy it again from Fastmail and paste the whole token.": "Hindi tinanggap ng Fastmail ang token na iyon. Kopyahin ulit mula sa Fastmail at i-paste ang buong token.",
+  "Fastmail didn't accept this sign in. Remove the account in Settings, then add it again with Sign in with Fastmail.": "Hindi tinanggap ng Fastmail ang pag-sign in na ito. Alisin ang account sa Settings, saka idagdag ulit gamit ang Mag-sign in gamit ang Fastmail.",
+  "Kept in your Keychain, and in iCloud Keychain so your other devices don't ask again.": "Itinatago sa iyong Keychain at sa iCloud Keychain para hindi na magtanong ulit ang iba mong device.",
+  "Make a new token with only Masked Email ticked, and copy it": "Gumawa ng bagong token na Masked Email lang ang naka-check, at kopyahin ito",
+  "Masked Email token": "Token ng Masked Email",
+  "Open Fastmail settings": "Buksan ang settings ng Fastmail",
+  "Open Fastmail's API tokens page": "Buksan ang page ng mga API token sa Fastmail",
+  "Paste it here and press Turn on": "I-paste ito rito at pindutin ang I-on",
+  "Paste the token from Fastmail first.": "I-paste muna ang token mula sa Fastmail.",
+  "Sign in with Fastmail doesn't include Masked Email yet, so we ask for this once. The token can only make and change masked addresses: it can't read or send your mail.": "Hindi pa kasama ang Masked Email sa Mag-sign in gamit ang Fastmail, kaya minsan lang namin ito hihingin. Ang token ay makakagawa at makakapagbago lang ng mga masked address: hindi nito mababasa o maipapadala ang iyong mail.",
+  "Stop using the Masked Email token": "Itigil ang paggamit ng token ng Masked Email",
+  "That token doesn't have Masked Email ticked. Make a new token in Fastmail with Masked Email ticked.": "Hindi naka-check ang Masked Email sa token na iyon. Gumawa ng bagong token sa Fastmail na naka-check ang Masked Email.",
+  "That token is for %@. Make one while signed in to this account in Fastmail.": "Ang token na iyon ay para sa %@. Gumawa ng isa habang naka-sign in sa account na ito sa Fastmail.",
+  "This sign in can't make masked addresses. Close Masked Email and open it again to turn it on.": "Hindi makakagawa ng masked address ang pag-sign in na ito. Isara ang Masked Email at buksan ulit para i-on ito.",
+  "Turn on Masked Email": "I-on ang Masked Email"
 }

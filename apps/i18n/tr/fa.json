@@ -671,5 +671,21 @@
   "width=device-width, initial-scale=1": "width=device-width, initial-scale=1",
   "with attachments": "دارای پیوست",
   "you read": "خوانده‌اید",
-  "⌘↩ to send": "⌘↩ برای ارسال"
+  "⌘↩ to send": "⌘↩ برای ارسال",
+  "Checking": "در حال بررسی",
+  "Fastmail didn't accept that token. Copy it again from Fastmail and paste the whole token.": "Fastmail این توکن را نپذیرفت. آن را دوباره از Fastmail کپی کنید و کل توکن را جای‌گذاری کنید.",
+  "Fastmail didn't accept this sign in. Remove the account in Settings, then add it again with Sign in with Fastmail.": "Fastmail این ورود را نپذیرفت. حساب را در تنظیمات حذف کنید، سپس آن را با ورود با Fastmail دوباره اضافه کنید.",
+  "Kept in your Keychain, and in iCloud Keychain so your other devices don't ask again.": "در جاکلیدی شما و جاکلیدی iCloud نگه داشته می‌شود تا دستگاه‌های دیگرتان دوباره نپرسند.",
+  "Make a new token with only Masked Email ticked, and copy it": "یک توکن جدید فقط با تیک Masked Email بسازید و آن را کپی کنید",
+  "Masked Email token": "توکن Masked Email",
+  "Open Fastmail settings": "باز کردن تنظیمات Fastmail",
+  "Open Fastmail's API tokens page": "صفحهٔ توکن‌های API در Fastmail را باز کنید",
+  "Paste it here and press Turn on": "آن را اینجا جای‌گذاری کنید و روشن کردن را بزنید",
+  "Paste the token from Fastmail first.": "اول توکن Fastmail را جای‌گذاری کنید.",
+  "Sign in with Fastmail doesn't include Masked Email yet, so we ask for this once. The token can only make and change masked addresses: it can't read or send your mail.": "ورود با Fastmail هنوز Masked Email را شامل نمی‌شود، برای همین یک بار این را می‌پرسیم. این توکن فقط می‌تواند نشانی‌های پوشیده بسازد و تغییر دهد: نمی‌تواند ایمیل شما را بخواند یا بفرستد.",
+  "Stop using the Masked Email token": "توقف استفاده از توکن Masked Email",
+  "That token doesn't have Masked Email ticked. Make a new token in Fastmail with Masked Email ticked.": "در این توکن Masked Email تیک نخورده است. در Fastmail یک توکن جدید با تیک Masked Email بسازید.",
+  "That token is for %@. Make one while signed in to this account in Fastmail.": "این توکن برای %@ است. هنگامی که در Fastmail وارد این حساب شده‌اید یکی بسازید.",
+  "This sign in can't make masked addresses. Close Masked Email and open it again to turn it on.": "این ورود نمی‌تواند نشانی پوشیده بسازد. Masked Email را ببندید و دوباره باز کنید تا روشن شود.",
+  "Turn on Masked Email": "روشن کردن Masked Email"
 }

@@ -776,5 +776,21 @@
   "width=device-width, initial-scale=1": "width=device-width, initial-scale=1",
   "with attachments": "s přílohami",
   "you read": "přečteno",
-  "⌘↩ to send": "⌘↩ odešle"
+  "⌘↩ to send": "⌘↩ odešle",
+  "Checking": "Kontroluje se",
+  "Fastmail didn't accept that token. Copy it again from Fastmail and paste the whole token.": "Fastmail tento token nepřijal. Zkopírujte ho znovu z Fastmailu a vložte celý token.",
+  "Fastmail didn't accept this sign in. Remove the account in Settings, then add it again with Sign in with Fastmail.": "Fastmail toto přihlášení nepřijal. Odstraňte účet v Nastavení a pak ho znovu přidejte pomocí Přihlásit se přes Fastmail.",
+  "Kept in your Keychain, and in iCloud Keychain so your other devices don't ask again.": "Uloží se do vaší klíčenky a do Klíčenky na iCloudu, aby se vaše další zařízení neptala znovu.",
+  "Make a new token with only Masked Email ticked, and copy it": "Vytvořte nový token, kde je zaškrtnutý jen Masked Email, a zkopírujte ho",
+  "Masked Email token": "Token pro Masked Email",
+  "Open Fastmail settings": "Otevřít nastavení Fastmailu",
+  "Open Fastmail's API tokens page": "Otevřete stránku API tokenů ve Fastmailu",
+  "Paste it here and press Turn on": "Vložte ho sem a stiskněte Zapnout",
+  "Paste the token from Fastmail first.": "Nejdřív vložte token z Fastmailu.",
+  "Sign in with Fastmail doesn't include Masked Email yet, so we ask for this once. The token can only make and change masked addresses: it can't read or send your mail.": "Přihlášení přes Fastmail zatím nezahrnuje Masked Email, proto se ptáme jednou. Token umí jen vytvářet a měnit maskované adresy: nemůže číst ani odesílat vaši poštu.",
+  "Stop using the Masked Email token": "Přestat používat token pro Masked Email",
+  "That token doesn't have Masked Email ticked. Make a new token in Fastmail with Masked Email ticked.": "Tento token nemá zaškrtnutý Masked Email. Vytvořte ve Fastmailu nový token se zaškrtnutým Masked Email.",
+  "That token is for %@. Make one while signed in to this account in Fastmail.": "Tento token patří k %@. Vytvořte ho, když jste ve Fastmailu přihlášeni k tomuto účtu.",
+  "This sign in can't make masked addresses. Close Masked Email and open it again to turn it on.": "Toto přihlášení neumí vytvářet maskované adresy. Zavřete Masked Email a otevřete ho znovu, abyste ho zapnuli.",
+  "Turn on Masked Email": "Zapnout Masked Email"
 }

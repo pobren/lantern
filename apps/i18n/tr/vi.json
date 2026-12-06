@@ -671,5 +671,21 @@
   "width=device-width, initial-scale=1": "width=device-width, initial-scale=1",
   "with attachments": "có tệp đính kèm",
   "you read": "bạn đã đọc",
-  "⌘↩ to send": "⌘↩ để gửi"
+  "⌘↩ to send": "⌘↩ để gửi",
+  "Checking": "Đang kiểm tra",
+  "Fastmail didn't accept that token. Copy it again from Fastmail and paste the whole token.": "Fastmail không chấp nhận mã token đó. Hãy sao chép lại từ Fastmail và dán toàn bộ token.",
+  "Fastmail didn't accept this sign in. Remove the account in Settings, then add it again with Sign in with Fastmail.": "Fastmail không chấp nhận lần đăng nhập này. Xóa tài khoản trong Cài đặt, rồi thêm lại bằng Đăng nhập bằng Fastmail.",
+  "Kept in your Keychain, and in iCloud Keychain so your other devices don't ask again.": "Được lưu trong Chuỗi khóa của bạn và Chuỗi khóa iCloud, để các thiết bị khác không hỏi lại.",
+  "Make a new token with only Masked Email ticked, and copy it": "Tạo token mới chỉ đánh dấu Masked Email, rồi sao chép",
+  "Masked Email token": "Token Masked Email",
+  "Open Fastmail settings": "Mở cài đặt Fastmail",
+  "Open Fastmail's API tokens page": "Mở trang token API của Fastmail",
+  "Paste it here and press Turn on": "Dán vào đây và nhấn Bật",
+  "Paste the token from Fastmail first.": "Hãy dán token từ Fastmail trước.",
+  "Sign in with Fastmail doesn't include Masked Email yet, so we ask for this once. The token can only make and change masked addresses: it can't read or send your mail.": "Đăng nhập bằng Fastmail chưa bao gồm Masked Email, nên chúng tôi hỏi điều này một lần. Token chỉ có thể tạo và thay đổi địa chỉ ẩn danh: không thể đọc hay gửi thư của bạn.",
+  "Stop using the Masked Email token": "Ngừng dùng token Masked Email",
+  "That token doesn't have Masked Email ticked. Make a new token in Fastmail with Masked Email ticked.": "Token đó chưa đánh dấu Masked Email. Hãy tạo token mới trong Fastmail có đánh dấu Masked Email.",
+  "That token is for %@. Make one while signed in to this account in Fastmail.": "Token đó dành cho %@. Hãy tạo token khi đang đăng nhập tài khoản này trong Fastmail.",
+  "This sign in can't make masked addresses. Close Masked Email and open it again to turn it on.": "Lần đăng nhập này không thể tạo địa chỉ ẩn danh. Đóng Masked Email rồi mở lại để bật.",
+  "Turn on Masked Email": "Bật Masked Email"
 }

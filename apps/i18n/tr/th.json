@@ -671,5 +671,21 @@
   "width=device-width, initial-scale=1": "width=device-width, initial-scale=1",
   "with attachments": "มีไฟล์แนบ",
   "you read": "คุณอ่าน",
-  "⌘↩ to send": "⌘↩ เพื่อส่ง"
+  "⌘↩ to send": "⌘↩ เพื่อส่ง",
+  "Checking": "กำลังตรวจสอบ",
+  "Fastmail didn't accept that token. Copy it again from Fastmail and paste the whole token.": "Fastmail ไม่ยอมรับโทเค็นนั้น ให้คัดลอกจาก Fastmail อีกครั้งและวางโทเค็นทั้งหมด",
+  "Fastmail didn't accept this sign in. Remove the account in Settings, then add it again with Sign in with Fastmail.": "Fastmail ไม่ยอมรับการลงชื่อเข้านี้ ให้เอาบัญชีออกในการตั้งค่า แล้วเพิ่มอีกครั้งด้วยลงชื่อเข้าด้วย Fastmail",
+  "Kept in your Keychain, and in iCloud Keychain so your other devices don't ask again.": "เก็บไว้ในพวงกุญแจของคุณและพวงกุญแจ iCloud เพื่อไม่ให้อุปกรณ์อื่นของคุณถามอีก",
+  "Make a new token with only Masked Email ticked, and copy it": "สร้างโทเค็นใหม่ที่เลือกเฉพาะ Masked Email แล้วคัดลอก",
+  "Masked Email token": "โทเค็น Masked Email",
+  "Open Fastmail settings": "เปิดการตั้งค่า Fastmail",
+  "Open Fastmail's API tokens page": "เปิดหน้าโทเค็น API ของ Fastmail",
+  "Paste it here and press Turn on": "วางที่นี่แล้วกดเปิด",
+  "Paste the token from Fastmail first.": "วางโทเค็นจาก Fastmail ก่อน",
+  "Sign in with Fastmail doesn't include Masked Email yet, so we ask for this once. The token can only make and change masked addresses: it can't read or send your mail.": "ลงชื่อเข้าด้วย Fastmail ยังไม่รวม Masked Email เราจึงขอสิ่งนี้ครั้งเดียว โทเค็นนี้ทำได้เพียงสร้างและเปลี่ยนที่อยู่แฝง: ไม่สามารถอ่านหรือส่งอีเมลของคุณได้",
+  "Stop using the Masked Email token": "เลิกใช้โทเค็น Masked Email",
+  "That token doesn't have Masked Email ticked. Make a new token in Fastmail with Masked Email ticked.": "โทเค็นนั้นไม่ได้เลือก Masked Email ให้สร้างโทเค็นใหม่ใน Fastmail โดยเลือก Masked Email",
+  "That token is for %@. Make one while signed in to this account in Fastmail.": "โทเค็นนั้นเป็นของ %@ ให้สร้างขณะลงชื่อเข้าบัญชีนี้ใน Fastmail",
+  "This sign in can't make masked addresses. Close Masked Email and open it again to turn it on.": "การลงชื่อเข้านี้สร้างที่อยู่แฝงไม่ได้ ให้ปิด Masked Email แล้วเปิดอีกครั้งเพื่อเปิดใช้",
+  "Turn on Masked Email": "เปิด Masked Email"
 }

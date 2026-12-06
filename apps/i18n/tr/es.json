@@ -671,5 +671,21 @@
   "width=device-width, initial-scale=1": "width=device-width, initial-scale=1",
   "with attachments": "con adjuntos",
   "you read": "leídos",
-  "⌘↩ to send": "⌘↩ para enviar"
+  "⌘↩ to send": "⌘↩ para enviar",
+  "Checking": "Comprobando",
+  "Fastmail didn't accept that token. Copy it again from Fastmail and paste the whole token.": "Fastmail no ha aceptado ese token. Vuelve a copiarlo en Fastmail y pega el token completo.",
+  "Fastmail didn't accept this sign in. Remove the account in Settings, then add it again with Sign in with Fastmail.": "Fastmail no ha aceptado este inicio de sesión. Elimina la cuenta en Ajustes y vuelve a añadirla con Iniciar sesión con Fastmail.",
+  "Kept in your Keychain, and in iCloud Keychain so your other devices don't ask again.": "Se guarda en tu llavero y en el llavero de iCloud para que tus otros dispositivos no vuelvan a pedirlo.",
+  "Make a new token with only Masked Email ticked, and copy it": "Crea un token nuevo con solo Masked Email marcado y cópialo",
+  "Masked Email token": "Token de Masked Email",
+  "Open Fastmail settings": "Abrir ajustes de Fastmail",
+  "Open Fastmail's API tokens page": "Abre la página de tokens de API de Fastmail",
+  "Paste it here and press Turn on": "Pégalo aquí y pulsa Activar",
+  "Paste the token from Fastmail first.": "Primero pega el token de Fastmail.",
+  "Sign in with Fastmail doesn't include Masked Email yet, so we ask for this once. The token can only make and change masked addresses: it can't read or send your mail.": "Iniciar sesión con Fastmail aún no incluye Masked Email, así que lo pedimos una sola vez. El token solo puede crear y cambiar direcciones enmascaradas: no puede leer ni enviar tu correo.",
+  "Stop using the Masked Email token": "Dejar de usar el token de Masked Email",
+  "That token doesn't have Masked Email ticked. Make a new token in Fastmail with Masked Email ticked.": "Ese token no tiene Masked Email marcado. Crea un token nuevo en Fastmail con Masked Email marcado.",
+  "That token is for %@. Make one while signed in to this account in Fastmail.": "Ese token es de %@. Crea uno con la sesión iniciada en esta cuenta de Fastmail.",
+  "This sign in can't make masked addresses. Close Masked Email and open it again to turn it on.": "Este inicio de sesión no puede crear direcciones enmascaradas. Cierra Masked Email y vuelve a abrirlo para activarlo.",
+  "Turn on Masked Email": "Activar Masked Email"
 }

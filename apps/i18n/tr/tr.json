@@ -671,5 +671,21 @@
   "width=device-width, initial-scale=1": "width=device-width, initial-scale=1",
   "with attachments": "ekli",
   "you read": "okuduğunuz",
-  "⌘↩ to send": "Göndermek için ⌘↩"
+  "⌘↩ to send": "Göndermek için ⌘↩",
+  "Checking": "Denetleniyor",
+  "Fastmail didn't accept that token. Copy it again from Fastmail and paste the whole token.": "Fastmail bu belirteci kabul etmedi. Fastmail'den yeniden kopyalayın ve belirtecin tamamını yapıştırın.",
+  "Fastmail didn't accept this sign in. Remove the account in Settings, then add it again with Sign in with Fastmail.": "Fastmail bu girişi kabul etmedi. Hesabı Ayarlar'dan kaldırın, sonra Fastmail ile Giriş Yap ile yeniden ekleyin.",
+  "Kept in your Keychain, and in iCloud Keychain so your other devices don't ask again.": "Anahtar Zinciri'nizde ve iCloud Anahtar Zinciri'nde saklanır, böylece diğer aygıtlarınız yeniden sormaz.",
+  "Make a new token with only Masked Email ticked, and copy it": "Yalnızca Masked Email işaretli yeni bir belirteç oluşturun ve kopyalayın",
+  "Masked Email token": "Masked Email belirteci",
+  "Open Fastmail settings": "Fastmail ayarlarını aç",
+  "Open Fastmail's API tokens page": "Fastmail'in API belirteçleri sayfasını açın",
+  "Paste it here and press Turn on": "Buraya yapıştırın ve Aç'a basın",
+  "Paste the token from Fastmail first.": "Önce Fastmail'deki belirteci yapıştırın.",
+  "Sign in with Fastmail doesn't include Masked Email yet, so we ask for this once. The token can only make and change masked addresses: it can't read or send your mail.": "Fastmail ile Giriş Yap henüz Masked Email'i içermiyor, bu yüzden bunu bir kez soruyoruz. Belirteç yalnızca maskeli adres oluşturup değiştirebilir: e-postalarınızı okuyamaz veya gönderemez.",
+  "Stop using the Masked Email token": "Masked Email belirtecini kullanmayı bırak",
+  "That token doesn't have Masked Email ticked. Make a new token in Fastmail with Masked Email ticked.": "Bu belirteçte Masked Email işaretli değil. Fastmail'de Masked Email işaretli yeni bir belirteç oluşturun.",
+  "That token is for %@. Make one while signed in to this account in Fastmail.": "Bu belirteç %@ için. Fastmail'de bu hesapla giriş yapmışken bir tane oluşturun.",
+  "This sign in can't make masked addresses. Close Masked Email and open it again to turn it on.": "Bu giriş maskeli adres oluşturamıyor. Açmak için Masked Email'i kapatıp yeniden açın.",
+  "Turn on Masked Email": "Masked Email'i aç"
 }

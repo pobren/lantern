@@ -671,5 +671,21 @@
   "width=device-width, initial-scale=1": "width=device-width, initial-scale=1",
   "with attachments": "avec pièces jointes",
   "you read": "lus",
-  "⌘↩ to send": "⌘↩ pour envoyer"
+  "⌘↩ to send": "⌘↩ pour envoyer",
+  "Checking": "Vérification",
+  "Fastmail didn't accept that token. Copy it again from Fastmail and paste the whole token.": "Fastmail n’a pas accepté ce jeton. Copiez-le de nouveau dans Fastmail et collez le jeton entier.",
+  "Fastmail didn't accept this sign in. Remove the account in Settings, then add it again with Sign in with Fastmail.": "Fastmail n’a pas accepté cette connexion. Supprimez le compte dans Réglages, puis ajoutez-le de nouveau avec Se connecter avec Fastmail.",
+  "Kept in your Keychain, and in iCloud Keychain so your other devices don't ask again.": "Conservé dans votre trousseau et dans le trousseau iCloud, pour que vos autres appareils ne le redemandent pas.",
+  "Make a new token with only Masked Email ticked, and copy it": "Créez un jeton avec seulement Masked Email coché, puis copiez-le",
+  "Masked Email token": "Jeton Masked Email",
+  "Open Fastmail settings": "Ouvrir les réglages Fastmail",
+  "Open Fastmail's API tokens page": "Ouvrez la page des jetons API de Fastmail",
+  "Paste it here and press Turn on": "Collez-le ici et appuyez sur Activer",
+  "Paste the token from Fastmail first.": "Collez d’abord le jeton de Fastmail.",
+  "Sign in with Fastmail doesn't include Masked Email yet, so we ask for this once. The token can only make and change masked addresses: it can't read or send your mail.": "Se connecter avec Fastmail n’inclut pas encore Masked Email, nous le demandons donc une seule fois. Ce jeton peut seulement créer et modifier des adresses masquées : il ne peut ni lire ni envoyer vos e-mails.",
+  "Stop using the Masked Email token": "Ne plus utiliser le jeton Masked Email",
+  "That token doesn't have Masked Email ticked. Make a new token in Fastmail with Masked Email ticked.": "Masked Email n’est pas coché pour ce jeton. Créez un nouveau jeton dans Fastmail avec Masked Email coché.",
+  "That token is for %@. Make one while signed in to this account in Fastmail.": "Ce jeton est pour %@. Créez-en un en étant connecté à ce compte dans Fastmail.",
+  "This sign in can't make masked addresses. Close Masked Email and open it again to turn it on.": "Cette connexion ne peut pas créer d’adresses masquées. Fermez Masked Email et rouvrez-le pour l’activer.",
+  "Turn on Masked Email": "Activer Masked Email"
 }

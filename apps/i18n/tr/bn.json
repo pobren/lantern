@@ -671,5 +671,21 @@
   "width=device-width, initial-scale=1": "width=device-width, initial-scale=1",
   "with attachments": "সংযুক্তিসহ",
   "you read": "আপনি পড়েছেন",
-  "⌘↩ to send": "পাঠাতে ⌘↩"
+  "⌘↩ to send": "পাঠাতে ⌘↩",
+  "Checking": "যাচাই করা হচ্ছে",
+  "Fastmail didn't accept that token. Copy it again from Fastmail and paste the whole token.": "Fastmail সেই টোকেন গ্রহণ করেনি। Fastmail থেকে আবার কপি করে পুরো টোকেন পেস্ট করুন।",
+  "Fastmail didn't accept this sign in. Remove the account in Settings, then add it again with Sign in with Fastmail.": "Fastmail এই সাইন ইন গ্রহণ করেনি। সেটিংসে অ্যাকাউন্টটি সরান, তারপর Fastmail দিয়ে সাইন ইন করুন দিয়ে আবার যোগ করুন।",
+  "Kept in your Keychain, and in iCloud Keychain so your other devices don't ask again.": "আপনার কিচেইন ও iCloud কিচেইনে রাখা হয়, যাতে আপনার অন্য ডিভাইসগুলো আবার না জিজ্ঞেস করে।",
+  "Make a new token with only Masked Email ticked, and copy it": "শুধু Masked Email টিক দিয়ে নতুন টোকেন বানান, এবং কপি করুন",
+  "Masked Email token": "Masked Email টোকেন",
+  "Open Fastmail settings": "Fastmail সেটিংস খুলুন",
+  "Open Fastmail's API tokens page": "Fastmail-এর API টোকেন পৃষ্ঠা খুলুন",
+  "Paste it here and press Turn on": "এখানে পেস্ট করে চালু করুন চাপুন",
+  "Paste the token from Fastmail first.": "আগে Fastmail থেকে টোকেন পেস্ট করুন।",
+  "Sign in with Fastmail doesn't include Masked Email yet, so we ask for this once. The token can only make and change masked addresses: it can't read or send your mail.": "Fastmail দিয়ে সাইন ইন করুন-এ এখনও Masked Email নেই, তাই আমরা এটি একবার চাই। এই টোকেন শুধু মুখোশধারী ঠিকানা বানাতে ও বদলাতে পারে: এটি আপনার মেল পড়তে বা পাঠাতে পারে না।",
+  "Stop using the Masked Email token": "Masked Email টোকেন ব্যবহার বন্ধ করুন",
+  "That token doesn't have Masked Email ticked. Make a new token in Fastmail with Masked Email ticked.": "সেই টোকেনে Masked Email টিক দেওয়া নেই। Fastmail-এ Masked Email টিক দিয়ে নতুন টোকেন বানান।",
+  "That token is for %@. Make one while signed in to this account in Fastmail.": "সেই টোকেন %@-এর জন্য। Fastmail-এ এই অ্যাকাউন্টে সাইন ইন থাকা অবস্থায় একটি বানান।",
+  "This sign in can't make masked addresses. Close Masked Email and open it again to turn it on.": "এই সাইন ইন মুখোশধারী ঠিকানা বানাতে পারে না। চালু করতে Masked Email বন্ধ করে আবার খুলুন।",
+  "Turn on Masked Email": "Masked Email চালু করুন"
 }

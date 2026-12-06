@@ -32933,6 +32933,251 @@
         }
       }
     },
+    "Checking": {
+      "extractionState": "manual",
+      "localizations": {
+        "af": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontroleer tans"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جارٍ التحقق"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "যাচাই করা হচ্ছে"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "S’està comprovant"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontroluje se"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontrollerer"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wird geprüft"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Έλεγχος"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comprobando"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "در حال بررسی"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tarkistetaan"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sinusuri"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérification"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "בודק"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "जाँच हो रही है"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Provjera"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ellenőrzés"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Memeriksa"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verifica in corso"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "確認中"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "확인 중"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menyemak"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sjekker"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Controleren"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sprawdzanie"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verificando"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se verifică"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Проверка"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontroluje sa"
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Провера"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontrollerar"
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inakagua"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "తనిఖీ చేస్తోంది"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "กำลังตรวจสอบ"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Denetleniyor"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Перевірка"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جانچ ہو رہی ہے"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đang kiểm tra"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在检查"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在檢查"
+          }
+        }
+      }
+    },
     "Choose a time": {
       "extractionState": "manual",
       "localizations": {
@@ -53998,6 +54243,496 @@
         }
       }
     },
+    "Fastmail didn't accept that token. Copy it again from Fastmail and paste the whole token.": {
+      "extractionState": "manual",
+      "localizations": {
+        "af": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fastmail het nie daardie token aanvaar nie. Kopieer dit weer uit Fastmail en plak die hele token."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لم يقبل Fastmail ذلك الرمز. انسخه مجددًا من Fastmail والصق الرمز كاملًا."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fastmail সেই টোকেন গ্রহণ করেনি। Fastmail থেকে আবার কপি করে পুরো টোকেন পেস্ট করুন।"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fastmail no ha acceptat aquest testimoni. Torna’l a copiar de Fastmail i enganxa el testimoni sencer."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fastmail tento token nepřijal. Zkopírujte ho znovu z Fastmailu a vložte celý token."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fastmail accepterede ikke den token. Kopiér den igen fra Fastmail, og indsæt hele tokenen."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fastmail hat diesen Token nicht akzeptiert. Kopiere ihn erneut in Fastmail und füge den ganzen Token ein."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Το Fastmail δεν δέχτηκε αυτό το token. Αντιγράψτε το ξανά από το Fastmail και επικολλήστε ολόκληρο το token."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fastmail no ha aceptado ese token. Vuelve a copiarlo en Fastmail y pega el token completo."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fastmail این توکن را نپذیرفت. آن را دوباره از Fastmail کپی کنید و کل توکن را جای‌گذاری کنید."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fastmail ei hyväksynyt tunnusta. Kopioi se uudelleen Fastmailista ja liitä koko tunnus."
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hindi tinanggap ng Fastmail ang token na iyon. Kopyahin ulit mula sa Fastmail at i-paste ang buong token."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fastmail n’a pas accepté ce jeton. Copiez-le de nouveau dans Fastmail et collez le jeton entier."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fastmail לא קיבל את האסימון הזה. העתק אותו שוב מ‑Fastmail והדבק את האסימון במלואו."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fastmail ने वह टोकन स्वीकार नहीं किया। उसे Fastmail से फिर कॉपी करें और पूरा टोकन पेस्ट करें।"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fastmail nije prihvatio taj token. Ponovno ga kopirajte iz Fastmaila i zalijepite cijeli token."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A Fastmail nem fogadta el ezt a tokent. Másold ki újra a Fastmailből, és illeszd be a teljes tokent."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fastmail tidak menerima token itu. Salin lagi dari Fastmail dan tempel seluruh token."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fastmail non ha accettato quel token. Copialo di nuovo da Fastmail e incolla il token completo."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fastmailがそのトークンを受け付けませんでした。Fastmailからもう一度コピーして、トークン全体をペーストしてください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fastmail에서 해당 토큰을 받아들이지 않았습니다. Fastmail에서 다시 복사하여 토큰 전체를 붙여넣으십시오."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fastmail tidak menerima token itu. Salin semula dari Fastmail dan tampal keseluruhan token."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fastmail godtok ikke det tokenet. Kopier det på nytt fra Fastmail, og lim inn hele tokenet."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fastmail heeft dat token niet geaccepteerd. Kopieer het opnieuw uit Fastmail en plak het hele token."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fastmail nie przyjął tego tokenu. Skopiuj go ponownie z Fastmail i wklej cały token."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Fastmail não aceitou esse token. Copie-o de novo no Fastmail e cole o token inteiro."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fastmail nu a acceptat acel token. Copiază-l din nou din Fastmail și lipește tokenul întreg."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fastmail не принял этот токен. Скопируйте его ещё раз в Fastmail и вставьте токен целиком."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fastmail tento token neprijal. Skopírujte ho znova z Fastmailu a vložte celý token."
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fastmail није прихватио тај токен. Поново га копирајте из Fastmail-а и налепите цео токен."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fastmail godtog inte den token. Kopiera den igen från Fastmail och klistra in hela token."
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fastmail haikukubali tokeni hiyo. Inakili tena kutoka Fastmail na ubandike tokeni nzima."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fastmail ఆ టోకెన్‌ను అంగీకరించలేదు. దాన్ని Fastmail నుండి మళ్లీ కాపీ చేసి పూర్తి టోకెన్‌ను పేస్ట్ చేయండి."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fastmail ไม่ยอมรับโทเค็นนั้น ให้คัดลอกจาก Fastmail อีกครั้งและวางโทเค็นทั้งหมด"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fastmail bu belirteci kabul etmedi. Fastmail'den yeniden kopyalayın ve belirtecin tamamını yapıştırın."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fastmail не прийняв цей токен. Скопіюйте його ще раз у Fastmail і вставте токен повністю."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fastmail نے وہ ٹوکن قبول نہیں کیا۔ اسے Fastmail سے دوبارہ کاپی کریں اور پورا ٹوکن پیسٹ کریں۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fastmail không chấp nhận mã token đó. Hãy sao chép lại từ Fastmail và dán toàn bộ token."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fastmail 不接受该令牌。请从 Fastmail 重新拷贝，并粘贴完整的令牌。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fastmail 不接受該權杖。請從 Fastmail 重新拷貝，並貼上完整的權杖。"
+          }
+        }
+      }
+    },
+    "Fastmail didn't accept this sign in. Remove the account in Settings, then add it again with Sign in with Fastmail.": {
+      "extractionState": "manual",
+      "localizations": {
+        "af": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fastmail het nie hierdie aanmelding aanvaar nie. Verwyder die rekening in Instellings en voeg dit dan weer by met Meld aan met Fastmail."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لم يقبل Fastmail تسجيل الدخول هذا. أزل الحساب من الإعدادات، ثم أضفه مجددًا عبر تسجيل الدخول باستخدام Fastmail."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fastmail এই সাইন ইন গ্রহণ করেনি। সেটিংসে অ্যাকাউন্টটি সরান, তারপর Fastmail দিয়ে সাইন ইন করুন দিয়ে আবার যোগ করুন।"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fastmail no ha acceptat aquest inici de sessió. Elimina el compte a Configuració i torna’l a afegir amb Inicia la sessió amb Fastmail."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fastmail toto přihlášení nepřijal. Odstraňte účet v Nastavení a pak ho znovu přidejte pomocí Přihlásit se přes Fastmail."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fastmail accepterede ikke denne login. Fjern kontoen i Indstillinger, og tilføj den igen med Log ind med Fastmail."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fastmail hat diese Anmeldung nicht akzeptiert. Entferne den Account in den Einstellungen und füge ihn dann mit „Mit Fastmail anmelden“ erneut hinzu."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Το Fastmail δεν δέχτηκε αυτή τη σύνδεση. Αφαιρέστε τον λογαριασμό στις Ρυθμίσεις και προσθέστε τον ξανά με Σύνδεση με Fastmail."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fastmail no ha aceptado este inicio de sesión. Elimina la cuenta en Ajustes y vuelve a añadirla con Iniciar sesión con Fastmail."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fastmail این ورود را نپذیرفت. حساب را در تنظیمات حذف کنید، سپس آن را با ورود با Fastmail دوباره اضافه کنید."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fastmail ei hyväksynyt tätä kirjautumista. Poista tili Asetuksista ja lisää se uudelleen valinnalla Kirjaudu Fastmaililla."
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hindi tinanggap ng Fastmail ang pag-sign in na ito. Alisin ang account sa Settings, saka idagdag ulit gamit ang Mag-sign in gamit ang Fastmail."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fastmail n’a pas accepté cette connexion. Supprimez le compte dans Réglages, puis ajoutez-le de nouveau avec Se connecter avec Fastmail."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fastmail לא קיבל את ההתחברות הזו. הסר את החשבון ב״הגדרות״ ואז הוסף אותו שוב עם ״התחברות עם Fastmail״."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fastmail ने यह साइन इन स्वीकार नहीं किया। सेटिंग्ज़ में अकाउंट हटाएँ, फिर Fastmail से साइन इन करें से उसे दोबारा जोड़ें।"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fastmail nije prihvatio ovu prijavu. Uklonite račun u Postavkama, a zatim ga ponovno dodajte s Prijava putem Fastmaila."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A Fastmail nem fogadta el ezt a bejelentkezést. Távolítsd el a fiókot a Beállításokban, majd add hozzá újra a Bejelentkezés Fastmaillel lehetőséggel."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fastmail tidak menerima masuk ini. Hapus akun di Pengaturan, lalu tambahkan lagi dengan Masuk dengan Fastmail."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fastmail non ha accettato questo accesso. Rimuovi l’account in Impostazioni, poi aggiungilo di nuovo con Accedi con Fastmail."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fastmailがこのサインインを受け付けませんでした。「設定」でアカウントを削除してから、「Fastmailでサインイン」でもう一度追加してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fastmail에서 이 로그인을 받아들이지 않았습니다. 설정에서 계정을 제거한 다음 Fastmail로 로그인으로 다시 추가하십시오."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fastmail tidak menerima log masuk ini. Buang akaun dalam Seting, kemudian tambahkannya semula dengan Daftar masuk dengan Fastmail."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fastmail godtok ikke denne påloggingen. Fjern kontoen i Innstillinger, og legg den til igjen med Logg på med Fastmail."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fastmail heeft deze aanmelding niet geaccepteerd. Verwijder de account in Instellingen en voeg hem opnieuw toe met Log in met Fastmail."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fastmail nie przyjął tego logowania. Usuń konto w Ustawieniach, a potem dodaj je ponownie przez Zaloguj się przez Fastmail."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Fastmail não aceitou este login. Remova a conta em Ajustes e adicione-a de novo com Iniciar sessão com o Fastmail."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fastmail nu a acceptat această conectare. Elimină contul din Configurări, apoi adaugă-l din nou cu Conectează-te cu Fastmail."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fastmail не принял этот вход. Удалите учётную запись в Настройках, а затем добавьте её снова через «Войти через Fastmail»."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fastmail toto prihlásenie neprijal. Odstráňte účet v Nastaveniach a potom ho znova pridajte cez Prihlásiť sa cez Fastmail."
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fastmail није прихватио ову пријаву. Уклоните налог у Подешавањима, па га поново додајте помоћу Пријава преко Fastmail-а."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fastmail godtog inte den här inloggningen. Ta bort kontot i Inställningar och lägg sedan till det igen med Logga in med Fastmail."
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fastmail haikukubali kuingia huku. Ondoa akaunti katika Mipangilio, kisha uiongeze tena kwa Ingia ukitumia Fastmail."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fastmail ఈ సైన్ ఇన్‌ను అంగీకరించలేదు. సెట్టింగ్‌లలో ఖాతాను తీసివేసి, ఆపై Fastmailతో సైన్ ఇన్ చేయండి ద్వారా మళ్లీ జోడించండి."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fastmail ไม่ยอมรับการลงชื่อเข้านี้ ให้เอาบัญชีออกในการตั้งค่า แล้วเพิ่มอีกครั้งด้วยลงชื่อเข้าด้วย Fastmail"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fastmail bu girişi kabul etmedi. Hesabı Ayarlar'dan kaldırın, sonra Fastmail ile Giriş Yap ile yeniden ekleyin."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fastmail не прийняв цей вхід. Видаліть обліковий запис у Параметрах, а потім додайте його знову через «Увійти через Fastmail»."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fastmail نے یہ سائن ان قبول نہیں کیا۔ سیٹنگز میں اکاؤنٹ ہٹائیں، پھر Fastmail کے ساتھ سائن ان کریں سے اسے دوبارہ شامل کریں۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fastmail không chấp nhận lần đăng nhập này. Xóa tài khoản trong Cài đặt, rồi thêm lại bằng Đăng nhập bằng Fastmail."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fastmail 不接受此次登录。请在“设置”中移除该账户，然后通过“使用 Fastmail 登录”重新添加。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fastmail 不接受此次登入。請在「設定」中移除該帳號，然後透過「使用 Fastmail 登入」重新加入。"
+          }
+        }
+      }
+    },
     "Fastmail didn't make the address": {
       "extractionState": "manual",
       "localizations": {
@@ -67701,6 +68436,251 @@
         }
       }
     },
+    "Kept in your Keychain, and in iCloud Keychain so your other devices don't ask again.": {
+      "extractionState": "manual",
+      "localizations": {
+        "af": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Word in jou sleutelhanger en in iCloud-sleutelhanger gehou, sodat jou ander toestelle nie weer vra nie."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يُحفظ في سلسلة المفاتيح وسلسلة مفاتيح iCloud، حتى لا تسألك أجهزتك الأخرى مجددًا."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "আপনার কিচেইন ও iCloud কিচেইনে রাখা হয়, যাতে আপনার অন্য ডিভাইসগুলো আবার না জিজ্ঞেস করে।"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Es desa al teu clauer i al clauer d’iCloud perquè els altres dispositius no ho tornin a demanar."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uloží se do vaší klíčenky a do Klíčenky na iCloudu, aby se vaše další zařízení neptala znovu."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gemmes i din nøglering og i iCloud-nøglering, så dine andre enheder ikke spørger igen."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wird in deinem Schlüsselbund und im iCloud-Schlüsselbund gesichert, damit deine anderen Geräte nicht erneut fragen."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Φυλάσσεται στην κλειδοθήκη σας και στην κλειδοθήκη iCloud, ώστε οι άλλες συσκευές σας να μην το ζητήσουν ξανά."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se guarda en tu llavero y en el llavero de iCloud para que tus otros dispositivos no vuelvan a pedirlo."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "در جاکلیدی شما و جاکلیدی iCloud نگه داشته می‌شود تا دستگاه‌های دیگرتان دوباره نپرسند."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tallennetaan avainnippuusi ja iCloud-avainnippuun, jotta muut laitteesi eivät kysy uudelleen."
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Itinatago sa iyong Keychain at sa iCloud Keychain para hindi na magtanong ulit ang iba mong device."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conservé dans votre trousseau et dans le trousseau iCloud, pour que vos autres appareils ne le redemandent pas."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "נשמר במחזיק המפתחות שלך ובמחזיק המפתחות של iCloud, כדי שהמכשירים האחרים שלך לא ישאלו שוב."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपके कीचेन और iCloud कीचेन में रखा जाता है, ताकि आपके दूसरे डिवाइस दोबारा न पूछें।"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Čuva se u vašem privjesku ključeva i u iCloud privjesku ključeva, da vaši ostali uređaji ne pitaju ponovno."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A kulcskarikádban és az iCloud-kulcskarikában tároljuk, így a többi eszközöd nem kérdezi újra."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Disimpan di Rantai Kunci Anda dan di Rantai Kunci iCloud, jadi perangkat lain tidak akan bertanya lagi."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conservato nel tuo portachiavi e nel portachiavi di iCloud, così gli altri dispositivi non lo chiedono di nuovo."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "キーチェーンとiCloudキーチェーンに保存されるため、ほかのデバイスで再度聞かれることはありません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "키체인과 iCloud 키체인에 보관되므로 다른 기기에서 다시 묻지 않습니다."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Disimpan dalam Rantai Kunci anda dan Rantai Kunci iCloud, supaya peranti lain anda tidak bertanya lagi."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lagres i nøkkelringen din og i iCloud-nøkkelring, så de andre enhetene dine ikke spør igjen."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bewaard in je sleutelhanger en in iCloud-sleutelhanger, zodat je andere apparaten er niet opnieuw om vragen."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przechowywany w Twoim pęku kluczy i w pęku kluczy iCloud, więc inne urządzenia nie zapytają ponownie."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guardado nas suas Chaves e nas Chaves do iCloud, para que seus outros dispositivos não peçam de novo."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Păstrat în portchei și în Portchei iCloud, ca celelalte dispozitive să nu-l mai ceară."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Хранится в вашей связке ключей и в Связке ключей iCloud, чтобы другие устройства не спрашивали снова."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uloží sa do vašej kľúčenky a do Kľúčenky iCloud, aby sa vaše ďalšie zariadenia znova nepýtali."
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Чува се у вашем привеску кључева и у iCloud привеску кључева, да ваши други уређаји не би поново питали."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sparas i din nyckelring och i iCloud-nyckelringen, så att dina andra enheter inte frågar igen."
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inahifadhiwa katika Keychain yako na iCloud Keychain, ili vifaa vyako vingine visiulize tena."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "మీ కీచైన్‌లో మరియు iCloud కీచైన్‌లో ఉంచబడుతుంది, కాబట్టి మీ ఇతర పరికరాలు మళ్లీ అడగవు."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เก็บไว้ในพวงกุญแจของคุณและพวงกุญแจ iCloud เพื่อไม่ให้อุปกรณ์อื่นของคุณถามอีก"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anahtar Zinciri'nizde ve iCloud Anahtar Zinciri'nde saklanır, böylece diğer aygıtlarınız yeniden sormaz."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Зберігається у вашій в’язці ключів і в iCloud-в’язці ключів, щоб інші пристрої не питали знову."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "آپ کی کی چین اور iCloud کی چین میں رکھا جاتا ہے، تاکہ آپ کے دوسرے آلات دوبارہ نہ پوچھیں۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Được lưu trong Chuỗi khóa của bạn và Chuỗi khóa iCloud, để các thiết bị khác không hỏi lại."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保存在你的钥匙串和 iCloud 钥匙串中，你的其他设备不会再次询问。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "儲存在你的鑰匙圈和 iCloud 鑰匙圈中，你的其他裝置不會再次詢問。"
+          }
+        }
+      }
+    },
     "Labels": {
       "extractionState": "manual",
       "localizations": {
@@ -73091,6 +74071,251 @@
         }
       }
     },
+    "Make a new token with only Masked Email ticked, and copy it": {
+      "extractionState": "manual",
+      "localizations": {
+        "af": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maak ’n nuwe token met net Masked Email gemerk, en kopieer dit"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أنشئ رمزًا جديدًا مع تحديد Masked Email فقط، ثم انسخه"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "শুধু Masked Email টিক দিয়ে নতুন টোকেন বানান, এবং কপি করুন"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crea un testimoni nou amb només Masked Email marcat i copia’l"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vytvořte nový token, kde je zaškrtnutý jen Masked Email, a zkopírujte ho"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opret en ny token med kun Masked Email markeret, og kopiér den"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erstelle einen neuen Token, bei dem nur Masked Email aktiviert ist, und kopiere ihn"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Δημιουργήστε νέο token μόνο με το Masked Email επιλεγμένο και αντιγράψτε το"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crea un token nuevo con solo Masked Email marcado y cópialo"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "یک توکن جدید فقط با تیک Masked Email بسازید و آن را کپی کنید"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luo uusi tunnus, jossa on valittuna vain Masked Email, ja kopioi se"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gumawa ng bagong token na Masked Email lang ang naka-check, at kopyahin ito"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Créez un jeton avec seulement Masked Email coché, puis copiez-le"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "צור אסימון חדש שבו מסומן רק Masked Email, והעתק אותו"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "केवल Masked Email चुनकर नया टोकन बनाएँ, और उसे कॉपी करें"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Napravite novi token sa samo označenim Masked Email i kopirajte ga"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hozz létre egy új tokent, amelyben csak a Masked Email van bejelölve, és másold ki"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buat token baru dengan hanya Masked Email dicentang, lalu salin"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crea un nuovo token con solo Masked Email selezionato e copialo"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masked Emailだけにチェックを入れた新しいトークンを作成し、コピーします"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masked Email만 선택한 새 토큰을 만들고 복사합니다"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buat token baharu dengan hanya Masked Email ditanda, dan salinnya"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lag et nytt token med bare Masked Email avkrysset, og kopier det"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maak een nieuw token met alleen Masked Email aangevinkt en kopieer het"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utwórz nowy token z zaznaczonym tylko Masked Email i skopiuj go"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crie um token novo com apenas Masked Email marcado e copie-o"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Creează un token nou doar cu Masked Email bifat și copiază-l"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Создайте новый токен, отметив только Masked Email, и скопируйте его"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vytvorte nový token, kde je začiarknutý iba Masked Email, a skopírujte ho"
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Направите нови токен са означеним само Masked Email и копирајте га"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skapa en ny token med bara Masked Email markerat och kopiera den"
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unda tokeni mpya yenye Masked Email pekee imewekwa alama, kisha uinakili"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masked Email మాత్రమే టిక్ చేసి కొత్త టోకెన్ చేసి, దాన్ని కాపీ చేయండి"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "สร้างโทเค็นใหม่ที่เลือกเฉพาะ Masked Email แล้วคัดลอก"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yalnızca Masked Email işaretli yeni bir belirteç oluşturun ve kopyalayın"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Створіть новий токен, позначивши лише Masked Email, і скопіюйте його"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "صرف Masked Email پر نشان لگا کر نیا ٹوکن بنائیں، اور اسے کاپی کریں"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tạo token mới chỉ đánh dấu Masked Email, rồi sao chép"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "创建一个仅勾选 Masked Email 的新令牌，并拷贝它"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "建立一個僅勾選 Masked Email 的新權杖，並拷貝它"
+          }
+        }
+      }
+    },
     "Make and copy": {
       "extractionState": "manual",
       "localizations": {
@@ -76027,6 +77252,251 @@
           "stringUnit": {
             "state": "translated",
             "value": "Masked Email 會為每個網站製作專用地址。外出回覆儲存在你的郵件伺服器上,即使所有裝置都關機也能運作。"
+          }
+        }
+      }
+    },
+    "Masked Email token": {
+      "extractionState": "manual",
+      "localizations": {
+        "af": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masked Email-token"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "رمز Masked Email"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masked Email টোকেন"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Testimoni de Masked Email"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Token pro Masked Email"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masked Email-token"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masked Email-Token"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Token Masked Email"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Token de Masked Email"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "توکن Masked Email"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masked Email -tunnus"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Token ng Masked Email"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jeton Masked Email"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אסימון Masked Email"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masked Email टोकन"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masked Email token"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masked Email-token"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Token Masked Email"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Token di Masked Email"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masked Emailトークン"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masked Email 토큰"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Token Masked Email"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masked Email-token"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masked Email-token"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Token Masked Email"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Token do Masked Email"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Token Masked Email"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Токен Masked Email"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Token pre Masked Email"
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masked Email токен"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masked Email-token"
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tokeni ya Masked Email"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masked Email టోకెన్"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "โทเค็น Masked Email"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masked Email belirteci"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Токен Masked Email"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masked Email ٹوکن"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Token Masked Email"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masked Email 令牌"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masked Email 權杖"
           }
         }
       }
@@ -97329,6 +98799,496 @@
         }
       }
     },
+    "Open Fastmail settings": {
+      "extractionState": "manual",
+      "localizations": {
+        "af": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Fastmail-instellings"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "فتح إعدادات Fastmail"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fastmail সেটিংস খুলুন"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Obre la configuració de Fastmail"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otevřít nastavení Fastmailu"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Åbn Fastmail-indstillinger"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fastmail-Einstellungen öffnen"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Άνοιγμα ρυθμίσεων Fastmail"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir ajustes de Fastmail"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "باز کردن تنظیمات Fastmail"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avaa Fastmailin asetukset"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buksan ang settings ng Fastmail"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrir les réglages Fastmail"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פתח את הגדרות Fastmail"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fastmail सेटिंग्ज़ खोलें"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otvori postavke Fastmaila"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fastmail-beállítások megnyitása"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buka pengaturan Fastmail"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apri le impostazioni di Fastmail"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fastmailの設定を開く"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fastmail 설정 열기"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buka seting Fastmail"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Åpne Fastmail-innstillinger"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Fastmail-instellingen"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otwórz ustawienia Fastmail"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir ajustes do Fastmail"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deschide configurările Fastmail"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Открыть настройки Fastmail"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otvoriť nastavenia Fastmailu"
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Отвори Fastmail подешавања"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Öppna Fastmail-inställningar"
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fungua mipangilio ya Fastmail"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fastmail సెట్టింగ్‌లు తెరవండి"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เปิดการตั้งค่า Fastmail"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fastmail ayarlarını aç"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Відкрити параметри Fastmail"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fastmail سیٹنگز کھولیں"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mở cài đặt Fastmail"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打开 Fastmail 设置"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打開 Fastmail 設定"
+          }
+        }
+      }
+    },
+    "Open Fastmail's API tokens page": {
+      "extractionState": "manual",
+      "localizations": {
+        "af": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Fastmail se API-tokens-bladsy"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "افتح صفحة رموز API في Fastmail"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fastmail-এর API টোকেন পৃষ্ঠা খুলুন"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Obre la pàgina de testimonis d’API de Fastmail"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otevřete stránku API tokenů ve Fastmailu"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Åbn siden med API-tokens i Fastmail"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Öffne die Seite „API-Tokens“ in Fastmail"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ανοίξτε τη σελίδα tokens API του Fastmail"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abre la página de tokens de API de Fastmail"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "صفحهٔ توکن‌های API در Fastmail را باز کنید"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avaa Fastmailin API-tunnusten sivu"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buksan ang page ng mga API token sa Fastmail"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrez la page des jetons API de Fastmail"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פתח את דף אסימוני ה‑API ב‑Fastmail"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fastmail का API टोकन पेज खोलें"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otvorite stranicu API tokena u Fastmailu"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nyisd meg a Fastmail API-tokenek oldalát"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buka halaman token API Fastmail"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apri la pagina dei token API di Fastmail"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "FastmailのAPIトークンのページを開きます"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fastmail의 API 토큰 페이지를 엽니다"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buka halaman token API Fastmail"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Åpne siden for API-tokener i Fastmail"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open de pagina met API-tokens in Fastmail"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otwórz stronę tokenów API w Fastmail"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abra a página de tokens de API do Fastmail"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deschide pagina de tokenuri API din Fastmail"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Откройте страницу токенов API в Fastmail"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otvorte stránku API tokenov vo Fastmaili"
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Отворите страницу API токена у Fastmail-у"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Öppna sidan för API-tokens i Fastmail"
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fungua ukurasa wa tokeni za API wa Fastmail"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fastmail API టోకెన్‌ల పేజీని తెరవండి"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เปิดหน้าโทเค็น API ของ Fastmail"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fastmail'in API belirteçleri sayfasını açın"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Відкрийте сторінку токенів API у Fastmail"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fastmail کا API ٹوکنز والا صفحہ کھولیں"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mở trang token API của Fastmail"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打开 Fastmail 的 API 令牌页面"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打開 Fastmail 的 API 權杖頁面"
+          }
+        }
+      }
+    },
     "Open JMAP Connect on your iPhone and add your mail account. Your inbox then shows here.": {
       "extractionState": "manual",
       "localizations": {
@@ -100755,6 +102715,496 @@
           "stringUnit": {
             "state": "translated",
             "value": "外出,%@"
+          }
+        }
+      }
+    },
+    "Paste it here and press Turn on": {
+      "extractionState": "manual",
+      "localizations": {
+        "af": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plak dit hier en druk Skakel aan"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الصقه هنا واضغط تشغيل"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "এখানে পেস্ট করে চালু করুন চাপুন"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enganxa’l aquí i prem Activa"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vložte ho sem a stiskněte Zapnout"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indsæt den her, og tryk på Slå til"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Füge ihn hier ein und tippe auf „Einschalten“"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Επικολλήστε το εδώ και πατήστε Ενεργοποίηση"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pégalo aquí y pulsa Activar"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "آن را اینجا جای‌گذاری کنید و روشن کردن را بزنید"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Liitä se tähän ja paina Laita päälle"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I-paste ito rito at pindutin ang I-on"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Collez-le ici et appuyez sur Activer"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הדבק אותו כאן ולחץ ״הפעל״"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "उसे यहाँ पेस्ट करें और चालू करें दबाएँ"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zalijepite ga ovdje i pritisnite Uključi"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Illeszd be ide, és nyomd meg a Bekapcsolás gombot"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tempel di sini dan tekan Nyalakan"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Incollalo qui e tocca Attiva"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ここにペーストして「オンにする」を押します"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "여기에 붙여넣고 켜기를 누릅니다"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tampal di sini dan tekan Hidupkan"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lim det inn her, og trykk på Slå på"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plak het hier en tik op Zet aan"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wklej go tutaj i naciśnij Włącz"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cole-o aqui e toque em Ativar"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lipește-l aici și apasă Activează"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вставьте его сюда и нажмите «Включить»"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vložte ho sem a stlačte Zapnúť"
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Налепите га овде и притисните Укључи"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klistra in den här och tryck på Slå på"
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ibandike hapa kisha ubonyeze Washa"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "దాన్ని ఇక్కడ పేస్ట్ చేసి ఆన్ చేయి నొక్కండి"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "วางที่นี่แล้วกดเปิด"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buraya yapıştırın ve Aç'a basın"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вставте його сюди й натисніть «Увімкнути»"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اسے یہاں پیسٹ کریں اور آن کریں دبائیں"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dán vào đây và nhấn Bật"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "粘贴到这里，然后按“打开”"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "貼到這裡，然後按「開啟」"
+          }
+        }
+      }
+    },
+    "Paste the token from Fastmail first.": {
+      "extractionState": "manual",
+      "localizations": {
+        "af": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plak eers die token uit Fastmail."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الصق الرمز من Fastmail أولًا."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "আগে Fastmail থেকে টোকেন পেস্ট করুন।"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Primer enganxa el testimoni de Fastmail."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nejdřív vložte token z Fastmailu."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indsæt først tokenen fra Fastmail."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Füge zuerst den Token aus Fastmail ein."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Επικολλήστε πρώτα το token από το Fastmail."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Primero pega el token de Fastmail."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اول توکن Fastmail را جای‌گذاری کنید."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Liitä ensin Fastmailin tunnus."
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I-paste muna ang token mula sa Fastmail."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Collez d’abord le jeton de Fastmail."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הדבק קודם את האסימון מ‑Fastmail."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पहले Fastmail से टोकन पेस्ट करें।"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Najprije zalijepite token iz Fastmaila."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Először illeszd be a tokent a Fastmailből."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tempel token dari Fastmail terlebih dahulu."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prima incolla il token di Fastmail."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "先にFastmailのトークンをペーストしてください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "먼저 Fastmail의 토큰을 붙여넣으십시오."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tampal token daripada Fastmail dahulu."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lim inn tokenet fra Fastmail først."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plak eerst het token uit Fastmail."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Najpierw wklej token z Fastmail."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cole primeiro o token do Fastmail."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lipește mai întâi tokenul din Fastmail."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сначала вставьте токен из Fastmail."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Najprv vložte token z Fastmailu."
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Прво налепите токен из Fastmail-а."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klistra in token från Fastmail först."
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bandika tokeni kutoka Fastmail kwanza."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ముందుగా Fastmail నుండి టోకెన్‌ను పేస్ట్ చేయండి."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "วางโทเค็นจาก Fastmail ก่อน"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Önce Fastmail'deki belirteci yapıştırın."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Спершу вставте токен із Fastmail."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "پہلے Fastmail سے ٹوکن پیسٹ کریں۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hãy dán token từ Fastmail trước."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请先粘贴来自 Fastmail 的令牌。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "請先貼上來自 Fastmail 的權杖。"
           }
         }
       }
@@ -125470,6 +127920,251 @@
         }
       }
     },
+    "Sign in with Fastmail doesn't include Masked Email yet, so we ask for this once. The token can only make and change masked addresses: it can't read or send your mail.": {
+      "extractionState": "manual",
+      "localizations": {
+        "af": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meld aan met Fastmail sluit nog nie Masked Email in nie, so ons vra dit een keer. Die token kan net gemaskerde adresse maak en verander: dit kan nie jou e-pos lees of stuur nie."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا يشمل تسجيل الدخول باستخدام Fastmail خدمة Masked Email بعد، لذا نطلب هذا مرة واحدة. يمكن لهذا الرمز إنشاء العناوين المقنّعة وتغييرها فقط: لا يمكنه قراءة بريدك أو إرساله."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fastmail দিয়ে সাইন ইন করুন-এ এখনও Masked Email নেই, তাই আমরা এটি একবার চাই। এই টোকেন শুধু মুখোশধারী ঠিকানা বানাতে ও বদলাতে পারে: এটি আপনার মেল পড়তে বা পাঠাতে পারে না।"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inicia la sessió amb Fastmail encara no inclou Masked Email, així que ho demanem una sola vegada. El testimoni només pot crear i canviar adreces emmascarades: no pot llegir ni enviar el teu correu."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Přihlášení přes Fastmail zatím nezahrnuje Masked Email, proto se ptáme jednou. Token umí jen vytvářet a měnit maskované adresy: nemůže číst ani odesílat vaši poštu."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Log ind med Fastmail omfatter endnu ikke Masked Email, så vi spørger om dette én gang. Tokenen kan kun oprette og ændre maskerede adresser: den kan ikke læse eller sende din e-mail."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„Mit Fastmail anmelden“ umfasst Masked Email noch nicht, daher fragen wir einmalig danach. Der Token kann nur maskierte Adressen erstellen und ändern: Er kann deine E-Mails weder lesen noch senden."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Η Σύνδεση με Fastmail δεν περιλαμβάνει ακόμη το Masked Email, γι’ αυτό το ζητάμε μία φορά. Το token μπορεί μόνο να δημιουργεί και να αλλάζει κρυφές διευθύνσεις: δεν μπορεί να διαβάσει ή να στείλει τα email σας."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Iniciar sesión con Fastmail aún no incluye Masked Email, así que lo pedimos una sola vez. El token solo puede crear y cambiar direcciones enmascaradas: no puede leer ni enviar tu correo."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ورود با Fastmail هنوز Masked Email را شامل نمی‌شود، برای همین یک بار این را می‌پرسیم. این توکن فقط می‌تواند نشانی‌های پوشیده بسازد و تغییر دهد: نمی‌تواند ایمیل شما را بخواند یا بفرستد."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kirjaudu Fastmaililla ei vielä sisällä Masked Emailia, joten kysymme tätä kerran. Tunnus voi vain luoda ja muuttaa naamioituja osoitteita: se ei voi lukea eikä lähettää sähköpostiasi."
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hindi pa kasama ang Masked Email sa Mag-sign in gamit ang Fastmail, kaya minsan lang namin ito hihingin. Ang token ay makakagawa at makakapagbago lang ng mga masked address: hindi nito mababasa o maipapadala ang iyong mail."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se connecter avec Fastmail n’inclut pas encore Masked Email, nous le demandons donc une seule fois. Ce jeton peut seulement créer et modifier des adresses masquées : il ne peut ni lire ni envoyer vos e-mails."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "״התחברות עם Fastmail״ עדיין לא כוללת את Masked Email, לכן אנחנו מבקשים זאת פעם אחת. האסימון יכול רק ליצור ולשנות כתובות מוסוות: הוא לא יכול לקרוא או לשלוח את הדואר שלך."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fastmail से साइन इन करें में अभी Masked Email शामिल नहीं है, इसलिए हम यह एक बार माँगते हैं। यह टोकन केवल छिपे पते बना और बदल सकता है: यह आपकी मेल न पढ़ सकता है, न भेज सकता है।"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prijava putem Fastmaila još ne uključuje Masked Email, pa to tražimo jednom. Token može samo stvarati i mijenjati maskirane adrese: ne može čitati ni slati vašu poštu."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A Bejelentkezés Fastmaillel még nem tartalmazza a Masked Emailt, ezért ezt egyszer elkérjük. A token csak maszkolt címeket tud létrehozni és módosítani: a leveleidet nem tudja olvasni vagy elküldeni."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masuk dengan Fastmail belum mencakup Masked Email, jadi kami memintanya sekali. Token ini hanya dapat membuat dan mengubah alamat samaran: tidak dapat membaca atau mengirim email Anda."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accedi con Fastmail non include ancora Masked Email, quindi lo chiediamo una sola volta. Il token può solo creare e modificare indirizzi mascherati: non può leggere né inviare la tua posta."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "「Fastmailでサインイン」にはまだMasked Emailが含まれていないため、一度だけお願いしています。このトークンでできるのはマスクアドレスの作成と変更だけで、メールを読んだり送信したりすることはできません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fastmail로 로그인에는 아직 Masked Email이 포함되지 않아 한 번만 요청합니다. 이 토큰은 가려진 주소를 만들고 변경하는 것만 할 수 있으며, 메일을 읽거나 보낼 수 없습니다."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daftar masuk dengan Fastmail belum termasuk Masked Email, jadi kami meminta ini sekali. Token ini hanya boleh membuat dan mengubah alamat bertopeng: ia tidak boleh membaca atau menghantar e-mel anda."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Logg på med Fastmail omfatter ikke Masked Email ennå, så vi spør om dette én gang. Tokenet kan bare lage og endre maskerte adresser: det kan ikke lese eller sende e-posten din."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Log in met Fastmail bevat Masked Email nog niet, dus we vragen dit één keer. Het token kan alleen gemaskeerde adressen maken en wijzigen: het kan je e-mail niet lezen of versturen."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zaloguj się przez Fastmail nie obejmuje jeszcze Masked Email, więc prosimy o to raz. Token może tylko tworzyć i zmieniać maskowane adresy: nie może czytać ani wysyłać Twojej poczty."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Iniciar sessão com o Fastmail ainda não inclui o Masked Email, então pedimos isto uma vez. O token só pode criar e alterar endereços mascarados: ele não pode ler nem enviar seus e-mails."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conectarea cu Fastmail nu include încă Masked Email, așa că îl cerem o singură dată. Tokenul poate doar să creeze și să modifice adrese mascate: nu îți poate citi sau trimite e-mailurile."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "«Войти через Fastmail» пока не включает Masked Email, поэтому мы спрашиваем об этом один раз. Токен может только создавать и менять маскированные адреса: он не может читать или отправлять вашу почту."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prihlásenie cez Fastmail zatiaľ nezahŕňa Masked Email, preto sa pýtame raz. Token vie iba vytvárať a meniť maskované adresy: nemôže čítať ani odosielať vašu poštu."
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пријава преко Fastmail-а још не укључује Masked Email, па то тражимо једном. Токен може само да прави и мења маскиране адресе: не може да чита ни шаље вашу пошту."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Logga in med Fastmail omfattar inte Masked Email än, så vi frågar efter detta en gång. Token kan bara skapa och ändra maskerade adresser: den kan inte läsa eller skicka din e-post."
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ingia ukitumia Fastmail bado haijumuishi Masked Email, kwa hivyo tunaomba hii mara moja. Tokeni inaweza tu kuunda na kubadilisha anwani zilizofichwa: haiwezi kusoma wala kutuma barua pepe zako."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fastmailతో సైన్ ఇన్ చేయండిలో ఇంకా Masked Email లేదు, కాబట్టి దీన్ని ఒకసారి అడుగుతాము. ఈ టోకెన్ దాచిన చిరునామాలను చేయగలదు, మార్చగలదు మాత్రమే: ఇది మీ మెయిల్‌ను చదవలేదు, పంపలేదు."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ลงชื่อเข้าด้วย Fastmail ยังไม่รวม Masked Email เราจึงขอสิ่งนี้ครั้งเดียว โทเค็นนี้ทำได้เพียงสร้างและเปลี่ยนที่อยู่แฝง: ไม่สามารถอ่านหรือส่งอีเมลของคุณได้"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fastmail ile Giriş Yap henüz Masked Email'i içermiyor, bu yüzden bunu bir kez soruyoruz. Belirteç yalnızca maskeli adres oluşturup değiştirebilir: e-postalarınızı okuyamaz veya gönderemez."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "«Увійти через Fastmail» поки не включає Masked Email, тож ми питаємо про це один раз. Токен може лише створювати й змінювати масковані адреси: він не може читати чи надсилати вашу пошту."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fastmail کے ساتھ سائن ان میں ابھی Masked Email شامل نہیں، اس لیے ہم یہ ایک بار پوچھتے ہیں۔ یہ ٹوکن صرف چھپے پتے بنا اور بدل سکتا ہے: یہ آپ کی میل نہ پڑھ سکتا ہے نہ بھیج سکتا ہے۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đăng nhập bằng Fastmail chưa bao gồm Masked Email, nên chúng tôi hỏi điều này một lần. Token chỉ có thể tạo và thay đổi địa chỉ ẩn danh: không thể đọc hay gửi thư của bạn."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“使用 Fastmail 登录”暂不包含 Masked Email，所以我们只询问这一次。此令牌只能创建和更改隐藏地址：无法读取或发送你的邮件。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "「使用 Fastmail 登入」尚未包含 Masked Email，所以我們只詢問這一次。此權杖只能建立和更改隱藏地址：無法讀取或傳送你的郵件。"
+          }
+        }
+      }
+    },
     "Signature": {
       "extractionState": "manual",
       "localizations": {
@@ -128896,6 +131591,251 @@
           "stringUnit": {
             "state": "translated",
             "value": "停止選取"
+          }
+        }
+      }
+    },
+    "Stop using the Masked Email token": {
+      "extractionState": "manual",
+      "localizations": {
+        "af": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hou op om die Masked Email-token te gebruik"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إيقاف استخدام رمز Masked Email"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masked Email টোকেন ব্যবহার বন্ধ করুন"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deixa d’utilitzar el testimoni de Masked Email"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Přestat používat token pro Masked Email"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stop med at bruge Masked Email-token"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masked Email-Token nicht mehr verwenden"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Διακοπή χρήσης του token Masked Email"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dejar de usar el token de Masked Email"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "توقف استفاده از توکن Masked Email"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lopeta Masked Email -tunnuksen käyttö"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Itigil ang paggamit ng token ng Masked Email"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ne plus utiliser le jeton Masked Email"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הפסק להשתמש באסימון Masked Email"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masked Email टोकन का उपयोग बंद करें"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prestani koristiti Masked Email token"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A Masked Email-token használatának leállítása"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Berhenti menggunakan token Masked Email"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non usare più il token di Masked Email"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masked Emailトークンの使用をやめる"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masked Email 토큰 사용 중단"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Berhenti menggunakan token Masked Email"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Slutt å bruke Masked Email-tokenet"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stop met het Masked Email-token"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przestań używać tokenu Masked Email"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parar de usar o token do Masked Email"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nu mai folosi tokenul Masked Email"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Больше не использовать токен Masked Email"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prestať používať token pre Masked Email"
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Престани да користиш Masked Email токен"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sluta använda Masked Email-token"
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Acha kutumia tokeni ya Masked Email"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masked Email టోకెన్ వాడటం ఆపండి"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เลิกใช้โทเค็น Masked Email"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masked Email belirtecini kullanmayı bırak"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Більше не використовувати токен Masked Email"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masked Email ٹوکن کا استعمال بند کریں"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ngừng dùng token Masked Email"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "停止使用 Masked Email 令牌"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "停止使用 Masked Email 權杖"
           }
         }
       }
@@ -133061,6 +136001,496 @@
           "stringUnit": {
             "state": "translated",
             "value": "來自 Fastmail 的登入結果與預期不符,因此未被使用。請再試一次。"
+          }
+        }
+      }
+    },
+    "That token doesn't have Masked Email ticked. Make a new token in Fastmail with Masked Email ticked.": {
+      "extractionState": "manual",
+      "localizations": {
+        "af": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daardie token het nie Masked Email gemerk nie. Maak ’n nuwe token in Fastmail met Masked Email gemerk."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لم يُحدَّد Masked Email في ذلك الرمز. أنشئ رمزًا جديدًا في Fastmail مع تحديد Masked Email."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "সেই টোকেনে Masked Email টিক দেওয়া নেই। Fastmail-এ Masked Email টিক দিয়ে নতুন টোকেন বানান।"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aquest testimoni no té Masked Email marcat. Crea un testimoni nou a Fastmail amb Masked Email marcat."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tento token nemá zaškrtnutý Masked Email. Vytvořte ve Fastmailu nový token se zaškrtnutým Masked Email."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Den token har ikke Masked Email markeret. Opret en ny token i Fastmail med Masked Email markeret."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bei diesem Token ist Masked Email nicht aktiviert. Erstelle in Fastmail einen neuen Token mit aktiviertem Masked Email."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Αυτό το token δεν έχει επιλεγμένο το Masked Email. Δημιουργήστε νέο token στο Fastmail με το Masked Email επιλεγμένο."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ese token no tiene Masked Email marcado. Crea un token nuevo en Fastmail con Masked Email marcado."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "در این توکن Masked Email تیک نخورده است. در Fastmail یک توکن جدید با تیک Masked Email بسازید."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tunnuksessa ei ole valittuna Masked Emailia. Luo Fastmailissa uusi tunnus, jossa Masked Email on valittuna."
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hindi naka-check ang Masked Email sa token na iyon. Gumawa ng bagong token sa Fastmail na naka-check ang Masked Email."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masked Email n’est pas coché pour ce jeton. Créez un nouveau jeton dans Fastmail avec Masked Email coché."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "באסימון הזה Masked Email לא מסומן. צור ב‑Fastmail אסימון חדש שבו Masked Email מסומן."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "उस टोकन में Masked Email चुना नहीं गया है। Fastmail में Masked Email चुनकर नया टोकन बनाएँ।"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Taj token nema označen Masked Email. Napravite novi token u Fastmailu s označenim Masked Email."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ebben a tokenben nincs bejelölve a Masked Email. Hozz létre a Fastmailben új tokent bejelölt Masked Emaillel."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Token itu tidak mencentang Masked Email. Buat token baru di Fastmail dengan Masked Email dicentang."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quel token non ha Masked Email selezionato. Crea un nuovo token in Fastmail con Masked Email selezionato."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "このトークンはMasked Emailにチェックが入っていません。FastmailでMasked Emailにチェックを入れた新しいトークンを作成してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "해당 토큰에는 Masked Email이 선택되어 있지 않습니다. Fastmail에서 Masked Email을 선택한 새 토큰을 만드십시오."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Token itu tidak menanda Masked Email. Buat token baharu dalam Fastmail dengan Masked Email ditanda."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Det tokenet har ikke Masked Email avkrysset. Lag et nytt token i Fastmail med Masked Email avkrysset."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bij dat token is Masked Email niet aangevinkt. Maak in Fastmail een nieuw token met Masked Email aangevinkt."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ten token nie ma zaznaczonego Masked Email. Utwórz w Fastmail nowy token z zaznaczonym Masked Email."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esse token não tem Masked Email marcado. Crie um token novo no Fastmail com Masked Email marcado."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Acel token nu are Masked Email bifat. Creează un token nou în Fastmail cu Masked Email bifat."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "У этого токена не отмечен Masked Email. Создайте в Fastmail новый токен с отмеченным Masked Email."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tento token nemá začiarknutý Masked Email. Vytvorte vo Fastmaili nový token so začiarknutým Masked Email."
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Тај токен нема означен Masked Email. Направите нови токен у Fastmail-у са означеним Masked Email."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Den token har inte Masked Email markerat. Skapa en ny token i Fastmail med Masked Email markerat."
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tokeni hiyo haina Masked Email iliyowekwa alama. Unda tokeni mpya katika Fastmail yenye Masked Email imewekwa alama."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ఆ టోకెన్‌లో Masked Email టిక్ చేయలేదు. Fastmailలో Masked Email టిక్ చేసి కొత్త టోకెన్ చేయండి."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "โทเค็นนั้นไม่ได้เลือก Masked Email ให้สร้างโทเค็นใหม่ใน Fastmail โดยเลือก Masked Email"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu belirteçte Masked Email işaretli değil. Fastmail'de Masked Email işaretli yeni bir belirteç oluşturun."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "У цього токена не позначено Masked Email. Створіть у Fastmail новий токен із позначеним Masked Email."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اس ٹوکن میں Masked Email پر نشان نہیں ہے۔ Fastmail میں Masked Email پر نشان لگا کر نیا ٹوکن بنائیں۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Token đó chưa đánh dấu Masked Email. Hãy tạo token mới trong Fastmail có đánh dấu Masked Email."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "该令牌未勾选 Masked Email。请在 Fastmail 中创建一个勾选了 Masked Email 的新令牌。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "該權杖未勾選 Masked Email。請在 Fastmail 中建立一個勾選了 Masked Email 的新權杖。"
+          }
+        }
+      }
+    },
+    "That token is for %@. Make one while signed in to this account in Fastmail.": {
+      "extractionState": "manual",
+      "localizations": {
+        "af": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daardie token is vir %@. Maak een terwyl jy by hierdie rekening in Fastmail aangemeld is."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ذلك الرمز خاص بـ %@. أنشئ رمزًا أثناء تسجيل الدخول إلى هذا الحساب في Fastmail."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "সেই টোকেন %@-এর জন্য। Fastmail-এ এই অ্যাকাউন্টে সাইন ইন থাকা অবস্থায় একটি বানান।"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aquest testimoni és per a %@. Crea’n un amb la sessió iniciada en aquest compte a Fastmail."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tento token patří k %@. Vytvořte ho, když jste ve Fastmailu přihlášeni k tomuto účtu."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Den token er til %@. Opret en, mens du er logget ind på denne konto i Fastmail."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dieser Token gehört zu %@. Erstelle einen, während du in Fastmail bei diesem Account angemeldet bist."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Αυτό το token είναι για %@. Δημιουργήστε ένα ενώ είστε συνδεδεμένοι σε αυτόν τον λογαριασμό στο Fastmail."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ese token es de %@. Crea uno con la sesión iniciada en esta cuenta de Fastmail."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "این توکن برای %@ است. هنگامی که در Fastmail وارد این حساب شده‌اید یکی بسازید."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tunnus on tilille %@. Luo tunnus, kun olet kirjautunut Fastmailissa tälle tilille."
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ang token na iyon ay para sa %@. Gumawa ng isa habang naka-sign in sa account na ito sa Fastmail."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce jeton est pour %@. Créez-en un en étant connecté à ce compte dans Fastmail."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "האסימון הזה שייך ל‑%@. צור אחד כשאתה מחובר לחשבון הזה ב‑Fastmail."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "वह टोकन %@ के लिए है। Fastmail में इस अकाउंट से साइन इन रहते हुए एक बनाएँ।"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Taj token je za %@. Napravite ga dok ste u Fastmailu prijavljeni na ovaj račun."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ez a token ehhez tartozik: %@. Hozz létre egyet, miközben ebbe a fiókba vagy bejelentkezve a Fastmailben."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Token itu untuk %@. Buat token saat masuk ke akun ini di Fastmail."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quel token è per %@. Creane uno mentre sei connesso a questo account in Fastmail."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "このトークンは%@用です。Fastmailでこのアカウントにサインインした状態で作成してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "해당 토큰은 %@용입니다. Fastmail에서 이 계정으로 로그인한 상태에서 만드십시오."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Token itu untuk %@. Buat satu semasa log masuk ke akaun ini dalam Fastmail."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Det tokenet er for %@. Lag et mens du er pålogget denne kontoen i Fastmail."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dat token is voor %@. Maak er een terwijl je in Fastmail bij deze account bent ingelogd."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ten token jest dla %@. Utwórz go, będąc zalogowanym na to konto w Fastmail."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esse token é de %@. Crie um com a sessão iniciada nesta conta do Fastmail."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Acel token este pentru %@. Creează unul cât timp ești conectat la acest cont în Fastmail."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Этот токен для %@. Создайте его, войдя в Fastmail под этой учётной записью."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tento token patrí k %@. Vytvorte ho, keď ste vo Fastmaili prihlásení k tomuto účtu."
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Тај токен је за %@. Направите га док сте у Fastmail-у пријављени на овај налог."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Den token gäller %@. Skapa en medan du är inloggad på det här kontot i Fastmail."
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tokeni hiyo ni ya %@. Unda moja ukiwa umeingia kwenye akaunti hii katika Fastmail."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ఆ టోకెన్ %@ కోసం. Fastmailలో ఈ ఖాతాతో సైన్ ఇన్ అయి ఉండగా ఒకటి చేయండి."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "โทเค็นนั้นเป็นของ %@ ให้สร้างขณะลงชื่อเข้าบัญชีนี้ใน Fastmail"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu belirteç %@ için. Fastmail'de bu hesapla giriş yapmışken bir tane oluşturun."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Цей токен для %@. Створіть його, увійшовши в Fastmail у цей обліковий запис."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "یہ ٹوکن %@ کے لیے ہے۔ Fastmail میں اس اکاؤنٹ سے سائن ان ہو کر ایک بنائیں۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Token đó dành cho %@. Hãy tạo token khi đang đăng nhập tài khoản này trong Fastmail."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "该令牌属于 %@。请在 Fastmail 中登录此账户后再创建。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "該權杖屬於 %@。請在 Fastmail 中登入此帳號後再建立。"
           }
         }
       }
@@ -139886,6 +143316,251 @@
         }
       }
     },
+    "This sign in can't make masked addresses. Close Masked Email and open it again to turn it on.": {
+      "extractionState": "manual",
+      "localizations": {
+        "af": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hierdie aanmelding kan nie gemaskerde adresse maak nie. Maak Masked Email toe en open dit weer om dit aan te skakel."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا يمكن لتسجيل الدخول هذا إنشاء عناوين مقنّعة. أغلق Masked Email وافتحه مجددًا لتشغيله."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "এই সাইন ইন মুখোশধারী ঠিকানা বানাতে পারে না। চালু করতে Masked Email বন্ধ করে আবার খুলুন।"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aquest inici de sessió no pot crear adreces emmascarades. Tanca Masked Email i torna’l a obrir per activar-lo."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toto přihlášení neumí vytvářet maskované adresy. Zavřete Masked Email a otevřete ho znovu, abyste ho zapnuli."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Denne login kan ikke oprette maskerede adresser. Luk Masked Email, og åbn det igen for at slå det til."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mit dieser Anmeldung können keine maskierten Adressen erstellt werden. Schließe Masked Email und öffne es erneut, um es einzuschalten."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Αυτή η σύνδεση δεν μπορεί να δημιουργήσει κρυφές διευθύνσεις. Κλείστε το Masked Email και ανοίξτε το ξανά για να το ενεργοποιήσετε."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Este inicio de sesión no puede crear direcciones enmascaradas. Cierra Masked Email y vuelve a abrirlo para activarlo."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "این ورود نمی‌تواند نشانی پوشیده بسازد. Masked Email را ببندید و دوباره باز کنید تا روشن شود."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tällä kirjautumisella ei voi luoda naamioituja osoitteita. Sulje Masked Email ja avaa se uudelleen ottaaksesi sen käyttöön."
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hindi makakagawa ng masked address ang pag-sign in na ito. Isara ang Masked Email at buksan ulit para i-on ito."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cette connexion ne peut pas créer d’adresses masquées. Fermez Masked Email et rouvrez-le pour l’activer."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ההתחברות הזו לא יכולה ליצור כתובות מוסוות. סגור את Masked Email ופתח אותו שוב כדי להפעיל אותו."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "यह साइन इन छिपे पते नहीं बना सकता। इसे चालू करने के लिए Masked Email बंद करके फिर खोलें।"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ova prijava ne može stvarati maskirane adrese. Zatvorite Masked Email i ponovno ga otvorite da biste ga uključili."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ezzel a bejelentkezéssel nem lehet maszkolt címeket létrehozni. Zárd be a Masked Emailt, és nyisd meg újra a bekapcsoláshoz."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masuk ini tidak dapat membuat alamat samaran. Tutup Masked Email dan buka lagi untuk menyalakannya."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Questo accesso non può creare indirizzi mascherati. Chiudi Masked Email e riaprilo per attivarlo."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "このサインインではマスクアドレスを作成できません。Masked Emailを閉じてもう一度開くと、オンにできます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 로그인으로는 가려진 주소를 만들 수 없습니다. Masked Email을 닫고 다시 열어 켜십시오."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Log masuk ini tidak boleh membuat alamat bertopeng. Tutup Masked Email dan bukanya semula untuk menghidupkannya."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Denne påloggingen kan ikke lage maskerte adresser. Lukk Masked Email og åpne det igjen for å slå det på."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Met deze aanmelding kun je geen gemaskeerde adressen maken. Sluit Masked Email en open het opnieuw om het aan te zetten."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To logowanie nie może tworzyć maskowanych adresów. Zamknij Masked Email i otwórz je ponownie, aby je włączyć."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Este login não pode criar endereços mascarados. Feche o Masked Email e abra-o de novo para ativá-lo."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Această conectare nu poate crea adrese mascate. Închide Masked Email și deschide-l din nou pentru a-l activa."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Этот вход не может создавать маскированные адреса. Закройте Masked Email и откройте снова, чтобы включить."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toto prihlásenie nevie vytvárať maskované adresy. Zatvorte Masked Email a otvorte ho znova, aby ste ho zapli."
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ова пријава не може да прави маскиране адресе. Затворите Masked Email и поново га отворите да бисте га укључили."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Den här inloggningen kan inte skapa maskerade adresser. Stäng Masked Email och öppna det igen för att slå på det."
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kuingia huku hakuwezi kuunda anwani zilizofichwa. Funga Masked Email kisha uifungue tena ili kuiwasha."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ఈ సైన్ ఇన్ దాచిన చిరునామాలను చేయలేదు. దీన్ని ఆన్ చేయడానికి Masked Emailని మూసివేసి మళ్లీ తెరవండి."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "การลงชื่อเข้านี้สร้างที่อยู่แฝงไม่ได้ ให้ปิด Masked Email แล้วเปิดอีกครั้งเพื่อเปิดใช้"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu giriş maskeli adres oluşturamıyor. Açmak için Masked Email'i kapatıp yeniden açın."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Цей вхід не може створювати масковані адреси. Закрийте Masked Email і відкрийте знову, щоб увімкнути."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "یہ سائن ان چھپے پتے نہیں بنا سکتا۔ اسے آن کرنے کے لیے Masked Email بند کر کے دوبارہ کھولیں۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lần đăng nhập này không thể tạo địa chỉ ẩn danh. Đóng Masked Email rồi mở lại để bật."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此次登录无法创建隐藏地址。请关闭 Masked Email 再重新打开以启用它。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此次登入無法建立隱藏地址。請關閉 Masked Email 再重新打開以開啟它。"
+          }
+        }
+      }
+    },
     "Thread/get": {
       "extractionState": "manual",
       "localizations": {
@@ -143802,6 +147477,251 @@
           "stringUnit": {
             "state": "translated",
             "value": "請在「系統設定」中開啟 Apple Intelligence 以使用此功能。"
+          }
+        }
+      }
+    },
+    "Turn on Masked Email": {
+      "extractionState": "manual",
+      "localizations": {
+        "af": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skakel Masked Email aan"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تشغيل Masked Email"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masked Email চালু করুন"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activa Masked Email"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zapnout Masked Email"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Slå Masked Email til"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masked Email einschalten"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ενεργοποίηση Masked Email"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activar Masked Email"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "روشن کردن Masked Email"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Laita Masked Email päälle"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I-on ang Masked Email"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activer Masked Email"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הפעל את Masked Email"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masked Email चालू करें"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uključi Masked Email"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masked Email bekapcsolása"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nyalakan Masked Email"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Attiva Masked Email"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masked Emailをオンにする"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masked Email 켜기"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hidupkan Masked Email"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Slå på Masked Email"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zet Masked Email aan"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Włącz Masked Email"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ativar Masked Email"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activează Masked Email"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Включить Masked Email"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zapnúť Masked Email"
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Укључи Masked Email"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Slå på Masked Email"
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Washa Masked Email"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masked Emailని ఆన్ చేయండి"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เปิด Masked Email"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masked Email'i aç"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Увімкнути Masked Email"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masked Email آن کریں"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bật Masked Email"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打开 Masked Email"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "開啟 Masked Email"
           }
         }
       }
@@ -156542,251 +160462,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "你目前離線。請在連線後再試一次。"
-          }
-        }
-      }
-    },
-    "Your Fastmail API token doesn't allow Masked Email. In Fastmail, make a new token with Masked Email ticked as well, then remove this account and add it again with the new token.": {
-      "extractionState": "manual",
-      "localizations": {
-        "af": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Jou Fastmail API-token laat nie Masked Email toe nie. Maak in Fastmail 'n nuwe token met Masked Email ook gemerk, verwyder dan hierdie rekening en voeg dit weer by met die nuwe token."
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "رمز API الخاص بـ Fastmail لا يسمح بـ Masked Email. في Fastmail، أنشئ رمزًا جديدًا مع تحديد Masked Email أيضًا، ثم أزل هذا الحساب وأضفه مجددًا بالرمز الجديد."
-          }
-        },
-        "bn": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "আপনার Fastmail API টোকেন Masked Email-এর অনুমতি দেয় না। Fastmail-এ Masked Email টিক দিয়ে নতুন টোকেন বানান, তারপর এই অ্যাকাউন্ট সরিয়ে নতুন টোকেন দিয়ে আবার যোগ করুন।"
-          }
-        },
-        "ca": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "El teu testimoni d'API de Fastmail no permet Masked Email. A Fastmail, crea un testimoni nou amb Masked Email marcat també, després elimina aquest compte i torna'l a afegir amb el testimoni nou."
-          }
-        },
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Váš token API Fastmailu nepovoluje Masked Email. Ve Fastmailu vytvořte nový token se zaškrtnutým i Masked Email, pak tento účet odstraňte a znovu přidejte s novým tokenem."
-          }
-        },
-        "da": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Din Fastmail-API-token tillader ikke Masked Email. Opret en ny token i Fastmail med Masked Email markeret også, og fjern så denne konto og tilføj den igen med den nye token."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dein Fastmail-API-Token erlaubt kein Masked Email. Erstelle in Fastmail einen neuen Token, bei dem auch Masked Email aktiviert ist, entferne dann diesen Account und füge ihn mit dem neuen Token wieder hinzu."
-          }
-        },
-        "el": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Το token API του Fastmail δεν επιτρέπει το Masked Email. Στο Fastmail, φτιάξτε νέο token με επιλεγμένο και το Masked Email, μετά αφαιρέστε αυτόν τον λογαριασμό και προσθέστε τον ξανά με το νέο token."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tu token de API de Fastmail no permite Masked Email. En Fastmail, crea un token nuevo con Masked Email también marcado, luego quita esta cuenta y vuelve a añadirla con el token nuevo."
-          }
-        },
-        "fa": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "توکن API Fastmail شما اجازه Masked Email نمی‌دهد. در Fastmail توکن جدیدی با تیک Masked Email هم بسازید، سپس این حساب را بردارید و با توکن جدید دوباره اضافه کنید."
-          }
-        },
-        "fi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Fastmail-API-tunnuksesi ei salli Masked Emailia. Luo Fastmailissa uusi tunnus, jossa myös Masked Email on valittuna, poista sitten tämä tili ja lisää se uudelleen uudella tunnuksella."
-          }
-        },
-        "fil": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Hindi pinapayagan ng Fastmail API token mo ang Masked Email. Sa Fastmail, gumawa ng bagong token na may check din ang Masked Email, tapos alisin ang account na ito at idagdag ulit gamit ang bagong token."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Votre jeton API Fastmail n’autorise pas Masked Email. Dans Fastmail, créez un nouveau jeton avec Masked Email coché aussi, puis retirez ce compte et ajoutez-le à nouveau avec le nouveau jeton."
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "אסימון ה-API של Fastmail לא מאפשר Masked Email. ב-Fastmail, צור אסימון חדש עם Masked Email מסומן גם כן, ואז הסר את החשבון הזה והוסף אותו שוב עם האסימון החדש."
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "आपका Fastmail API टोकन Masked Email की अनुमति नहीं देता। Fastmail में, Masked Email भी चुनकर नया टोकन बनाएँ, फिर इस खाते को हटाकर नए टोकन से फिर जोड़ें।"
-          }
-        },
-        "hr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Vaš Fastmail API token ne dopušta Masked Email. U Fastmailu izradite novi token s označenim i Masked Email, zatim uklonite ovaj račun i ponovno ga dodajte s novim tokenom."
-          }
-        },
-        "hu": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "A Fastmail API-token nem engedi a Masked Emailt. A Fastmailben hozzon létre új tokent, amelyben a Masked Email is be van jelölve, majd távolítsa el ezt a fiókot, és adja hozzá újra az új tokennel."
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Token API Fastmail Anda tidak mengizinkan Masked Email. Di Fastmail, buat token baru dengan Masked Email juga dicentang, lalu hapus akun ini dan tambahkan lagi dengan token baru."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Il tuo token API di Fastmail non consente Masked Email. In Fastmail, crea un nuovo token con anche Masked Email selezionato, poi rimuovi questo account e aggiungilo di nuovo con il nuovo token."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "このFastmail APIトークンではMasked Emailを使用できません。Fastmailで「Masked Email」にもチェックを入れた新しいトークンを作成し、このアカウントを削除してから新しいトークンで追加し直してください。"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Fastmail API 토큰이 Masked Email을 허용하지 않습니다. Fastmail에서 Masked Email도 체크한 새 토큰을 만든 다음, 이 계정을 제거하고 새 토큰으로 다시 추가하십시오."
-          }
-        },
-        "ms": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Token API Fastmail anda tidak membenarkan Masked Email. Dalam Fastmail, buat token baharu dengan Masked Email turut ditandakan, kemudian alih keluar akaun ini dan tambahkannya semula dengan token baharu."
-          }
-        },
-        "nb": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Fastmail-API-tokenet ditt tillater ikke Masked Email. Lag et nytt token i Fastmail med Masked Email avkrysset også, og fjern så denne kontoen og legg den til igjen med det nye tokenet."
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Je Fastmail-API-token staat Masked Email niet toe. Maak in Fastmail een nieuw token met ook Masked Email aangevinkt, verwijder dan dit account en voeg het opnieuw toe met het nieuwe token."
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Twój token API Fastmail nie zezwala na Masked Email. W Fastmail utwórz nowy token z zaznaczonym także Masked Email, potem usuń to konto i dodaj je ponownie z nowym tokenem."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Seu token de API do Fastmail não permite Masked Email. No Fastmail, crie um novo token com Masked Email marcado também, depois remova esta conta e adicione-a novamente com o novo token."
-          }
-        },
-        "ro": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tokenul API Fastmail nu permite Masked Email. În Fastmail, creează un token nou cu Masked Email bifat, apoi elimină acest cont și adaugă-l din nou cu noul token."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ваш токен API Fastmail не даёт доступа к Masked Email. Создайте в Fastmail новый токен, отметив также Masked Email, затем удалите эту учетную запись и добавьте её снова с новым токеном."
-          }
-        },
-        "sk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Váš token API Fastmailu nepovoľuje Masked Email. Vo Fastmaile vytvorte nový token so zaškrtnutým aj Masked Email, potom tento účet odstráňte a znova pridajte s novým tokenom."
-          }
-        },
-        "sr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ваш Fastmail API токен не дозвољава Masked Email. У Fastmail-у направите нови токен са означеним и Masked Email, затим уклоните овај налог и поново га додајте са новим токеном."
-          }
-        },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Din Fastmail-API-token tillåter inte Masked Email. Skapa en ny token i Fastmail med Masked Email markerat också, ta sedan bort kontot och lägg till det igen med den nya token."
-          }
-        },
-        "sw": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tokeni yako ya API ya Fastmail hairuhusu Masked Email. Katika Fastmail, tengeneza tokeni mpya ukiweka alama pia kwenye Masked Email, kisha uondoe akaunti hii na uiongeze tena kwa tokeni mpya."
-          }
-        },
-        "te": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "మీ Fastmail API టోకెన్ Masked Emailను అనుమతించదు. Fastmailలో Masked Email కూడా టిక్ చేసి కొత్త టోకెన్ తయారు చేయండి, ఆ తర్వాత ఈ ఖాతాను తీసివేసి కొత్త టోకెన్‌తో మళ్లీ జోడించండి."
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "โทเค็น API ของ Fastmail ของคุณไม่อนุญาต Masked Email ใน Fastmail ให้สร้างโทเค็นใหม่ที่เลือก Masked Email ไว้ด้วย จากนั้นเอาบัญชีนี้ออกแล้วเพิ่มใหม่ด้วยโทเค็นใหม่"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Fastmail API token'ınız Masked Email'e izin vermiyor. Fastmail'de Masked Email de işaretli yeni bir token oluşturun, ardından bu hesabı kaldırıp yeni token'la yeniden ekleyin."
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ваш токен API Fastmail не дає доступу до Masked Email. Створіть у Fastmail новий токен, позначивши також Masked Email, потім вилучіть цей обліковий запис і додайте його знову з новим токеном."
-          }
-        },
-        "ur": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "آپ کا Fastmail API ٹوکن Masked Email کی اجازت نہیں دیتا۔ Fastmail میں Masked Email بھی منتخب کر کے نیا ٹوکن بنائیں، پھر یہ اکاؤنٹ ہٹائیں اور نئے ٹوکن کے ساتھ دوبارہ شامل کریں۔"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Token API Fastmail của bạn không cho phép Masked Email. Trong Fastmail, hãy tạo token mới có đánh dấu cả Masked Email, rồi gỡ tài khoản này và thêm lại bằng token mới."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "你的 Fastmail API 令牌不允许使用 Masked Email。请在 Fastmail 中创建一个同时勾选 Masked Email 的新令牌,然后移除此账户,再用新令牌重新添加。"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "你的 Fastmail API 權杖不允許使用 Masked Email。請在 Fastmail 中製作一個同時勾選 Masked Email 的新權杖,然後移除此帳號,再以新權杖重新加入。"
           }
         }
       }

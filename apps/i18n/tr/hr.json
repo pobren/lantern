@@ -755,5 +755,21 @@
   "width=device-width, initial-scale=1": "width=device-width, initial-scale=1",
   "with attachments": "s privicima",
   "you read": "pročitano",
-  "⌘↩ to send": "⌘↩ za slanje"
+  "⌘↩ to send": "⌘↩ za slanje",
+  "Checking": "Provjera",
+  "Fastmail didn't accept that token. Copy it again from Fastmail and paste the whole token.": "Fastmail nije prihvatio taj token. Ponovno ga kopirajte iz Fastmaila i zalijepite cijeli token.",
+  "Fastmail didn't accept this sign in. Remove the account in Settings, then add it again with Sign in with Fastmail.": "Fastmail nije prihvatio ovu prijavu. Uklonite račun u Postavkama, a zatim ga ponovno dodajte s Prijava putem Fastmaila.",
+  "Kept in your Keychain, and in iCloud Keychain so your other devices don't ask again.": "Čuva se u vašem privjesku ključeva i u iCloud privjesku ključeva, da vaši ostali uređaji ne pitaju ponovno.",
+  "Make a new token with only Masked Email ticked, and copy it": "Napravite novi token sa samo označenim Masked Email i kopirajte ga",
+  "Masked Email token": "Masked Email token",
+  "Open Fastmail settings": "Otvori postavke Fastmaila",
+  "Open Fastmail's API tokens page": "Otvorite stranicu API tokena u Fastmailu",
+  "Paste it here and press Turn on": "Zalijepite ga ovdje i pritisnite Uključi",
+  "Paste the token from Fastmail first.": "Najprije zalijepite token iz Fastmaila.",
+  "Sign in with Fastmail doesn't include Masked Email yet, so we ask for this once. The token can only make and change masked addresses: it can't read or send your mail.": "Prijava putem Fastmaila još ne uključuje Masked Email, pa to tražimo jednom. Token može samo stvarati i mijenjati maskirane adrese: ne može čitati ni slati vašu poštu.",
+  "Stop using the Masked Email token": "Prestani koristiti Masked Email token",
+  "That token doesn't have Masked Email ticked. Make a new token in Fastmail with Masked Email ticked.": "Taj token nema označen Masked Email. Napravite novi token u Fastmailu s označenim Masked Email.",
+  "That token is for %@. Make one while signed in to this account in Fastmail.": "Taj token je za %@. Napravite ga dok ste u Fastmailu prijavljeni na ovaj račun.",
+  "This sign in can't make masked addresses. Close Masked Email and open it again to turn it on.": "Ova prijava ne može stvarati maskirane adrese. Zatvorite Masked Email i ponovno ga otvorite da biste ga uključili.",
+  "Turn on Masked Email": "Uključi Masked Email"
 }

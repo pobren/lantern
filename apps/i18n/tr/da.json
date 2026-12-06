@@ -683,5 +683,21 @@
   "width=device-width, initial-scale=1": "width=device-width, initial-scale=1",
   "with attachments": "med bilag",
   "you read": "du læste",
-  "⌘↩ to send": "⌘↩ for at sende"
+  "⌘↩ to send": "⌘↩ for at sende",
+  "Checking": "Kontrollerer",
+  "Fastmail didn't accept that token. Copy it again from Fastmail and paste the whole token.": "Fastmail accepterede ikke den token. Kopiér den igen fra Fastmail, og indsæt hele tokenen.",
+  "Fastmail didn't accept this sign in. Remove the account in Settings, then add it again with Sign in with Fastmail.": "Fastmail accepterede ikke denne login. Fjern kontoen i Indstillinger, og tilføj den igen med Log ind med Fastmail.",
+  "Kept in your Keychain, and in iCloud Keychain so your other devices don't ask again.": "Gemmes i din nøglering og i iCloud-nøglering, så dine andre enheder ikke spørger igen.",
+  "Make a new token with only Masked Email ticked, and copy it": "Opret en ny token med kun Masked Email markeret, og kopiér den",
+  "Masked Email token": "Masked Email-token",
+  "Open Fastmail settings": "Åbn Fastmail-indstillinger",
+  "Open Fastmail's API tokens page": "Åbn siden med API-tokens i Fastmail",
+  "Paste it here and press Turn on": "Indsæt den her, og tryk på Slå til",
+  "Paste the token from Fastmail first.": "Indsæt først tokenen fra Fastmail.",
+  "Sign in with Fastmail doesn't include Masked Email yet, so we ask for this once. The token can only make and change masked addresses: it can't read or send your mail.": "Log ind med Fastmail omfatter endnu ikke Masked Email, så vi spørger om dette én gang. Tokenen kan kun oprette og ændre maskerede adresser: den kan ikke læse eller sende din e-mail.",
+  "Stop using the Masked Email token": "Stop med at bruge Masked Email-token",
+  "That token doesn't have Masked Email ticked. Make a new token in Fastmail with Masked Email ticked.": "Den token har ikke Masked Email markeret. Opret en ny token i Fastmail med Masked Email markeret.",
+  "That token is for %@. Make one while signed in to this account in Fastmail.": "Den token er til %@. Opret en, mens du er logget ind på denne konto i Fastmail.",
+  "This sign in can't make masked addresses. Close Masked Email and open it again to turn it on.": "Denne login kan ikke oprette maskerede adresser. Luk Masked Email, og åbn det igen for at slå det til.",
+  "Turn on Masked Email": "Slå Masked Email til"
 }

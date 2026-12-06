@@ -671,5 +671,21 @@
   "width=device-width, initial-scale=1": "width=device-width, initial-scale=1",
   "with attachments": "dengan lampiran",
   "you read": "anda baca",
-  "⌘↩ to send": "⌘↩ untuk hantar"
+  "⌘↩ to send": "⌘↩ untuk hantar",
+  "Checking": "Menyemak",
+  "Fastmail didn't accept that token. Copy it again from Fastmail and paste the whole token.": "Fastmail tidak menerima token itu. Salin semula dari Fastmail dan tampal keseluruhan token.",
+  "Fastmail didn't accept this sign in. Remove the account in Settings, then add it again with Sign in with Fastmail.": "Fastmail tidak menerima log masuk ini. Buang akaun dalam Seting, kemudian tambahkannya semula dengan Daftar masuk dengan Fastmail.",
+  "Kept in your Keychain, and in iCloud Keychain so your other devices don't ask again.": "Disimpan dalam Rantai Kunci anda dan Rantai Kunci iCloud, supaya peranti lain anda tidak bertanya lagi.",
+  "Make a new token with only Masked Email ticked, and copy it": "Buat token baharu dengan hanya Masked Email ditanda, dan salinnya",
+  "Masked Email token": "Token Masked Email",
+  "Open Fastmail settings": "Buka seting Fastmail",
+  "Open Fastmail's API tokens page": "Buka halaman token API Fastmail",
+  "Paste it here and press Turn on": "Tampal di sini dan tekan Hidupkan",
+  "Paste the token from Fastmail first.": "Tampal token daripada Fastmail dahulu.",
+  "Sign in with Fastmail doesn't include Masked Email yet, so we ask for this once. The token can only make and change masked addresses: it can't read or send your mail.": "Daftar masuk dengan Fastmail belum termasuk Masked Email, jadi kami meminta ini sekali. Token ini hanya boleh membuat dan mengubah alamat bertopeng: ia tidak boleh membaca atau menghantar e-mel anda.",
+  "Stop using the Masked Email token": "Berhenti menggunakan token Masked Email",
+  "That token doesn't have Masked Email ticked. Make a new token in Fastmail with Masked Email ticked.": "Token itu tidak menanda Masked Email. Buat token baharu dalam Fastmail dengan Masked Email ditanda.",
+  "That token is for %@. Make one while signed in to this account in Fastmail.": "Token itu untuk %@. Buat satu semasa log masuk ke akaun ini dalam Fastmail.",
+  "This sign in can't make masked addresses. Close Masked Email and open it again to turn it on.": "Log masuk ini tidak boleh membuat alamat bertopeng. Tutup Masked Email dan bukanya semula untuk menghidupkannya.",
+  "Turn on Masked Email": "Hidupkan Masked Email"
 }

@@ -671,5 +671,21 @@
   "width=device-width, initial-scale=1": "width=device-width, initial-scale=1",
   "with attachments": "met aanhegsels",
   "you read": "jy lees",
-  "⌘↩ to send": "⌘↩ om te stuur"
+  "⌘↩ to send": "⌘↩ om te stuur",
+  "Checking": "Kontroleer tans",
+  "Fastmail didn't accept that token. Copy it again from Fastmail and paste the whole token.": "Fastmail het nie daardie token aanvaar nie. Kopieer dit weer uit Fastmail en plak die hele token.",
+  "Fastmail didn't accept this sign in. Remove the account in Settings, then add it again with Sign in with Fastmail.": "Fastmail het nie hierdie aanmelding aanvaar nie. Verwyder die rekening in Instellings en voeg dit dan weer by met Meld aan met Fastmail.",
+  "Kept in your Keychain, and in iCloud Keychain so your other devices don't ask again.": "Word in jou sleutelhanger en in iCloud-sleutelhanger gehou, sodat jou ander toestelle nie weer vra nie.",
+  "Make a new token with only Masked Email ticked, and copy it": "Maak ’n nuwe token met net Masked Email gemerk, en kopieer dit",
+  "Masked Email token": "Masked Email-token",
+  "Open Fastmail settings": "Open Fastmail-instellings",
+  "Open Fastmail's API tokens page": "Open Fastmail se API-tokens-bladsy",
+  "Paste it here and press Turn on": "Plak dit hier en druk Skakel aan",
+  "Paste the token from Fastmail first.": "Plak eers die token uit Fastmail.",
+  "Sign in with Fastmail doesn't include Masked Email yet, so we ask for this once. The token can only make and change masked addresses: it can't read or send your mail.": "Meld aan met Fastmail sluit nog nie Masked Email in nie, so ons vra dit een keer. Die token kan net gemaskerde adresse maak en verander: dit kan nie jou e-pos lees of stuur nie.",
+  "Stop using the Masked Email token": "Hou op om die Masked Email-token te gebruik",
+  "That token doesn't have Masked Email ticked. Make a new token in Fastmail with Masked Email ticked.": "Daardie token het nie Masked Email gemerk nie. Maak ’n nuwe token in Fastmail met Masked Email gemerk.",
+  "That token is for %@. Make one while signed in to this account in Fastmail.": "Daardie token is vir %@. Maak een terwyl jy by hierdie rekening in Fastmail aangemeld is.",
+  "This sign in can't make masked addresses. Close Masked Email and open it again to turn it on.": "Hierdie aanmelding kan nie gemaskerde adresse maak nie. Maak Masked Email toe en open dit weer om dit aan te skakel.",
+  "Turn on Masked Email": "Skakel Masked Email aan"
 }
