@@ -67,8 +67,9 @@ extension JMAPClient {
 /// A separate API token just for Masked Email, kept beside an account whose own sign in can't make masked addresses.
 /// Kept in this device's Keychain at "<account id>.masked", and in iCloud Keychain so the person's other devices
 /// find it without pasting it again (the same as other saved API tokens, Paul 19 Nov).
+@MainActor
 enum MaskedKey {
-    static func keychainId(_ accountId: String) -> String { accountId + ".masked" }
+    nonisolated static func keychainId(_ accountId: String) -> String { accountId + ".masked" }
 
     private static func saved(_ s: AccountState) -> SavedKeys.Saved {
         SavedKeys.Saved(kind: "fastmail-masked", sessionURL: FastmailOAuth.sessionURL, username: s.account.username)
@@ -82,7 +83,7 @@ enum MaskedKey {
         return synced
     }
 
-    static func client(_ token: String) -> JMAPClient {
+    nonisolated static func client(_ token: String) -> JMAPClient {
         JMAPClient(sessionURL: URL(string: FastmailOAuth.sessionURL)!, token: token, needsMail: false)
     }
 
@@ -110,7 +111,7 @@ enum MaskedKey {
     }
 
     /// When the account is removed. The iCloud copy stays, like the account's own saved key, so adding it back is one tap.
-    static func forget(accountId: String) { Keychain.delete(keychainId(accountId)) }
+    nonisolated static func forget(accountId: String) { Keychain.delete(keychainId(accountId)) }
 
     enum Problem: LocalizedError {
         case empty, refused, noMasked, otherAccount(String)
