@@ -21,7 +21,8 @@
   "screenshots": {
     "IOS": {
       "APP_IPHONE_67": "iphone-",
-      "APP_IPAD_PRO_3GEN_129": "ipad-"
+      "APP_IPAD_PRO_3GEN_129": "ipad-",
+      "APP_WATCH_ULTRA": "watch-"
     },
     "MAC_OS": {
       "APP_DESKTOP": "mac-"
