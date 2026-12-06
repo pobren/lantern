@@ -55,8 +55,15 @@ jobs:
           swiftc --version
           find apps -name '*.swift' -print0 | xargs -0 -n1 swiftc -parse
 
-  upload:
+  # Taps emails in the sample mail on an iPhone simulator; if that doesn't work, nothing is uploaded.
+  taptest:
     needs: check
+    uses: ./.github/workflows/taptest.yml
+    with:
+      ref: ${{ inputs.ref || github.sha }}
+
+  upload:
+    needs: [check, taptest]
     runs-on: macos-26
     timeout-minutes: 60
     # On the job, not the workflow, so the skipped runs of ordinary commits can't cancel a waiting build.

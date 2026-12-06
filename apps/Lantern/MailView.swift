@@ -493,6 +493,8 @@ struct MessageList: View {
                         place: store.searchingAllMail ? store.place(of: item) : nil, query: query)
                 }
                     .contentShape(Rectangle())
+                    // Found by the tap test that runs before every TestFlight build (TapTest/TapTest.swift).
+                    .accessibilityIdentifier("email-row")
                     .tag(item.id)
                     .onDrag { NSItemProvider(object: item.id as NSString) }
                     #if os(iOS)

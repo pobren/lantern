@@ -79,6 +79,7 @@ struct SelectButton: View {
             Label(store.selecting ? "Done" : "Select", systemImage: store.selecting ? "checkmark.circle.fill" : "checkmark.circle")
         }
         .help(store.selecting ? "Stop selecting" : "Select several emails")
+        .accessibilityIdentifier("select-button")
     }
 }
 
