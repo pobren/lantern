@@ -687,11 +687,14 @@ struct Row: View {
     @AppStorage(ListStyle.key) private var style = ListStyle.comfortable
 
     private var compact: Bool { style == .compact }
+    /// With Gravatar pictures turned off the list leaves out the circles altogether, like Fastmail's own app
+    /// (asked for in the community, 6 Dec 2026).
+    @AppStorage(Gravatar.key) private var gravatar = true
 
     var body: some View {
         let e = item.email
         HStack(alignment: .top, spacing: 11) {
-            if !compact { Avatar(address: e.sender, size: 40) }
+            if !compact && gravatar { Avatar(address: e.sender, size: 40) }
             VStack(alignment: .leading, spacing: compact ? 1 : 3) {
                 HStack(spacing: 6) {
                     if e.isUnread { Circle().fill(Look.accent).frame(width: 7, height: 7).accessibilityLabel("Unread") }
