@@ -178,7 +178,29 @@ targets:
         PRODUCT_NAME: WatchWidget
         CODE_SIGN_ENTITLEMENTS: WatchWidget/WatchWidget.entitlements
         SKIP_INSTALL: YES
+  TapTest:
+    type: bundle.ui-testing
+    supportedDestinations: [iOS]
+    sources: [TapTest]
+    dependencies:
+      - target: Lantern
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.paulobrien.lantern.taptest
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: Lantern
+        TARGETED_DEVICE_FAMILY: "1,2"
 schemes:
+  # Runs before every TestFlight upload: opens the sample mail on an iPhone simulator and taps emails,
+  # so a build where tapping an email doesn't open it (1.2, Dec 2026) can never reach the App Store again.
+  TapTest:
+    build:
+      targets:
+        Lantern: all
+        TapTest: [test]
+    test:
+      config: Debug
+      targets: [TapTest]
   Lantern:
     build:
       targets:

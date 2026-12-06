@@ -1,0 +1,88 @@
+# The tap test (apps/TapTest): opens the sample mail on an iPhone simulator and taps emails like a person would.
+# Runs before every TestFlight upload (testflight.yml waits for it) and by hand from the Actions tab.
+# with_old_bug puts 1.2's broken tap back first, to prove the test catches it (it should FAIL then).
+name: Tap test
+
+on:
+  # A commit message with [taptest] runs it on its own; [taptest oldbug] puts 1.2's tap bug back first.
+  push:
+    paths: ["apps/**", ".github/workflows/taptest.yml"]
+  workflow_call:
+    inputs:
+      ref:
+        type: string
+        default: ""
+      called:
+        type: boolean
+        default: true
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: Commit or branch to test (empty for this branch's latest)
+        type: string
+        default: ""
+      with_old_bug:
+        description: Put 1.2's tap bug back first, to check the test fails
+        type: boolean
+        default: false
+
+jobs:
+  taptest:
+    if: inputs.called == true || github.event_name != 'push' || contains(github.event.head_commit.message, '[taptest')
+    runs-on: macos-26
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: apps
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref || github.sha }}
+      - name: Use the newest Xcode
+        run: |
+          X=$(ls -d /Applications/Xcode_2[6-9]*.app 2>/dev/null | grep -v -i beta | sort -V | tail -1)
+          [ -n "$X" ] || { echo "No Xcode 26 or newer on this Mac"; exit 1; }
+          sudo xcode-select -s "$X"
+          xcodebuild -version
+      - name: Put 1.2's tap bug back (only when asked, to prove the test catches it)
+        if: ${{ inputs.with_old_bug == true || (inputs.called != true && github.event_name == 'push' && contains(github.event.head_commit.message, '[taptest oldbug]')) }}
+        run: |
+          python3 - <<'PY'
+          p = "Lantern/MailView.swift"
+          s = open(p).read()
+          old = '.accessibilityIdentifier("email-row")\n'
+          assert old in s
+          s = s.replace(old, old + '                    .simultaneousGesture(TapGesture().onEnded { if store.selecting { store.togglePicked(item) } })\n', 1)
+          open(p, "w").write(s)
+          print("1.2's extra tap gesture is back on every row")
+          PY
+      - name: Make the Xcode project
+        run: |
+          if curl -fsSL -o /tmp/xcodegen.zip https://github.com/yonaskolb/XcodeGen/releases/download/2.42.0/xcodegen.zip && unzip -q /tmp/xcodegen.zip -d /tmp/xg; then
+            /tmp/xg/xcodegen/bin/xcodegen generate
+          else
+            brew install xcodegen && xcodegen generate
+          fi
+      - name: Tap emails on an iPhone simulator
+        run: |
+          set -o pipefail
+          RUNTIME=$(xcrun simctl list runtimes -j | python3 -c 'import json,sys; r=[x for x in json.load(sys.stdin)["runtimes"] if x["platform"]=="iOS" and x["isAvailable"]]; print(r[-1]["identifier"])')
+          TYPE=$(xcrun simctl list devicetypes -j | python3 -c 'import json,sys,re; t=[x for x in json.load(sys.stdin)["devicetypes"] if re.search(r"^iPhone 1[6-9]( Pro)?$", x["name"])]; print(t[-1]["identifier"])')
+          UDID=$(xcrun simctl create "Tap test" "$TYPE" "$RUNTIME")
+          echo "Runtime $RUNTIME, device $TYPE, $UDID"
+          xcrun simctl boot "$UDID"
+          xcrun simctl bootstatus "$UDID" -b
+          xcodebuild test -project Lantern.xcodeproj -scheme TapTest -configuration Debug \
+            -destination "platform=iOS Simulator,id=$UDID" -derivedDataPath build/taptest \
+            -resultBundlePath /tmp/TapTest.xcresult \
+            CODE_SIGNING_ALLOWED=NO DEVELOPMENT_TEAM= > /tmp/taptest.log 2>&1 \
+            && { grep -E "Test Case .* (passed|failed)" /tmp/taptest.log; echo "Tap test passed"; } \
+            || { grep -E "error:|Test Case .* (passed|failed)|XCTAssert|failed" /tmp/taptest.log | sort -u | head -60; tail -n 30 /tmp/taptest.log; echo "::error::Tap test failed: tapping emails doesn't work as it should, so nothing will be uploaded"; exit 1; }
+      - name: Keep the test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tap-test-results
+          path: /tmp/TapTest.xcresult
+          retention-days: 7
+          if-no-files-found: ignore

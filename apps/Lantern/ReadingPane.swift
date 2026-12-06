@@ -42,6 +42,7 @@ struct ReadingPane: View {
         VStack(alignment: .leading, spacing: 0) {
             HStack(alignment: .firstTextBaseline, spacing: 10) {
                 Text(item.email.title)
+                    .accessibilityIdentifier("open-email-title")
                     .font(Look.size(21, weight: .semibold))
                     .textSelection(.enabled)
                     .lineLimit(3)
