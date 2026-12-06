@@ -417,8 +417,24 @@ struct MessageList: View {
         Task { await store.reloadList() }
     }
 
+    /// What tapping a row does. Normally it opens the email; while selecting it ticks or unticks it instead.
+    /// This goes through the list's own selection: an extra tap gesture on the rows stopped taps from opening
+    /// emails on iPhone in 1.2 (reported in the community, 6 Dec 2026).
+    private var rowTap: Binding<Item.ID?> {
+        Binding(
+            get: { store.selecting ? nil : store.selection },
+            set: { id in
+                if store.selecting {
+                    if let id, let item = store.list.first(where: { $0.id == id }) { store.togglePicked(item) }
+                } else {
+                    store.selection = id
+                }
+            }
+        )
+    }
+
     var body: some View {
-        List(selection: store.selecting ? .constant(nil) : $store.selection) {
+        List(selection: rowTap) {
             ForEach(store.list) { item in
                 HStack(spacing: 10) {
                     if store.selecting {
@@ -431,8 +447,6 @@ struct MessageList: View {
                         place: store.searchingAllMail ? store.place(of: item) : nil, query: query)
                 }
                     .contentShape(Rectangle())
-                    // A gesture alongside the list's own, so a normal click still opens the email when not selecting.
-                    .simultaneousGesture(TapGesture().onEnded { if store.selecting { store.togglePicked(item) } })
                     .tag(item.id)
                     .onDrag { NSItemProvider(object: item.id as NSString) }
                     #if os(iOS)
