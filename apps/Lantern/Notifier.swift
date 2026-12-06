@@ -90,6 +90,10 @@ enum Notifier {
 }
 
 /// Shows notifications even while Lantern is open.
+// Main actor on purpose: iOS calls the completion handler behind these async methods on whatever thread the
+// method finishes on, and UIKit aborts (updating the app's snapshot) if that isn't the main thread. Tapping an
+// alert to open the app crashed TestFlight 279 and 282 this way.
+@MainActor
 final class NotificationDelegate: NSObject, UNUserNotificationCenterDelegate {
     static let shared = NotificationDelegate()
 
@@ -119,7 +123,7 @@ final class NotificationDelegate: NSObject, UNUserNotificationCenterDelegate {
         }
         #endif
         guard response.actionIdentifier == UNNotificationDefaultActionIdentifier else { return }
-        await MainActor.run { AlertRouter.shared.pending = MessageRef(account: account, email: email) }
+        AlertRouter.shared.pending = MessageRef(account: account, email: email)
     }
 }
 

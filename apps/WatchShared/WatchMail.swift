@@ -61,7 +61,8 @@ enum WatchAccounts {
         return list
     }
 
-    static var sample: Bool { read("sample") != nil }
+    /// -JCDemo is the screenshot workflow's launch argument: sample mail on a simulator with no iPhone.
+    static var sample: Bool { read("sample") != nil || ProcessInfo.processInfo.arguments.contains("-JCDemo") }
 
     static func token(_ id: String) -> String? { read("token." + id).flatMap { String(data: $0, encoding: .utf8) } }
 
@@ -231,7 +232,7 @@ final class WatchJMAP: @unchecked Sendable {
         guard let api else { throw WatchError.failed("No server") }
         var using = ["urn:ietf:params:jmap:core", "urn:ietf:params:jmap:mail"]
         if submission { using.append("urn:ietf:params:jmap:submission") }
-        let body = try JSONSerialization.data(withJSONObject: ["using": using, "methodCalls": calls])
+        let body = try JSONSerialization.data(withJSONObject: ["using": using, "methodCalls": calls], options: [.withoutEscapingSlashes])
         let (data, res) = try await send(api, body: body)
         let code = (res as? HTTPURLResponse)?.statusCode ?? 0
         guard code == 200, let root = try JSONSerialization.jsonObject(with: data) as? [String: Any],
@@ -268,7 +269,7 @@ final class WatchJMAP: @unchecked Sendable {
             e["account"] = account.id
             return e
         }
-        let data = try JSONSerialization.data(withJSONObject: list)
+        let data = try JSONSerialization.data(withJSONObject: list, options: [.withoutEscapingSlashes])
         let emails = try JSONDecoder().decode([WatchEmail].self, from: data)
         let unread = ((r["m"]?["list"] as? [[String: Any]])?.first?["unreadEmails"] as? Int) ?? emails.filter(\.unread).count
         return (emails, unread)

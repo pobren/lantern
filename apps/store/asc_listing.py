@@ -55,7 +55,9 @@ print("App", APP, "primary language", LOCALE)
 # App level: name, subtitle, privacy policy, categories.
 def app_info():
     infos = call("GET", f"/v1/apps/{APP}/appInfos")["data"]
-    info = next((i for i in infos if i["attributes"].get("appStoreState") in ("PREPARE_FOR_SUBMISSION", "DEVELOPER_REJECTED", "REJECTED", None)), infos[0])
+    # The live app info is locked; an update gets its own editable copy (Apple now calls the field "state").
+    live = ("READY_FOR_SALE", "READY_FOR_DISTRIBUTION", "PENDING_DEVELOPER_RELEASE", "WAITING_FOR_REVIEW", "IN_REVIEW", "ACCEPTED")
+    info = next((i for i in infos if (i["attributes"].get("state") or i["attributes"].get("appStoreState")) not in live), infos[0])
     call("PATCH", f"/v1/appInfos/{info['id']}", {"data": {"type": "appInfos", "id": info["id"], "relationships": {
         "primaryCategory": {"data": {"type": "appCategories", "id": L["primaryCategory"]}},
         "secondaryCategory": {"data": {"type": "appCategories", "id": L["secondaryCategory"]}}}}})
@@ -235,6 +237,8 @@ def fill(platform):
     sets = {s["attributes"]["screenshotDisplayType"]: s["id"] for s in call("GET", f"/v1/appStoreVersionLocalizations/{loc['id']}/appScreenshotSets")["data"]}
     for display, prefix in L["screenshots"][platform].items():
         files = sorted(f for f in os.listdir(SHOTS) if f.startswith(prefix) and f.endswith(".png"))
+        if L.get("keepScreenshots") and display in sets and call("GET", f"/v1/appScreenshotSets/{sets[display]}/appScreenshots")["data"]:
+            continue  # a new version keeps the last version's screenshots; only missing sets are filled
         if not files:   # e.g. the Watch, until its screenshots are in apps/screenshots/store
             print(f"   {display}: no screenshots yet, left as it is")
             continue
@@ -256,6 +260,24 @@ def fill(platform):
         detail = call("GET", f"/v1/appStoreVersions/{vid}/appStoreReviewDetail", quiet=True).get("data")
     except RuntimeError:
         detail = None
+    if not detail:
+        # A new version: copy the contact phone number Paul gave on an earlier version's review details.
+        phone = None
+        for old in call("GET", f"/v1/apps/{APP}/appStoreVersions?filter[platform]={platform}&limit=20")["data"]:
+            if old["id"] == vid:
+                continue
+            try:
+                d = call("GET", f"/v1/appStoreVersions/{old['id']}/appStoreReviewDetail", quiet=True).get("data")
+            except RuntimeError:
+                d = None
+            if d and d["attributes"].get("contactPhone"):
+                phone = d["attributes"]["contactPhone"]
+                break
+        if phone:
+            detail = call("POST", "/v1/appStoreReviewDetails", {"data": {"type": "appStoreReviewDetails",
+                "attributes": dict(review_attrs, contactPhone=phone),
+                "relationships": {"appStoreVersion": {"data": {"type": "appStoreVersions", "id": vid}}}}})["data"]
+            print("   review notes added")
     if not detail:
         # Apple won't create review details without a phone number, which only Paul adds. Once he has,
         # running this again fills in the notes.
