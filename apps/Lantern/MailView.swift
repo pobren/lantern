@@ -631,11 +631,14 @@ struct Row: View {
     var place: String? = nil
     /// While searching: what was searched for, so the row can show why it matched.
     var query: SearchQuery? = nil
+    /// With Gravatar pictures turned off the list leaves out the circles altogether, like Fastmail's own app
+    /// (asked for in the community, 6 Dec 2026).
+    @AppStorage(Gravatar.key) private var gravatar = true
 
     var body: some View {
         let e = item.email
         HStack(alignment: .top, spacing: 11) {
-            Avatar(address: e.sender, size: 40)
+            if gravatar { Avatar(address: e.sender, size: 40) }
             VStack(alignment: .leading, spacing: 3) {
                 HStack(spacing: 6) {
                     if e.isUnread { Circle().fill(Look.accent).frame(width: 7, height: 7).accessibilityLabel("Unread") }
