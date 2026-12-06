@@ -159,7 +159,25 @@ struct ComposeView: View {
     @State private var pickingTime = false
     @State private var pickedTime = Date().addingTimeInterval(3600)
 
-    init(draft: ComposeDraft) {
+    /// True in a compose window of its own (Mac, or iPad after Open in new window), where the window has its own
+    /// title bar and can be any size.
+    let inWindow: Bool
+    /// The email as it opened, to put a saved draft back as it was if the changes are thrown away.
+    private let original: ComposeDraft
+    /// Keeps the email in Drafts as it's written, so a slow email is never lost (DraftKeeper).
+    @State private var keeper: DraftKeeper
+    @State private var pause: Task<Void, Never>?
+    /// Sent, thrown away or handed to another window: nothing more to keep.
+    @State private var finished = false
+    #if os(iOS)
+    @Environment(\.supportsMultipleWindows) private var multipleWindows
+    @Environment(\.openWindow) private var openWindow
+    #endif
+
+    init(draft: ComposeDraft, inWindow: Bool = false) {
+        self.inWindow = inWindow
+        original = draft
+        _keeper = State(initialValue: DraftKeeper(draftId: draft.draftId, snapshot: Self.snapshot(draft, draft.attachments)))
         _draft = State(initialValue: draft)
         _more = State(initialValue: !draft.cc.isEmpty || !draft.bcc.isEmpty)
         _files = State(initialValue: draft.attachments)
@@ -183,11 +201,15 @@ struct ComposeView: View {
         guard let account = draft.account, let s = store.state(for: account),
               let identity = s.identities.first(where: { $0.id == draft.identityId }) else { problem = "Choose who it's from first."; return }
         savingDraft = true; problem = nil
+        pause?.cancel()
+        await keeper.idle()
         do {
             let address = identity.isWildcard && !draft.fromEmail.isEmpty ? draft.fromEmail.trimmingCharacters(in: .whitespaces) : nil
-            try await store.saveDraft(account: account, identity: identity, as: address, to: EmailAddress.parse(draft.to),
+            let id = try await store.saveDraft(account: account, identity: identity, as: address, to: EmailAddress.parse(draft.to),
                                       cc: EmailAddress.parse(draft.cc), bcc: EmailAddress.parse(draft.bcc), subject: draft.subject, text: draft.text,
-                                      threading: draft.threading, attachments: files, replacing: draft.draftId)
+                                      threading: draft.threading, attachments: files, replacing: keeper.draftId)
+            keeper.saved(id, Self.snapshot(draft, files))
+            finished = true
             dismiss()
         } catch {
             problem = String(localized: "Couldn't save the draft: \(error.localizedDescription)")
@@ -195,9 +217,87 @@ struct ComposeView: View {
         savingDraft = false
     }
 
+    // MARK: Keeping it in Drafts as you write
+
+    /// After a few seconds without typing, the email is saved to Drafts (replacing the copy before), so it's safe
+    /// if the window closes, the app quits or the device restarts, and you can carry on from any device.
+    private func typed() {
+        pause?.cancel()
+        guard !finished else { return }
+        pause = Task {
+            try? await Task.sleep(nanoseconds: 4_000_000_000)
+            if Task.isCancelled { return }
+            keep()
+        }
+    }
+
+    /// Saves what's written now, if it changed since it opened and since the last save.
+    private func keep() {
+        let now = Self.snapshot(draft, files)
+        guard !finished, !sending, uploading == 0, now != start, now != keeper.snapshot,
+              let account = draft.account, let s = store.state(for: account),
+              let identity = s.identities.first(where: { $0.id == draft.identityId }) else { return }
+        let d = draft, f = files, store = store
+        let address = identity.isWildcard && !d.fromEmail.isEmpty ? d.fromEmail.trimmingCharacters(in: .whitespaces) : nil
+        keeper.save(now) { replacing in
+            try await store.saveDraft(account: account, identity: identity, as: address, to: EmailAddress.parse(d.to),
+                                      cc: EmailAddress.parse(d.cc), bcc: EmailAddress.parse(d.bcc), subject: d.subject, text: d.text,
+                                      threading: d.threading, attachments: f, replacing: replacing)
+        }
+    }
+
+    /// The window or sheet went away without Send or a choice (the window's close button or ⌘W): keep the latest.
+    private func leaving() {
+        guard !finished else { return }
+        pause?.cancel()
+        keep()
+        finished = true
+    }
+
+    /// Delete or Discard changes: removes the copy kept while writing, or puts a saved draft back as it was.
+    private func throwAway() async {
+        finished = true
+        pause?.cancel()
+        await keeper.idle()
+        if keeper.madeCopy, let id = keeper.draftId, let account = draft.account {
+            if original.draftId != nil, let s = store.state(for: account),
+               let identity = s.identities.first(where: { $0.id == original.identityId }) {
+                let o = original
+                let address = identity.isWildcard && !o.fromEmail.isEmpty ? o.fromEmail : nil
+                _ = try? await store.saveDraft(account: account, identity: identity, as: address, to: EmailAddress.parse(o.to),
+                                               cc: EmailAddress.parse(o.cc), bcc: EmailAddress.parse(o.bcc), subject: o.subject, text: o.text,
+                                               threading: o.threading, attachments: o.attachments, replacing: id)
+            } else {
+                await store.discardDraft(id, account: account)
+            }
+        }
+        dismiss()
+    }
+
+    #if os(iOS)
+    /// iPad: carries on writing in a window of its own, beside the mail.
+    private func moveToWindow() async {
+        pause?.cancel()
+        finished = true
+        // Any save still going finishes first, so the window carries on from the copy it made.
+        await keeper.idle()
+        var d = written
+        d.draftId = keeper.draftId
+        d.sendAt = sendAt
+        // The new window starts from here, so it asks before closing only if it changes again.
+        ComposeWindows.shared.hold(d)
+        openWindow(value: d.id)
+        dismiss()
+    }
+
+    private var canMoveToWindow: Bool {
+        multipleWindows && UIDevice.current.userInterfaceIdiom == .pad && !inWindow
+    }
+    #endif
+
     @ViewBuilder private var closeChoices: some View {
         Button("Save to Drafts") { Task { await saveAndClose() } }
-        Button(draft.draftId == nil ? "Delete" : "Discard changes", role: .destructive) { dismiss() }
+        Button(original.draftId == nil ? "Delete" : "Discard changes", role: .destructive) { Task { await throwAway() } }
         Button("Keep writing", role: .cancel) {}
     }
 
@@ -245,14 +345,16 @@ struct ComposeView: View {
     var body: some View {
         #if os(macOS)
         VStack(spacing: 0) {
-            HStack {
-                Text(title).font(Look.size(15, weight: .semibold))
-                Spacer()
-                Button { close() } label: { Image(systemName: "xmark") }
-                    .buttonStyle(.borderless).keyboardShortcut(.cancelAction).accessibilityLabel("Close")
+            if !inWindow {
+                HStack {
+                    Text(title).font(Look.size(15, weight: .semibold))
+                    Spacer()
+                    Button { close() } label: { Image(systemName: "xmark") }
+                        .buttonStyle(.borderless).keyboardShortcut(.cancelAction).accessibilityLabel("Close")
+                }
+                .padding(.horizontal, 20).frame(height: 48)
+                Divider()
             }
-            .padding(.horizontal, 20).frame(height: 48)
-            Divider()
             form
             Divider()
             HStack {
@@ -267,8 +369,10 @@ struct ComposeView: View {
             }
             .padding(.horizontal, 20).frame(height: 54)
         }
-        .frame(width: 680, height: 580)
+        .frame(minWidth: inWindow ? 520 : 680, idealWidth: 680, maxWidth: inWindow ? .infinity : 680,
+               minHeight: inWindow ? 400 : 580, idealHeight: 580, maxHeight: inWindow ? .infinity : 580)
         .background(Look.paper)
+        .navigationTitle(windowTitle)
         .onAppear { focus = draft.to.isEmpty ? .to : .body }
         .task { for s in store.accounts { await s.loadContacts() } }
         .confirmationDialog("Save this email to Drafts?", isPresented: $askingToClose, titleVisibility: .visible) { closeChoices }
@@ -276,6 +380,8 @@ struct ComposeView: View {
         .interactiveDismissDisabled(changed)
         .disabled(savingDraft)
         .focusedSceneValue(\.composing, true)
+        .onChange(of: Self.snapshot(draft, files)) { _, _ in typed() }
+        .onDisappear { leaving() }
         #else
         NavigationStack {
             VStack(spacing: 0) {
@@ -295,6 +401,9 @@ struct ComposeView: View {
                     }
                     Button { picking = true } label: { Label("Files", systemImage: "paperclip") }
                     Spacer()
+                    if canMoveToWindow {
+                        Button { Task { await moveToWindow() } } label: { Label("Open in new window", systemImage: "macwindow.badge.plus") }
+                    }
                 }
             }
             .onChange(of: photos) { _, items in
@@ -310,7 +419,15 @@ struct ComposeView: View {
         .interactiveDismissDisabled(changed)
         .disabled(savingDraft)
         .focusedSceneValue(\.composing, true)
+        .onChange(of: Self.snapshot(draft, files)) { _, _ in typed() }
+        .onDisappear { leaving() }
         #endif
+    }
+
+    /// The window's title: the subject once there is one.
+    private var windowTitle: String {
+        let s = draft.subject.trimmingCharacters(in: .whitespaces)
+        return s.isEmpty ? title : s
     }
 
     private var title: String {
@@ -688,12 +805,16 @@ struct ComposeView: View {
         guard let account = draft.account, let s = store.state(for: account),
               let identity = s.identities.first(where: { $0.id == draft.identityId }) else { return }
         sending = true; problem = nil
+        // Let any save to Drafts finish first, so the copy it made is the one replaced.
+        pause?.cancel()
+        await keeper.idle()
         do {
             let address = identity.isWildcard ? draft.fromEmail.trimmingCharacters(in: .whitespaces) : nil
             try await store.send(account: account, identity: identity, as: address, to: EmailAddress.parse(draft.to),
                                  cc: EmailAddress.parse(draft.cc), bcc: EmailAddress.parse(draft.bcc), subject: draft.subject, text: draft.text,
-                                 threading: draft.threading, attachments: files, replacing: draft.draftId, sendAt: sendAt,
+                                 threading: draft.threading, attachments: files, replacing: keeper.draftId, sendAt: sendAt,
                                  undoDraft: written)
+            finished = true
             dismiss()
         } catch {
             problem = error.localizedDescription
@@ -817,4 +938,41 @@ private struct TopCursorEditor: View {
         placed = true
         selection = TextSelection(insertionPoint: text.startIndex)
     }
+}
+
+/// Keeps the email being written in Drafts, one save at a time, each replacing the copy before it.
+@MainActor
+final class DraftKeeper {
+    /// The copy in Drafts now (the draft it was opened from, until the first save).
+    private(set) var draftId: String?
+    /// What was written at the last save.
+    private(set) var snapshot: String
+    /// True once a save here has made a new copy (so Delete has something to remove).
+    private(set) var madeCopy = false
+    private var last: Task<Void, Never>?
+
+    init(draftId: String?, snapshot: String) {
+        self.draftId = draftId
+        self.snapshot = snapshot
+    }
+
+    /// Runs a save after any before it. `work` gets the copy to replace and returns the new copy's id.
+    func save(_ now: String, _ work: @escaping (String?) async throws -> String) {
+        let before = last
+        last = Task { @MainActor in
+            await before?.value
+            if let id = try? await work(self.draftId), !id.isEmpty { self.saved(id, now) }
+        }
+    }
+
+    /// Notes a save made elsewhere (Save to Drafts).
+    func saved(_ id: String, _ now: String) {
+        guard !id.isEmpty else { return }
+        draftId = id
+        snapshot = now
+        madeCopy = true
+    }
+
+    /// Waits for any save still going.
+    func idle() async { await last?.value }
 }

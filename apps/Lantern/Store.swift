@@ -897,6 +897,14 @@ final class Store: ObservableObject {
         return id
     }
 
+    /// Removes a draft kept while writing, when the email is thrown away. Only ever a copy in Drafts.
+    func discardDraft(_ id: String, account: Account) async {
+        guard let s = state(for: account), let drafts = s.box("drafts") else { return }
+        if let e = list.first(where: { $0.email.id == id })?.email, e.mailboxIds[drafts.id] != true { return }
+        try? await s.client.destroy([id])
+        await load(s)
+    }
+
     /// Whether this email is a saved draft you can pick up and carry on writing.
     func isEditableDraft(_ item: Item, _ e: Email) -> Bool {
         guard e.isDraft, let s = state(for: item.account), let drafts = s.box("drafts") else { return false }

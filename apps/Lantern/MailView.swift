@@ -153,7 +153,7 @@ struct RootView: View {
                 WelcomeView()
             }
         }
-        .sheet(item: $composing) { draft in ComposeView(draft: draft).environmentObject(store) }
+        .composing($composing)
         .sheet(isPresented: $settings) { SettingsView().environmentObject(store) }
         .onReceive(NotificationCenter.default.publisher(for: .lanternCompose)) { _ in composing = ComposeDraft.new(store: store) }
         .onReceive(NotificationCenter.default.publisher(for: .lanternContacts)) { _ in if store.hasAccounts { showContacts() } }
@@ -657,18 +657,28 @@ private struct OfflineBar: View {
     }
 }
 
+/// How the email list looks (Settings > Reading). Compact (a 1.2 reader, 6 Dec 2026) drops the picture and the
+/// preview, so each email is its sender and subject.
+enum ListStyle: String {
+    case comfortable, compact
+    static let key = "listStyle"
+}
+
 struct Row: View {
     let item: Item
     let showAccount: Bool
     var place: String? = nil
     /// While searching: what was searched for, so the row can show why it matched.
     var query: SearchQuery? = nil
+    @AppStorage(ListStyle.key) private var style = ListStyle.comfortable
+
+    private var compact: Bool { style == .compact }
 
     var body: some View {
         let e = item.email
         HStack(alignment: .top, spacing: 11) {
-            Avatar(address: e.sender, size: 40)
-            VStack(alignment: .leading, spacing: 3) {
+            if !compact { Avatar(address: e.sender, size: 40) }
+            VStack(alignment: .leading, spacing: compact ? 1 : 3) {
                 HStack(spacing: 6) {
                     if e.isUnread { Circle().fill(Look.accent).frame(width: 7, height: 7).accessibilityLabel("Unread") }
                     Text(e.sender.display)
@@ -685,10 +695,12 @@ struct Row: View {
                 Text.highlighting(e.title, query?.highlights ?? [])
                     .font(Look.size(14, weight: e.isUnread ? .medium : .regular))
                     .lineLimit(1)
-                Text.highlighting(e.preview ?? "", query?.highlights ?? [])
-                    .font(Look.size(13.5))
-                    .foregroundStyle(.secondary)
-                    .lineLimit(2)
+                if !compact {
+                    Text.highlighting(e.preview ?? "", query?.highlights ?? [])
+                        .font(Look.size(13.5))
+                        .foregroundStyle(.secondary)
+                        .lineLimit(2)
+                }
                 if let query {
                     let why = query.reasons(e)
                     if !why.isEmpty {
@@ -707,11 +719,11 @@ struct Row: View {
                 }
             }
         }
-        // A little more room between emails, like Apple Mail (Paul, 21 Nov 2026).
+        // A little more room between emails, like Apple Mail (Paul, 21 Nov 2026); less in the compact list.
         #if os(macOS)
-        .padding(.vertical, 9)
+        .padding(.vertical, compact ? 4 : 9)
         #else
-        .padding(.vertical, 7)
+        .padding(.vertical, compact ? 3 : 7)
         #endif
         .contentShape(Rectangle())
     }

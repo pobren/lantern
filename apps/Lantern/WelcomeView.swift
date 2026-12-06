@@ -334,6 +334,7 @@ struct SettingsView: View {
     }
     @AppStorage("remoteImages") private var remoteImages = true
     @AppStorage(Gravatar.key) private var gravatar = true
+    @AppStorage(ListStyle.key) private var listStyle = ListStyle.comfortable
     @AppStorage(Trackers.key) private var blockTrackers = true
     @AppStorage(NewslettersModel.key) private var newsletterManager = true
     @AppStorage(Notifier.enabledKey) private var notify = true
@@ -551,6 +552,16 @@ struct SettingsView: View {
     }
 
     @ViewBuilder private var reading: some View {
+        Section {
+            Picker(selection: $listStyle) {
+                Label("Comfortable", systemImage: "list.bullet.below.rectangle").tag(ListStyle.comfortable)
+                Label("Compact", systemImage: "list.dash").tag(ListStyle.compact)
+            } label: {
+                Label("Email list", systemImage: "list.bullet")
+            }
+        } footer: {
+            Text("Compact shows just the sender and subject, so more emails fit on screen.")
+        }
         Section {
             Toggle("Load pictures from the web", isOn: $remoteImages)
         } footer: {

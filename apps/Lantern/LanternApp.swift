@@ -55,6 +55,10 @@ struct LanternApp: App {
         }
         .defaultSize(width: 760, height: 820)
 
+        // Every new email, reply and forward opens in a window of its own (see ComposeWindows).
+        compose
+        .defaultSize(width: 720, height: 640)
+
         Settings {
             SettingsView().environmentObject(store)
         }
@@ -72,6 +76,9 @@ struct LanternApp: App {
         // The background mail check is registered in PushAppDelegate (MailRefresh), not with SwiftUI's
         // .backgroundTask: that finished the task off the main thread, and UIKit then aborted while updating the
         // app's snapshot if the app was being opened at the same moment (TestFlight 279 crash, 30 Nov).
+
+        // iPad: an email moved out of its sheet into a window of its own (Open in new window).
+        compose
         #endif
     }
 
@@ -83,6 +90,16 @@ struct LanternApp: App {
         try? BGTaskScheduler.shared.submit(request)
     }
     #endif
+
+    private var compose: some Scene {
+        WindowGroup("New message", for: UUID.self) { $id in
+            if let id {
+                ComposeWindow(id: id)
+                    .environmentObject(store)
+                    .tint(Look.accent)
+            }
+        }
+    }
 
     private var window: some View {
         RootView()

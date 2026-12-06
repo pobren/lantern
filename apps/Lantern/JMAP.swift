@@ -556,6 +556,12 @@ final class JMAPClient: @unchecked Sendable {
         }
     }
 
+    /// Removes emails for good (a draft kept while writing that was then thrown away).
+    func destroy(_ ids: [String]) async throws {
+        guard let acc = accountId, !ids.isEmpty else { return }
+        _ = try await call([["Email/set", ["accountId": acc, "destroy": ids], "d"]])
+    }
+
     /// The email as JMAP wants it, ready to save in Drafts (and, when sending, to submit).
     private func message(from identity: Identity, as address: String?, to: [EmailAddress], cc: [EmailAddress], bcc: [EmailAddress], subject: String, text: String,
                          inReplyTo: String?, references: [String], attachments: [Outgoing], drafts: String,

@@ -582,7 +582,7 @@ struct MessageWindow: View {
             }
         }
         .navigationTitle(item?.email.title ?? "Email")
-        .sheet(item: $composing) { draft in ComposeView(draft: draft).environmentObject(store) }
+        .composing($composing)
         .task {
             if item == nil {
                 fetched = await store.item(ref)
