@@ -1,4 +1,4 @@
-# App Review notes and attachments for JMAP Connect 1.0 (apps/store/asc_review.py). Never submits.
+# App Review notes, attachments and (only on Paul's go) submission for JMAP Connect (apps/store/asc_review.py).
 # Commit message [review notes] updates the notes, [review attach path/to/file] attaches a file, [review status] reports.
 name: App Review
 
@@ -31,6 +31,7 @@ jobs:
             *"[review notes]"*) MODE=notes ;;
             *"[review attach "*) MODE=attach; ATTACH=$(printf '%s' "$MSG" | grep -o '\[review attach [^]]*\]' | sed 's/^\[review attach //; s/\]$//') ;;
             *"[review status]"*) MODE=status ;;
+            *"[review submit"*) MODE=submit; PLATFORMS=$(printf '%s' "$MSG" | grep -o '\[review submit[^]]*\]' | sed 's/^\[review submit *//; s/\]$//') ;;
           esac
           echo "Mode: ${MODE:-status} ${ATTACH:-}"
-          MODE="${MODE:-status}" ATTACH="$ATTACH" python3 apps/store/asc_review.py
+          MODE="${MODE:-status}" ATTACH="$ATTACH" PLATFORMS="${PLATFORMS:-}" python3 apps/store/asc_review.py

@@ -189,15 +189,17 @@ def fill(platform):
     loc = next((l for l in locs if l["attributes"]["locale"] == LOCALE), locs[0] if locs else None)
     attrs = {"description": L["description"], "keywords": L["keywords"], "promotionalText": L["promotionalText"],
              "marketingUrl": L["marketingUrl"], "supportUrl": L["supportUrl"]}
+    if L.get("whatsNew") and L["version"] != "1.0":
+        attrs["whatsNew"] = L["whatsNew"]
     if loc:
         call("PATCH", f"/v1/appStoreVersionLocalizations/{loc['id']}", {"data": {"type": "appStoreVersionLocalizations", "id": loc["id"], "attributes": attrs}})
     else:
         loc = call("POST", "/v1/appStoreVersionLocalizations", {"data": {"type": "appStoreVersionLocalizations",
             "attributes": dict(attrs, locale=LOCALE), "relationships": {"appStoreVersion": {"data": {"type": "appStoreVersions", "id": vid}}}}})["data"]
 
-    # Screenshots: replace each set with the current files.
+    # Screenshots: replace each set with the current files (a new version keeps the last version's unless asked).
     sets = {s["attributes"]["screenshotDisplayType"]: s["id"] for s in call("GET", f"/v1/appStoreVersionLocalizations/{loc['id']}/appScreenshotSets")["data"]}
-    for display, prefix in L["screenshots"][platform].items():
+    for display, prefix in ({} if L.get("keepScreenshots") else L["screenshots"][platform]).items():
         files = sorted(f for f in os.listdir(SHOTS) if f.startswith(prefix) and f.endswith(".png"))
         if display in sets:
             for old in call("GET", f"/v1/appScreenshotSets/{sets[display]}/appScreenshots")["data"]:
@@ -217,6 +219,24 @@ def fill(platform):
         detail = call("GET", f"/v1/appStoreVersions/{vid}/appStoreReviewDetail", quiet=True).get("data")
     except RuntimeError:
         detail = None
+    if not detail:
+        # A new version: copy the contact phone number Paul gave on an earlier version's review details.
+        phone = None
+        for old in call("GET", f"/v1/apps/{APP}/appStoreVersions?filter[platform]={platform}&limit=20")["data"]:
+            if old["id"] == vid:
+                continue
+            try:
+                d = call("GET", f"/v1/appStoreVersions/{old['id']}/appStoreReviewDetail", quiet=True).get("data")
+            except RuntimeError:
+                d = None
+            if d and d["attributes"].get("contactPhone"):
+                phone = d["attributes"]["contactPhone"]
+                break
+        if phone:
+            detail = call("POST", "/v1/appStoreReviewDetails", {"data": {"type": "appStoreReviewDetails",
+                "attributes": dict(review_attrs, contactPhone=phone),
+                "relationships": {"appStoreVersion": {"data": {"type": "appStoreVersions", "id": vid}}}}})["data"]
+            print("   review notes added")
     if not detail:
         # Apple won't create review details without a phone number, which only Paul adds. Once he has,
         # running this again fills in the notes.
