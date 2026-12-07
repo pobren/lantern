@@ -870,6 +870,7 @@ final class Store: ObservableObject {
             if hold > 0, let sentEmail, sentEmail.heldUntil != nil, let draft = undoDraft {
                 offerUndo(sentEmail, account: account, draft: draft)
             }
+            if let note = sentEmail?.notice { UndoSend.shared.notice = note }
         } catch let error where Self.isOffline(error) && !isSample(s) && sendAt == nil {
             // No connection: it waits in the Outbox and sends itself when the connection is back.
             goOffline()

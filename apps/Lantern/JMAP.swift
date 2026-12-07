@@ -667,13 +667,15 @@ final class JMAPClient: @unchecked Sendable {
                                 "mailboxIds/\(drafts)": NSNull(), "mailboxIds/\(sent)": true, "keywords/$draft": NSNull()]]], "u"]],
                                 using: [Self.core, Self.mail])
                         }
-                        return SentEmail(emailId: emailId, submissionId: went.submissionId ?? "", heldUntil: nil, filedIn: sent)
+                        return SentEmail(emailId: emailId, submissionId: went.submissionId ?? "", heldUntil: nil, filedIn: sent,
+                                         notice: "Sent. Your mail server doesn't support Undo send, so it's now off for this account.")
                     }
                     // No sign it went, but Faivelo can send while reporting the error, and its email stays a draft
-                    // because the server skips onSuccessUpdateEmail. Never risk sending it twice: leave it in Drafts
-                    // and say so. The next send from this account goes straight away with no hold.
-                    throw JMAPError.method("notSent", "Your mail server turned down Undo send, so it's now off for this account. "
-                        + "The email may still have gone: check Sent before sending it again from Drafts.")
+                    // because the server skips onSuccessUpdateEmail. Never risk sending it twice: leave it in Drafts,
+                    // close the compose window and say so calmly. The next send from this account goes with no hold.
+                    return SentEmail(emailId: emailId, submissionId: "", heldUntil: nil, filedIn: drafts,
+                                     notice: "Your mail server doesn't support Undo send, so it's now off for this account. "
+                                        + "It usually sends anyway: check Sent before sending again from Drafts.")
                 }
             }
             throw JMAPError.method(first["type"] as? String ?? "notSent", first["description"] as? String)

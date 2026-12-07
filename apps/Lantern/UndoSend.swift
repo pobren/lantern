@@ -12,6 +12,8 @@ struct SentEmail {
     let submissionId: String
     let heldUntil: Date?
     let filedIn: String
+    /// A calm note to show after sending instead of the Undo bar (a server that turned down the hold).
+    var notice: String? = nil
 }
 
 @MainActor
@@ -35,6 +37,8 @@ final class UndoSend: ObservableObject {
 
     @Published var pending: Pending?
     @Published var working = false
+    /// A short note shown in the same place as the Undo bar, then gone after a while.
+    @Published var notice: String?
 }
 
 extension Store {
@@ -70,7 +74,22 @@ struct UndoSendBar: View {
     let reopen: (ComposeDraft) -> Void
 
     var body: some View {
-        if let p = undo.pending {
+        if undo.pending == nil, let note = undo.notice {
+            Label(note, systemImage: "info.circle")
+                .font(.callout)
+                .multilineTextAlignment(.leading)
+                .frame(maxWidth: 520)
+                .padding(.horizontal, 14).padding(.vertical, 8)
+                .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 16))
+                .shadow(color: .black.opacity(0.12), radius: 6, y: 2)
+                .padding(.bottom, 18)
+                .onTapGesture { undo.notice = nil }
+                .task(id: note) {
+                    try? await Task.sleep(nanoseconds: 12_000_000_000)
+                    if undo.notice == note { undo.notice = nil }
+                }
+                .transition(.move(edge: .bottom).combined(with: .opacity))
+        } else if let p = undo.pending {
             TimelineView(.periodic(from: .now, by: 1)) { context in
                 let left = max(0, Int(p.until.timeIntervalSince(context.date).rounded(.up)))
                 HStack(spacing: 12) {
