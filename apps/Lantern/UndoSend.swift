@@ -5,6 +5,9 @@
 // the app is closed straight after sending, and Undo really does stop it. Servers that can't hold mail send at once.
 
 import SwiftUI
+#if os(iOS)
+import UIKit
+#endif
 
 /// What the server made when an email was sent: the email, the submission that sends it, and how long it's held.
 struct SentEmail {
@@ -29,7 +32,8 @@ final class UndoSend: ObservableObject {
 
     struct Pending: Identifiable {
         let id = UUID()
-        let sent: SentEmail
+        /// The server's held email, or nil while the app itself is holding it (servers other than Fastmail).
+        let sent: SentEmail?
         let account: Account
         let draft: ComposeDraft
         let until: Date
@@ -39,6 +43,58 @@ final class UndoSend: ObservableObject {
     @Published var working = false
     /// A short note shown in the same place as the Undo bar, then gone after a while.
     @Published var notice: String?
+
+    // The app's own hold: the email isn't sent to the server until the Undo window ends (or the app goes away).
+    private var localSend: (() async -> Void)?
+    private var localTimer: Task<Void, Never>?
+
+    func holdLocally(account: Account, draft: ComposeDraft, seconds: Int, send: @escaping () async -> Void) {
+        Task { await flushLocal() }   // a second send while one is held: the first goes now
+        let until = Date().addingTimeInterval(TimeInterval(seconds))
+        let p = Pending(sent: nil, account: account, draft: draft, until: until)
+        localSend = send
+        pending = p
+        localTimer = Task { [weak self] in
+            try? await Task.sleep(nanoseconds: UInt64(seconds) * 1_000_000_000)
+            guard !Task.isCancelled else { return }
+            await self?.flushLocal()
+        }
+    }
+
+    /// Sends a locally held email now. Used when the Undo window ends, and when the app goes to the background or quits.
+    func flushLocal() async {
+        guard let send = localSend else { return }
+        localSend = nil
+        localTimer?.cancel()
+        localTimer = nil
+        await send()
+    }
+
+    /// Undo on a locally held email: nothing has gone to the server, so it simply isn't sent.
+    func cancelLocal() -> Bool {
+        guard localSend != nil else { return false }
+        localSend = nil
+        localTimer?.cancel()
+        localTimer = nil
+        return true
+    }
+
+    var holdingLocally: Bool { localSend != nil }
+
+    #if os(iOS)
+    /// Going to the background: send a held email at once, with time from iOS to finish.
+    func flushInBackground() {
+        guard holdingLocally else { return }
+        var task: UIBackgroundTaskIdentifier = .invalid
+        task = UIApplication.shared.beginBackgroundTask(withName: "Send email") {
+            UIApplication.shared.endBackgroundTask(task)
+        }
+        Task {
+            await flushLocal()
+            UIApplication.shared.endBackgroundTask(task)
+        }
+    }
+    #endif
 }
 
 extension Store {
@@ -50,19 +106,26 @@ extension Store {
     /// Calls the email back: the send is cancelled and the email goes back to Drafts. Returns the draft to open again,
     /// or nil if it was too late (and says so).
     func undoSend(_ p: UndoSend.Pending) async -> ComposeDraft? {
+        guard let held = p.sent else {
+            // Held by the app: nothing went to the server, so the draft opens again just as it was.
+            defer { UndoSend.shared.pending = nil }
+            if UndoSend.shared.cancelLocal() { return p.draft }
+            problem = "Too late to undo: the email has gone."
+            return nil
+        }
         guard let s = state(for: p.account), let drafts = s.box("drafts") else { return nil }
         UndoSend.shared.working = true
         defer { UndoSend.shared.working = false; UndoSend.shared.pending = nil }
         do {
-            try await s.client.cancelScheduled(p.sent.emailId, waiting: Waiting(submissionId: p.sent.submissionId, sendAt: p.until),
-                                               scheduled: p.sent.filedIn, drafts: drafts.id)
+            try await s.client.cancelScheduled(held.emailId, waiting: Waiting(submissionId: held.submissionId, sendAt: p.until),
+                                               scheduled: held.filedIn, drafts: drafts.id)
         } catch {
             problem = "Too late to undo: the email has gone."
             return nil
         }
         await refresh()
         var d = p.draft
-        d.draftId = p.sent.emailId
+        d.draftId = held.emailId
         return d
     }
 }
