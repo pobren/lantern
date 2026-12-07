@@ -78,11 +78,15 @@ if MODE == "submit":
         if v["attributes"]["appStoreState"] != "PREPARE_FOR_SUBMISSION":
             print(f"{platform} {VERSION}: already {v['attributes']['appStoreState']}, not submitting"); continue
         try:
-            sub = call("POST", "/v1/reviewSubmissions", {"data": {"type": "reviewSubmissions", "attributes": {"platform": platform},
+            # A try that Apple errored part way through leaves an open, empty submission: use that one again.
+            open_subs = call("GET", f"/v1/reviewSubmissions?filter[app]={app}&filter[platform]={platform}&filter[state]=READY_FOR_REVIEW").get("data", [])
+            sub = open_subs[0] if open_subs else call("POST", "/v1/reviewSubmissions", {"data": {"type": "reviewSubmissions", "attributes": {"platform": platform},
                        "relationships": {"app": {"data": {"type": "apps", "id": app}}}}})["data"]
-            call("POST", "/v1/reviewSubmissionItems", {"data": {"type": "reviewSubmissionItems",
-                 "relationships": {"reviewSubmission": {"data": {"type": "reviewSubmissions", "id": sub["id"]}},
-                                   "appStoreVersion": {"data": {"type": "appStoreVersions", "id": v["id"]}}}}})
+            items = call("GET", f"/v1/reviewSubmissions/{sub['id']}/items").get("data", [])
+            if not items:
+              call("POST", "/v1/reviewSubmissionItems", {"data": {"type": "reviewSubmissionItems",
+                   "relationships": {"reviewSubmission": {"data": {"type": "reviewSubmissions", "id": sub["id"]}},
+                                     "appStoreVersion": {"data": {"type": "appStoreVersions", "id": v["id"]}}}}})
             call("PATCH", f"/v1/reviewSubmissions/{sub['id']}", {"data": {"type": "reviewSubmissions", "id": sub["id"], "attributes": {"submitted": True}}})
             print(f"{platform} {VERSION}: submitted for review")
         except RuntimeError as e:
