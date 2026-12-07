@@ -68926,6 +68926,496 @@
         }
       }
     },
+    "Larger": {
+      "extractionState": "manual",
+      "localizations": {
+        "af": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Groter"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أكبر"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "বড়"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Més gran"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Větší"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Større"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Größer"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Μεγαλύτερο"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Más grande"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بزرگ‌تر"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suurempi"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mas malaki"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plus grand"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "גדול יותר"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बड़ा"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Veće"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nagyobb"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lebih besar"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Più grande"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "大きめ"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "크게"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lebih besar"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Større"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Groter"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Większy"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maior"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mai mare"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Больше"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Väčšie"
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Веће"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Större"
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kubwa zaidi"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "పెద్దది"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ใหญ่ขึ้น"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daha büyük"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Більший"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بڑا"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lớn hơn"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "较大"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "較大"
+          }
+        }
+      }
+    },
+    "Largest": {
+      "extractionState": "manual",
+      "localizations": {
+        "af": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grootste"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الأكبر"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "সবচেয়ে বড়"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El més gran"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Největší"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Størst"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Am größten"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Το μεγαλύτερο"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El más grande"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بزرگ‌ترین"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suurin"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pinakamalaki"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le plus grand"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הגדול ביותר"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सबसे बड़ा"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Najveće"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Legnagyobb"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terbesar"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il più grande"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最大"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "가장 크게"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terbesar"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Størst"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grootst"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Największy"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O maior"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cel mai mare"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Самый большой"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Najväčšie"
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Највеће"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Störst"
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kubwa kabisa"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "అతి పెద్దది"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ใหญ่ที่สุด"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En büyük"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Найбільший"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سب سے بڑا"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lớn nhất"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最大"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最大"
+          }
+        }
+      }
+    },
     "Last name": {
       "extractionState": "manual",
       "localizations": {
@@ -97576,248 +98066,7 @@
     },
     "On Fastmail's Basic plan? Basic accounts can't connect to other apps, including JMAP Connect. Move to a plan above Basic in Fastmail, under Settings, then Billing & Plan.": {
       "extractionState": "manual",
-      "localizations": {
-        "af": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Op Fastmail se Basic-plan? Basic-rekeninge kan nie aan ander apps koppel nie, ook nie JMAP Connect nie. Skuif na 'n plan bo Basic in Fastmail, onder Settings, dan Billing & Plan."
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "هل تستخدم خطة Basic من Fastmail؟ لا يمكن لحسابات Basic الاتصال بتطبيقات أخرى، ومنها JMAP Connect. انتقل إلى خطة أعلى من Basic في Fastmail، من Settings ثم Billing & Plan."
-          }
-        },
-        "bn": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Fastmail-এর Basic প্ল্যানে আছেন? Basic অ্যাকাউন্ট অন্য অ্যাপের সাথে যুক্ত হতে পারে না, JMAP Connect-ও নয়। Fastmail-এ Settings, তারপর Billing & Plan থেকে Basic-এর উপরের কোনো প্ল্যানে যান।"
-          }
-        },
-        "ca": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Teniu el pla Basic de Fastmail? Els comptes Basic no es poden connectar a altres apps, ni tan sols a JMAP Connect. Passeu a un pla superior al Basic a Fastmail, a Settings i després Billing & Plan."
-          }
-        },
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Máte u Fastmailu tarif Basic? Účty Basic se nemohou připojit k jiným aplikacím, ani k JMAP Connect. Přejděte na vyšší tarif než Basic ve Fastmailu v Settings, pak Billing & Plan."
-          }
-        },
-        "da": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bruger du Fastmails Basic-abonnement? Basic-konti kan ikke forbindes til andre apps, heller ikke JMAP Connect. Skift til et abonnement over Basic i Fastmail under Settings og derefter Billing & Plan."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nutzt du den Basic-Tarif von Fastmail? Basic-Konten können sich nicht mit anderen Apps verbinden, auch nicht mit JMAP Connect. Wechsle in Fastmail unter Settings und dann Billing & Plan zu einem Tarif über Basic."
-          }
-        },
-        "el": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Έχετε το πρόγραμμα Basic του Fastmail; Οι λογαριασμοί Basic δεν μπορούν να συνδεθούν με άλλες εφαρμογές, ούτε με το JMAP Connect. Μεταβείτε σε πρόγραμμα ανώτερο του Basic στο Fastmail, από Settings και μετά Billing & Plan."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "¿Tienes el plan Basic de Fastmail? Las cuentas Basic no pueden conectarse a otras apps, tampoco a JMAP Connect. Cámbiate a un plan superior a Basic en Fastmail, en Settings y luego Billing & Plan."
-          }
-        },
-        "fa": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "از طرح Basic در Fastmail استفاده می‌کنید؟ حساب‌های Basic نمی‌توانند به برنامه‌های دیگر، از جمله JMAP Connect، وصل شوند. در Fastmail از Settings و سپس Billing & Plan به طرحی بالاتر از Basic بروید."
-          }
-        },
-        "fi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Onko sinulla Fastmailin Basic-paketti? Basic-tilit eivät voi yhdistää muihin sovelluksiin, eivät myöskään JMAP Connectiin. Vaihda Basicia parempaan pakettiin Fastmailissa kohdassa Settings ja sitten Billing & Plan."
-          }
-        },
-        "fil": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nasa Basic plan ng Fastmail ka ba? Hindi makakonekta ang mga Basic account sa ibang app, kasama ang JMAP Connect. Lumipat sa plan na mas mataas sa Basic sa Fastmail, sa Settings, pagkatapos ay Billing & Plan."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Vous avez l'offre Basic de Fastmail ? Les comptes Basic ne peuvent pas se connecter à d'autres apps, y compris JMAP Connect. Passez à une offre supérieure à Basic dans Fastmail, sous Settings puis Billing & Plan."
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "משתמשים בתוכנית Basic של Fastmail? חשבונות Basic לא יכולים להתחבר לאפליקציות אחרות, כולל JMAP Connect. עברו לתוכנית מעל Basic ב‑Fastmail, תחת Settings ואז Billing & Plan."
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "क्या आप Fastmail के Basic प्लान पर हैं? Basic खाते दूसरे ऐप से नहीं जुड़ सकते, JMAP Connect से भी नहीं। Fastmail में Settings, फिर Billing & Plan में जाकर Basic से ऊपर का प्लान चुनें।"
-          }
-        },
-        "hr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Imate li Fastmailov paket Basic? Računi Basic ne mogu se povezati s drugim aplikacijama, pa ni s JMAP Connectom. Prijeđite na paket viši od Basic u Fastmailu, pod Settings pa Billing & Plan."
-          }
-        },
-        "hu": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Fastmail Basic csomagot használ? A Basic fiókok nem csatlakozhatnak más alkalmazásokhoz, a JMAP Connecthez sem. Váltson Basicnél magasabb csomagra a Fastmailben, a Settings, majd a Billing & Plan menüben."
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Memakai paket Basic Fastmail? Akun Basic tidak bisa terhubung ke aplikasi lain, termasuk JMAP Connect. Pindah ke paket di atas Basic di Fastmail, lewat Settings, lalu Billing & Plan."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Hai il piano Basic di Fastmail? Gli account Basic non possono collegarsi ad altre app, nemmeno a JMAP Connect. Passa a un piano superiore a Basic in Fastmail, in Settings e poi Billing & Plan."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Fastmail の Basic プランをお使いですか？Basic アカウントは JMAP Connect を含むほかのアプリに接続できません。Fastmail の Settings から Billing & Plan を開き、Basic より上のプランに変更してください。"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Fastmail Basic 요금제를 사용 중인가요? Basic 계정은 JMAP Connect를 포함한 다른 앱에 연결할 수 없습니다. Fastmail의 Settings에서 Billing & Plan으로 가서 Basic보다 높은 요금제로 바꾸세요."
-          }
-        },
-        "ms": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Menggunakan pelan Basic Fastmail? Akaun Basic tidak boleh bersambung ke apl lain, termasuk JMAP Connect. Tukar ke pelan yang lebih tinggi daripada Basic dalam Fastmail, di bawah Settings, kemudian Billing & Plan."
-          }
-        },
-        "nb": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Har du Fastmails Basic-abonnement? Basic-kontoer kan ikke kobles til andre apper, heller ikke JMAP Connect. Bytt til et abonnement over Basic i Fastmail under Settings og deretter Billing & Plan."
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gebruik je het Basic-abonnement van Fastmail? Basic-accounts kunnen geen verbinding maken met andere apps, ook niet met JMAP Connect. Stap in Fastmail over op een abonnement boven Basic, via Settings en dan Billing & Plan."
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Masz plan Basic w Fastmail? Konta Basic nie mogą łączyć się z innymi aplikacjami, w tym z JMAP Connect. Przejdź na plan wyższy niż Basic w Fastmail, w Settings, a potem Billing & Plan."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Está no plano Basic do Fastmail? Contas Basic não podem se conectar a outros apps, incluindo o JMAP Connect. Mude para um plano acima do Basic no Fastmail, em Settings e depois Billing & Plan."
-          }
-        },
-        "ro": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Folosiți planul Basic de la Fastmail? Conturile Basic nu se pot conecta la alte aplicații, nici la JMAP Connect. Treceți la un plan superior lui Basic în Fastmail, la Settings, apoi Billing & Plan."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "У вас тариф Basic в Fastmail? Аккаунты Basic не могут подключаться к другим приложениям, включая JMAP Connect. Перейдите на тариф выше Basic в Fastmail: Settings, затем Billing & Plan."
-          }
-        },
-        "sk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Máte vo Fastmaile tarifu Basic? Účty Basic sa nemôžu pripojiť k iným aplikáciám, ani k JMAP Connect. Prejdite na vyššiu tarifu ako Basic vo Fastmaile v Settings, potom Billing & Plan."
-          }
-        },
-        "sr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Користите Fastmail пакет Basic? Basic налози не могу да се повежу са другим апликацијама, па ни са JMAP Connect. Пређите на пакет виши од Basic у Fastmail-у, под Settings, па Billing & Plan."
-          }
-        },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Har du Fastmails Basic-abonnemang? Basic-konton kan inte anslutas till andra appar, inte heller JMAP Connect. Byt till ett abonnemang över Basic i Fastmail under Settings och sedan Billing & Plan."
-          }
-        },
-        "sw": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Uko kwenye mpango wa Basic wa Fastmail? Akaunti za Basic haziwezi kuunganishwa na programu nyingine, ikiwemo JMAP Connect. Hamia mpango ulio juu ya Basic kwenye Fastmail, chini ya Settings, kisha Billing & Plan."
-          }
-        },
-        "te": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "మీరు Fastmail Basic ప్లాన్‌లో ఉన్నారా? Basic ఖాతాలు JMAP Connect సహా ఇతర యాప్‌లకు కనెక్ట్ కాలేవు. Fastmail‌లో Settings, ఆపై Billing & Plan‌లో Basic కంటే పై ప్లాన్‌కు మారండి."
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ใช้แผน Basic ของ Fastmail อยู่หรือไม่ บัญชี Basic เชื่อมต่อกับแอปอื่นไม่ได้ รวมถึง JMAP Connect ด้วย เปลี่ยนเป็นแผนที่สูงกว่า Basic ใน Fastmail ได้ที่ Settings แล้วไปที่ Billing & Plan"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Fastmail'in Basic planında mısınız? Basic hesaplar, JMAP Connect dahil başka uygulamalara bağlanamaz. Fastmail'de Settings, ardından Billing & Plan bölümünden Basic'ten yüksek bir plana geçin."
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "У вас тариф Basic у Fastmail? Облікові записи Basic не можуть підключатися до інших застосунків, зокрема до JMAP Connect. Перейдіть на тариф вищий за Basic у Fastmail: Settings, потім Billing & Plan."
-          }
-        },
-        "ur": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "کیا آپ Fastmail کے Basic پلان پر ہیں؟ Basic اکاؤنٹ دوسری ایپس سے نہیں جڑ سکتے، JMAP Connect سمیت۔ Fastmail میں Settings، پھر Billing & Plan میں جا کر Basic سے اوپر کا پلان لیں۔"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bạn đang dùng gói Basic của Fastmail? Tài khoản Basic không thể kết nối với ứng dụng khác, kể cả JMAP Connect. Hãy chuyển sang gói cao hơn Basic trong Fastmail, tại Settings, rồi Billing & Plan."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "使用的是 Fastmail 的 Basic 套餐？Basic 账户无法连接其他 App，包括 JMAP Connect。请在 Fastmail 的 Settings 中打开 Billing & Plan，换成高于 Basic 的套餐。"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "使用的是 Fastmail 的 Basic 方案？Basic 帳號無法連接其他 App，包括 JMAP Connect。請在 Fastmail 的 Settings 中開啟 Billing & Plan，換成高於 Basic 的方案。"
-          }
-        }
-      }
+      "localizations": {}
     },
     "On my way.": {
       "extractionState": "manual",
@@ -128900,6 +129149,251 @@
         }
       }
     },
+    "Smaller": {
+      "extractionState": "manual",
+      "localizations": {
+        "af": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kleiner"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أصغر"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ছোট"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Més petit"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menší"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mindre"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kleiner"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Μικρότερο"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Más pequeño"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "کوچک‌تر"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pienempi"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mas maliit"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plus petit"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "קטן יותר"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "छोटा"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Manje"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kisebb"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lebih kecil"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Più piccolo"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "小さめ"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "작게"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lebih kecil"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mindre"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kleiner"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mniejszy"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menor"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mai mic"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Меньше"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menšie"
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Мање"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mindre"
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ndogo zaidi"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "చిన్నది"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เล็กลง"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daha küçük"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Менший"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "چھوٹا"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nhỏ hơn"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "较小"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "較小"
+          }
+        }
+      }
+    },
     "Smart folders": {
       "extractionState": "manual",
       "localizations": {
@@ -130370,6 +130864,251 @@
         }
       }
     },
+    "Standard": {
+      "extractionState": "manual",
+      "localizations": {
+        "af": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Standaard"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "قياسي"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "মানক"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estàndard"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Standardní"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Standard"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Standard"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Τυπικό"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estándar"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "استاندارد"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Normaali"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Karaniwan"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Standard"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "רגיל"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "मानक"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Standardno"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Normál"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Standar"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Standard"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "標準"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "표준"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Standard"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Standard"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Standaard"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Standardowy"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Padrão"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Standard"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Стандартный"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Štandardné"
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Стандардно"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Standard"
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kawaida"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ప్రామాణికం"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "มาตรฐาน"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Standart"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Стандартний"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "معیاری"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tiêu chuẩn"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "标准"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "標準"
+          }
+        }
+      }
+    },
     "Star": {
       "extractionState": "manual",
       "localizations": {
@@ -131591,6 +132330,251 @@
           "stringUnit": {
             "state": "translated",
             "value": "開始"
+          }
+        }
+      }
+    },
+    "Starts from the text size you chose for this device in Settings, Display and Brightness.": {
+      "extractionState": "manual",
+      "localizations": {
+        "af": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Begin by die teksgrootte wat jy vir hierdie toestel in Instellings, Skerm en helderheid gekies het."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يبدأ من حجم النص الذي اخترته لهذا الجهاز في الإعدادات، شاشة العرض والإضاءة."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "এই ডিভাইসের জন্য সেটিংস, ডিসপ্লে ও উজ্জ্বলতায় বেছে নেওয়া টেক্সটের আকার থেকে শুরু হয়।"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parteix de la mida del text que has triat per a aquest dispositiu a Configuració, Pantalla i brillantor."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vychází z velikosti textu, kterou jste pro toto zařízení zvolili v Nastavení, Zobrazení a jas."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tager udgangspunkt i den tekststørrelse, du har valgt til denne enhed i Indstillinger, Skærm og lysstyrke."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geht von der Textgröße aus, die du für dieses Gerät unter Einstellungen, Anzeige & Helligkeit gewählt hast."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ξεκινά από το μέγεθος κειμένου που επιλέξατε για αυτή τη συσκευή στις Ρυθμίσεις, Οθόνη και φωτεινότητα."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parte del tamaño de texto que elegiste para este dispositivo en Ajustes, Pantalla y brillo."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "از اندازه متنی که برای این دستگاه در تنظیمات، نمایشگر و روشنایی انتخاب کرده‌اید شروع می‌شود."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lähtee tekstin koosta, jonka valitsit tälle laitteelle kohdassa Asetukset, Näyttö ja kirkkaus."
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nagsisimula sa laki ng text na pinili mo para sa device na ito sa Settings, Display at Brightness."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Part de la taille du texte choisie pour cet appareil dans Réglages, Luminosité et affichage."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מתחיל מגודל הטקסט שבחרת למכשיר זה בהגדרות, תצוגה ובהירות."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इस डिवाइस के लिए सेटिंग्ज़, डिस्प्ले और ब्राइटनेस में चुने गए टेक्स्ट आकार से शुरू होता है।"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Polazi od veličine teksta koju ste odabrali za ovaj uređaj u Postavkama, Zaslon i svjetlina."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Az eszközhöz a Beállítások, Kijelző és fényerő menüben választott szövegméretből indul ki."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dimulai dari ukuran teks yang Anda pilih untuk perangkat ini di Pengaturan, Layar & Kecerahan."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parte dalle dimensioni del testo scelte per questo dispositivo in Impostazioni, Schermo e luminosità."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "このデバイスの「設定」>「画面表示と明るさ」で選んだ文字サイズが基準になります。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 기기의 설정 > 디스플레이 및 밝기에서 선택한 텍스트 크기를 기준으로 합니다."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bermula daripada saiz teks yang anda pilih untuk peranti ini dalam Seting, Paparan & Kecerahan."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tar utgangspunkt i tekststørrelsen du har valgt for denne enheten i Innstillinger, Skjerm og lysstyrke."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gaat uit van de tekstgrootte die je voor dit apparaat hebt gekozen in Instellingen, Beeldscherm en helderheid."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wychodzi od wielkości tekstu wybranej dla tego urządzenia w Ustawieniach, Ekran i jasność."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parte do tamanho de texto escolhido para este dispositivo em Ajustes, Tela e Brilho."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pornește de la mărimea textului aleasă pentru acest dispozitiv în Configurări, Ecran și luminozitate."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Исходит из размера текста, выбранного для этого устройства в Настройках, Экран и яркость."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vychádza z veľkosti textu, ktorú ste pre toto zariadenie zvolili v Nastaveniach, Displej a jas."
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Полази од величине текста коју сте изабрали за овај уређај у Подешавањима, Екран и осветљеност."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utgår från textstorleken du valt för den här enheten i Inställningar, Skärm och ljusstyrka."
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Huanza na ukubwa wa maandishi uliouchagua kwa kifaa hiki katika Mipangilio, Skrini na Mwangaza."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ఈ పరికరం కోసం సెట్టింగ్‌లు, డిస్‌ప్లే మరియు బ్రైట్‌నెస్‌లో మీరు ఎంచుకున్న టెక్స్ట్ పరిమాణం నుండి మొదలవుతుంది."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เริ่มจากขนาดข้อความที่คุณเลือกสำหรับอุปกรณ์นี้ในการตั้งค่า จอภาพและความสว่าง"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu aygıt için Ayarlar, Ekran ve Parlaklık bölümünde seçtiğiniz metin boyutundan başlar."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Виходить із розміру тексту, вибраного для цього пристрою в Параметрах, Дисплей і яскравість."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اس آلے کے لیے سیٹنگز، ڈسپلے اور برائٹنس میں منتخب کردہ متن کے سائز سے شروع ہوتا ہے۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bắt đầu từ cỡ chữ bạn đã chọn cho thiết bị này trong Cài đặt, Màn hình & Độ sáng."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "以你在此设备“设置”>“显示与亮度”中选择的文字大小为基础。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "以你在此裝置「設定」>「螢幕顯示與亮度」中選擇的文字大小為基礎。"
           }
         }
       }
@@ -135021,6 +136005,251 @@
           "stringUnit": {
             "state": "translated",
             "value": "新郵件通知"
+          }
+        }
+      }
+    },
+    "Text size": {
+      "extractionState": "manual",
+      "localizations": {
+        "af": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Teksgrootte"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حجم النص"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "টেক্সটের আকার"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mida del text"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Velikost textu"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tekststørrelse"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Textgröße"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Μέγεθος κειμένου"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tamaño del texto"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اندازه متن"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tekstin koko"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Laki ng text"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Taille du texte"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "גודל טקסט"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "टेक्स्ट का आकार"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Veličina teksta"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Szövegméret"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ukuran teks"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dimensioni testo"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "文字サイズ"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "텍스트 크기"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saiz teks"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tekststørrelse"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tekstgrootte"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wielkość tekstu"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tamanho do texto"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mărime text"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Размер текста"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Veľkosť textu"
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Величина текста"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Textstorlek"
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ukubwa wa maandishi"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "టెక్స్ట్ పరిమాణం"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ขนาดข้อความ"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Metin boyutu"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Розмір тексту"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "متن کا سائز"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cỡ chữ"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "文字大小"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "文字大小"
           }
         }
       }

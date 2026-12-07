@@ -687,5 +687,11 @@
   "That token doesn't have Masked Email ticked. Make a new token in Fastmail with Masked Email ticked.": "Bu belirteçte Masked Email işaretli değil. Fastmail'de Masked Email işaretli yeni bir belirteç oluşturun.",
   "That token is for %@. Make one while signed in to this account in Fastmail.": "Bu belirteç %@ için. Fastmail'de bu hesapla giriş yapmışken bir tane oluşturun.",
   "This sign in can't make masked addresses. Close Masked Email and open it again to turn it on.": "Bu giriş maskeli adres oluşturamıyor. Açmak için Masked Email'i kapatıp yeniden açın.",
-  "Turn on Masked Email": "Masked Email'i aç"
+  "Turn on Masked Email": "Masked Email'i aç",
+  "Text size": "Metin boyutu",
+  "Smaller": "Daha küçük",
+  "Standard": "Standart",
+  "Larger": "Daha büyük",
+  "Largest": "En büyük",
+  "Starts from the text size you chose for this device in Settings, Display and Brightness.": "Bu aygıt için Ayarlar, Ekran ve Parlaklık bölümünde seçtiğiniz metin boyutundan başlar."
 }

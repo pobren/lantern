@@ -9,6 +9,8 @@ import UIKit
 
 struct RootView: View {
     @EnvironmentObject var store: Store
+    @AppStorage(TextSize.key) private var textSize = TextSize.standard
+    @Environment(\.dynamicTypeSize) private var systemTextSize
     @State private var composing: ComposeDraft?
     @State private var settings = false
     /// Contacts chosen in the sidebar: the middle and right columns show contacts instead of mail.
@@ -142,6 +144,8 @@ struct RootView: View {
                     // Screenshots start on the column the shot needs. In normal use the iPhone opens on the inbox,
                     // and tapping a folder always moves on to its conversations.
                     NavigationSplitView(columnVisibility: $columns, preferredCompactColumn: $compact) { sidebar } content: { middle } detail: { detail }
+                        // Redrawn when the text size changes, so every screen picks up the new size at once.
+                        .id("\(textSize.rawValue)-\(String(describing: systemTextSize))")
                 }
                 // Leaving the calendar brings the mail columns back.
                 .onChange(of: calendar) { _, on in if !on && columns == .detailOnly { columns = .all } }
@@ -192,6 +196,10 @@ struct RootView: View {
                     }
             }
         }
+        #if os(iOS)
+        // The app's Text size setting moves the device's own text size up or down, for every screen and sheet.
+        .dynamicTypeSize(TextSize.effective(systemTextSize))
+        #endif
     }
 }
 

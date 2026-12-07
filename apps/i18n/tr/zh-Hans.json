@@ -687,5 +687,11 @@
   "That token doesn't have Masked Email ticked. Make a new token in Fastmail with Masked Email ticked.": "该令牌未勾选 Masked Email。请在 Fastmail 中创建一个勾选了 Masked Email 的新令牌。",
   "That token is for %@. Make one while signed in to this account in Fastmail.": "该令牌属于 %@。请在 Fastmail 中登录此账户后再创建。",
   "This sign in can't make masked addresses. Close Masked Email and open it again to turn it on.": "此次登录无法创建隐藏地址。请关闭 Masked Email 再重新打开以启用它。",
-  "Turn on Masked Email": "打开 Masked Email"
+  "Turn on Masked Email": "打开 Masked Email",
+  "Text size": "文字大小",
+  "Smaller": "较小",
+  "Standard": "标准",
+  "Larger": "较大",
+  "Largest": "最大",
+  "Starts from the text size you chose for this device in Settings, Display and Brightness.": "以你在此设备“设置”>“显示与亮度”中选择的文字大小为基础。"
 }

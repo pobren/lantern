@@ -717,5 +717,11 @@
   "That token doesn't have Masked Email ticked. Make a new token in Fastmail with Masked Email ticked.": "Αυτό το token δεν έχει επιλεγμένο το Masked Email. Δημιουργήστε νέο token στο Fastmail με το Masked Email επιλεγμένο.",
   "That token is for %@. Make one while signed in to this account in Fastmail.": "Αυτό το token είναι για %@. Δημιουργήστε ένα ενώ είστε συνδεδεμένοι σε αυτόν τον λογαριασμό στο Fastmail.",
   "This sign in can't make masked addresses. Close Masked Email and open it again to turn it on.": "Αυτή η σύνδεση δεν μπορεί να δημιουργήσει κρυφές διευθύνσεις. Κλείστε το Masked Email και ανοίξτε το ξανά για να το ενεργοποιήσετε.",
-  "Turn on Masked Email": "Ενεργοποίηση Masked Email"
+  "Turn on Masked Email": "Ενεργοποίηση Masked Email",
+  "Text size": "Μέγεθος κειμένου",
+  "Smaller": "Μικρότερο",
+  "Standard": "Τυπικό",
+  "Larger": "Μεγαλύτερο",
+  "Largest": "Το μεγαλύτερο",
+  "Starts from the text size you chose for this device in Settings, Display and Brightness.": "Ξεκινά από το μέγεθος κειμένου που επιλέξατε για αυτή τη συσκευή στις Ρυθμίσεις, Οθόνη και φωτεινότητα."
 }

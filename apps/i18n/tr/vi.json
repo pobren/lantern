@@ -687,5 +687,11 @@
   "That token doesn't have Masked Email ticked. Make a new token in Fastmail with Masked Email ticked.": "Token đó chưa đánh dấu Masked Email. Hãy tạo token mới trong Fastmail có đánh dấu Masked Email.",
   "That token is for %@. Make one while signed in to this account in Fastmail.": "Token đó dành cho %@. Hãy tạo token khi đang đăng nhập tài khoản này trong Fastmail.",
   "This sign in can't make masked addresses. Close Masked Email and open it again to turn it on.": "Lần đăng nhập này không thể tạo địa chỉ ẩn danh. Đóng Masked Email rồi mở lại để bật.",
-  "Turn on Masked Email": "Bật Masked Email"
+  "Turn on Masked Email": "Bật Masked Email",
+  "Text size": "Cỡ chữ",
+  "Smaller": "Nhỏ hơn",
+  "Standard": "Tiêu chuẩn",
+  "Larger": "Lớn hơn",
+  "Largest": "Lớn nhất",
+  "Starts from the text size you chose for this device in Settings, Display and Brightness.": "Bắt đầu từ cỡ chữ bạn đã chọn cho thiết bị này trong Cài đặt, Màn hình & Độ sáng."
 }

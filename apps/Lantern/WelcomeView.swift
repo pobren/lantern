@@ -350,6 +350,7 @@ struct SettingsView: View {
     @AppStorage("remoteImages") private var remoteImages = true
     @AppStorage(Gravatar.key) private var gravatar = true
     @AppStorage(ListStyle.key) private var listStyle = ListStyle.comfortable
+    @AppStorage(TextSize.key) private var textSize = TextSize.standard
     @AppStorage(Trackers.key) private var blockTrackers = true
     @AppStorage(NewslettersModel.key) private var newsletterManager = true
     @AppStorage(Notifier.enabledKey) private var notify = true
@@ -576,6 +577,20 @@ struct SettingsView: View {
             }
         } footer: {
             Text("Compact shows just the sender and subject, so more emails fit on screen.")
+        }
+        Section {
+            Picker(selection: $textSize) {
+                Text("Smaller").tag(TextSize.smaller)
+                Text("Standard").tag(TextSize.standard)
+                Text("Larger").tag(TextSize.larger)
+                Text("Largest").tag(TextSize.largest)
+            } label: {
+                Label("Text size", systemImage: "textformat.size")
+            }
+        } footer: {
+            #if os(iOS)
+            Text("Starts from the text size you chose for this device in Settings, Display and Brightness.")
+            #endif
         }
         Section {
             Toggle("Load pictures from the web", isOn: $remoteImages)

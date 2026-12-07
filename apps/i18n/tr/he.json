@@ -767,5 +767,11 @@
   "That token doesn't have Masked Email ticked. Make a new token in Fastmail with Masked Email ticked.": "באסימון הזה Masked Email לא מסומן. צור ב‑Fastmail אסימון חדש שבו Masked Email מסומן.",
   "That token is for %@. Make one while signed in to this account in Fastmail.": "האסימון הזה שייך ל‑%@. צור אחד כשאתה מחובר לחשבון הזה ב‑Fastmail.",
   "This sign in can't make masked addresses. Close Masked Email and open it again to turn it on.": "ההתחברות הזו לא יכולה ליצור כתובות מוסוות. סגור את Masked Email ופתח אותו שוב כדי להפעיל אותו.",
-  "Turn on Masked Email": "הפעל את Masked Email"
+  "Turn on Masked Email": "הפעל את Masked Email",
+  "Text size": "גודל טקסט",
+  "Smaller": "קטן יותר",
+  "Standard": "רגיל",
+  "Larger": "גדול יותר",
+  "Largest": "הגדול ביותר",
+  "Starts from the text size you chose for this device in Settings, Display and Brightness.": "מתחיל מגודל הטקסט שבחרת למכשיר זה בהגדרות, תצוגה ובהירות."
 }

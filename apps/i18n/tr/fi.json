@@ -699,5 +699,11 @@
   "That token doesn't have Masked Email ticked. Make a new token in Fastmail with Masked Email ticked.": "Tunnuksessa ei ole valittuna Masked Emailia. Luo Fastmailissa uusi tunnus, jossa Masked Email on valittuna.",
   "That token is for %@. Make one while signed in to this account in Fastmail.": "Tunnus on tilille %@. Luo tunnus, kun olet kirjautunut Fastmailissa tälle tilille.",
   "This sign in can't make masked addresses. Close Masked Email and open it again to turn it on.": "Tällä kirjautumisella ei voi luoda naamioituja osoitteita. Sulje Masked Email ja avaa se uudelleen ottaaksesi sen käyttöön.",
-  "Turn on Masked Email": "Laita Masked Email päälle"
+  "Turn on Masked Email": "Laita Masked Email päälle",
+  "Text size": "Tekstin koko",
+  "Smaller": "Pienempi",
+  "Standard": "Normaali",
+  "Larger": "Suurempi",
+  "Largest": "Suurin",
+  "Starts from the text size you chose for this device in Settings, Display and Brightness.": "Lähtee tekstin koosta, jonka valitsit tälle laitteelle kohdassa Asetukset, Näyttö ja kirkkaus."
 }

@@ -792,5 +792,11 @@
   "That token doesn't have Masked Email ticked. Make a new token in Fastmail with Masked Email ticked.": "Tento token nemá zaškrtnutý Masked Email. Vytvořte ve Fastmailu nový token se zaškrtnutým Masked Email.",
   "That token is for %@. Make one while signed in to this account in Fastmail.": "Tento token patří k %@. Vytvořte ho, když jste ve Fastmailu přihlášeni k tomuto účtu.",
   "This sign in can't make masked addresses. Close Masked Email and open it again to turn it on.": "Toto přihlášení neumí vytvářet maskované adresy. Zavřete Masked Email a otevřete ho znovu, abyste ho zapnuli.",
-  "Turn on Masked Email": "Zapnout Masked Email"
+  "Turn on Masked Email": "Zapnout Masked Email",
+  "Text size": "Velikost textu",
+  "Smaller": "Menší",
+  "Standard": "Standardní",
+  "Larger": "Větší",
+  "Largest": "Největší",
+  "Starts from the text size you chose for this device in Settings, Display and Brightness.": "Vychází z velikosti textu, kterou jste pro toto zařízení zvolili v Nastavení, Zobrazení a jas."
 }

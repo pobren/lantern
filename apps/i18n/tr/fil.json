@@ -687,5 +687,11 @@
   "That token doesn't have Masked Email ticked. Make a new token in Fastmail with Masked Email ticked.": "Hindi naka-check ang Masked Email sa token na iyon. Gumawa ng bagong token sa Fastmail na naka-check ang Masked Email.",
   "That token is for %@. Make one while signed in to this account in Fastmail.": "Ang token na iyon ay para sa %@. Gumawa ng isa habang naka-sign in sa account na ito sa Fastmail.",
   "This sign in can't make masked addresses. Close Masked Email and open it again to turn it on.": "Hindi makakagawa ng masked address ang pag-sign in na ito. Isara ang Masked Email at buksan ulit para i-on ito.",
-  "Turn on Masked Email": "I-on ang Masked Email"
+  "Turn on Masked Email": "I-on ang Masked Email",
+  "Text size": "Laki ng text",
+  "Smaller": "Mas maliit",
+  "Standard": "Karaniwan",
+  "Larger": "Mas malaki",
+  "Largest": "Pinakamalaki",
+  "Starts from the text size you chose for this device in Settings, Display and Brightness.": "Nagsisimula sa laki ng text na pinili mo para sa device na ito sa Settings, Display at Brightness."
 }

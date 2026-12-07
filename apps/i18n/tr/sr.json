@@ -771,5 +771,11 @@
   "That token doesn't have Masked Email ticked. Make a new token in Fastmail with Masked Email ticked.": "Тај токен нема означен Masked Email. Направите нови токен у Fastmail-у са означеним Masked Email.",
   "That token is for %@. Make one while signed in to this account in Fastmail.": "Тај токен је за %@. Направите га док сте у Fastmail-у пријављени на овај налог.",
   "This sign in can't make masked addresses. Close Masked Email and open it again to turn it on.": "Ова пријава не може да прави маскиране адресе. Затворите Masked Email и поново га отворите да бисте га укључили.",
-  "Turn on Masked Email": "Укључи Masked Email"
+  "Turn on Masked Email": "Укључи Masked Email",
+  "Text size": "Величина текста",
+  "Smaller": "Мање",
+  "Standard": "Стандардно",
+  "Larger": "Веће",
+  "Largest": "Највеће",
+  "Starts from the text size you chose for this device in Settings, Display and Brightness.": "Полази од величине текста коју сте изабрали за овај уређај у Подешавањима, Екран и осветљеност."
 }

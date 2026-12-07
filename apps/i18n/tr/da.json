@@ -699,5 +699,11 @@
   "That token doesn't have Masked Email ticked. Make a new token in Fastmail with Masked Email ticked.": "Den token har ikke Masked Email markeret. Opret en ny token i Fastmail med Masked Email markeret.",
   "That token is for %@. Make one while signed in to this account in Fastmail.": "Den token er til %@. Opret en, mens du er logget ind på denne konto i Fastmail.",
   "This sign in can't make masked addresses. Close Masked Email and open it again to turn it on.": "Denne login kan ikke oprette maskerede adresser. Luk Masked Email, og åbn det igen for at slå det til.",
-  "Turn on Masked Email": "Slå Masked Email til"
+  "Turn on Masked Email": "Slå Masked Email til",
+  "Text size": "Tekststørrelse",
+  "Smaller": "Mindre",
+  "Standard": "Standard",
+  "Larger": "Større",
+  "Largest": "Størst",
+  "Starts from the text size you chose for this device in Settings, Display and Brightness.": "Tager udgangspunkt i den tekststørrelse, du har valgt til denne enhed i Indstillinger, Skærm og lysstyrke."
 }

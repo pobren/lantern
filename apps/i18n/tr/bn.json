@@ -687,5 +687,11 @@
   "That token doesn't have Masked Email ticked. Make a new token in Fastmail with Masked Email ticked.": "সেই টোকেনে Masked Email টিক দেওয়া নেই। Fastmail-এ Masked Email টিক দিয়ে নতুন টোকেন বানান।",
   "That token is for %@. Make one while signed in to this account in Fastmail.": "সেই টোকেন %@-এর জন্য। Fastmail-এ এই অ্যাকাউন্টে সাইন ইন থাকা অবস্থায় একটি বানান।",
   "This sign in can't make masked addresses. Close Masked Email and open it again to turn it on.": "এই সাইন ইন মুখোশধারী ঠিকানা বানাতে পারে না। চালু করতে Masked Email বন্ধ করে আবার খুলুন।",
-  "Turn on Masked Email": "Masked Email চালু করুন"
+  "Turn on Masked Email": "Masked Email চালু করুন",
+  "Text size": "টেক্সটের আকার",
+  "Smaller": "ছোট",
+  "Standard": "মানক",
+  "Larger": "বড়",
+  "Largest": "সবচেয়ে বড়",
+  "Starts from the text size you chose for this device in Settings, Display and Brightness.": "এই ডিভাইসের জন্য সেটিংস, ডিসপ্লে ও উজ্জ্বলতায় বেছে নেওয়া টেক্সটের আকার থেকে শুরু হয়।"
 }

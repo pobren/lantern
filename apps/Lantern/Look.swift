@@ -25,7 +25,24 @@ enum Look {
     static let bodyPoints = 17
     #endif
     static func size(_ points: CGFloat, weight: Font.Weight = .regular) -> Font {
-        .system(size: (points * scale).rounded(), weight: weight)
+        .system(size: (points * scale * textFactor).rounded(), weight: weight)
+    }
+
+    /// How much bigger or smaller than normal the text is: the iPhone or iPad's own text size (Settings, Display and
+    /// Brightness), moved up or down by the app's Text size setting. On the Mac only the app's setting counts.
+    /// Asked for in the community, 6 Dec 2026: the email list was too big and couldn't be changed.
+    static var textFactor: CGFloat {
+        #if os(macOS)
+        switch TextSize.current {
+        case .smaller: return 0.9
+        case .standard: return 1
+        case .larger: return 1.1
+        case .largest: return 1.2
+        }
+        #else
+        let system = DynamicTypeSize(UIApplication.shared.preferredContentSizeCategory) ?? .large
+        return TextSize.factor(TextSize.effective(system))
+        #endif
     }
 
     #if os(macOS)
@@ -200,5 +217,46 @@ enum Community {
         let name = UIDevice.current.userInterfaceIdiom == .pad ? "iPadOS" : "iOS"
         #endif
         return "\(name) \(v.majorVersion).\(v.minorVersion)" + (v.patchVersion > 0 ? ".\(v.patchVersion)" : "")
+    }
+}
+
+
+/// The app's Text size setting (Settings > Reading), one or two steps either side of the device's own text size.
+enum TextSize: String, CaseIterable {
+    case smaller, standard, larger, largest
+    static let key = "textSize"
+
+    static var current: TextSize { TextSize(rawValue: UserDefaults.standard.string(forKey: key) ?? "") ?? .standard }
+
+    var steps: Int {
+        switch self {
+        case .smaller: return -1
+        case .standard: return 0
+        case .larger: return 1
+        case .largest: return 2
+        }
+    }
+
+    /// The device's text size moved by the app's setting.
+    static func effective(_ system: DynamicTypeSize) -> DynamicTypeSize {
+        let all = DynamicTypeSize.allCases
+        let i = all.firstIndex(of: system) ?? all.firstIndex(of: .large) ?? 3
+        return all[min(max(i + current.steps, 0), all.count - 1)]
+    }
+
+    /// Apple's body text size at each setting, against the normal 17 points, kept below 1.6 so rows still fit.
+    static func factor(_ size: DynamicTypeSize) -> CGFloat {
+        let body: CGFloat
+        switch size {
+        case .xSmall: body = 14
+        case .small: body = 15
+        case .medium: body = 16
+        case .large: body = 17
+        case .xLarge: body = 19
+        case .xxLarge: body = 21
+        case .xxxLarge: body = 23
+        default: body = 27
+        }
+        return min(body / 17, 1.6)
     }
 }

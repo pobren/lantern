@@ -792,5 +792,11 @@
   "That token doesn't have Masked Email ticked. Make a new token in Fastmail with Masked Email ticked.": "У цього токена не позначено Masked Email. Створіть у Fastmail новий токен із позначеним Masked Email.",
   "That token is for %@. Make one while signed in to this account in Fastmail.": "Цей токен для %@. Створіть його, увійшовши в Fastmail у цей обліковий запис.",
   "This sign in can't make masked addresses. Close Masked Email and open it again to turn it on.": "Цей вхід не може створювати масковані адреси. Закрийте Masked Email і відкрийте знову, щоб увімкнути.",
-  "Turn on Masked Email": "Увімкнути Masked Email"
+  "Turn on Masked Email": "Увімкнути Masked Email",
+  "Text size": "Розмір тексту",
+  "Smaller": "Менший",
+  "Standard": "Стандартний",
+  "Larger": "Більший",
+  "Largest": "Найбільший",
+  "Starts from the text size you chose for this device in Settings, Display and Brightness.": "Виходить із розміру тексту, вибраного для цього пристрою в Параметрах, Дисплей і яскравість."
 }

@@ -687,5 +687,11 @@
   "That token doesn't have Masked Email ticked. Make a new token in Fastmail with Masked Email ticked.": "Token itu tidak mencentang Masked Email. Buat token baru di Fastmail dengan Masked Email dicentang.",
   "That token is for %@. Make one while signed in to this account in Fastmail.": "Token itu untuk %@. Buat token saat masuk ke akun ini di Fastmail.",
   "This sign in can't make masked addresses. Close Masked Email and open it again to turn it on.": "Masuk ini tidak dapat membuat alamat samaran. Tutup Masked Email dan buka lagi untuk menyalakannya.",
-  "Turn on Masked Email": "Nyalakan Masked Email"
+  "Turn on Masked Email": "Nyalakan Masked Email",
+  "Text size": "Ukuran teks",
+  "Smaller": "Lebih kecil",
+  "Standard": "Standar",
+  "Larger": "Lebih besar",
+  "Largest": "Terbesar",
+  "Starts from the text size you chose for this device in Settings, Display and Brightness.": "Dimulai dari ukuran teks yang Anda pilih untuk perangkat ini di Pengaturan, Layar & Kecerahan."
 }

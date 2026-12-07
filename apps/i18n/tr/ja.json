@@ -687,5 +687,11 @@
   "That token doesn't have Masked Email ticked. Make a new token in Fastmail with Masked Email ticked.": "このトークンはMasked Emailにチェックが入っていません。FastmailでMasked Emailにチェックを入れた新しいトークンを作成してください。",
   "That token is for %@. Make one while signed in to this account in Fastmail.": "このトークンは%@用です。Fastmailでこのアカウントにサインインした状態で作成してください。",
   "This sign in can't make masked addresses. Close Masked Email and open it again to turn it on.": "このサインインではマスクアドレスを作成できません。Masked Emailを閉じてもう一度開くと、オンにできます。",
-  "Turn on Masked Email": "Masked Emailをオンにする"
+  "Turn on Masked Email": "Masked Emailをオンにする",
+  "Text size": "文字サイズ",
+  "Smaller": "小さめ",
+  "Standard": "標準",
+  "Larger": "大きめ",
+  "Largest": "最大",
+  "Starts from the text size you chose for this device in Settings, Display and Brightness.": "このデバイスの「設定」>「画面表示と明るさ」で選んだ文字サイズが基準になります。"
 }

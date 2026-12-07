@@ -792,5 +792,11 @@
   "That token doesn't have Masked Email ticked. Make a new token in Fastmail with Masked Email ticked.": "Ten token nie ma zaznaczonego Masked Email. Utwórz w Fastmail nowy token z zaznaczonym Masked Email.",
   "That token is for %@. Make one while signed in to this account in Fastmail.": "Ten token jest dla %@. Utwórz go, będąc zalogowanym na to konto w Fastmail.",
   "This sign in can't make masked addresses. Close Masked Email and open it again to turn it on.": "To logowanie nie może tworzyć maskowanych adresów. Zamknij Masked Email i otwórz je ponownie, aby je włączyć.",
-  "Turn on Masked Email": "Włącz Masked Email"
+  "Turn on Masked Email": "Włącz Masked Email",
+  "Text size": "Wielkość tekstu",
+  "Smaller": "Mniejszy",
+  "Standard": "Standardowy",
+  "Larger": "Większy",
+  "Largest": "Największy",
+  "Starts from the text size you chose for this device in Settings, Display and Brightness.": "Wychodzi od wielkości tekstu wybranej dla tego urządzenia w Ustawieniach, Ekran i jasność."
 }

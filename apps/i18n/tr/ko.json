@@ -687,5 +687,11 @@
   "That token doesn't have Masked Email ticked. Make a new token in Fastmail with Masked Email ticked.": "해당 토큰에는 Masked Email이 선택되어 있지 않습니다. Fastmail에서 Masked Email을 선택한 새 토큰을 만드십시오.",
   "That token is for %@. Make one while signed in to this account in Fastmail.": "해당 토큰은 %@용입니다. Fastmail에서 이 계정으로 로그인한 상태에서 만드십시오.",
   "This sign in can't make masked addresses. Close Masked Email and open it again to turn it on.": "이 로그인으로는 가려진 주소를 만들 수 없습니다. Masked Email을 닫고 다시 열어 켜십시오.",
-  "Turn on Masked Email": "Masked Email 켜기"
+  "Turn on Masked Email": "Masked Email 켜기",
+  "Text size": "텍스트 크기",
+  "Smaller": "작게",
+  "Standard": "표준",
+  "Larger": "크게",
+  "Largest": "가장 크게",
+  "Starts from the text size you chose for this device in Settings, Display and Brightness.": "이 기기의 설정 > 디스플레이 및 밝기에서 선택한 텍스트 크기를 기준으로 합니다."
 }

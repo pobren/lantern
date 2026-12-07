@@ -687,5 +687,11 @@
   "That token doesn't have Masked Email ticked. Make a new token in Fastmail with Masked Email ticked.": "Ebben a tokenben nincs bejelölve a Masked Email. Hozz létre a Fastmailben új tokent bejelölt Masked Emaillel.",
   "That token is for %@. Make one while signed in to this account in Fastmail.": "Ez a token ehhez tartozik: %@. Hozz létre egyet, miközben ebbe a fiókba vagy bejelentkezve a Fastmailben.",
   "This sign in can't make masked addresses. Close Masked Email and open it again to turn it on.": "Ezzel a bejelentkezéssel nem lehet maszkolt címeket létrehozni. Zárd be a Masked Emailt, és nyisd meg újra a bekapcsoláshoz.",
-  "Turn on Masked Email": "Masked Email bekapcsolása"
+  "Turn on Masked Email": "Masked Email bekapcsolása",
+  "Text size": "Szövegméret",
+  "Smaller": "Kisebb",
+  "Standard": "Normál",
+  "Larger": "Nagyobb",
+  "Largest": "Legnagyobb",
+  "Starts from the text size you chose for this device in Settings, Display and Brightness.": "Az eszközhöz a Beállítások, Kijelző és fényerő menüben választott szövegméretből indul ki."
 }

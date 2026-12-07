@@ -687,5 +687,11 @@
   "That token doesn't have Masked Email ticked. Make a new token in Fastmail with Masked Email ticked.": "โทเค็นนั้นไม่ได้เลือก Masked Email ให้สร้างโทเค็นใหม่ใน Fastmail โดยเลือก Masked Email",
   "That token is for %@. Make one while signed in to this account in Fastmail.": "โทเค็นนั้นเป็นของ %@ ให้สร้างขณะลงชื่อเข้าบัญชีนี้ใน Fastmail",
   "This sign in can't make masked addresses. Close Masked Email and open it again to turn it on.": "การลงชื่อเข้านี้สร้างที่อยู่แฝงไม่ได้ ให้ปิด Masked Email แล้วเปิดอีกครั้งเพื่อเปิดใช้",
-  "Turn on Masked Email": "เปิด Masked Email"
+  "Turn on Masked Email": "เปิด Masked Email",
+  "Text size": "ขนาดข้อความ",
+  "Smaller": "เล็กลง",
+  "Standard": "มาตรฐาน",
+  "Larger": "ใหญ่ขึ้น",
+  "Largest": "ใหญ่ที่สุด",
+  "Starts from the text size you chose for this device in Settings, Display and Brightness.": "เริ่มจากขนาดข้อความที่คุณเลือกสำหรับอุปกรณ์นี้ในการตั้งค่า จอภาพและความสว่าง"
 }

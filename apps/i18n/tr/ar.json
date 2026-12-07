@@ -827,5 +827,11 @@
   "That token doesn't have Masked Email ticked. Make a new token in Fastmail with Masked Email ticked.": "لم يُحدَّد Masked Email في ذلك الرمز. أنشئ رمزًا جديدًا في Fastmail مع تحديد Masked Email.",
   "That token is for %@. Make one while signed in to this account in Fastmail.": "ذلك الرمز خاص بـ %@. أنشئ رمزًا أثناء تسجيل الدخول إلى هذا الحساب في Fastmail.",
   "This sign in can't make masked addresses. Close Masked Email and open it again to turn it on.": "لا يمكن لتسجيل الدخول هذا إنشاء عناوين مقنّعة. أغلق Masked Email وافتحه مجددًا لتشغيله.",
-  "Turn on Masked Email": "تشغيل Masked Email"
+  "Turn on Masked Email": "تشغيل Masked Email",
+  "Text size": "حجم النص",
+  "Smaller": "أصغر",
+  "Standard": "قياسي",
+  "Larger": "أكبر",
+  "Largest": "الأكبر",
+  "Starts from the text size you chose for this device in Settings, Display and Brightness.": "يبدأ من حجم النص الذي اخترته لهذا الجهاز في الإعدادات، شاشة العرض والإضاءة."
 }

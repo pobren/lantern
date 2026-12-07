@@ -687,5 +687,11 @@
   "That token doesn't have Masked Email ticked. Make a new token in Fastmail with Masked Email ticked.": "ఆ టోకెన్‌లో Masked Email టిక్ చేయలేదు. Fastmailలో Masked Email టిక్ చేసి కొత్త టోకెన్ చేయండి.",
   "That token is for %@. Make one while signed in to this account in Fastmail.": "ఆ టోకెన్ %@ కోసం. Fastmailలో ఈ ఖాతాతో సైన్ ఇన్ అయి ఉండగా ఒకటి చేయండి.",
   "This sign in can't make masked addresses. Close Masked Email and open it again to turn it on.": "ఈ సైన్ ఇన్ దాచిన చిరునామాలను చేయలేదు. దీన్ని ఆన్ చేయడానికి Masked Emailని మూసివేసి మళ్లీ తెరవండి.",
-  "Turn on Masked Email": "Masked Emailని ఆన్ చేయండి"
+  "Turn on Masked Email": "Masked Emailని ఆన్ చేయండి",
+  "Text size": "టెక్స్ట్ పరిమాణం",
+  "Smaller": "చిన్నది",
+  "Standard": "ప్రామాణికం",
+  "Larger": "పెద్దది",
+  "Largest": "అతి పెద్దది",
+  "Starts from the text size you chose for this device in Settings, Display and Brightness.": "ఈ పరికరం కోసం సెట్టింగ్‌లు, డిస్‌ప్లే మరియు బ్రైట్‌నెస్‌లో మీరు ఎంచుకున్న టెక్స్ట్ పరిమాణం నుండి మొదలవుతుంది."
 }

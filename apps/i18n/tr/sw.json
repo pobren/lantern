@@ -687,5 +687,11 @@
   "That token doesn't have Masked Email ticked. Make a new token in Fastmail with Masked Email ticked.": "Tokeni hiyo haina Masked Email iliyowekwa alama. Unda tokeni mpya katika Fastmail yenye Masked Email imewekwa alama.",
   "That token is for %@. Make one while signed in to this account in Fastmail.": "Tokeni hiyo ni ya %@. Unda moja ukiwa umeingia kwenye akaunti hii katika Fastmail.",
   "This sign in can't make masked addresses. Close Masked Email and open it again to turn it on.": "Kuingia huku hakuwezi kuunda anwani zilizofichwa. Funga Masked Email kisha uifungue tena ili kuiwasha.",
-  "Turn on Masked Email": "Washa Masked Email"
+  "Turn on Masked Email": "Washa Masked Email",
+  "Text size": "Ukubwa wa maandishi",
+  "Smaller": "Ndogo zaidi",
+  "Standard": "Kawaida",
+  "Larger": "Kubwa zaidi",
+  "Largest": "Kubwa kabisa",
+  "Starts from the text size you chose for this device in Settings, Display and Brightness.": "Huanza na ukubwa wa maandishi uliouchagua kwa kifaa hiki katika Mipangilio, Skrini na Mwangaza."
 }

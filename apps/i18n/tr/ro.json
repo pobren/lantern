@@ -771,5 +771,11 @@
   "That token doesn't have Masked Email ticked. Make a new token in Fastmail with Masked Email ticked.": "Acel token nu are Masked Email bifat. Creează un token nou în Fastmail cu Masked Email bifat.",
   "That token is for %@. Make one while signed in to this account in Fastmail.": "Acel token este pentru %@. Creează unul cât timp ești conectat la acest cont în Fastmail.",
   "This sign in can't make masked addresses. Close Masked Email and open it again to turn it on.": "Această conectare nu poate crea adrese mascate. Închide Masked Email și deschide-l din nou pentru a-l activa.",
-  "Turn on Masked Email": "Activează Masked Email"
+  "Turn on Masked Email": "Activează Masked Email",
+  "Text size": "Mărime text",
+  "Smaller": "Mai mic",
+  "Standard": "Standard",
+  "Larger": "Mai mare",
+  "Largest": "Cel mai mare",
+  "Starts from the text size you chose for this device in Settings, Display and Brightness.": "Pornește de la mărimea textului aleasă pentru acest dispozitiv în Configurări, Ecran și luminozitate."
 }
