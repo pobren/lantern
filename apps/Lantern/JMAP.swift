@@ -669,34 +669,26 @@ final class JMAPClient: @unchecked Sendable {
         }
         let emailId = ((r["c"]?["created"] as? [String: Any])?["draft"] as? [String: Any])?["id"] as? String
         if let failed = r["s"]?["notCreated"] as? [String: Any], let first = failed.values.first as? [String: Any] {
-            // Some servers (Faivelo, which is Stalwart based) refuse the HOLDUNTIL envelope parameter. The draft
-            // already exists, so submit it again on its own: first with HOLDFOR, and for Undo send only, with no
-            // hold at all (it then goes straight away, without Undo). A real Send later shows the error instead.
-            if first["type"] as? String == "invalidProperties", let hold, let emailId {
-                let from = address ?? identity.email
-                let all = (to + cc + bcc).map { ["email": $0.email] }
-                let seconds = max(1, Int(hold.timeIntervalSinceNow.rounded()))
-                var tries: [(envelope: [String: Any]?, held: Date?)] = [
-                    (["mailFrom": ["email": from, "parameters": ["HOLDFOR": String(seconds)]], "rcptTo": all], hold)]
-                if sendAt == nil { tries.append((nil, nil)) }
-                var lastFailure = first
-                for attempt in tries {
-                    var again: [String: Any] = ["identityId": identity.id, "emailId": emailId]
-                    if let envelope = attempt.envelope { again["envelope"] = envelope }
-                    let r2 = try await call([
-                        ["EmailSubmission/set", ["accountId": acc,
-                                                  "create": ["send": again],
-                                                  "onSuccessUpdateEmail": ["#send": ["mailboxIds/\(drafts)": NSNull(),
-                                                                                     "mailboxIds/\(attempt.held == nil ? sent : filed)": true,
-                                                                                     "keywords/$draft": NSNull()]]], "s"]
-                    ], using: [Self.core, Self.mail, Self.submission])
-                    if let submissionId = ((r2["s"]?["created"] as? [String: Any])?["send"] as? [String: Any])?["id"] as? String {
-                        return SentEmail(emailId: emailId, submissionId: submissionId, heldUntil: attempt.held,
-                                         filedIn: attempt.held == nil ? sent : filed)
+            // Some servers (Faivelo, which is Stalwart based) refuse the HOLDUNTIL envelope parameter, yet may still
+            // send the email. Remember that this account can't hold mail (Undo send and Send later are then off for
+            // it), check whether the email went, and never submit it a second time.
+            if first["type"] as? String == "invalidProperties", hold != nil, let emailId {
+                markHoldsRefused()
+                if let went = try? await alreadySent(emailId, drafts: drafts) {
+                    if went.sent {
+                        if went.inDrafts {
+                            _ = try? await call([["Email/set", ["accountId": acc, "update": [emailId: [
+                                "mailboxIds/\(drafts)": NSNull(), "mailboxIds/\(sent)": true, "keywords/$draft": NSNull()]]], "u"]],
+                                using: [Self.core, Self.mail])
+                        }
+                        return SentEmail(emailId: emailId, submissionId: went.submissionId ?? "", heldUntil: nil, filedIn: sent)
                     }
-                    if let f = r2["s"]?["notCreated"] as? [String: Any], let one = f.values.first as? [String: Any] { lastFailure = one }
+                    // No sign it went, but Faivelo can send while reporting the error, and its email stays a draft
+                    // because the server skips onSuccessUpdateEmail. Never risk sending it twice: leave it in Drafts
+                    // and say so. The next send from this account goes straight away with no hold.
+                    throw JMAPError.method("notSent", "Your mail server turned down Undo send, so it's now off for this account. "
+                        + "The email may still have gone: check Sent before sending it again from Drafts.")
                 }
-                throw JMAPError.method(lastFailure["type"] as? String ?? "notSent", lastFailure["description"] as? String)
             }
             throw JMAPError.method(first["type"] as? String ?? "notSent", first["description"] as? String)
         }
