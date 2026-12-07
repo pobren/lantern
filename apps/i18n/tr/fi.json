@@ -60,7 +60,7 @@
   "About %lld a day": "Noin %lld päivässä",
   "About %lld a month": "Noin %lld kuukaudessa",
   "About %lld a week": "Noin %lld viikossa",
-  "Accept": "Accept",
+  "Accept": "Hyväksy",
   "Accounts": "Tilit",
   "Add": "Lisää",
   "Add %@": "Lisää %@",
@@ -705,5 +705,17 @@
   "Standard": "Normaali",
   "Larger": "Suurempi",
   "Largest": "Suurin",
-  "Starts from the text size you chose for this device in Settings, Display and Brightness.": "Lähtee tekstin koosta, jonka valitsit tälle laitteelle kohdassa Asetukset, Näyttö ja kirkkaus."
+  "Starts from the text size you chose for this device in Settings, Display and Brightness.": "Lähtee tekstin koosta, jonka valitsit tälle laitteelle kohdassa Asetukset, Näyttö ja kirkkaus.",
+  "Check Sent: if the email isn't there, send it again from Drafts.": "Tarkista Lähetetyt: jos viesti ei ole siellä, lähetä se uudelleen Luonnoksista.",
+  "On Fastmail's Basic plan? Basic accounts can't connect to other apps, including JMAP Connect. Move to a plan above Basic in Fastmail, under Settings, then Billing & Plan.": "Onko sinulla Fastmailin Basic-tilaus? Basic-tilit eivät voi muodostaa yhteyttä muihin sovelluksiin, eivät myöskään JMAP Connectiin. Vaihda Fastmailissa Basicia parempaan tilaukseen kohdassa Settings ja sitten Billing & Plan.",
+  "Send email": "Lähetä sähköposti",
+  "Sent. Your mail server doesn't support Undo send, so it's now off for this account.": "Lähetetty. Sähköpostipalvelimesi ei tue lähetyksen kumoamista, joten se on nyt pois päältä tältä tililtä.",
+  "You accepted.": "Hyväksyit.",
+  "You accepted. %@ has been told.": "Hyväksyit. %@ on saanut tiedon.",
+  "You declined.": "Hylkäsit.",
+  "You declined. %@ has been told.": "Hylkäsit. %@ on saanut tiedon.",
+  "You said maybe.": "Vastasit ehkä.",
+  "You said maybe. %@ has been told.": "Vastasit ehkä. %@ on saanut tiedon.",
+  "Your email couldn't be sent: %@ It's still in Drafts.": "Viestiä ei voitu lähettää: %@ Se on yhä Luonnoksissa.",
+  "Your mail server doesn't support Undo send, so it's now off for this account. ": "Sähköpostipalvelimesi ei tue lähetyksen kumoamista, joten se on nyt pois päältä tältä tililtä. "
 }

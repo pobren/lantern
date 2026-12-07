@@ -60,7 +60,7 @@
   "About %lld a day": "Omtrent %lld om dagen",
   "About %lld a month": "Omtrent %lld i måneden",
   "About %lld a week": "Omtrent %lld i uken",
-  "Accept": "Accept",
+  "Accept": "Godta",
   "Accounts": "Kontoer",
   "Add": "Legg til",
   "Add %@": "Legg til %@",
@@ -705,5 +705,17 @@
   "Standard": "Standard",
   "Larger": "Større",
   "Largest": "Størst",
-  "Starts from the text size you chose for this device in Settings, Display and Brightness.": "Tar utgangspunkt i tekststørrelsen du har valgt for denne enheten i Innstillinger, Skjerm og lysstyrke."
+  "Starts from the text size you chose for this device in Settings, Display and Brightness.": "Tar utgangspunkt i tekststørrelsen du har valgt for denne enheten i Innstillinger, Skjerm og lysstyrke.",
+  "Check Sent: if the email isn't there, send it again from Drafts.": "Sjekk Sendt: Hvis e-posten ikke er der, send den på nytt fra Utkast.",
+  "On Fastmail's Basic plan? Basic accounts can't connect to other apps, including JMAP Connect. Move to a plan above Basic in Fastmail, under Settings, then Billing & Plan.": "Har du Fastmails Basic-abonnement? Basic-kontoer kan ikke kobles til andre apper, heller ikke JMAP Connect. Bytt til et abonnement over Basic i Fastmail under Settings og deretter Billing & Plan.",
+  "Send email": "Send e-post",
+  "Sent. Your mail server doesn't support Undo send, so it's now off for this account.": "Sendt. E-postserveren din støtter ikke angre sending, så det er nå slått av for denne kontoen.",
+  "You accepted.": "Du har takket ja.",
+  "You accepted. %@ has been told.": "Du har takket ja. %@ har fått beskjed.",
+  "You declined.": "Du har takket nei.",
+  "You declined. %@ has been told.": "Du har takket nei. %@ har fått beskjed.",
+  "You said maybe.": "Du har svart kanskje.",
+  "You said maybe. %@ has been told.": "Du har svart kanskje. %@ har fått beskjed.",
+  "Your email couldn't be sent: %@ It's still in Drafts.": "E-posten kunne ikke sendes: %@ Den ligger fortsatt i Utkast.",
+  "Your mail server doesn't support Undo send, so it's now off for this account. ": "E-postserveren din støtter ikke angre sending, så det er nå slått av for denne kontoen. "
 }

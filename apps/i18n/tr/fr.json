@@ -693,5 +693,17 @@
   "Standard": "Standard",
   "Larger": "Plus grand",
   "Largest": "Le plus grand",
-  "Starts from the text size you chose for this device in Settings, Display and Brightness.": "Part de la taille du texte choisie pour cet appareil dans Réglages, Luminosité et affichage."
+  "Starts from the text size you chose for this device in Settings, Display and Brightness.": "Part de la taille du texte choisie pour cet appareil dans Réglages, Luminosité et affichage.",
+  "Check Sent: if the email isn't there, send it again from Drafts.": "Vérifiez Envoyés : si l’e-mail n’y est pas, renvoyez-le depuis Brouillons.",
+  "On Fastmail's Basic plan? Basic accounts can't connect to other apps, including JMAP Connect. Move to a plan above Basic in Fastmail, under Settings, then Billing & Plan.": "Vous avez l’offre Basic de Fastmail ? Les comptes Basic ne peuvent pas se connecter à d’autres apps, y compris JMAP Connect. Passez à une offre supérieure à Basic dans Fastmail, sous Settings, puis Billing & Plan.",
+  "Send email": "Envoyer l’e-mail",
+  "Sent. Your mail server doesn't support Undo send, so it's now off for this account.": "Envoyé. Votre serveur de messagerie ne prend pas en charge l’annulation d’envoi, elle est donc désactivée pour ce compte.",
+  "You accepted.": "Vous avez accepté.",
+  "You accepted. %@ has been told.": "Vous avez accepté. %@ a été prévenu.",
+  "You declined.": "Vous avez refusé.",
+  "You declined. %@ has been told.": "Vous avez refusé. %@ a été prévenu.",
+  "You said maybe.": "Vous avez répondu peut-être.",
+  "You said maybe. %@ has been told.": "Vous avez répondu peut-être. %@ a été prévenu.",
+  "Your email couldn't be sent: %@ It's still in Drafts.": "Votre e-mail n’a pas pu être envoyé : %@ Il est toujours dans Brouillons.",
+  "Your mail server doesn't support Undo send, so it's now off for this account. ": "Votre serveur de messagerie ne prend pas en charge l’annulation d’envoi, elle est donc désactivée pour ce compte. "
 }

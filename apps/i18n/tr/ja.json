@@ -693,5 +693,17 @@
   "Standard": "標準",
   "Larger": "大きめ",
   "Largest": "最大",
-  "Starts from the text size you chose for this device in Settings, Display and Brightness.": "このデバイスの「設定」>「画面表示と明るさ」で選んだ文字サイズが基準になります。"
+  "Starts from the text size you chose for this device in Settings, Display and Brightness.": "このデバイスの「設定」>「画面表示と明るさ」で選んだ文字サイズが基準になります。",
+  "Check Sent: if the email isn't there, send it again from Drafts.": "送信済みを確認してください。メールがない場合は、下書きからもう一度送信してください。",
+  "On Fastmail's Basic plan? Basic accounts can't connect to other apps, including JMAP Connect. Move to a plan above Basic in Fastmail, under Settings, then Billing & Plan.": "FastmailのBasicプランをお使いですか？Basicアカウントは、JMAP Connectを含むほかのアプリに接続できません。FastmailのSettingsからBilling & Planを開き、Basicより上のプランに変更してください。",
+  "Send email": "メールを送信",
+  "Sent. Your mail server doesn't support Undo send, so it's now off for this account.": "送信しました。お使いのメールサーバは送信の取り消しに対応していないため、このアカウントではオフになりました。",
+  "You accepted.": "承諾しました。",
+  "You accepted. %@ has been told.": "承諾しました。%@に伝えました。",
+  "You declined.": "辞退しました。",
+  "You declined. %@ has been told.": "辞退しました。%@に伝えました。",
+  "You said maybe.": "未定と回答しました。",
+  "You said maybe. %@ has been told.": "未定と回答しました。%@に伝えました。",
+  "Your email couldn't be sent: %@ It's still in Drafts.": "メールを送信できませんでした: %@ 下書きに残っています。",
+  "Your mail server doesn't support Undo send, so it's now off for this account. ": "お使いのメールサーバは送信の取り消しに対応していないため、このアカウントではオフになりました。 "
 }

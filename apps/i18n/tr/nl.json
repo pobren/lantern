@@ -693,5 +693,17 @@
   "Standard": "Standaard",
   "Larger": "Groter",
   "Largest": "Grootst",
-  "Starts from the text size you chose for this device in Settings, Display and Brightness.": "Gaat uit van de tekstgrootte die je voor dit apparaat hebt gekozen in Instellingen, Beeldscherm en helderheid."
+  "Starts from the text size you chose for this device in Settings, Display and Brightness.": "Gaat uit van de tekstgrootte die je voor dit apparaat hebt gekozen in Instellingen, Beeldscherm en helderheid.",
+  "Check Sent: if the email isn't there, send it again from Drafts.": "Kijk bij Verstuurd: staat de e-mail er niet, verstuur hem dan opnieuw vanuit Concepten.",
+  "On Fastmail's Basic plan? Basic accounts can't connect to other apps, including JMAP Connect. Move to a plan above Basic in Fastmail, under Settings, then Billing & Plan.": "Heb je het Basic-abonnement van Fastmail? Basic-accounts kunnen niet met andere apps verbinden, ook niet met JMAP Connect. Stap in Fastmail over op een abonnement boven Basic, via Settings en dan Billing & Plan.",
+  "Send email": "E-mail versturen",
+  "Sent. Your mail server doesn't support Undo send, so it's now off for this account.": "Verstuurd. Je mailserver ondersteunt herstel versturen niet, dus het staat nu uit voor dit account.",
+  "You accepted.": "Je hebt geaccepteerd.",
+  "You accepted. %@ has been told.": "Je hebt geaccepteerd. %@ is op de hoogte.",
+  "You declined.": "Je hebt afgewezen.",
+  "You declined. %@ has been told.": "Je hebt afgewezen. %@ is op de hoogte.",
+  "You said maybe.": "Je hebt misschien gezegd.",
+  "You said maybe. %@ has been told.": "Je hebt misschien gezegd. %@ is op de hoogte.",
+  "Your email couldn't be sent: %@ It's still in Drafts.": "Je e-mail kon niet worden verstuurd: %@ Hij staat nog in Concepten.",
+  "Your mail server doesn't support Undo send, so it's now off for this account. ": "Je mailserver ondersteunt herstel versturen niet, dus het staat nu uit voor dit account. "
 }

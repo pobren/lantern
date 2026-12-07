@@ -48,7 +48,7 @@
   "About %lld a day": "روزانہ تقریباً %lld",
   "About %lld a month": "ماہانہ تقریباً %lld",
   "About %lld a week": "ہفتہ وار تقریباً %lld",
-  "Accept": "Accept",
+  "Accept": "قبول کریں",
   "Accounts": "اکاؤنٹس",
   "Add": "شامل کریں",
   "Add %@": "%@ شامل کریں",
@@ -693,5 +693,17 @@
   "Standard": "معیاری",
   "Larger": "بڑا",
   "Largest": "سب سے بڑا",
-  "Starts from the text size you chose for this device in Settings, Display and Brightness.": "اس آلے کے لیے سیٹنگز، ڈسپلے اور برائٹنس میں منتخب کردہ متن کے سائز سے شروع ہوتا ہے۔"
+  "Starts from the text size you chose for this device in Settings, Display and Brightness.": "اس آلے کے لیے سیٹنگز، ڈسپلے اور برائٹنس میں منتخب کردہ متن کے سائز سے شروع ہوتا ہے۔",
+  "Check Sent: if the email isn't there, send it again from Drafts.": "بھیجی گئی میں دیکھیں: اگر ای میل وہاں نہیں ہے تو اسے ڈرافٹس سے دوبارہ بھیجیں۔",
+  "On Fastmail's Basic plan? Basic accounts can't connect to other apps, including JMAP Connect. Move to a plan above Basic in Fastmail, under Settings, then Billing & Plan.": "Fastmail کے Basic پلان پر ہیں؟ Basic اکاؤنٹس JMAP Connect سمیت دوسری ایپس سے نہیں جڑ سکتے۔ Fastmail میں Settings، پھر Billing & Plan میں Basic سے اوپر کے پلان پر جائیں۔",
+  "Send email": "ای میل بھیجیں",
+  "Sent. Your mail server doesn't support Undo send, so it's now off for this account.": "بھیج دی گئی۔ آپ کا میل سرور بھیجنا کالعدم کرنے کو سپورٹ نہیں کرتا، اس لیے اس اکاؤنٹ کے لیے یہ اب بند ہے۔",
+  "You accepted.": "آپ نے قبول کیا۔",
+  "You accepted. %@ has been told.": "آپ نے قبول کیا۔ %@ کو بتا دیا گیا ہے۔",
+  "You declined.": "آپ نے انکار کیا۔",
+  "You declined. %@ has been told.": "آپ نے انکار کیا۔ %@ کو بتا دیا گیا ہے۔",
+  "You said maybe.": "آپ نے شاید کہا۔",
+  "You said maybe. %@ has been told.": "آپ نے شاید کہا۔ %@ کو بتا دیا گیا ہے۔",
+  "Your email couldn't be sent: %@ It's still in Drafts.": "آپ کی ای میل نہیں بھیجی جا سکی: %@ یہ ابھی بھی ڈرافٹس میں ہے۔",
+  "Your mail server doesn't support Undo send, so it's now off for this account. ": "آپ کا میل سرور بھیجنا کالعدم کرنے کو سپورٹ نہیں کرتا، اس لیے اس اکاؤنٹ کے لیے یہ اب بند ہے۔ "
 }

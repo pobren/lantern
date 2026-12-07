@@ -798,5 +798,17 @@
   "Standard": "Standardowy",
   "Larger": "Większy",
   "Largest": "Największy",
-  "Starts from the text size you chose for this device in Settings, Display and Brightness.": "Wychodzi od wielkości tekstu wybranej dla tego urządzenia w Ustawieniach, Ekran i jasność."
+  "Starts from the text size you chose for this device in Settings, Display and Brightness.": "Wychodzi od wielkości tekstu wybranej dla tego urządzenia w Ustawieniach, Ekran i jasność.",
+  "Check Sent: if the email isn't there, send it again from Drafts.": "Sprawdź Wysłane: jeśli wiadomości tam nie ma, wyślij ją ponownie z Wersji roboczych.",
+  "On Fastmail's Basic plan? Basic accounts can't connect to other apps, including JMAP Connect. Move to a plan above Basic in Fastmail, under Settings, then Billing & Plan.": "Masz plan Basic w Fastmailu? Konta Basic nie mogą łączyć się z innymi aplikacjami, także z JMAP Connect. Przejdź w Fastmailu na plan wyższy niż Basic w Settings, a potem Billing & Plan.",
+  "Send email": "Wyślij e-mail",
+  "Sent. Your mail server doesn't support Undo send, so it's now off for this account.": "Wysłano. Twój serwer poczty nie obsługuje cofania wysłania, więc dla tego konta jest teraz wyłączone.",
+  "You accepted.": "Przyjęto.",
+  "You accepted. %@ has been told.": "Przyjęto. %@ otrzymał(a) informację.",
+  "You declined.": "Odrzucono.",
+  "You declined. %@ has been told.": "Odrzucono. %@ otrzymał(a) informację.",
+  "You said maybe.": "Odpowiedziano: może.",
+  "You said maybe. %@ has been told.": "Odpowiedziano: może. %@ otrzymał(a) informację.",
+  "Your email couldn't be sent: %@ It's still in Drafts.": "Nie udało się wysłać wiadomości: %@ Jest nadal w Wersjach roboczych.",
+  "Your mail server doesn't support Undo send, so it's now off for this account. ": "Twój serwer poczty nie obsługuje cofania wysłania, więc dla tego konta jest teraz wyłączone. "
 }

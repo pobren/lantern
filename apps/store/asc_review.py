@@ -2,15 +2,16 @@
 #   notes   puts apps/store/review-notes.txt in the App Review notes of the iPhone/iPad and Mac versions
 #   attach  adds a file (the screen recording, path in ATTACH) as an App Review attachment on the iPhone/iPad version
 #   status  just prints where each version stands
-# It never submits for review. Run by .github/workflows/review.yml. Env: ASC_KEY, ASC_KEY_ID, ASC_ISSUER_ID, MODE, ATTACH.
+#   submit  sends the version for App Review, only when Paul has said go (commit tag [review submit])
+# Other modes never submit. Run by .github/workflows/review.yml. Env: ASC_KEY, ASC_KEY_ID, ASC_ISSUER_ID, MODE, ATTACH.
 
-import hashlib, os, sys, time
+import hashlib, json, os, sys, time
 import jwt, requests
 
 API = "https://api.appstoreconnect.apple.com"
 HERE = os.path.dirname(os.path.abspath(__file__))
 BUNDLE = "dev.paulobrien.lantern"
-VERSION = "1.0"
+VERSION = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "listing.json")))["version"]
 MODE = os.environ.get("MODE", "status")
 
 
@@ -67,5 +68,25 @@ for platform in ("IOS", "MAC_OS"):
     for att in call("GET", f"/v1/appStoreReviewDetails/{detail['id']}/appStoreReviewAttachments").get("data", []):
         st = att["attributes"].get("assetDeliveryState") or {}
         print(f"   attachment: {att['attributes'].get('fileName')} {st.get('state', '')}")
+
+if MODE == "submit":
+    for platform in [p for p in (os.environ.get("PLATFORMS") or "IOS MAC_OS").split() if p]:
+        versions = call("GET", f"/v1/apps/{app}/appStoreVersions?filter[platform]={platform}&filter[versionString]={VERSION}")["data"]
+        if not versions:
+            print(f"{platform}: no version {VERSION} to submit"); failed = True; continue
+        v = versions[0]
+        if v["attributes"]["appStoreState"] != "PREPARE_FOR_SUBMISSION":
+            print(f"{platform} {VERSION}: already {v['attributes']['appStoreState']}, not submitting"); continue
+        try:
+            sub = call("POST", "/v1/reviewSubmissions", {"data": {"type": "reviewSubmissions", "attributes": {"platform": platform},
+                       "relationships": {"app": {"data": {"type": "apps", "id": app}}}}})["data"]
+            call("POST", "/v1/reviewSubmissionItems", {"data": {"type": "reviewSubmissionItems",
+                 "relationships": {"reviewSubmission": {"data": {"type": "reviewSubmissions", "id": sub["id"]}},
+                                   "appStoreVersion": {"data": {"type": "appStoreVersions", "id": v["id"]}}}}})
+            call("PATCH", f"/v1/reviewSubmissions/{sub['id']}", {"data": {"type": "reviewSubmissions", "id": sub["id"], "attributes": {"submitted": True}}})
+            print(f"{platform} {VERSION}: submitted for review")
+        except RuntimeError as e:
+            failed = True
+            print(f"{platform} {VERSION}: couldn't submit: {e}")
 
 sys.exit(1 if failed else 0)

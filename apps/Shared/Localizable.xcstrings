@@ -14580,7 +14580,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "Accept"
+            "value": "قبول"
           }
         },
         "bn": {
@@ -14604,7 +14604,7 @@
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Accept"
+            "value": "Accepter"
           }
         },
         "de": {
@@ -14628,13 +14628,13 @@
         "fa": {
           "stringUnit": {
             "state": "translated",
-            "value": "Accept"
+            "value": "پذیرفتن"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Accept"
+            "value": "Hyväksy"
           }
         },
         "fil": {
@@ -14652,7 +14652,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Accept"
+            "value": "אישור"
           }
         },
         "hi": {
@@ -14706,7 +14706,7 @@
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Accept"
+            "value": "Godta"
           }
         },
         "nl": {
@@ -14724,7 +14724,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Accept"
+            "value": "Aceitar"
           }
         },
         "ro": {
@@ -14754,7 +14754,7 @@
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Accept"
+            "value": "Godkänn"
           }
         },
         "sw": {
@@ -14778,7 +14778,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Accept"
+            "value": "Kabul et"
           }
         },
         "uk": {
@@ -14790,7 +14790,7 @@
         "ur": {
           "stringUnit": {
             "state": "translated",
-            "value": "Accept"
+            "value": "قبول کریں"
           }
         },
         "vi": {
@@ -32439,6 +32439,251 @@
           "stringUnit": {
             "state": "translated",
             "value": "副本/密件副本、寄件人:"
+          }
+        }
+      }
+    },
+    "Check Sent: if the email isn't there, send it again from Drafts.": {
+      "extractionState": "manual",
+      "localizations": {
+        "af": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kyk in Gestuur: as die e-pos nie daar is nie, stuur dit weer uit Konsepte."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تحقق من المرسَل: إذا لم تكن الرسالة هناك، فأرسلها مرة أخرى من المسودات."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "পাঠানো ফোল্ডার দেখুন: ইমেলটি সেখানে না থাকলে খসড়া থেকে আবার পাঠান।"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Revisa Enviats: si el correu no hi és, torna'l a enviar des d'Esborranys."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zkontrolujte Odeslané: pokud tam e-mail není, odešlete ho znovu z Konceptů."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tjek Sendt: Hvis mailen ikke er der, så send den igen fra Kladder."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sieh unter Gesendet nach: Ist die E-Mail nicht da, sende sie erneut aus den Entwürfen."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ελέγξτε τα Απεσταλμένα: αν το email δεν είναι εκεί, στείλτε το ξανά από τα Πρόχειρα."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Revisa Enviados: si el correo no está ahí, vuelve a enviarlo desde Borradores."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "پوشه ارسال‌شده را بررسی کنید: اگر ایمیل آنجا نیست، آن را دوباره از پیش‌نویس‌ها بفرستید."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tarkista Lähetetyt: jos viesti ei ole siellä, lähetä se uudelleen Luonnoksista."
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tingnan ang Naipadala: kung wala roon ang email, ipadala itong muli mula sa Mga Draft."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérifiez Envoyés : si l’e-mail n’y est pas, renvoyez-le depuis Brouillons."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "בדקו בתיקיית נשלח: אם ההודעה לא שם, שלחו אותה שוב מטיוטות."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "भेजे गए फ़ोल्डर में देखें: अगर ईमेल वहाँ नहीं है, तो ड्राफ़्ट से उसे फिर भेजें।"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Provjerite Poslano: ako e-pošta nije ondje, pošaljite je ponovno iz Skica."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nézd meg az Elküldött mappát: ha nincs ott a levél, küldd el újra a Piszkozatokból."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Periksa Terkirim: jika email tidak ada di sana, kirim lagi dari Draf."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Controlla Inviata: se l’email non c’è, inviala di nuovo da Bozze."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "送信済みを確認してください。メールがない場合は、下書きからもう一度送信してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "보낸 편지함을 확인하세요. 이메일이 없으면 임시 보관함에서 다시 보내세요."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Semak Dihantar: jika e-mel tiada di situ, hantar semula dari Draf."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sjekk Sendt: Hvis e-posten ikke er der, send den på nytt fra Utkast."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kijk bij Verstuurd: staat de e-mail er niet, verstuur hem dan opnieuw vanuit Concepten."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sprawdź Wysłane: jeśli wiadomości tam nie ma, wyślij ją ponownie z Wersji roboczych."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confira Enviados: se o email não estiver lá, envie de novo a partir de Rascunhos."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verifică Trimise: dacă e-mailul nu e acolo, trimite-l din nou din Ciorne."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Проверьте «Отправленные»: если письма там нет, отправьте его снова из «Черновиков»."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skontrolujte Odoslané: ak tam e-mail nie je, odošlite ho znova z Konceptov."
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Проверите Послато: ако имејл није тамо, пошаљите га поново из Нацрта."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Titta i Skickat: om mejlet inte finns där, skicka det igen från Utkast."
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Angalia Zilizotumwa: kama barua pepe haipo, itume tena kutoka Rasimu."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "పంపినవి చూడండి: ఇమెయిల్ అక్కడ లేకపోతే, డ్రాఫ్ట్‌ల నుండి మళ్లీ పంపండి."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ตรวจดูในส่งแล้ว: ถ้าไม่มีอีเมลอยู่ที่นั่น ให้ส่งอีกครั้งจากฉบับร่าง"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gönderilenler'e bakın: e-posta orada değilse Taslaklar'dan yeniden gönderin."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Перевірте «Надіслані»: якщо листа там немає, надішліть його знову з «Чернеток»."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بھیجی گئی میں دیکھیں: اگر ای میل وہاں نہیں ہے تو اسے ڈرافٹس سے دوبارہ بھیجیں۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hãy xem mục Đã gửi: nếu không thấy email ở đó, hãy gửi lại từ Thư nháp."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请查看“已发送”：如果邮件不在那里，请从“草稿”重新发送。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "請查看「已傳送」：如果郵件不在那裡，請從「草稿」重新傳送。"
           }
         }
       }
@@ -98066,7 +98311,248 @@
     },
     "On Fastmail's Basic plan? Basic accounts can't connect to other apps, including JMAP Connect. Move to a plan above Basic in Fastmail, under Settings, then Billing & Plan.": {
       "extractionState": "manual",
-      "localizations": {}
+      "localizations": {
+        "af": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Op Fastmail se Basic-plan? Basic-rekeninge kan nie aan ander apps koppel nie, ook nie JMAP Connect nie. Skuif na 'n plan bo Basic in Fastmail, onder Settings, dan Billing & Plan."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هل أنت على خطة Basic في Fastmail؟ لا يمكن لحسابات Basic الاتصال بتطبيقات أخرى، ومنها JMAP Connect. انتقل إلى خطة أعلى من Basic في Fastmail، من Settings ثم Billing & Plan."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fastmail-এর Basic প্ল্যানে আছেন? Basic অ্যাকাউন্ট অন্য অ্যাপের সাথে যুক্ত হতে পারে না, JMAP Connect সহ। Fastmail-এ Settings, তারপর Billing & Plan থেকে Basic-এর উপরের কোনো প্ল্যানে যান।"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tens el pla Basic de Fastmail? Els comptes Basic no es poden connectar a altres apps, ni a JMAP Connect. Passa a un pla superior a Basic a Fastmail, a Settings i després Billing & Plan."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Máte ve Fastmailu tarif Basic? Účty Basic se nemohou připojit k jiným aplikacím, ani k JMAP Connect. Přejděte ve Fastmailu na vyšší tarif než Basic v Settings a pak Billing & Plan."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Har du Fastmails Basic-abonnement? Basic-konti kan ikke forbindes til andre apps, heller ikke JMAP Connect. Skift til et abonnement over Basic i Fastmail under Settings og derefter Billing & Plan."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hast du den Basic-Tarif von Fastmail? Basic-Konten können sich nicht mit anderen Apps verbinden, auch nicht mit JMAP Connect. Wechsle in Fastmail unter Settings und dann Billing & Plan zu einem Tarif über Basic."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Έχετε το πρόγραμμα Basic του Fastmail; Οι λογαριασμοί Basic δεν μπορούν να συνδεθούν με άλλες εφαρμογές, ούτε με το JMAP Connect. Περάστε σε πρόγραμμα ανώτερο του Basic στο Fastmail, από Settings και μετά Billing & Plan."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Tienes el plan Basic de Fastmail? Las cuentas Basic no pueden conectarse a otras apps, tampoco a JMAP Connect. Cambia a un plan superior a Basic en Fastmail, en Settings y luego Billing & Plan."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "طرح Basic فست‌میل دارید؟ حساب‌های Basic نمی‌توانند به برنامه‌های دیگر، از جمله JMAP Connect، وصل شوند. در Fastmail از Settings و سپس Billing & Plan به طرحی بالاتر از Basic بروید."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Onko sinulla Fastmailin Basic-tilaus? Basic-tilit eivät voi muodostaa yhteyttä muihin sovelluksiin, eivät myöskään JMAP Connectiin. Vaihda Fastmailissa Basicia parempaan tilaukseen kohdassa Settings ja sitten Billing & Plan."
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nasa Basic plan ka ng Fastmail? Hindi makakonekta ang mga Basic account sa ibang app, kasama ang JMAP Connect. Lumipat sa plan na mas mataas sa Basic sa Fastmail, sa Settings, pagkatapos ay Billing & Plan."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vous avez l’offre Basic de Fastmail ? Les comptes Basic ne peuvent pas se connecter à d’autres apps, y compris JMAP Connect. Passez à une offre supérieure à Basic dans Fastmail, sous Settings, puis Billing & Plan."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יש לכם את תוכנית Basic של Fastmail? חשבונות Basic לא יכולים להתחבר לאפליקציות אחרות, כולל JMAP Connect. עברו לתוכנית מעל Basic ב-Fastmail, תחת Settings ואז Billing & Plan."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fastmail के Basic प्लान पर हैं? Basic खाते दूसरे ऐप से नहीं जुड़ सकते, JMAP Connect से भी नहीं। Fastmail में Settings, फिर Billing & Plan में Basic से ऊपर के प्लान पर जाएँ।"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Imate Fastmailov paket Basic? Basic računi ne mogu se povezati s drugim aplikacijama, pa ni s JMAP Connectom. Prijeđite na paket iznad Basica u Fastmailu, pod Settings, zatim Billing & Plan."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fastmail Basic csomagod van? A Basic fiókok nem csatlakozhatnak más appokhoz, a JMAP Connecthez sem. Válts a Basicnél magasabb csomagra a Fastmailben: Settings, majd Billing & Plan."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Memakai paket Basic Fastmail? Akun Basic tidak bisa terhubung ke aplikasi lain, termasuk JMAP Connect. Pindah ke paket di atas Basic di Fastmail, di Settings, lalu Billing & Plan."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hai il piano Basic di Fastmail? Gli account Basic non possono collegarsi ad altre app, nemmeno a JMAP Connect. Passa a un piano superiore a Basic in Fastmail, da Settings e poi Billing & Plan."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "FastmailのBasicプランをお使いですか？Basicアカウントは、JMAP Connectを含むほかのアプリに接続できません。FastmailのSettingsからBilling & Planを開き、Basicより上のプランに変更してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fastmail Basic 요금제를 쓰고 있나요? Basic 계정은 JMAP Connect를 포함한 다른 앱에 연결할 수 없습니다. Fastmail의 Settings에서 Billing & Plan으로 가서 Basic보다 높은 요금제로 바꾸세요."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guna pelan Basic Fastmail? Akaun Basic tidak boleh disambungkan ke apl lain, termasuk JMAP Connect. Tukar ke pelan di atas Basic dalam Fastmail, di Settings, kemudian Billing & Plan."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Har du Fastmails Basic-abonnement? Basic-kontoer kan ikke kobles til andre apper, heller ikke JMAP Connect. Bytt til et abonnement over Basic i Fastmail under Settings og deretter Billing & Plan."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Heb je het Basic-abonnement van Fastmail? Basic-accounts kunnen niet met andere apps verbinden, ook niet met JMAP Connect. Stap in Fastmail over op een abonnement boven Basic, via Settings en dan Billing & Plan."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masz plan Basic w Fastmailu? Konta Basic nie mogą łączyć się z innymi aplikacjami, także z JMAP Connect. Przejdź w Fastmailu na plan wyższy niż Basic w Settings, a potem Billing & Plan."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Está no plano Basic do Fastmail? Contas Basic não podem se conectar a outros apps, incluindo o JMAP Connect. Mude para um plano acima do Basic no Fastmail, em Settings e depois Billing & Plan."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ai planul Basic de la Fastmail? Conturile Basic nu se pot conecta la alte aplicații, inclusiv JMAP Connect. Treci la un plan peste Basic în Fastmail, din Settings, apoi Billing & Plan."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "У вас тариф Basic в Fastmail? Аккаунты Basic не могут подключаться к другим приложениям, включая JMAP Connect. Перейдите на тариф выше Basic в Fastmail: Settings, затем Billing & Plan."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Máte vo Fastmaile plán Basic? Účty Basic sa nemôžu pripojiť k iným aplikáciám, ani k JMAP Connect. Prejdite vo Fastmaile na vyšší plán ako Basic v Settings a potom Billing & Plan."
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Имате Fastmail пакет Basic? Basic налози не могу да се повежу са другим апликацијама, ни са JMAP Connect. Пређите на пакет изнад Basic у Fastmail-у, у Settings, па Billing & Plan."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Har du Fastmails Basic-abonnemang? Basic-konton kan inte anslutas till andra appar, inte heller JMAP Connect. Byt till ett abonnemang över Basic i Fastmail under Settings och sedan Billing & Plan."
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uko kwenye mpango wa Basic wa Fastmail? Akaunti za Basic haziwezi kuunganishwa na programu nyingine, ikiwemo JMAP Connect. Hamia mpango ulio juu ya Basic ndani ya Fastmail, kwenye Settings, kisha Billing & Plan."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fastmail Basic ప్లాన్‌లో ఉన్నారా? Basic ఖాతాలు JMAP Connect సహా ఇతర యాప్‌లకు కనెక్ట్ కాలేవు. Fastmailలో Settings, తర్వాత Billing & Planలో Basic కంటే పై ప్లాన్‌కు మారండి."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ใช้แพ็กเกจ Basic ของ Fastmail อยู่ใช่ไหม บัญชี Basic เชื่อมต่อกับแอปอื่นไม่ได้ รวมถึง JMAP Connect ให้เปลี่ยนเป็นแพ็กเกจที่สูงกว่า Basic ใน Fastmail ที่ Settings แล้วไปที่ Billing & Plan"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fastmail'in Basic planında mısınız? Basic hesaplar JMAP Connect dahil başka uygulamalara bağlanamaz. Fastmail'de Settings, ardından Billing & Plan bölümünden Basic'in üstünde bir plana geçin."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "У вас тариф Basic у Fastmail? Облікові записи Basic не можуть підключатися до інших застосунків, зокрема до JMAP Connect. Перейдіть на тариф вищий за Basic у Fastmail: Settings, потім Billing & Plan."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fastmail کے Basic پلان پر ہیں؟ Basic اکاؤنٹس JMAP Connect سمیت دوسری ایپس سے نہیں جڑ سکتے۔ Fastmail میں Settings، پھر Billing & Plan میں Basic سے اوپر کے پلان پر جائیں۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bạn dùng gói Basic của Fastmail? Tài khoản Basic không thể kết nối với ứng dụng khác, kể cả JMAP Connect. Hãy chuyển sang gói cao hơn Basic trong Fastmail, tại Settings rồi Billing & Plan."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用的是 Fastmail 的 Basic 套餐？Basic 账户无法连接其他 app，包括 JMAP Connect。请在 Fastmail 的 Settings 中打开 Billing & Plan，换成高于 Basic 的套餐。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用的是 Fastmail 的 Basic 方案？Basic 帳號無法連接其他 App，包括 JMAP Connect。請在 Fastmail 的 Settings 中開啟 Billing & Plan，改用高於 Basic 的方案。"
+          }
+        }
+      }
     },
     "On my way.": {
       "extractionState": "manual",
@@ -120836,6 +121322,251 @@
         }
       }
     },
+    "Send email": {
+      "extractionState": "manual",
+      "localizations": {
+        "af": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stuur e-pos"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إرسال البريد"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ইমেল পাঠান"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Envia el correu"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odeslat e-mail"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Send mail"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "E-Mail senden"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Αποστολή email"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enviar correo"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ارسال ایمیل"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lähetä sähköposti"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ipadala ang email"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Envoyer l’e-mail"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שליחת דוא״ל"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ईमेल भेजें"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pošalji e-poštu"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "E-mail küldése"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kirim email"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invia email"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "メールを送信"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이메일 보내기"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hantar e-mel"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Send e-post"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "E-mail versturen"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wyślij e-mail"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enviar email"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trimite e-mailul"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Отправить письмо"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odoslať e-mail"
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пошаљи имејл"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skicka mejl"
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tuma barua pepe"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ఇమెయిల్ పంపు"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ส่งอีเมล"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "E-postayı gönder"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Надіслати лист"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ای میل بھیجیں"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gửi email"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "发送邮件"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "傳送郵件"
+          }
+        }
+      }
+    },
     "Send later": {
       "extractionState": "manual",
       "localizations": {
@@ -123510,6 +124241,251 @@
           "stringUnit": {
             "state": "translated",
             "value": "寄到%@,但該地址未設定為可傳送。"
+          }
+        }
+      }
+    },
+    "Sent. Your mail server doesn't support Undo send, so it's now off for this account.": {
+      "extractionState": "manual",
+      "localizations": {
+        "af": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gestuur. Jou e-posbediener ondersteun nie Ontdoen stuur nie, so dit is nou af vir hierdie rekening."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تم الإرسال. خادم بريدك لا يدعم التراجع عن الإرسال، لذا أصبح متوقفًا لهذا الحساب."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "পাঠানো হয়েছে। আপনার মেল সার্ভার পাঠানো পূর্বাবস্থায় ফেরানো সমর্থন করে না, তাই এই অ্যাকাউন্টে এটি এখন বন্ধ।"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enviat. El teu servidor de correu no admet desfer l'enviament, així que ara està desactivat per a aquest compte."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odesláno. Váš poštovní server nepodporuje odvolání odeslání, proto je teď pro tento účet vypnuté."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sendt. Din mailserver understøtter ikke Fortryd afsendelse, så det er nu slået fra for denne konto."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gesendet. Dein Mailserver unterstützt kein Senden widerrufen, deshalb ist es für dieses Konto jetzt aus."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Στάλθηκε. Ο διακομιστής αλληλογραφίας σας δεν υποστηρίζει αναίρεση αποστολής, οπότε είναι πλέον ανενεργή για αυτόν τον λογαριασμό."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enviado. Tu servidor de correo no admite deshacer envío, así que ahora está desactivado para esta cuenta."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ارسال شد. سرور ایمیل شما از واگرد ارسال پشتیبانی نمی‌کند، بنابراین اکنون برای این حساب خاموش است."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lähetetty. Sähköpostipalvelimesi ei tue lähetyksen kumoamista, joten se on nyt pois päältä tältä tililtä."
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Naipadala. Hindi sinusuportahan ng iyong mail server ang pag-undo ng pagpapadala, kaya naka-off na ito para sa account na ito."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Envoyé. Votre serveur de messagerie ne prend pas en charge l’annulation d’envoi, elle est donc désactivée pour ce compte."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "נשלח. שרת הדואר שלכם לא תומך בביטול שליחה, ולכן האפשרות כבויה עכשיו בחשבון הזה."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "भेज दिया। आपका मेल सर्वर भेजना पूर्ववत करने का समर्थन नहीं करता, इसलिए इस खाते के लिए यह अब बंद है।"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Poslano. Vaš poslužitelj e-pošte ne podržava poništavanje slanja, pa je ono sada isključeno za ovaj račun."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elküldve. A levelezőszervered nem támogatja a küldés visszavonását, ezért ennél a fióknál most ki van kapcsolva."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terkirim. Server email Anda tidak mendukung urungkan kirim, jadi fitur itu kini mati untuk akun ini."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inviata. Il tuo server di posta non supporta l’annullamento dell’invio, quindi ora è disattivato per questo account."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "送信しました。お使いのメールサーバは送信の取り消しに対応していないため、このアカウントではオフになりました。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "보냈습니다. 메일 서버가 보내기 취소를 지원하지 않아 이 계정에서는 이제 꺼져 있습니다."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dihantar. Pelayan mel anda tidak menyokong buat asal hantar, jadi ia kini dimatikan untuk akaun ini."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sendt. E-postserveren din støtter ikke angre sending, så det er nå slått av for denne kontoen."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verstuurd. Je mailserver ondersteunt herstel versturen niet, dus het staat nu uit voor dit account."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wysłano. Twój serwer poczty nie obsługuje cofania wysłania, więc dla tego konta jest teraz wyłączone."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enviado. Seu servidor de email não oferece desfazer envio, então isso agora está desativado para esta conta."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trimis. Serverul tău de e-mail nu acceptă anularea trimiterii, așa că acum este dezactivată pentru acest cont."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Отправлено. Ваш почтовый сервер не поддерживает отмену отправки, поэтому для этого аккаунта она теперь выключена."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odoslané. Váš poštový server nepodporuje vrátenie odoslania, preto je teraz pre tento účet vypnuté."
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Послато. Ваш сервер поште не подржава опозив слања, па је сада искључен за овај налог."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skickat. Din e-postserver stöder inte ångra skicka, så det är nu avstängt för det här kontot."
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Imetumwa. Seva yako ya barua haitumii kutendua kutuma, kwa hiyo sasa imezimwa kwa akaunti hii."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "పంపబడింది. మీ మెయిల్ సర్వర్ పంపడం రద్దు చేయడాన్ని సపోర్ట్ చేయదు, కాబట్టి ఈ ఖాతాకు అది ఇప్పుడు ఆఫ్‌లో ఉంది."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ส่งแล้ว เซิร์ฟเวอร์อีเมลของคุณไม่รองรับการเลิกทำการส่ง จึงปิดไว้สำหรับบัญชีนี้แล้ว"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gönderildi. Posta sunucunuz göndermeyi geri almayı desteklemiyor, bu yüzden bu hesap için artık kapalı."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Надіслано. Ваш поштовий сервер не підтримує скасування надсилання, тож для цього облікового запису його вимкнено."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بھیج دی گئی۔ آپ کا میل سرور بھیجنا کالعدم کرنے کو سپورٹ نہیں کرتا، اس لیے اس اکاؤنٹ کے لیے یہ اب بند ہے۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã gửi. Máy chủ thư của bạn không hỗ trợ hoàn tác gửi, nên tính năng này giờ đã tắt cho tài khoản này."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已发送。你的邮件服务器不支持撤销发送，因此此账户的该功能现已关闭。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已傳送。你的郵件伺服器不支援還原傳送，因此此帳號的這項功能現已關閉。"
           }
         }
       }
@@ -160960,6 +161936,496 @@
         }
       }
     },
+    "You accepted.": {
+      "extractionState": "manual",
+      "localizations": {
+        "af": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jy het aanvaar."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لقد قبلت."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "আপনি গ্রহণ করেছেন।"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Has acceptat."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Přijali jste."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du har accepteret."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du hast zugesagt."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Αποδεχτήκατε."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Has aceptado."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "پذیرفتید."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hyväksyit."
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tinanggap mo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vous avez accepté."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אישרתם."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपने स्वीकार किया।"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prihvatili ste."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elfogadtad."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anda menerima."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hai accettato."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "承諾しました。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "수락했습니다."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anda menerima."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du har takket ja."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je hebt geaccepteerd."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przyjęto."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Você aceitou."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ai acceptat."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вы приняли."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prijali ste."
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Прихватили сте."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du har tackat ja."
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Umekubali."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "మీరు అంగీకరించారు."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "คุณตอบรับแล้ว"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kabul ettiniz."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ви прийняли."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "آپ نے قبول کیا۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bạn đã chấp nhận."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你已接受。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你已接受。"
+          }
+        }
+      }
+    },
+    "You accepted. %@ has been told.": {
+      "extractionState": "manual",
+      "localizations": {
+        "af": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jy het aanvaar. %@ is laat weet."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لقد قبلت. تم إبلاغ %@."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "আপনি গ্রহণ করেছেন। %@-কে জানানো হয়েছে।"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Has acceptat. S'ha avisat %@."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Přijali jste. %@ to ví."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du har accepteret. %@ har fået besked."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du hast zugesagt. %@ weiß Bescheid."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Αποδεχτήκατε. Ενημερώθηκε ο/η %@."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Has aceptado. Se ha avisado a %@."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "پذیرفتید. به %@ اطلاع داده شد."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hyväksyit. %@ on saanut tiedon."
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tinanggap mo. Nasabihan na si %@."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vous avez accepté. %@ a été prévenu."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אישרתם. %@ קיבל/ה הודעה."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपने स्वीकार किया। %@ को बता दिया गया है।"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prihvatili ste. %@ je obaviješten/a."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elfogadtad. %@ értesült róla."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anda menerima. %@ sudah diberi tahu."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hai accettato. %@ è stato avvisato."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "承諾しました。%@に伝えました。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "수락했습니다. %@에게 알렸습니다."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anda menerima. %@ telah dimaklumkan."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du har takket ja. %@ har fått beskjed."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je hebt geaccepteerd. %@ is op de hoogte."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przyjęto. %@ otrzymał(a) informację."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Você aceitou. %@ foi avisado."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ai acceptat. %@ a fost anunțat."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вы приняли. %@ получит ответ."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prijali ste. %@ to vie."
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Прихватили сте. %@ је обавештен/а."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du har tackat ja. %@ har fått besked."
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Umekubali. %@ amearifiwa."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "మీరు అంగీకరించారు. %@కి తెలియజేశాం."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "คุณตอบรับแล้ว แจ้ง %@ แล้ว"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kabul ettiniz. %@ bilgilendirildi."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ви прийняли. %@ отримає відповідь."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "آپ نے قبول کیا۔ %@ کو بتا دیا گیا ہے۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bạn đã chấp nhận. Đã báo cho %@."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你已接受。已通知 %@。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你已接受。已通知 %@。"
+          }
+        }
+      }
+    },
     "You can pick it up again from your Drafts folder.": {
       "extractionState": "manual",
       "localizations": {
@@ -161201,6 +162667,986 @@
           "stringUnit": {
             "state": "translated",
             "value": "你可以從「草稿」資料夾繼續撰寫。"
+          }
+        }
+      }
+    },
+    "You declined.": {
+      "extractionState": "manual",
+      "localizations": {
+        "af": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jy het afgewys."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لقد رفضت."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "আপনি প্রত্যাখ্যান করেছেন।"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Has rebutjat."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odmítli jste."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du har afslået."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du hast abgesagt."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Αρνηθήκατε."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Has rechazado."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "رد کردید."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hylkäsit."
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tinanggihan mo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vous avez refusé."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "דחיתם."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपने अस्वीकार किया।"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odbili ste."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elutasítottad."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anda menolak."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hai rifiutato."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "辞退しました。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "거절했습니다."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anda menolak."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du har takket nei."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je hebt afgewezen."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odrzucono."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Você recusou."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ai refuzat."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вы отклонили."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odmietli ste."
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Одбили сте."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du har tackat nej."
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Umekataa."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "మీరు తిరస్కరించారు."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "คุณปฏิเสธแล้ว"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reddettiniz."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ви відхилили."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "آپ نے انکار کیا۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bạn đã từ chối."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你已拒绝。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你已拒絕。"
+          }
+        }
+      }
+    },
+    "You declined. %@ has been told.": {
+      "extractionState": "manual",
+      "localizations": {
+        "af": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jy het afgewys. %@ is laat weet."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لقد رفضت. تم إبلاغ %@."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "আপনি প্রত্যাখ্যান করেছেন। %@-কে জানানো হয়েছে।"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Has rebutjat. S'ha avisat %@."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odmítli jste. %@ to ví."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du har afslået. %@ har fået besked."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du hast abgesagt. %@ weiß Bescheid."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Αρνηθήκατε. Ενημερώθηκε ο/η %@."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Has rechazado. Se ha avisado a %@."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "رد کردید. به %@ اطلاع داده شد."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hylkäsit. %@ on saanut tiedon."
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tinanggihan mo. Nasabihan na si %@."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vous avez refusé. %@ a été prévenu."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "דחיתם. %@ קיבל/ה הודעה."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपने अस्वीकार किया। %@ को बता दिया गया है।"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odbili ste. %@ je obaviješten/a."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elutasítottad. %@ értesült róla."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anda menolak. %@ sudah diberi tahu."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hai rifiutato. %@ è stato avvisato."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "辞退しました。%@に伝えました。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "거절했습니다. %@에게 알렸습니다."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anda menolak. %@ telah dimaklumkan."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du har takket nei. %@ har fått beskjed."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je hebt afgewezen. %@ is op de hoogte."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odrzucono. %@ otrzymał(a) informację."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Você recusou. %@ foi avisado."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ai refuzat. %@ a fost anunțat."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вы отклонили. %@ получит ответ."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odmietli ste. %@ to vie."
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Одбили сте. %@ је обавештен/а."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du har tackat nej. %@ har fått besked."
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Umekataa. %@ amearifiwa."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "మీరు తిరస్కరించారు. %@కి తెలియజేశాం."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "คุณปฏิเสธแล้ว แจ้ง %@ แล้ว"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reddettiniz. %@ bilgilendirildi."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ви відхилили. %@ отримає відповідь."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "آپ نے انکار کیا۔ %@ کو بتا دیا گیا ہے۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bạn đã từ chối. Đã báo cho %@."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你已拒绝。已通知 %@。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你已拒絕。已通知 %@。"
+          }
+        }
+      }
+    },
+    "You said maybe.": {
+      "extractionState": "manual",
+      "localizations": {
+        "af": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jy het miskien gesê."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لقد قلت ربما."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "আপনি হয়তো বলেছেন।"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Has dit potser."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odpověděli jste možná."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du har svaret måske."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du hast vielleicht gesagt."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Απαντήσατε ίσως."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Has dicho quizás."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "گفتید شاید."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vastasit ehkä."
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sinabi mong baka."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vous avez répondu peut-être."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "עניתם אולי."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपने शायद कहा।"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odgovorili ste možda."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Azt válaszoltad, talán."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anda menjawab mungkin."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hai risposto forse."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未定と回答しました。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "미정으로 답했습니다."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anda menjawab mungkin."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du har svart kanskje."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je hebt misschien gezegd."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odpowiedziano: może."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Você respondeu talvez."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ai răspuns poate."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вы ответили «возможно»."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odpovedali ste možno."
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Одговорили сте можда."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du har svarat kanske."
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Umesema labda."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "మీరు బహుశా అన్నారు."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "คุณตอบว่าอาจจะ"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Belki dediniz."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ви відповіли «можливо»."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "آپ نے شاید کہا۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bạn đã trả lời có thể."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你回复了“可能”。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你回覆了「可能」。"
+          }
+        }
+      }
+    },
+    "You said maybe. %@ has been told.": {
+      "extractionState": "manual",
+      "localizations": {
+        "af": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jy het miskien gesê. %@ is laat weet."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لقد قلت ربما. تم إبلاغ %@."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "আপনি হয়তো বলেছেন। %@-কে জানানো হয়েছে।"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Has dit potser. S'ha avisat %@."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odpověděli jste možná. %@ to ví."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du har svaret måske. %@ har fået besked."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du hast vielleicht gesagt. %@ weiß Bescheid."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Απαντήσατε ίσως. Ενημερώθηκε ο/η %@."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Has dicho quizás. Se ha avisado a %@."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "گفتید شاید. به %@ اطلاع داده شد."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vastasit ehkä. %@ on saanut tiedon."
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sinabi mong baka. Nasabihan na si %@."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vous avez répondu peut-être. %@ a été prévenu."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "עניתם אולי. %@ קיבל/ה הודעה."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपने शायद कहा। %@ को बता दिया गया है।"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odgovorili ste možda. %@ je obaviješten/a."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Azt válaszoltad, talán. %@ értesült róla."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anda menjawab mungkin. %@ sudah diberi tahu."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hai risposto forse. %@ è stato avvisato."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未定と回答しました。%@に伝えました。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "미정으로 답했습니다. %@에게 알렸습니다."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anda menjawab mungkin. %@ telah dimaklumkan."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du har svart kanskje. %@ har fått beskjed."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je hebt misschien gezegd. %@ is op de hoogte."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odpowiedziano: może. %@ otrzymał(a) informację."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Você respondeu talvez. %@ foi avisado."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ai răspuns poate. %@ a fost anunțat."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вы ответили «возможно». %@ получит ответ."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odpovedali ste možno. %@ to vie."
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Одговорили сте можда. %@ је обавештен/а."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du har svarat kanske. %@ har fått besked."
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Umesema labda. %@ amearifiwa."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "మీరు బహుశా అన్నారు. %@కి తెలియజేశాం."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "คุณตอบว่าอาจจะ แจ้ง %@ แล้ว"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Belki dediniz. %@ bilgilendirildi."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ви відповіли «можливо». %@ отримає відповідь."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "آپ نے شاید کہا۔ %@ کو بتا دیا گیا ہے۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bạn đã trả lời có thể. Đã báo cho %@."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你回复了“可能”。已通知 %@。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你回覆了「可能」。已通知 %@。"
           }
         }
       }
@@ -162426,6 +164872,251 @@
           "stringUnit": {
             "state": "translated",
             "value": "你的 Apple Watch 未連線。請在 Apple Watch 上打開 JMAP Connect,然後再試一次。"
+          }
+        }
+      }
+    },
+    "Your email couldn't be sent: %@ It's still in Drafts.": {
+      "extractionState": "manual",
+      "localizations": {
+        "af": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jou e-pos kon nie gestuur word nie: %@ Dit is steeds in Konsepte."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعذّر إرسال رسالتك: %@ ما زالت في المسودات."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "আপনার ইমেল পাঠানো যায়নি: %@ এটি এখনও খসড়ায় আছে।"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No s'ha pogut enviar el correu: %@ Encara és a Esborranys."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "E-mail se nepodařilo odeslat: %@ Je stále v Konceptech."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Din mail kunne ikke sendes: %@ Den ligger stadig i Kladder."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deine E-Mail konnte nicht gesendet werden: %@ Sie ist noch in den Entwürfen."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Δεν ήταν δυνατή η αποστολή του email: %@ Βρίσκεται ακόμη στα Πρόχειρα."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se ha podido enviar tu correo: %@ Sigue en Borradores."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ایمیل شما ارسال نشد: %@ هنوز در پیش‌نویس‌ها است."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Viestiä ei voitu lähettää: %@ Se on yhä Luonnoksissa."
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hindi naipadala ang iyong email: %@ Nasa Mga Draft pa rin ito."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Votre e-mail n’a pas pu être envoyé : %@ Il est toujours dans Brouillons."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא ניתן היה לשלוח את ההודעה: %@ היא עדיין בטיוטות."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपका ईमेल नहीं भेजा जा सका: %@ यह अभी भी ड्राफ़्ट में है।"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vašu e-poštu nije bilo moguće poslati: %@ I dalje je u Skicama."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A leveledet nem sikerült elküldeni: %@ Még a Piszkozatokban van."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Email Anda tidak dapat dikirim: %@ Email masih ada di Draf."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non è stato possibile inviare l’email: %@ È ancora in Bozze."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "メールを送信できませんでした: %@ 下書きに残っています。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이메일을 보낼 수 없습니다: %@ 아직 임시 보관함에 있습니다."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "E-mel anda tidak dapat dihantar: %@ Ia masih dalam Draf."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "E-posten kunne ikke sendes: %@ Den ligger fortsatt i Utkast."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je e-mail kon niet worden verstuurd: %@ Hij staat nog in Concepten."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie udało się wysłać wiadomości: %@ Jest nadal w Wersjach roboczych."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não foi possível enviar seu email: %@ Ele continua em Rascunhos."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "E-mailul nu a putut fi trimis: %@ Este încă în Ciorne."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не удалось отправить письмо: %@ Оно по-прежнему в «Черновиках»."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "E-mail sa nepodarilo odoslať: %@ Je stále v Konceptoch."
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Имејл није могао да се пошаље: %@ Још је у Нацртима."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mejlet kunde inte skickas: %@ Det finns kvar i Utkast."
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Barua pepe yako haikuweza kutumwa: %@ Bado iko kwenye Rasimu."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "మీ ఇమెయిల్ పంపలేకపోయాం: %@ అది ఇంకా డ్రాఫ్ట్‌లలో ఉంది."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ส่งอีเมลของคุณไม่ได้: %@ อีเมลยังอยู่ในฉบับร่าง"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "E-postanız gönderilemedi: %@ Hâlâ Taslaklar'da."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не вдалося надіслати лист: %@ Він досі в «Чернетках»."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "آپ کی ای میل نہیں بھیجی جا سکی: %@ یہ ابھی بھی ڈرافٹس میں ہے۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không thể gửi email của bạn: %@ Email vẫn nằm trong Thư nháp."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你的邮件无法发送：%@ 它仍在“草稿”中。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你的郵件無法傳送：%@ 它仍在「草稿」中。"
           }
         }
       }
@@ -164124,6 +166815,251 @@
           "stringUnit": {
             "state": "translated",
             "value": "你的郵件伺服器未及時確認。請試著關閉後再開啟即時提醒。"
+          }
+        }
+      }
+    },
+    "Your mail server doesn't support Undo send, so it's now off for this account. ": {
+      "extractionState": "manual",
+      "localizations": {
+        "af": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jou e-posbediener ondersteun nie Ontdoen stuur nie, so dit is nou af vir hierdie rekening. "
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "خادم بريدك لا يدعم التراجع عن الإرسال، لذا أصبح متوقفًا لهذا الحساب. "
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "আপনার মেল সার্ভার পাঠানো পূর্বাবস্থায় ফেরানো সমর্থন করে না, তাই এই অ্যাকাউন্টে এটি এখন বন্ধ। "
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El teu servidor de correu no admet desfer l'enviament, així que ara està desactivat per a aquest compte. "
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Váš poštovní server nepodporuje odvolání odeslání, proto je teď pro tento účet vypnuté. "
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Din mailserver understøtter ikke Fortryd afsendelse, så det er nu slået fra for denne konto. "
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dein Mailserver unterstützt kein Senden widerrufen, deshalb ist es für dieses Konto jetzt aus. "
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ο διακομιστής αλληλογραφίας σας δεν υποστηρίζει αναίρεση αποστολής, οπότε είναι πλέον ανενεργή για αυτόν τον λογαριασμό. "
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu servidor de correo no admite deshacer envío, así que ahora está desactivado para esta cuenta. "
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سرور ایمیل شما از واگرد ارسال پشتیبانی نمی‌کند، بنابراین اکنون برای این حساب خاموش است. "
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sähköpostipalvelimesi ei tue lähetyksen kumoamista, joten se on nyt pois päältä tältä tililtä. "
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hindi sinusuportahan ng iyong mail server ang pag-undo ng pagpapadala, kaya naka-off na ito para sa account na ito. "
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Votre serveur de messagerie ne prend pas en charge l’annulation d’envoi, elle est donc désactivée pour ce compte. "
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שרת הדואר שלכם לא תומך בביטול שליחה, ולכן האפשרות כבויה עכשיו בחשבון הזה. "
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपका मेल सर्वर भेजना पूर्ववत करने का समर्थन नहीं करता, इसलिए इस खाते के लिए यह अब बंद है। "
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vaš poslužitelj e-pošte ne podržava poništavanje slanja, pa je ono sada isključeno za ovaj račun. "
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A levelezőszervered nem támogatja a küldés visszavonását, ezért ennél a fióknál most ki van kapcsolva. "
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Server email Anda tidak mendukung urungkan kirim, jadi fitur itu kini mati untuk akun ini. "
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il tuo server di posta non supporta l’annullamento dell’invio, quindi ora è disattivato per questo account. "
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "お使いのメールサーバは送信の取り消しに対応していないため、このアカウントではオフになりました。 "
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "메일 서버가 보내기 취소를 지원하지 않아 이 계정에서는 이제 꺼져 있습니다. "
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pelayan mel anda tidak menyokong buat asal hantar, jadi ia kini dimatikan untuk akaun ini. "
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "E-postserveren din støtter ikke angre sending, så det er nå slått av for denne kontoen. "
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je mailserver ondersteunt herstel versturen niet, dus het staat nu uit voor dit account. "
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Twój serwer poczty nie obsługuje cofania wysłania, więc dla tego konta jest teraz wyłączone. "
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seu servidor de email não oferece desfazer envio, então isso agora está desativado para esta conta. "
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Serverul tău de e-mail nu acceptă anularea trimiterii, așa că acum este dezactivată pentru acest cont. "
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ваш почтовый сервер не поддерживает отмену отправки, поэтому для этого аккаунта она теперь выключена. "
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Váš poštový server nepodporuje vrátenie odoslania, preto je teraz pre tento účet vypnuté. "
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ваш сервер поште не подржава опозив слања, па је сада искључен за овај налог. "
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Din e-postserver stöder inte ångra skicka, så det är nu avstängt för det här kontot. "
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seva yako ya barua haitumii kutendua kutuma, kwa hiyo sasa imezimwa kwa akaunti hii. "
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "మీ మెయిల్ సర్వర్ పంపడం రద్దు చేయడాన్ని సపోర్ట్ చేయదు, కాబట్టి ఈ ఖాతాకు అది ఇప్పుడు ఆఫ్‌లో ఉంది. "
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เซิร์ฟเวอร์อีเมลของคุณไม่รองรับการเลิกทำการส่ง จึงปิดไว้สำหรับบัญชีนี้แล้ว "
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Posta sunucunuz göndermeyi geri almayı desteklemiyor, bu yüzden bu hesap için artık kapalı. "
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ваш поштовий сервер не підтримує скасування надсилання, тож для цього облікового запису його вимкнено. "
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "آپ کا میل سرور بھیجنا کالعدم کرنے کو سپورٹ نہیں کرتا، اس لیے اس اکاؤنٹ کے لیے یہ اب بند ہے۔ "
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Máy chủ thư của bạn không hỗ trợ hoàn tác gửi, nên tính năng này giờ đã tắt cho tài khoản này. "
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你的邮件服务器不支持撤销发送，因此此账户的该功能现已关闭。 "
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你的郵件伺服器不支援還原傳送，因此此帳號的這項功能現已關閉。 "
           }
         }
       }

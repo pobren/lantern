@@ -693,5 +693,17 @@
   "Standard": "ప్రామాణికం",
   "Larger": "పెద్దది",
   "Largest": "అతి పెద్దది",
-  "Starts from the text size you chose for this device in Settings, Display and Brightness.": "ఈ పరికరం కోసం సెట్టింగ్‌లు, డిస్‌ప్లే మరియు బ్రైట్‌నెస్‌లో మీరు ఎంచుకున్న టెక్స్ట్ పరిమాణం నుండి మొదలవుతుంది."
+  "Starts from the text size you chose for this device in Settings, Display and Brightness.": "ఈ పరికరం కోసం సెట్టింగ్‌లు, డిస్‌ప్లే మరియు బ్రైట్‌నెస్‌లో మీరు ఎంచుకున్న టెక్స్ట్ పరిమాణం నుండి మొదలవుతుంది.",
+  "Check Sent: if the email isn't there, send it again from Drafts.": "పంపినవి చూడండి: ఇమెయిల్ అక్కడ లేకపోతే, డ్రాఫ్ట్‌ల నుండి మళ్లీ పంపండి.",
+  "On Fastmail's Basic plan? Basic accounts can't connect to other apps, including JMAP Connect. Move to a plan above Basic in Fastmail, under Settings, then Billing & Plan.": "Fastmail Basic ప్లాన్‌లో ఉన్నారా? Basic ఖాతాలు JMAP Connect సహా ఇతర యాప్‌లకు కనెక్ట్ కాలేవు. Fastmailలో Settings, తర్వాత Billing & Planలో Basic కంటే పై ప్లాన్‌కు మారండి.",
+  "Send email": "ఇమెయిల్ పంపు",
+  "Sent. Your mail server doesn't support Undo send, so it's now off for this account.": "పంపబడింది. మీ మెయిల్ సర్వర్ పంపడం రద్దు చేయడాన్ని సపోర్ట్ చేయదు, కాబట్టి ఈ ఖాతాకు అది ఇప్పుడు ఆఫ్‌లో ఉంది.",
+  "You accepted.": "మీరు అంగీకరించారు.",
+  "You accepted. %@ has been told.": "మీరు అంగీకరించారు. %@కి తెలియజేశాం.",
+  "You declined.": "మీరు తిరస్కరించారు.",
+  "You declined. %@ has been told.": "మీరు తిరస్కరించారు. %@కి తెలియజేశాం.",
+  "You said maybe.": "మీరు బహుశా అన్నారు.",
+  "You said maybe. %@ has been told.": "మీరు బహుశా అన్నారు. %@కి తెలియజేశాం.",
+  "Your email couldn't be sent: %@ It's still in Drafts.": "మీ ఇమెయిల్ పంపలేకపోయాం: %@ అది ఇంకా డ్రాఫ్ట్‌లలో ఉంది.",
+  "Your mail server doesn't support Undo send, so it's now off for this account. ": "మీ మెయిల్ సర్వర్ పంపడం రద్దు చేయడాన్ని సపోర్ట్ చేయదు, కాబట్టి ఈ ఖాతాకు అది ఇప్పుడు ఆఫ్‌లో ఉంది. "
 }

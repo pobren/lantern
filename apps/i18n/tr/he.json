@@ -84,7 +84,7 @@
     "other": "כ-%lld בשבוע",
     "two": "כ-%lld בשבוע"
   },
-  "Accept": "Accept",
+  "Accept": "אישור",
   "Accounts": "חשבונות",
   "Add": "הוסף",
   "Add %@": "הוסף את %@",
@@ -773,5 +773,17 @@
   "Standard": "רגיל",
   "Larger": "גדול יותר",
   "Largest": "הגדול ביותר",
-  "Starts from the text size you chose for this device in Settings, Display and Brightness.": "מתחיל מגודל הטקסט שבחרת למכשיר זה בהגדרות, תצוגה ובהירות."
+  "Starts from the text size you chose for this device in Settings, Display and Brightness.": "מתחיל מגודל הטקסט שבחרת למכשיר זה בהגדרות, תצוגה ובהירות.",
+  "Check Sent: if the email isn't there, send it again from Drafts.": "בדקו בתיקיית נשלח: אם ההודעה לא שם, שלחו אותה שוב מטיוטות.",
+  "On Fastmail's Basic plan? Basic accounts can't connect to other apps, including JMAP Connect. Move to a plan above Basic in Fastmail, under Settings, then Billing & Plan.": "יש לכם את תוכנית Basic של Fastmail? חשבונות Basic לא יכולים להתחבר לאפליקציות אחרות, כולל JMAP Connect. עברו לתוכנית מעל Basic ב-Fastmail, תחת Settings ואז Billing & Plan.",
+  "Send email": "שליחת דוא״ל",
+  "Sent. Your mail server doesn't support Undo send, so it's now off for this account.": "נשלח. שרת הדואר שלכם לא תומך בביטול שליחה, ולכן האפשרות כבויה עכשיו בחשבון הזה.",
+  "You accepted.": "אישרתם.",
+  "You accepted. %@ has been told.": "אישרתם. %@ קיבל/ה הודעה.",
+  "You declined.": "דחיתם.",
+  "You declined. %@ has been told.": "דחיתם. %@ קיבל/ה הודעה.",
+  "You said maybe.": "עניתם אולי.",
+  "You said maybe. %@ has been told.": "עניתם אולי. %@ קיבל/ה הודעה.",
+  "Your email couldn't be sent: %@ It's still in Drafts.": "לא ניתן היה לשלוח את ההודעה: %@ היא עדיין בטיוטות.",
+  "Your mail server doesn't support Undo send, so it's now off for this account. ": "שרת הדואר שלכם לא תומך בביטול שליחה, ולכן האפשרות כבויה עכשיו בחשבון הזה. "
 }

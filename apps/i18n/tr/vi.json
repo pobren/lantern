@@ -693,5 +693,17 @@
   "Standard": "Tiêu chuẩn",
   "Larger": "Lớn hơn",
   "Largest": "Lớn nhất",
-  "Starts from the text size you chose for this device in Settings, Display and Brightness.": "Bắt đầu từ cỡ chữ bạn đã chọn cho thiết bị này trong Cài đặt, Màn hình & Độ sáng."
+  "Starts from the text size you chose for this device in Settings, Display and Brightness.": "Bắt đầu từ cỡ chữ bạn đã chọn cho thiết bị này trong Cài đặt, Màn hình & Độ sáng.",
+  "Check Sent: if the email isn't there, send it again from Drafts.": "Hãy xem mục Đã gửi: nếu không thấy email ở đó, hãy gửi lại từ Thư nháp.",
+  "On Fastmail's Basic plan? Basic accounts can't connect to other apps, including JMAP Connect. Move to a plan above Basic in Fastmail, under Settings, then Billing & Plan.": "Bạn dùng gói Basic của Fastmail? Tài khoản Basic không thể kết nối với ứng dụng khác, kể cả JMAP Connect. Hãy chuyển sang gói cao hơn Basic trong Fastmail, tại Settings rồi Billing & Plan.",
+  "Send email": "Gửi email",
+  "Sent. Your mail server doesn't support Undo send, so it's now off for this account.": "Đã gửi. Máy chủ thư của bạn không hỗ trợ hoàn tác gửi, nên tính năng này giờ đã tắt cho tài khoản này.",
+  "You accepted.": "Bạn đã chấp nhận.",
+  "You accepted. %@ has been told.": "Bạn đã chấp nhận. Đã báo cho %@.",
+  "You declined.": "Bạn đã từ chối.",
+  "You declined. %@ has been told.": "Bạn đã từ chối. Đã báo cho %@.",
+  "You said maybe.": "Bạn đã trả lời có thể.",
+  "You said maybe. %@ has been told.": "Bạn đã trả lời có thể. Đã báo cho %@.",
+  "Your email couldn't be sent: %@ It's still in Drafts.": "Không thể gửi email của bạn: %@ Email vẫn nằm trong Thư nháp.",
+  "Your mail server doesn't support Undo send, so it's now off for this account. ": "Máy chủ thư của bạn không hỗ trợ hoàn tác gửi, nên tính năng này giờ đã tắt cho tài khoản này. "
 }

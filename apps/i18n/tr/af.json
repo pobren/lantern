@@ -693,5 +693,17 @@
   "Standard": "Standaard",
   "Larger": "Groter",
   "Largest": "Grootste",
-  "Starts from the text size you chose for this device in Settings, Display and Brightness.": "Begin by die teksgrootte wat jy vir hierdie toestel in Instellings, Skerm en helderheid gekies het."
+  "Starts from the text size you chose for this device in Settings, Display and Brightness.": "Begin by die teksgrootte wat jy vir hierdie toestel in Instellings, Skerm en helderheid gekies het.",
+  "Check Sent: if the email isn't there, send it again from Drafts.": "Kyk in Gestuur: as die e-pos nie daar is nie, stuur dit weer uit Konsepte.",
+  "On Fastmail's Basic plan? Basic accounts can't connect to other apps, including JMAP Connect. Move to a plan above Basic in Fastmail, under Settings, then Billing & Plan.": "Op Fastmail se Basic-plan? Basic-rekeninge kan nie aan ander apps koppel nie, ook nie JMAP Connect nie. Skuif na 'n plan bo Basic in Fastmail, onder Settings, dan Billing & Plan.",
+  "Send email": "Stuur e-pos",
+  "Sent. Your mail server doesn't support Undo send, so it's now off for this account.": "Gestuur. Jou e-posbediener ondersteun nie Ontdoen stuur nie, so dit is nou af vir hierdie rekening.",
+  "You accepted.": "Jy het aanvaar.",
+  "You accepted. %@ has been told.": "Jy het aanvaar. %@ is laat weet.",
+  "You declined.": "Jy het afgewys.",
+  "You declined. %@ has been told.": "Jy het afgewys. %@ is laat weet.",
+  "You said maybe.": "Jy het miskien gesê.",
+  "You said maybe. %@ has been told.": "Jy het miskien gesê. %@ is laat weet.",
+  "Your email couldn't be sent: %@ It's still in Drafts.": "Jou e-pos kon nie gestuur word nie: %@ Dit is steeds in Konsepte.",
+  "Your mail server doesn't support Undo send, so it's now off for this account. ": "Jou e-posbediener ondersteun nie Ontdoen stuur nie, so dit is nou af vir hierdie rekening. "
 }

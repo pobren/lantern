@@ -111,7 +111,7 @@
     "two": "نحو %lld أسبوعيًا",
     "zero": "نحو %lld أسبوعيًا"
   },
-  "Accept": "Accept",
+  "Accept": "قبول",
   "Accounts": "الحسابات",
   "Add": "إضافة",
   "Add %@": "إضافة %@",
@@ -833,5 +833,17 @@
   "Standard": "قياسي",
   "Larger": "أكبر",
   "Largest": "الأكبر",
-  "Starts from the text size you chose for this device in Settings, Display and Brightness.": "يبدأ من حجم النص الذي اخترته لهذا الجهاز في الإعدادات، شاشة العرض والإضاءة."
+  "Starts from the text size you chose for this device in Settings, Display and Brightness.": "يبدأ من حجم النص الذي اخترته لهذا الجهاز في الإعدادات، شاشة العرض والإضاءة.",
+  "Check Sent: if the email isn't there, send it again from Drafts.": "تحقق من المرسَل: إذا لم تكن الرسالة هناك، فأرسلها مرة أخرى من المسودات.",
+  "On Fastmail's Basic plan? Basic accounts can't connect to other apps, including JMAP Connect. Move to a plan above Basic in Fastmail, under Settings, then Billing & Plan.": "هل أنت على خطة Basic في Fastmail؟ لا يمكن لحسابات Basic الاتصال بتطبيقات أخرى، ومنها JMAP Connect. انتقل إلى خطة أعلى من Basic في Fastmail، من Settings ثم Billing & Plan.",
+  "Send email": "إرسال البريد",
+  "Sent. Your mail server doesn't support Undo send, so it's now off for this account.": "تم الإرسال. خادم بريدك لا يدعم التراجع عن الإرسال، لذا أصبح متوقفًا لهذا الحساب.",
+  "You accepted.": "لقد قبلت.",
+  "You accepted. %@ has been told.": "لقد قبلت. تم إبلاغ %@.",
+  "You declined.": "لقد رفضت.",
+  "You declined. %@ has been told.": "لقد رفضت. تم إبلاغ %@.",
+  "You said maybe.": "لقد قلت ربما.",
+  "You said maybe. %@ has been told.": "لقد قلت ربما. تم إبلاغ %@.",
+  "Your email couldn't be sent: %@ It's still in Drafts.": "تعذّر إرسال رسالتك: %@ ما زالت في المسودات.",
+  "Your mail server doesn't support Undo send, so it's now off for this account. ": "خادم بريدك لا يدعم التراجع عن الإرسال، لذا أصبح متوقفًا لهذا الحساب. "
 }

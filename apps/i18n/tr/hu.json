@@ -693,5 +693,17 @@
   "Standard": "Normál",
   "Larger": "Nagyobb",
   "Largest": "Legnagyobb",
-  "Starts from the text size you chose for this device in Settings, Display and Brightness.": "Az eszközhöz a Beállítások, Kijelző és fényerő menüben választott szövegméretből indul ki."
+  "Starts from the text size you chose for this device in Settings, Display and Brightness.": "Az eszközhöz a Beállítások, Kijelző és fényerő menüben választott szövegméretből indul ki.",
+  "Check Sent: if the email isn't there, send it again from Drafts.": "Nézd meg az Elküldött mappát: ha nincs ott a levél, küldd el újra a Piszkozatokból.",
+  "On Fastmail's Basic plan? Basic accounts can't connect to other apps, including JMAP Connect. Move to a plan above Basic in Fastmail, under Settings, then Billing & Plan.": "Fastmail Basic csomagod van? A Basic fiókok nem csatlakozhatnak más appokhoz, a JMAP Connecthez sem. Válts a Basicnél magasabb csomagra a Fastmailben: Settings, majd Billing & Plan.",
+  "Send email": "E-mail küldése",
+  "Sent. Your mail server doesn't support Undo send, so it's now off for this account.": "Elküldve. A levelezőszervered nem támogatja a küldés visszavonását, ezért ennél a fióknál most ki van kapcsolva.",
+  "You accepted.": "Elfogadtad.",
+  "You accepted. %@ has been told.": "Elfogadtad. %@ értesült róla.",
+  "You declined.": "Elutasítottad.",
+  "You declined. %@ has been told.": "Elutasítottad. %@ értesült róla.",
+  "You said maybe.": "Azt válaszoltad, talán.",
+  "You said maybe. %@ has been told.": "Azt válaszoltad, talán. %@ értesült róla.",
+  "Your email couldn't be sent: %@ It's still in Drafts.": "A leveledet nem sikerült elküldeni: %@ Még a Piszkozatokban van.",
+  "Your mail server doesn't support Undo send, so it's now off for this account. ": "A levelezőszervered nem támogatja a küldés visszavonását, ezért ennél a fióknál most ki van kapcsolva. "
 }

@@ -693,5 +693,17 @@
   "Standard": "Estàndard",
   "Larger": "Més gran",
   "Largest": "El més gran",
-  "Starts from the text size you chose for this device in Settings, Display and Brightness.": "Parteix de la mida del text que has triat per a aquest dispositiu a Configuració, Pantalla i brillantor."
+  "Starts from the text size you chose for this device in Settings, Display and Brightness.": "Parteix de la mida del text que has triat per a aquest dispositiu a Configuració, Pantalla i brillantor.",
+  "Check Sent: if the email isn't there, send it again from Drafts.": "Revisa Enviats: si el correu no hi és, torna'l a enviar des d'Esborranys.",
+  "On Fastmail's Basic plan? Basic accounts can't connect to other apps, including JMAP Connect. Move to a plan above Basic in Fastmail, under Settings, then Billing & Plan.": "Tens el pla Basic de Fastmail? Els comptes Basic no es poden connectar a altres apps, ni a JMAP Connect. Passa a un pla superior a Basic a Fastmail, a Settings i després Billing & Plan.",
+  "Send email": "Envia el correu",
+  "Sent. Your mail server doesn't support Undo send, so it's now off for this account.": "Enviat. El teu servidor de correu no admet desfer l'enviament, així que ara està desactivat per a aquest compte.",
+  "You accepted.": "Has acceptat.",
+  "You accepted. %@ has been told.": "Has acceptat. S'ha avisat %@.",
+  "You declined.": "Has rebutjat.",
+  "You declined. %@ has been told.": "Has rebutjat. S'ha avisat %@.",
+  "You said maybe.": "Has dit potser.",
+  "You said maybe. %@ has been told.": "Has dit potser. S'ha avisat %@.",
+  "Your email couldn't be sent: %@ It's still in Drafts.": "No s'ha pogut enviar el correu: %@ Encara és a Esborranys.",
+  "Your mail server doesn't support Undo send, so it's now off for this account. ": "El teu servidor de correu no admet desfer l'enviament, així que ara està desactivat per a aquest compte. "
 }

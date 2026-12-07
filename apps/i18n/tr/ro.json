@@ -777,5 +777,17 @@
   "Standard": "Standard",
   "Larger": "Mai mare",
   "Largest": "Cel mai mare",
-  "Starts from the text size you chose for this device in Settings, Display and Brightness.": "Pornește de la mărimea textului aleasă pentru acest dispozitiv în Configurări, Ecran și luminozitate."
+  "Starts from the text size you chose for this device in Settings, Display and Brightness.": "Pornește de la mărimea textului aleasă pentru acest dispozitiv în Configurări, Ecran și luminozitate.",
+  "Check Sent: if the email isn't there, send it again from Drafts.": "Verifică Trimise: dacă e-mailul nu e acolo, trimite-l din nou din Ciorne.",
+  "On Fastmail's Basic plan? Basic accounts can't connect to other apps, including JMAP Connect. Move to a plan above Basic in Fastmail, under Settings, then Billing & Plan.": "Ai planul Basic de la Fastmail? Conturile Basic nu se pot conecta la alte aplicații, inclusiv JMAP Connect. Treci la un plan peste Basic în Fastmail, din Settings, apoi Billing & Plan.",
+  "Send email": "Trimite e-mailul",
+  "Sent. Your mail server doesn't support Undo send, so it's now off for this account.": "Trimis. Serverul tău de e-mail nu acceptă anularea trimiterii, așa că acum este dezactivată pentru acest cont.",
+  "You accepted.": "Ai acceptat.",
+  "You accepted. %@ has been told.": "Ai acceptat. %@ a fost anunțat.",
+  "You declined.": "Ai refuzat.",
+  "You declined. %@ has been told.": "Ai refuzat. %@ a fost anunțat.",
+  "You said maybe.": "Ai răspuns poate.",
+  "You said maybe. %@ has been told.": "Ai răspuns poate. %@ a fost anunțat.",
+  "Your email couldn't be sent: %@ It's still in Drafts.": "E-mailul nu a putut fi trimis: %@ Este încă în Ciorne.",
+  "Your mail server doesn't support Undo send, so it's now off for this account. ": "Serverul tău de e-mail nu acceptă anularea trimiterii, așa că acum este dezactivată pentru acest cont. "
 }

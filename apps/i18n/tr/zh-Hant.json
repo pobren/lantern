@@ -693,5 +693,17 @@
   "Standard": "標準",
   "Larger": "較大",
   "Largest": "最大",
-  "Starts from the text size you chose for this device in Settings, Display and Brightness.": "以你在此裝置「設定」>「螢幕顯示與亮度」中選擇的文字大小為基礎。"
+  "Starts from the text size you chose for this device in Settings, Display and Brightness.": "以你在此裝置「設定」>「螢幕顯示與亮度」中選擇的文字大小為基礎。",
+  "Check Sent: if the email isn't there, send it again from Drafts.": "請查看「已傳送」：如果郵件不在那裡，請從「草稿」重新傳送。",
+  "On Fastmail's Basic plan? Basic accounts can't connect to other apps, including JMAP Connect. Move to a plan above Basic in Fastmail, under Settings, then Billing & Plan.": "使用的是 Fastmail 的 Basic 方案？Basic 帳號無法連接其他 App，包括 JMAP Connect。請在 Fastmail 的 Settings 中開啟 Billing & Plan，改用高於 Basic 的方案。",
+  "Send email": "傳送郵件",
+  "Sent. Your mail server doesn't support Undo send, so it's now off for this account.": "已傳送。你的郵件伺服器不支援還原傳送，因此此帳號的這項功能現已關閉。",
+  "You accepted.": "你已接受。",
+  "You accepted. %@ has been told.": "你已接受。已通知 %@。",
+  "You declined.": "你已拒絕。",
+  "You declined. %@ has been told.": "你已拒絕。已通知 %@。",
+  "You said maybe.": "你回覆了「可能」。",
+  "You said maybe. %@ has been told.": "你回覆了「可能」。已通知 %@。",
+  "Your email couldn't be sent: %@ It's still in Drafts.": "你的郵件無法傳送：%@ 它仍在「草稿」中。",
+  "Your mail server doesn't support Undo send, so it's now off for this account. ": "你的郵件伺服器不支援還原傳送，因此此帳號的這項功能現已關閉。 "
 }

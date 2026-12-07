@@ -693,5 +693,17 @@
   "Standard": "มาตรฐาน",
   "Larger": "ใหญ่ขึ้น",
   "Largest": "ใหญ่ที่สุด",
-  "Starts from the text size you chose for this device in Settings, Display and Brightness.": "เริ่มจากขนาดข้อความที่คุณเลือกสำหรับอุปกรณ์นี้ในการตั้งค่า จอภาพและความสว่าง"
+  "Starts from the text size you chose for this device in Settings, Display and Brightness.": "เริ่มจากขนาดข้อความที่คุณเลือกสำหรับอุปกรณ์นี้ในการตั้งค่า จอภาพและความสว่าง",
+  "Check Sent: if the email isn't there, send it again from Drafts.": "ตรวจดูในส่งแล้ว: ถ้าไม่มีอีเมลอยู่ที่นั่น ให้ส่งอีกครั้งจากฉบับร่าง",
+  "On Fastmail's Basic plan? Basic accounts can't connect to other apps, including JMAP Connect. Move to a plan above Basic in Fastmail, under Settings, then Billing & Plan.": "ใช้แพ็กเกจ Basic ของ Fastmail อยู่ใช่ไหม บัญชี Basic เชื่อมต่อกับแอปอื่นไม่ได้ รวมถึง JMAP Connect ให้เปลี่ยนเป็นแพ็กเกจที่สูงกว่า Basic ใน Fastmail ที่ Settings แล้วไปที่ Billing & Plan",
+  "Send email": "ส่งอีเมล",
+  "Sent. Your mail server doesn't support Undo send, so it's now off for this account.": "ส่งแล้ว เซิร์ฟเวอร์อีเมลของคุณไม่รองรับการเลิกทำการส่ง จึงปิดไว้สำหรับบัญชีนี้แล้ว",
+  "You accepted.": "คุณตอบรับแล้ว",
+  "You accepted. %@ has been told.": "คุณตอบรับแล้ว แจ้ง %@ แล้ว",
+  "You declined.": "คุณปฏิเสธแล้ว",
+  "You declined. %@ has been told.": "คุณปฏิเสธแล้ว แจ้ง %@ แล้ว",
+  "You said maybe.": "คุณตอบว่าอาจจะ",
+  "You said maybe. %@ has been told.": "คุณตอบว่าอาจจะ แจ้ง %@ แล้ว",
+  "Your email couldn't be sent: %@ It's still in Drafts.": "ส่งอีเมลของคุณไม่ได้: %@ อีเมลยังอยู่ในฉบับร่าง",
+  "Your mail server doesn't support Undo send, so it's now off for this account. ": "เซิร์ฟเวอร์อีเมลของคุณไม่รองรับการเลิกทำการส่ง จึงปิดไว้สำหรับบัญชีนี้แล้ว "
 }

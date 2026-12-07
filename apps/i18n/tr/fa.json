@@ -48,7 +48,7 @@
   "About %lld a day": "حدود %lld در روز",
   "About %lld a month": "حدود %lld در ماه",
   "About %lld a week": "حدود %lld در هفته",
-  "Accept": "Accept",
+  "Accept": "پذیرفتن",
   "Accounts": "حساب‌ها",
   "Add": "افزودن",
   "Add %@": "افزودن %@",
@@ -693,5 +693,17 @@
   "Standard": "استاندارد",
   "Larger": "بزرگ‌تر",
   "Largest": "بزرگ‌ترین",
-  "Starts from the text size you chose for this device in Settings, Display and Brightness.": "از اندازه متنی که برای این دستگاه در تنظیمات، نمایشگر و روشنایی انتخاب کرده‌اید شروع می‌شود."
+  "Starts from the text size you chose for this device in Settings, Display and Brightness.": "از اندازه متنی که برای این دستگاه در تنظیمات، نمایشگر و روشنایی انتخاب کرده‌اید شروع می‌شود.",
+  "Check Sent: if the email isn't there, send it again from Drafts.": "پوشه ارسال‌شده را بررسی کنید: اگر ایمیل آنجا نیست، آن را دوباره از پیش‌نویس‌ها بفرستید.",
+  "On Fastmail's Basic plan? Basic accounts can't connect to other apps, including JMAP Connect. Move to a plan above Basic in Fastmail, under Settings, then Billing & Plan.": "طرح Basic فست‌میل دارید؟ حساب‌های Basic نمی‌توانند به برنامه‌های دیگر، از جمله JMAP Connect، وصل شوند. در Fastmail از Settings و سپس Billing & Plan به طرحی بالاتر از Basic بروید.",
+  "Send email": "ارسال ایمیل",
+  "Sent. Your mail server doesn't support Undo send, so it's now off for this account.": "ارسال شد. سرور ایمیل شما از واگرد ارسال پشتیبانی نمی‌کند، بنابراین اکنون برای این حساب خاموش است.",
+  "You accepted.": "پذیرفتید.",
+  "You accepted. %@ has been told.": "پذیرفتید. به %@ اطلاع داده شد.",
+  "You declined.": "رد کردید.",
+  "You declined. %@ has been told.": "رد کردید. به %@ اطلاع داده شد.",
+  "You said maybe.": "گفتید شاید.",
+  "You said maybe. %@ has been told.": "گفتید شاید. به %@ اطلاع داده شد.",
+  "Your email couldn't be sent: %@ It's still in Drafts.": "ایمیل شما ارسال نشد: %@ هنوز در پیش‌نویس‌ها است.",
+  "Your mail server doesn't support Undo send, so it's now off for this account. ": "سرور ایمیل شما از واگرد ارسال پشتیبانی نمی‌کند، بنابراین اکنون برای این حساب خاموش است. "
 }

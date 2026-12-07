@@ -693,5 +693,17 @@
   "Standard": "Estándar",
   "Larger": "Más grande",
   "Largest": "El más grande",
-  "Starts from the text size you chose for this device in Settings, Display and Brightness.": "Parte del tamaño de texto que elegiste para este dispositivo en Ajustes, Pantalla y brillo."
+  "Starts from the text size you chose for this device in Settings, Display and Brightness.": "Parte del tamaño de texto que elegiste para este dispositivo en Ajustes, Pantalla y brillo.",
+  "Check Sent: if the email isn't there, send it again from Drafts.": "Revisa Enviados: si el correo no está ahí, vuelve a enviarlo desde Borradores.",
+  "On Fastmail's Basic plan? Basic accounts can't connect to other apps, including JMAP Connect. Move to a plan above Basic in Fastmail, under Settings, then Billing & Plan.": "¿Tienes el plan Basic de Fastmail? Las cuentas Basic no pueden conectarse a otras apps, tampoco a JMAP Connect. Cambia a un plan superior a Basic en Fastmail, en Settings y luego Billing & Plan.",
+  "Send email": "Enviar correo",
+  "Sent. Your mail server doesn't support Undo send, so it's now off for this account.": "Enviado. Tu servidor de correo no admite deshacer envío, así que ahora está desactivado para esta cuenta.",
+  "You accepted.": "Has aceptado.",
+  "You accepted. %@ has been told.": "Has aceptado. Se ha avisado a %@.",
+  "You declined.": "Has rechazado.",
+  "You declined. %@ has been told.": "Has rechazado. Se ha avisado a %@.",
+  "You said maybe.": "Has dicho quizás.",
+  "You said maybe. %@ has been told.": "Has dicho quizás. Se ha avisado a %@.",
+  "Your email couldn't be sent: %@ It's still in Drafts.": "No se ha podido enviar tu correo: %@ Sigue en Borradores.",
+  "Your mail server doesn't support Undo send, so it's now off for this account. ": "Tu servidor de correo no admite deshacer envío, así que ahora está desactivado para esta cuenta. "
 }

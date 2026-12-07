@@ -693,5 +693,17 @@
   "Standard": "표준",
   "Larger": "크게",
   "Largest": "가장 크게",
-  "Starts from the text size you chose for this device in Settings, Display and Brightness.": "이 기기의 설정 > 디스플레이 및 밝기에서 선택한 텍스트 크기를 기준으로 합니다."
+  "Starts from the text size you chose for this device in Settings, Display and Brightness.": "이 기기의 설정 > 디스플레이 및 밝기에서 선택한 텍스트 크기를 기준으로 합니다.",
+  "Check Sent: if the email isn't there, send it again from Drafts.": "보낸 편지함을 확인하세요. 이메일이 없으면 임시 보관함에서 다시 보내세요.",
+  "On Fastmail's Basic plan? Basic accounts can't connect to other apps, including JMAP Connect. Move to a plan above Basic in Fastmail, under Settings, then Billing & Plan.": "Fastmail Basic 요금제를 쓰고 있나요? Basic 계정은 JMAP Connect를 포함한 다른 앱에 연결할 수 없습니다. Fastmail의 Settings에서 Billing & Plan으로 가서 Basic보다 높은 요금제로 바꾸세요.",
+  "Send email": "이메일 보내기",
+  "Sent. Your mail server doesn't support Undo send, so it's now off for this account.": "보냈습니다. 메일 서버가 보내기 취소를 지원하지 않아 이 계정에서는 이제 꺼져 있습니다.",
+  "You accepted.": "수락했습니다.",
+  "You accepted. %@ has been told.": "수락했습니다. %@에게 알렸습니다.",
+  "You declined.": "거절했습니다.",
+  "You declined. %@ has been told.": "거절했습니다. %@에게 알렸습니다.",
+  "You said maybe.": "미정으로 답했습니다.",
+  "You said maybe. %@ has been told.": "미정으로 답했습니다. %@에게 알렸습니다.",
+  "Your email couldn't be sent: %@ It's still in Drafts.": "이메일을 보낼 수 없습니다: %@ 아직 임시 보관함에 있습니다.",
+  "Your mail server doesn't support Undo send, so it's now off for this account. ": "메일 서버가 보내기 취소를 지원하지 않아 이 계정에서는 이제 꺼져 있습니다. "
 }

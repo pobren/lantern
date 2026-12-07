@@ -798,5 +798,17 @@
   "Standard": "Стандартный",
   "Larger": "Больше",
   "Largest": "Самый большой",
-  "Starts from the text size you chose for this device in Settings, Display and Brightness.": "Исходит из размера текста, выбранного для этого устройства в Настройках, Экран и яркость."
+  "Starts from the text size you chose for this device in Settings, Display and Brightness.": "Исходит из размера текста, выбранного для этого устройства в Настройках, Экран и яркость.",
+  "Check Sent: if the email isn't there, send it again from Drafts.": "Проверьте «Отправленные»: если письма там нет, отправьте его снова из «Черновиков».",
+  "On Fastmail's Basic plan? Basic accounts can't connect to other apps, including JMAP Connect. Move to a plan above Basic in Fastmail, under Settings, then Billing & Plan.": "У вас тариф Basic в Fastmail? Аккаунты Basic не могут подключаться к другим приложениям, включая JMAP Connect. Перейдите на тариф выше Basic в Fastmail: Settings, затем Billing & Plan.",
+  "Send email": "Отправить письмо",
+  "Sent. Your mail server doesn't support Undo send, so it's now off for this account.": "Отправлено. Ваш почтовый сервер не поддерживает отмену отправки, поэтому для этого аккаунта она теперь выключена.",
+  "You accepted.": "Вы приняли.",
+  "You accepted. %@ has been told.": "Вы приняли. %@ получит ответ.",
+  "You declined.": "Вы отклонили.",
+  "You declined. %@ has been told.": "Вы отклонили. %@ получит ответ.",
+  "You said maybe.": "Вы ответили «возможно».",
+  "You said maybe. %@ has been told.": "Вы ответили «возможно». %@ получит ответ.",
+  "Your email couldn't be sent: %@ It's still in Drafts.": "Не удалось отправить письмо: %@ Оно по-прежнему в «Черновиках».",
+  "Your mail server doesn't support Undo send, so it's now off for this account. ": "Ваш почтовый сервер не поддерживает отмену отправки, поэтому для этого аккаунта она теперь выключена. "
 }

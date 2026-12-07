@@ -693,5 +693,17 @@
   "Standard": "মানক",
   "Larger": "বড়",
   "Largest": "সবচেয়ে বড়",
-  "Starts from the text size you chose for this device in Settings, Display and Brightness.": "এই ডিভাইসের জন্য সেটিংস, ডিসপ্লে ও উজ্জ্বলতায় বেছে নেওয়া টেক্সটের আকার থেকে শুরু হয়।"
+  "Starts from the text size you chose for this device in Settings, Display and Brightness.": "এই ডিভাইসের জন্য সেটিংস, ডিসপ্লে ও উজ্জ্বলতায় বেছে নেওয়া টেক্সটের আকার থেকে শুরু হয়।",
+  "Check Sent: if the email isn't there, send it again from Drafts.": "পাঠানো ফোল্ডার দেখুন: ইমেলটি সেখানে না থাকলে খসড়া থেকে আবার পাঠান।",
+  "On Fastmail's Basic plan? Basic accounts can't connect to other apps, including JMAP Connect. Move to a plan above Basic in Fastmail, under Settings, then Billing & Plan.": "Fastmail-এর Basic প্ল্যানে আছেন? Basic অ্যাকাউন্ট অন্য অ্যাপের সাথে যুক্ত হতে পারে না, JMAP Connect সহ। Fastmail-এ Settings, তারপর Billing & Plan থেকে Basic-এর উপরের কোনো প্ল্যানে যান।",
+  "Send email": "ইমেল পাঠান",
+  "Sent. Your mail server doesn't support Undo send, so it's now off for this account.": "পাঠানো হয়েছে। আপনার মেল সার্ভার পাঠানো পূর্বাবস্থায় ফেরানো সমর্থন করে না, তাই এই অ্যাকাউন্টে এটি এখন বন্ধ।",
+  "You accepted.": "আপনি গ্রহণ করেছেন।",
+  "You accepted. %@ has been told.": "আপনি গ্রহণ করেছেন। %@-কে জানানো হয়েছে।",
+  "You declined.": "আপনি প্রত্যাখ্যান করেছেন।",
+  "You declined. %@ has been told.": "আপনি প্রত্যাখ্যান করেছেন। %@-কে জানানো হয়েছে।",
+  "You said maybe.": "আপনি হয়তো বলেছেন।",
+  "You said maybe. %@ has been told.": "আপনি হয়তো বলেছেন। %@-কে জানানো হয়েছে।",
+  "Your email couldn't be sent: %@ It's still in Drafts.": "আপনার ইমেল পাঠানো যায়নি: %@ এটি এখনও খসড়ায় আছে।",
+  "Your mail server doesn't support Undo send, so it's now off for this account. ": "আপনার মেল সার্ভার পাঠানো পূর্বাবস্থায় ফেরানো সমর্থন করে না, তাই এই অ্যাকাউন্টে এটি এখন বন্ধ। "
 }

@@ -777,5 +777,17 @@
   "Standard": "Standardno",
   "Larger": "Veće",
   "Largest": "Najveće",
-  "Starts from the text size you chose for this device in Settings, Display and Brightness.": "Polazi od veličine teksta koju ste odabrali za ovaj uređaj u Postavkama, Zaslon i svjetlina."
+  "Starts from the text size you chose for this device in Settings, Display and Brightness.": "Polazi od veličine teksta koju ste odabrali za ovaj uređaj u Postavkama, Zaslon i svjetlina.",
+  "Check Sent: if the email isn't there, send it again from Drafts.": "Provjerite Poslano: ako e-pošta nije ondje, pošaljite je ponovno iz Skica.",
+  "On Fastmail's Basic plan? Basic accounts can't connect to other apps, including JMAP Connect. Move to a plan above Basic in Fastmail, under Settings, then Billing & Plan.": "Imate Fastmailov paket Basic? Basic računi ne mogu se povezati s drugim aplikacijama, pa ni s JMAP Connectom. Prijeđite na paket iznad Basica u Fastmailu, pod Settings, zatim Billing & Plan.",
+  "Send email": "Pošalji e-poštu",
+  "Sent. Your mail server doesn't support Undo send, so it's now off for this account.": "Poslano. Vaš poslužitelj e-pošte ne podržava poništavanje slanja, pa je ono sada isključeno za ovaj račun.",
+  "You accepted.": "Prihvatili ste.",
+  "You accepted. %@ has been told.": "Prihvatili ste. %@ je obaviješten/a.",
+  "You declined.": "Odbili ste.",
+  "You declined. %@ has been told.": "Odbili ste. %@ je obaviješten/a.",
+  "You said maybe.": "Odgovorili ste možda.",
+  "You said maybe. %@ has been told.": "Odgovorili ste možda. %@ je obaviješten/a.",
+  "Your email couldn't be sent: %@ It's still in Drafts.": "Vašu e-poštu nije bilo moguće poslati: %@ I dalje je u Skicama.",
+  "Your mail server doesn't support Undo send, so it's now off for this account. ": "Vaš poslužitelj e-pošte ne podržava poništavanje slanja, pa je ono sada isključeno za ovaj račun. "
 }

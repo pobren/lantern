@@ -798,5 +798,17 @@
   "Standard": "Standardní",
   "Larger": "Větší",
   "Largest": "Největší",
-  "Starts from the text size you chose for this device in Settings, Display and Brightness.": "Vychází z velikosti textu, kterou jste pro toto zařízení zvolili v Nastavení, Zobrazení a jas."
+  "Starts from the text size you chose for this device in Settings, Display and Brightness.": "Vychází z velikosti textu, kterou jste pro toto zařízení zvolili v Nastavení, Zobrazení a jas.",
+  "Check Sent: if the email isn't there, send it again from Drafts.": "Zkontrolujte Odeslané: pokud tam e-mail není, odešlete ho znovu z Konceptů.",
+  "On Fastmail's Basic plan? Basic accounts can't connect to other apps, including JMAP Connect. Move to a plan above Basic in Fastmail, under Settings, then Billing & Plan.": "Máte ve Fastmailu tarif Basic? Účty Basic se nemohou připojit k jiným aplikacím, ani k JMAP Connect. Přejděte ve Fastmailu na vyšší tarif než Basic v Settings a pak Billing & Plan.",
+  "Send email": "Odeslat e-mail",
+  "Sent. Your mail server doesn't support Undo send, so it's now off for this account.": "Odesláno. Váš poštovní server nepodporuje odvolání odeslání, proto je teď pro tento účet vypnuté.",
+  "You accepted.": "Přijali jste.",
+  "You accepted. %@ has been told.": "Přijali jste. %@ to ví.",
+  "You declined.": "Odmítli jste.",
+  "You declined. %@ has been told.": "Odmítli jste. %@ to ví.",
+  "You said maybe.": "Odpověděli jste možná.",
+  "You said maybe. %@ has been told.": "Odpověděli jste možná. %@ to ví.",
+  "Your email couldn't be sent: %@ It's still in Drafts.": "E-mail se nepodařilo odeslat: %@ Je stále v Konceptech.",
+  "Your mail server doesn't support Undo send, so it's now off for this account. ": "Váš poštovní server nepodporuje odvolání odeslání, proto je teď pro tento účet vypnuté. "
 }

@@ -60,7 +60,7 @@
   "About %lld a day": "Cirka %lld om dagen",
   "About %lld a month": "Cirka %lld om måneden",
   "About %lld a week": "Cirka %lld om ugen",
-  "Accept": "Accept",
+  "Accept": "Accepter",
   "Accounts": "Konti",
   "Add": "Tilføj",
   "Add %@": "Tilføj %@",
@@ -705,5 +705,17 @@
   "Standard": "Standard",
   "Larger": "Større",
   "Largest": "Størst",
-  "Starts from the text size you chose for this device in Settings, Display and Brightness.": "Tager udgangspunkt i den tekststørrelse, du har valgt til denne enhed i Indstillinger, Skærm og lysstyrke."
+  "Starts from the text size you chose for this device in Settings, Display and Brightness.": "Tager udgangspunkt i den tekststørrelse, du har valgt til denne enhed i Indstillinger, Skærm og lysstyrke.",
+  "Check Sent: if the email isn't there, send it again from Drafts.": "Tjek Sendt: Hvis mailen ikke er der, så send den igen fra Kladder.",
+  "On Fastmail's Basic plan? Basic accounts can't connect to other apps, including JMAP Connect. Move to a plan above Basic in Fastmail, under Settings, then Billing & Plan.": "Har du Fastmails Basic-abonnement? Basic-konti kan ikke forbindes til andre apps, heller ikke JMAP Connect. Skift til et abonnement over Basic i Fastmail under Settings og derefter Billing & Plan.",
+  "Send email": "Send mail",
+  "Sent. Your mail server doesn't support Undo send, so it's now off for this account.": "Sendt. Din mailserver understøtter ikke Fortryd afsendelse, så det er nu slået fra for denne konto.",
+  "You accepted.": "Du har accepteret.",
+  "You accepted. %@ has been told.": "Du har accepteret. %@ har fået besked.",
+  "You declined.": "Du har afslået.",
+  "You declined. %@ has been told.": "Du har afslået. %@ har fået besked.",
+  "You said maybe.": "Du har svaret måske.",
+  "You said maybe. %@ has been told.": "Du har svaret måske. %@ har fået besked.",
+  "Your email couldn't be sent: %@ It's still in Drafts.": "Din mail kunne ikke sendes: %@ Den ligger stadig i Kladder.",
+  "Your mail server doesn't support Undo send, so it's now off for this account. ": "Din mailserver understøtter ikke Fortryd afsendelse, så det er nu slået fra for denne konto. "
 }

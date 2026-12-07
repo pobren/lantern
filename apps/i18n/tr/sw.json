@@ -693,5 +693,17 @@
   "Standard": "Kawaida",
   "Larger": "Kubwa zaidi",
   "Largest": "Kubwa kabisa",
-  "Starts from the text size you chose for this device in Settings, Display and Brightness.": "Huanza na ukubwa wa maandishi uliouchagua kwa kifaa hiki katika Mipangilio, Skrini na Mwangaza."
+  "Starts from the text size you chose for this device in Settings, Display and Brightness.": "Huanza na ukubwa wa maandishi uliouchagua kwa kifaa hiki katika Mipangilio, Skrini na Mwangaza.",
+  "Check Sent: if the email isn't there, send it again from Drafts.": "Angalia Zilizotumwa: kama barua pepe haipo, itume tena kutoka Rasimu.",
+  "On Fastmail's Basic plan? Basic accounts can't connect to other apps, including JMAP Connect. Move to a plan above Basic in Fastmail, under Settings, then Billing & Plan.": "Uko kwenye mpango wa Basic wa Fastmail? Akaunti za Basic haziwezi kuunganishwa na programu nyingine, ikiwemo JMAP Connect. Hamia mpango ulio juu ya Basic ndani ya Fastmail, kwenye Settings, kisha Billing & Plan.",
+  "Send email": "Tuma barua pepe",
+  "Sent. Your mail server doesn't support Undo send, so it's now off for this account.": "Imetumwa. Seva yako ya barua haitumii kutendua kutuma, kwa hiyo sasa imezimwa kwa akaunti hii.",
+  "You accepted.": "Umekubali.",
+  "You accepted. %@ has been told.": "Umekubali. %@ amearifiwa.",
+  "You declined.": "Umekataa.",
+  "You declined. %@ has been told.": "Umekataa. %@ amearifiwa.",
+  "You said maybe.": "Umesema labda.",
+  "You said maybe. %@ has been told.": "Umesema labda. %@ amearifiwa.",
+  "Your email couldn't be sent: %@ It's still in Drafts.": "Barua pepe yako haikuweza kutumwa: %@ Bado iko kwenye Rasimu.",
+  "Your mail server doesn't support Undo send, so it's now off for this account. ": "Seva yako ya barua haitumii kutendua kutuma, kwa hiyo sasa imezimwa kwa akaunti hii. "
 }

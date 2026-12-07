@@ -723,5 +723,17 @@
   "Standard": "Τυπικό",
   "Larger": "Μεγαλύτερο",
   "Largest": "Το μεγαλύτερο",
-  "Starts from the text size you chose for this device in Settings, Display and Brightness.": "Ξεκινά από το μέγεθος κειμένου που επιλέξατε για αυτή τη συσκευή στις Ρυθμίσεις, Οθόνη και φωτεινότητα."
+  "Starts from the text size you chose for this device in Settings, Display and Brightness.": "Ξεκινά από το μέγεθος κειμένου που επιλέξατε για αυτή τη συσκευή στις Ρυθμίσεις, Οθόνη και φωτεινότητα.",
+  "Check Sent: if the email isn't there, send it again from Drafts.": "Ελέγξτε τα Απεσταλμένα: αν το email δεν είναι εκεί, στείλτε το ξανά από τα Πρόχειρα.",
+  "On Fastmail's Basic plan? Basic accounts can't connect to other apps, including JMAP Connect. Move to a plan above Basic in Fastmail, under Settings, then Billing & Plan.": "Έχετε το πρόγραμμα Basic του Fastmail; Οι λογαριασμοί Basic δεν μπορούν να συνδεθούν με άλλες εφαρμογές, ούτε με το JMAP Connect. Περάστε σε πρόγραμμα ανώτερο του Basic στο Fastmail, από Settings και μετά Billing & Plan.",
+  "Send email": "Αποστολή email",
+  "Sent. Your mail server doesn't support Undo send, so it's now off for this account.": "Στάλθηκε. Ο διακομιστής αλληλογραφίας σας δεν υποστηρίζει αναίρεση αποστολής, οπότε είναι πλέον ανενεργή για αυτόν τον λογαριασμό.",
+  "You accepted.": "Αποδεχτήκατε.",
+  "You accepted. %@ has been told.": "Αποδεχτήκατε. Ενημερώθηκε ο/η %@.",
+  "You declined.": "Αρνηθήκατε.",
+  "You declined. %@ has been told.": "Αρνηθήκατε. Ενημερώθηκε ο/η %@.",
+  "You said maybe.": "Απαντήσατε ίσως.",
+  "You said maybe. %@ has been told.": "Απαντήσατε ίσως. Ενημερώθηκε ο/η %@.",
+  "Your email couldn't be sent: %@ It's still in Drafts.": "Δεν ήταν δυνατή η αποστολή του email: %@ Βρίσκεται ακόμη στα Πρόχειρα.",
+  "Your mail server doesn't support Undo send, so it's now off for this account. ": "Ο διακομιστής αλληλογραφίας σας δεν υποστηρίζει αναίρεση αποστολής, οπότε είναι πλέον ανενεργή για αυτόν τον λογαριασμό. "
 }

@@ -693,5 +693,17 @@
   "Standard": "Standard",
   "Larger": "Più grande",
   "Largest": "Il più grande",
-  "Starts from the text size you chose for this device in Settings, Display and Brightness.": "Parte dalle dimensioni del testo scelte per questo dispositivo in Impostazioni, Schermo e luminosità."
+  "Starts from the text size you chose for this device in Settings, Display and Brightness.": "Parte dalle dimensioni del testo scelte per questo dispositivo in Impostazioni, Schermo e luminosità.",
+  "Check Sent: if the email isn't there, send it again from Drafts.": "Controlla Inviata: se l’email non c’è, inviala di nuovo da Bozze.",
+  "On Fastmail's Basic plan? Basic accounts can't connect to other apps, including JMAP Connect. Move to a plan above Basic in Fastmail, under Settings, then Billing & Plan.": "Hai il piano Basic di Fastmail? Gli account Basic non possono collegarsi ad altre app, nemmeno a JMAP Connect. Passa a un piano superiore a Basic in Fastmail, da Settings e poi Billing & Plan.",
+  "Send email": "Invia email",
+  "Sent. Your mail server doesn't support Undo send, so it's now off for this account.": "Inviata. Il tuo server di posta non supporta l’annullamento dell’invio, quindi ora è disattivato per questo account.",
+  "You accepted.": "Hai accettato.",
+  "You accepted. %@ has been told.": "Hai accettato. %@ è stato avvisato.",
+  "You declined.": "Hai rifiutato.",
+  "You declined. %@ has been told.": "Hai rifiutato. %@ è stato avvisato.",
+  "You said maybe.": "Hai risposto forse.",
+  "You said maybe. %@ has been told.": "Hai risposto forse. %@ è stato avvisato.",
+  "Your email couldn't be sent: %@ It's still in Drafts.": "Non è stato possibile inviare l’email: %@ È ancora in Bozze.",
+  "Your mail server doesn't support Undo send, so it's now off for this account. ": "Il tuo server di posta non supporta l’annullamento dell’invio, quindi ora è disattivato per questo account. "
 }

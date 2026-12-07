@@ -693,5 +693,17 @@
   "Standard": "Standard",
   "Larger": "Größer",
   "Largest": "Am größten",
-  "Starts from the text size you chose for this device in Settings, Display and Brightness.": "Geht von der Textgröße aus, die du für dieses Gerät unter Einstellungen, Anzeige & Helligkeit gewählt hast."
+  "Starts from the text size you chose for this device in Settings, Display and Brightness.": "Geht von der Textgröße aus, die du für dieses Gerät unter Einstellungen, Anzeige & Helligkeit gewählt hast.",
+  "Check Sent: if the email isn't there, send it again from Drafts.": "Sieh unter Gesendet nach: Ist die E-Mail nicht da, sende sie erneut aus den Entwürfen.",
+  "On Fastmail's Basic plan? Basic accounts can't connect to other apps, including JMAP Connect. Move to a plan above Basic in Fastmail, under Settings, then Billing & Plan.": "Hast du den Basic-Tarif von Fastmail? Basic-Konten können sich nicht mit anderen Apps verbinden, auch nicht mit JMAP Connect. Wechsle in Fastmail unter Settings und dann Billing & Plan zu einem Tarif über Basic.",
+  "Send email": "E-Mail senden",
+  "Sent. Your mail server doesn't support Undo send, so it's now off for this account.": "Gesendet. Dein Mailserver unterstützt kein Senden widerrufen, deshalb ist es für dieses Konto jetzt aus.",
+  "You accepted.": "Du hast zugesagt.",
+  "You accepted. %@ has been told.": "Du hast zugesagt. %@ weiß Bescheid.",
+  "You declined.": "Du hast abgesagt.",
+  "You declined. %@ has been told.": "Du hast abgesagt. %@ weiß Bescheid.",
+  "You said maybe.": "Du hast vielleicht gesagt.",
+  "You said maybe. %@ has been told.": "Du hast vielleicht gesagt. %@ weiß Bescheid.",
+  "Your email couldn't be sent: %@ It's still in Drafts.": "Deine E-Mail konnte nicht gesendet werden: %@ Sie ist noch in den Entwürfen.",
+  "Your mail server doesn't support Undo send, so it's now off for this account. ": "Dein Mailserver unterstützt kein Senden widerrufen, deshalb ist es für dieses Konto jetzt aus. "
 }

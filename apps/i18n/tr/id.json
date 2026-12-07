@@ -693,5 +693,17 @@
   "Standard": "Standar",
   "Larger": "Lebih besar",
   "Largest": "Terbesar",
-  "Starts from the text size you chose for this device in Settings, Display and Brightness.": "Dimulai dari ukuran teks yang Anda pilih untuk perangkat ini di Pengaturan, Layar & Kecerahan."
+  "Starts from the text size you chose for this device in Settings, Display and Brightness.": "Dimulai dari ukuran teks yang Anda pilih untuk perangkat ini di Pengaturan, Layar & Kecerahan.",
+  "Check Sent: if the email isn't there, send it again from Drafts.": "Periksa Terkirim: jika email tidak ada di sana, kirim lagi dari Draf.",
+  "On Fastmail's Basic plan? Basic accounts can't connect to other apps, including JMAP Connect. Move to a plan above Basic in Fastmail, under Settings, then Billing & Plan.": "Memakai paket Basic Fastmail? Akun Basic tidak bisa terhubung ke aplikasi lain, termasuk JMAP Connect. Pindah ke paket di atas Basic di Fastmail, di Settings, lalu Billing & Plan.",
+  "Send email": "Kirim email",
+  "Sent. Your mail server doesn't support Undo send, so it's now off for this account.": "Terkirim. Server email Anda tidak mendukung urungkan kirim, jadi fitur itu kini mati untuk akun ini.",
+  "You accepted.": "Anda menerima.",
+  "You accepted. %@ has been told.": "Anda menerima. %@ sudah diberi tahu.",
+  "You declined.": "Anda menolak.",
+  "You declined. %@ has been told.": "Anda menolak. %@ sudah diberi tahu.",
+  "You said maybe.": "Anda menjawab mungkin.",
+  "You said maybe. %@ has been told.": "Anda menjawab mungkin. %@ sudah diberi tahu.",
+  "Your email couldn't be sent: %@ It's still in Drafts.": "Email Anda tidak dapat dikirim: %@ Email masih ada di Draf.",
+  "Your mail server doesn't support Undo send, so it's now off for this account. ": "Server email Anda tidak mendukung urungkan kirim, jadi fitur itu kini mati untuk akun ini. "
 }

@@ -798,5 +798,17 @@
   "Standard": "Стандартний",
   "Larger": "Більший",
   "Largest": "Найбільший",
-  "Starts from the text size you chose for this device in Settings, Display and Brightness.": "Виходить із розміру тексту, вибраного для цього пристрою в Параметрах, Дисплей і яскравість."
+  "Starts from the text size you chose for this device in Settings, Display and Brightness.": "Виходить із розміру тексту, вибраного для цього пристрою в Параметрах, Дисплей і яскравість.",
+  "Check Sent: if the email isn't there, send it again from Drafts.": "Перевірте «Надіслані»: якщо листа там немає, надішліть його знову з «Чернеток».",
+  "On Fastmail's Basic plan? Basic accounts can't connect to other apps, including JMAP Connect. Move to a plan above Basic in Fastmail, under Settings, then Billing & Plan.": "У вас тариф Basic у Fastmail? Облікові записи Basic не можуть підключатися до інших застосунків, зокрема до JMAP Connect. Перейдіть на тариф вищий за Basic у Fastmail: Settings, потім Billing & Plan.",
+  "Send email": "Надіслати лист",
+  "Sent. Your mail server doesn't support Undo send, so it's now off for this account.": "Надіслано. Ваш поштовий сервер не підтримує скасування надсилання, тож для цього облікового запису його вимкнено.",
+  "You accepted.": "Ви прийняли.",
+  "You accepted. %@ has been told.": "Ви прийняли. %@ отримає відповідь.",
+  "You declined.": "Ви відхилили.",
+  "You declined. %@ has been told.": "Ви відхилили. %@ отримає відповідь.",
+  "You said maybe.": "Ви відповіли «можливо».",
+  "You said maybe. %@ has been told.": "Ви відповіли «можливо». %@ отримає відповідь.",
+  "Your email couldn't be sent: %@ It's still in Drafts.": "Не вдалося надіслати лист: %@ Він досі в «Чернетках».",
+  "Your mail server doesn't support Undo send, so it's now off for this account. ": "Ваш поштовий сервер не підтримує скасування надсилання, тож для цього облікового запису його вимкнено. "
 }

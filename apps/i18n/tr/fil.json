@@ -693,5 +693,17 @@
   "Standard": "Karaniwan",
   "Larger": "Mas malaki",
   "Largest": "Pinakamalaki",
-  "Starts from the text size you chose for this device in Settings, Display and Brightness.": "Nagsisimula sa laki ng text na pinili mo para sa device na ito sa Settings, Display at Brightness."
+  "Starts from the text size you chose for this device in Settings, Display and Brightness.": "Nagsisimula sa laki ng text na pinili mo para sa device na ito sa Settings, Display at Brightness.",
+  "Check Sent: if the email isn't there, send it again from Drafts.": "Tingnan ang Naipadala: kung wala roon ang email, ipadala itong muli mula sa Mga Draft.",
+  "On Fastmail's Basic plan? Basic accounts can't connect to other apps, including JMAP Connect. Move to a plan above Basic in Fastmail, under Settings, then Billing & Plan.": "Nasa Basic plan ka ng Fastmail? Hindi makakonekta ang mga Basic account sa ibang app, kasama ang JMAP Connect. Lumipat sa plan na mas mataas sa Basic sa Fastmail, sa Settings, pagkatapos ay Billing & Plan.",
+  "Send email": "Ipadala ang email",
+  "Sent. Your mail server doesn't support Undo send, so it's now off for this account.": "Naipadala. Hindi sinusuportahan ng iyong mail server ang pag-undo ng pagpapadala, kaya naka-off na ito para sa account na ito.",
+  "You accepted.": "Tinanggap mo.",
+  "You accepted. %@ has been told.": "Tinanggap mo. Nasabihan na si %@.",
+  "You declined.": "Tinanggihan mo.",
+  "You declined. %@ has been told.": "Tinanggihan mo. Nasabihan na si %@.",
+  "You said maybe.": "Sinabi mong baka.",
+  "You said maybe. %@ has been told.": "Sinabi mong baka. Nasabihan na si %@.",
+  "Your email couldn't be sent: %@ It's still in Drafts.": "Hindi naipadala ang iyong email: %@ Nasa Mga Draft pa rin ito.",
+  "Your mail server doesn't support Undo send, so it's now off for this account. ": "Hindi sinusuportahan ng iyong mail server ang pag-undo ng pagpapadala, kaya naka-off na ito para sa account na ito. "
 }

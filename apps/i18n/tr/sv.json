@@ -63,7 +63,7 @@
   "About %lld a day": "Ungefär %lld om dagen",
   "About %lld a month": "Ungefär %lld i månaden",
   "About %lld a week": "Ungefär %lld i veckan",
-  "Accept": "Accept",
+  "Accept": "Godkänn",
   "Accounts": "Konton",
   "Add": "Lägg till",
   "Add %@": "Lägg till %@",
@@ -708,5 +708,17 @@
   "Standard": "Standard",
   "Larger": "Större",
   "Largest": "Störst",
-  "Starts from the text size you chose for this device in Settings, Display and Brightness.": "Utgår från textstorleken du valt för den här enheten i Inställningar, Skärm och ljusstyrka."
+  "Starts from the text size you chose for this device in Settings, Display and Brightness.": "Utgår från textstorleken du valt för den här enheten i Inställningar, Skärm och ljusstyrka.",
+  "Check Sent: if the email isn't there, send it again from Drafts.": "Titta i Skickat: om mejlet inte finns där, skicka det igen från Utkast.",
+  "On Fastmail's Basic plan? Basic accounts can't connect to other apps, including JMAP Connect. Move to a plan above Basic in Fastmail, under Settings, then Billing & Plan.": "Har du Fastmails Basic-abonnemang? Basic-konton kan inte anslutas till andra appar, inte heller JMAP Connect. Byt till ett abonnemang över Basic i Fastmail under Settings och sedan Billing & Plan.",
+  "Send email": "Skicka mejl",
+  "Sent. Your mail server doesn't support Undo send, so it's now off for this account.": "Skickat. Din e-postserver stöder inte ångra skicka, så det är nu avstängt för det här kontot.",
+  "You accepted.": "Du har tackat ja.",
+  "You accepted. %@ has been told.": "Du har tackat ja. %@ har fått besked.",
+  "You declined.": "Du har tackat nej.",
+  "You declined. %@ has been told.": "Du har tackat nej. %@ har fått besked.",
+  "You said maybe.": "Du har svarat kanske.",
+  "You said maybe. %@ has been told.": "Du har svarat kanske. %@ har fått besked.",
+  "Your email couldn't be sent: %@ It's still in Drafts.": "Mejlet kunde inte skickas: %@ Det finns kvar i Utkast.",
+  "Your mail server doesn't support Undo send, so it's now off for this account. ": "Din e-postserver stöder inte ångra skicka, så det är nu avstängt för det här kontot. "
 }

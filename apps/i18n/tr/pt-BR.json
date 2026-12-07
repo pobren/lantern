@@ -63,7 +63,7 @@
   "About %lld a day": "Cerca de %lld por dia",
   "About %lld a month": "Cerca de %lld por mês",
   "About %lld a week": "Cerca de %lld por semana",
-  "Accept": "Accept",
+  "Accept": "Aceitar",
   "Accounts": "Contas",
   "Add": "Adicionar",
   "Add %@": "Adicionar %@",
@@ -708,5 +708,17 @@
   "Standard": "Padrão",
   "Larger": "Maior",
   "Largest": "O maior",
-  "Starts from the text size you chose for this device in Settings, Display and Brightness.": "Parte do tamanho de texto escolhido para este dispositivo em Ajustes, Tela e Brilho."
+  "Starts from the text size you chose for this device in Settings, Display and Brightness.": "Parte do tamanho de texto escolhido para este dispositivo em Ajustes, Tela e Brilho.",
+  "Check Sent: if the email isn't there, send it again from Drafts.": "Confira Enviados: se o email não estiver lá, envie de novo a partir de Rascunhos.",
+  "On Fastmail's Basic plan? Basic accounts can't connect to other apps, including JMAP Connect. Move to a plan above Basic in Fastmail, under Settings, then Billing & Plan.": "Está no plano Basic do Fastmail? Contas Basic não podem se conectar a outros apps, incluindo o JMAP Connect. Mude para um plano acima do Basic no Fastmail, em Settings e depois Billing & Plan.",
+  "Send email": "Enviar email",
+  "Sent. Your mail server doesn't support Undo send, so it's now off for this account.": "Enviado. Seu servidor de email não oferece desfazer envio, então isso agora está desativado para esta conta.",
+  "You accepted.": "Você aceitou.",
+  "You accepted. %@ has been told.": "Você aceitou. %@ foi avisado.",
+  "You declined.": "Você recusou.",
+  "You declined. %@ has been told.": "Você recusou. %@ foi avisado.",
+  "You said maybe.": "Você respondeu talvez.",
+  "You said maybe. %@ has been told.": "Você respondeu talvez. %@ foi avisado.",
+  "Your email couldn't be sent: %@ It's still in Drafts.": "Não foi possível enviar seu email: %@ Ele continua em Rascunhos.",
+  "Your mail server doesn't support Undo send, so it's now off for this account. ": "Seu servidor de email não oferece desfazer envio, então isso agora está desativado para esta conta. "
 }

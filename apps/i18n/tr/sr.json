@@ -777,5 +777,17 @@
   "Standard": "Стандардно",
   "Larger": "Веће",
   "Largest": "Највеће",
-  "Starts from the text size you chose for this device in Settings, Display and Brightness.": "Полази од величине текста коју сте изабрали за овај уређај у Подешавањима, Екран и осветљеност."
+  "Starts from the text size you chose for this device in Settings, Display and Brightness.": "Полази од величине текста коју сте изабрали за овај уређај у Подешавањима, Екран и осветљеност.",
+  "Check Sent: if the email isn't there, send it again from Drafts.": "Проверите Послато: ако имејл није тамо, пошаљите га поново из Нацрта.",
+  "On Fastmail's Basic plan? Basic accounts can't connect to other apps, including JMAP Connect. Move to a plan above Basic in Fastmail, under Settings, then Billing & Plan.": "Имате Fastmail пакет Basic? Basic налози не могу да се повежу са другим апликацијама, ни са JMAP Connect. Пређите на пакет изнад Basic у Fastmail-у, у Settings, па Billing & Plan.",
+  "Send email": "Пошаљи имејл",
+  "Sent. Your mail server doesn't support Undo send, so it's now off for this account.": "Послато. Ваш сервер поште не подржава опозив слања, па је сада искључен за овај налог.",
+  "You accepted.": "Прихватили сте.",
+  "You accepted. %@ has been told.": "Прихватили сте. %@ је обавештен/а.",
+  "You declined.": "Одбили сте.",
+  "You declined. %@ has been told.": "Одбили сте. %@ је обавештен/а.",
+  "You said maybe.": "Одговорили сте можда.",
+  "You said maybe. %@ has been told.": "Одговорили сте можда. %@ је обавештен/а.",
+  "Your email couldn't be sent: %@ It's still in Drafts.": "Имејл није могао да се пошаље: %@ Још је у Нацртима.",
+  "Your mail server doesn't support Undo send, so it's now off for this account. ": "Ваш сервер поште не подржава опозив слања, па је сада искључен за овај налог. "
 }

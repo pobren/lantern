@@ -693,5 +693,17 @@
   "Standard": "标准",
   "Larger": "较大",
   "Largest": "最大",
-  "Starts from the text size you chose for this device in Settings, Display and Brightness.": "以你在此设备“设置”>“显示与亮度”中选择的文字大小为基础。"
+  "Starts from the text size you chose for this device in Settings, Display and Brightness.": "以你在此设备“设置”>“显示与亮度”中选择的文字大小为基础。",
+  "Check Sent: if the email isn't there, send it again from Drafts.": "请查看“已发送”：如果邮件不在那里，请从“草稿”重新发送。",
+  "On Fastmail's Basic plan? Basic accounts can't connect to other apps, including JMAP Connect. Move to a plan above Basic in Fastmail, under Settings, then Billing & Plan.": "使用的是 Fastmail 的 Basic 套餐？Basic 账户无法连接其他 app，包括 JMAP Connect。请在 Fastmail 的 Settings 中打开 Billing & Plan，换成高于 Basic 的套餐。",
+  "Send email": "发送邮件",
+  "Sent. Your mail server doesn't support Undo send, so it's now off for this account.": "已发送。你的邮件服务器不支持撤销发送，因此此账户的该功能现已关闭。",
+  "You accepted.": "你已接受。",
+  "You accepted. %@ has been told.": "你已接受。已通知 %@。",
+  "You declined.": "你已拒绝。",
+  "You declined. %@ has been told.": "你已拒绝。已通知 %@。",
+  "You said maybe.": "你回复了“可能”。",
+  "You said maybe. %@ has been told.": "你回复了“可能”。已通知 %@。",
+  "Your email couldn't be sent: %@ It's still in Drafts.": "你的邮件无法发送：%@ 它仍在“草稿”中。",
+  "Your mail server doesn't support Undo send, so it's now off for this account. ": "你的邮件服务器不支持撤销发送，因此此账户的该功能现已关闭。 "
 }

@@ -48,7 +48,7 @@
   "About %lld a day": "Günde yaklaşık %lld",
   "About %lld a month": "Ayda yaklaşık %lld",
   "About %lld a week": "Haftada yaklaşık %lld",
-  "Accept": "Accept",
+  "Accept": "Kabul et",
   "Accounts": "Hesaplar",
   "Add": "Ekle",
   "Add %@": "%@ ekle",
@@ -693,5 +693,17 @@
   "Standard": "Standart",
   "Larger": "Daha büyük",
   "Largest": "En büyük",
-  "Starts from the text size you chose for this device in Settings, Display and Brightness.": "Bu aygıt için Ayarlar, Ekran ve Parlaklık bölümünde seçtiğiniz metin boyutundan başlar."
+  "Starts from the text size you chose for this device in Settings, Display and Brightness.": "Bu aygıt için Ayarlar, Ekran ve Parlaklık bölümünde seçtiğiniz metin boyutundan başlar.",
+  "Check Sent: if the email isn't there, send it again from Drafts.": "Gönderilenler'e bakın: e-posta orada değilse Taslaklar'dan yeniden gönderin.",
+  "On Fastmail's Basic plan? Basic accounts can't connect to other apps, including JMAP Connect. Move to a plan above Basic in Fastmail, under Settings, then Billing & Plan.": "Fastmail'in Basic planında mısınız? Basic hesaplar JMAP Connect dahil başka uygulamalara bağlanamaz. Fastmail'de Settings, ardından Billing & Plan bölümünden Basic'in üstünde bir plana geçin.",
+  "Send email": "E-postayı gönder",
+  "Sent. Your mail server doesn't support Undo send, so it's now off for this account.": "Gönderildi. Posta sunucunuz göndermeyi geri almayı desteklemiyor, bu yüzden bu hesap için artık kapalı.",
+  "You accepted.": "Kabul ettiniz.",
+  "You accepted. %@ has been told.": "Kabul ettiniz. %@ bilgilendirildi.",
+  "You declined.": "Reddettiniz.",
+  "You declined. %@ has been told.": "Reddettiniz. %@ bilgilendirildi.",
+  "You said maybe.": "Belki dediniz.",
+  "You said maybe. %@ has been told.": "Belki dediniz. %@ bilgilendirildi.",
+  "Your email couldn't be sent: %@ It's still in Drafts.": "E-postanız gönderilemedi: %@ Hâlâ Taslaklar'da.",
+  "Your mail server doesn't support Undo send, so it's now off for this account. ": "Posta sunucunuz göndermeyi geri almayı desteklemiyor, bu yüzden bu hesap için artık kapalı. "
 }
