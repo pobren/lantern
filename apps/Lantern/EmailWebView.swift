@@ -76,6 +76,9 @@ struct EmailWebView: PlatformViewRepresentable {
              invitation icons) would otherwise draw at full size on top of their buttons. */
           img[width] { height: auto; }
           html:not(.jc-fit) table { max-width: 100% !important; }
+          /* Apple's iCalendar invitations push each button's icon 100 points right on phone screens
+             (.icon-margin-left in their own @media rule), so the buttons look off centre. Straighten them. */
+          .button .icon-margin-left { margin-left: 0 !important; }
           .lantern-text { white-space: pre-wrap; }
           a { color: #2F5BD3; }
           blockquote { margin: 0; margin-inline-start: 10px; padding-inline-start: 12px; border-inline-start: 3px solid #E3E6EB; color: #5B6570; }
