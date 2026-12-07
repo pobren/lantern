@@ -75,7 +75,7 @@ struct EmailWebView: PlatformViewRepresentable {
           /* height:auto only where a width is also given. Emails that size a picture by height alone (Apple's
              invitation icons) would otherwise draw at full size on top of their buttons. */
           img[width] { height: auto; }
-          table { max-width: 100% !important; }
+          html:not(.jc-fit) table { max-width: 100% !important; }
           .lantern-text { white-space: pre-wrap; }
           a { color: #2F5BD3; }
           blockquote { margin: 0; margin-inline-start: 10px; padding-inline-start: 12px; border-inline-start: 3px solid #E3E6EB; color: #5B6570; }
@@ -85,6 +85,22 @@ struct EmailWebView: PlatformViewRepresentable {
 
     @MainActor final class Coordinator: NSObject, WKNavigationDelegate {
         var loaded: String?
+
+        /// Emails laid out wider than the screen (Apple's invitations are 680 points) are shown whole and shrunk to
+        /// fit, as Apple Mail does. Squeezing only their tables left fixed width parts behind, so buttons drew off centre.
+        /// Runs in the app's own script world: the email's scripts stay switched off.
+        static let fitScript = """
+        const d = document.documentElement;
+        const w = window.innerWidth;
+        d.classList.add('jc-fit');
+        const full = d.scrollWidth;
+        if (w > 0 && full > w + 2) { document.body.style.zoom = String(w / full); }
+        else { d.classList.remove('jc-fit'); }
+        """
+
+        func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
+            webView.callAsyncJavaScript(Self.fitScript, arguments: [:], in: nil, in: .defaultClient, completionHandler: nil)
+        }
 
         /// Only our own page loads in place. A link the reader clicks opens in their browser,
         /// and anything else the email tries (a redirect, a form) is stopped.
