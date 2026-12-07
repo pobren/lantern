@@ -952,10 +952,12 @@ struct AnswerButtons: View {
                 Text(title)
             }
             .frame(maxWidth: .infinity)
+            .foregroundStyle(on ? Color.white : tint)
         }
         .buttonStyle(.bordered)
-        // Always in its colour so all three read as buttons; the chosen answer gets the filled icon.
+        // Always in its colour so all three read as buttons; the chosen answer is filled solid so it's plain to see.
         .tint(tint)
+        .background(Capsule().fill(on ? tint : .clear))
         .disabled(working != nil)
         .accessibilityAddTraits(on ? .isSelected : [])
     }
