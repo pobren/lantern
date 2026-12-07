@@ -667,10 +667,40 @@ final class JMAPClient: @unchecked Sendable {
         if let failed = r["c"]?["notCreated"] as? [String: Any], let first = failed.values.first as? [String: Any] {
             throw JMAPError.method(first["type"] as? String ?? "notCreated", first["description"] as? String)
         }
+        let emailId = ((r["c"]?["created"] as? [String: Any])?["draft"] as? [String: Any])?["id"] as? String
         if let failed = r["s"]?["notCreated"] as? [String: Any], let first = failed.values.first as? [String: Any] {
+            // Some servers (Faivelo, which is Stalwart based) refuse the HOLDUNTIL envelope parameter. The draft
+            // already exists, so submit it again on its own: first with HOLDFOR, and for Undo send only, with no
+            // hold at all (it then goes straight away, without Undo). A real Send later shows the error instead.
+            if first["type"] as? String == "invalidProperties", let hold, let emailId {
+                let from = address ?? identity.email
+                let all = (to + cc + bcc).map { ["email": $0.email] }
+                let seconds = max(1, Int(hold.timeIntervalSinceNow.rounded()))
+                var tries: [(envelope: [String: Any]?, held: Date?)] = [
+                    (["mailFrom": ["email": from, "parameters": ["HOLDFOR": String(seconds)]], "rcptTo": all], hold)]
+                if sendAt == nil { tries.append((nil, nil)) }
+                var lastFailure = first
+                for attempt in tries {
+                    var again: [String: Any] = ["identityId": identity.id, "emailId": emailId]
+                    if let envelope = attempt.envelope { again["envelope"] = envelope }
+                    let r2 = try await call([
+                        ["EmailSubmission/set", ["accountId": acc,
+                                                  "create": ["send": again],
+                                                  "onSuccessUpdateEmail": ["#send": ["mailboxIds/\(drafts)": NSNull(),
+                                                                                     "mailboxIds/\(attempt.held == nil ? sent : filed)": true,
+                                                                                     "keywords/$draft": NSNull()]]], "s"]
+                    ], using: [Self.core, Self.mail, Self.submission])
+                    if let submissionId = ((r2["s"]?["created"] as? [String: Any])?["send"] as? [String: Any])?["id"] as? String {
+                        return SentEmail(emailId: emailId, submissionId: submissionId, heldUntil: attempt.held,
+                                         filedIn: attempt.held == nil ? sent : filed)
+                    }
+                    if let f = r2["s"]?["notCreated"] as? [String: Any], let one = f.values.first as? [String: Any] { lastFailure = one }
+                }
+                throw JMAPError.method(lastFailure["type"] as? String ?? "notSent", lastFailure["description"] as? String)
+            }
             throw JMAPError.method(first["type"] as? String ?? "notSent", first["description"] as? String)
         }
-        guard let emailId = ((r["c"]?["created"] as? [String: Any])?["draft"] as? [String: Any])?["id"] as? String,
+        guard let emailId,
               let submissionId = ((r["s"]?["created"] as? [String: Any])?["send"] as? [String: Any])?["id"] as? String else { return nil }
         return SentEmail(emailId: emailId, submissionId: submissionId, heldUntil: hold, filedIn: filed)
     }
