@@ -97574,6 +97574,251 @@
         }
       }
     },
+    "On Fastmail's Basic plan? Basic accounts can't connect to other apps, including JMAP Connect. Move to a plan above Basic in Fastmail, under Settings, then Billing & Plan.": {
+      "extractionState": "manual",
+      "localizations": {
+        "af": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Op Fastmail se Basic-plan? Basic-rekeninge kan nie aan ander apps koppel nie, ook nie JMAP Connect nie. Skuif na 'n plan bo Basic in Fastmail, onder Settings, dan Billing & Plan."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هل تستخدم خطة Basic من Fastmail؟ لا يمكن لحسابات Basic الاتصال بتطبيقات أخرى، ومنها JMAP Connect. انتقل إلى خطة أعلى من Basic في Fastmail، من Settings ثم Billing & Plan."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fastmail-এর Basic প্ল্যানে আছেন? Basic অ্যাকাউন্ট অন্য অ্যাপের সাথে যুক্ত হতে পারে না, JMAP Connect-ও নয়। Fastmail-এ Settings, তারপর Billing & Plan থেকে Basic-এর উপরের কোনো প্ল্যানে যান।"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Teniu el pla Basic de Fastmail? Els comptes Basic no es poden connectar a altres apps, ni tan sols a JMAP Connect. Passeu a un pla superior al Basic a Fastmail, a Settings i després Billing & Plan."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Máte u Fastmailu tarif Basic? Účty Basic se nemohou připojit k jiným aplikacím, ani k JMAP Connect. Přejděte na vyšší tarif než Basic ve Fastmailu v Settings, pak Billing & Plan."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bruger du Fastmails Basic-abonnement? Basic-konti kan ikke forbindes til andre apps, heller ikke JMAP Connect. Skift til et abonnement over Basic i Fastmail under Settings og derefter Billing & Plan."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nutzt du den Basic-Tarif von Fastmail? Basic-Konten können sich nicht mit anderen Apps verbinden, auch nicht mit JMAP Connect. Wechsle in Fastmail unter Settings und dann Billing & Plan zu einem Tarif über Basic."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Έχετε το πρόγραμμα Basic του Fastmail; Οι λογαριασμοί Basic δεν μπορούν να συνδεθούν με άλλες εφαρμογές, ούτε με το JMAP Connect. Μεταβείτε σε πρόγραμμα ανώτερο του Basic στο Fastmail, από Settings και μετά Billing & Plan."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Tienes el plan Basic de Fastmail? Las cuentas Basic no pueden conectarse a otras apps, tampoco a JMAP Connect. Cámbiate a un plan superior a Basic en Fastmail, en Settings y luego Billing & Plan."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "از طرح Basic در Fastmail استفاده می‌کنید؟ حساب‌های Basic نمی‌توانند به برنامه‌های دیگر، از جمله JMAP Connect، وصل شوند. در Fastmail از Settings و سپس Billing & Plan به طرحی بالاتر از Basic بروید."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Onko sinulla Fastmailin Basic-paketti? Basic-tilit eivät voi yhdistää muihin sovelluksiin, eivät myöskään JMAP Connectiin. Vaihda Basicia parempaan pakettiin Fastmailissa kohdassa Settings ja sitten Billing & Plan."
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nasa Basic plan ng Fastmail ka ba? Hindi makakonekta ang mga Basic account sa ibang app, kasama ang JMAP Connect. Lumipat sa plan na mas mataas sa Basic sa Fastmail, sa Settings, pagkatapos ay Billing & Plan."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vous avez l'offre Basic de Fastmail ? Les comptes Basic ne peuvent pas se connecter à d'autres apps, y compris JMAP Connect. Passez à une offre supérieure à Basic dans Fastmail, sous Settings puis Billing & Plan."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "משתמשים בתוכנית Basic של Fastmail? חשבונות Basic לא יכולים להתחבר לאפליקציות אחרות, כולל JMAP Connect. עברו לתוכנית מעל Basic ב‑Fastmail, תחת Settings ואז Billing & Plan."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "क्या आप Fastmail के Basic प्लान पर हैं? Basic खाते दूसरे ऐप से नहीं जुड़ सकते, JMAP Connect से भी नहीं। Fastmail में Settings, फिर Billing & Plan में जाकर Basic से ऊपर का प्लान चुनें।"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Imate li Fastmailov paket Basic? Računi Basic ne mogu se povezati s drugim aplikacijama, pa ni s JMAP Connectom. Prijeđite na paket viši od Basic u Fastmailu, pod Settings pa Billing & Plan."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fastmail Basic csomagot használ? A Basic fiókok nem csatlakozhatnak más alkalmazásokhoz, a JMAP Connecthez sem. Váltson Basicnél magasabb csomagra a Fastmailben, a Settings, majd a Billing & Plan menüben."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Memakai paket Basic Fastmail? Akun Basic tidak bisa terhubung ke aplikasi lain, termasuk JMAP Connect. Pindah ke paket di atas Basic di Fastmail, lewat Settings, lalu Billing & Plan."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hai il piano Basic di Fastmail? Gli account Basic non possono collegarsi ad altre app, nemmeno a JMAP Connect. Passa a un piano superiore a Basic in Fastmail, in Settings e poi Billing & Plan."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fastmail の Basic プランをお使いですか？Basic アカウントは JMAP Connect を含むほかのアプリに接続できません。Fastmail の Settings から Billing & Plan を開き、Basic より上のプランに変更してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fastmail Basic 요금제를 사용 중인가요? Basic 계정은 JMAP Connect를 포함한 다른 앱에 연결할 수 없습니다. Fastmail의 Settings에서 Billing & Plan으로 가서 Basic보다 높은 요금제로 바꾸세요."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menggunakan pelan Basic Fastmail? Akaun Basic tidak boleh bersambung ke apl lain, termasuk JMAP Connect. Tukar ke pelan yang lebih tinggi daripada Basic dalam Fastmail, di bawah Settings, kemudian Billing & Plan."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Har du Fastmails Basic-abonnement? Basic-kontoer kan ikke kobles til andre apper, heller ikke JMAP Connect. Bytt til et abonnement over Basic i Fastmail under Settings og deretter Billing & Plan."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gebruik je het Basic-abonnement van Fastmail? Basic-accounts kunnen geen verbinding maken met andere apps, ook niet met JMAP Connect. Stap in Fastmail over op een abonnement boven Basic, via Settings en dan Billing & Plan."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masz plan Basic w Fastmail? Konta Basic nie mogą łączyć się z innymi aplikacjami, w tym z JMAP Connect. Przejdź na plan wyższy niż Basic w Fastmail, w Settings, a potem Billing & Plan."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Está no plano Basic do Fastmail? Contas Basic não podem se conectar a outros apps, incluindo o JMAP Connect. Mude para um plano acima do Basic no Fastmail, em Settings e depois Billing & Plan."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Folosiți planul Basic de la Fastmail? Conturile Basic nu se pot conecta la alte aplicații, nici la JMAP Connect. Treceți la un plan superior lui Basic în Fastmail, la Settings, apoi Billing & Plan."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "У вас тариф Basic в Fastmail? Аккаунты Basic не могут подключаться к другим приложениям, включая JMAP Connect. Перейдите на тариф выше Basic в Fastmail: Settings, затем Billing & Plan."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Máte vo Fastmaile tarifu Basic? Účty Basic sa nemôžu pripojiť k iným aplikáciám, ani k JMAP Connect. Prejdite na vyššiu tarifu ako Basic vo Fastmaile v Settings, potom Billing & Plan."
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Користите Fastmail пакет Basic? Basic налози не могу да се повежу са другим апликацијама, па ни са JMAP Connect. Пређите на пакет виши од Basic у Fastmail-у, под Settings, па Billing & Plan."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Har du Fastmails Basic-abonnemang? Basic-konton kan inte anslutas till andra appar, inte heller JMAP Connect. Byt till ett abonnemang över Basic i Fastmail under Settings och sedan Billing & Plan."
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uko kwenye mpango wa Basic wa Fastmail? Akaunti za Basic haziwezi kuunganishwa na programu nyingine, ikiwemo JMAP Connect. Hamia mpango ulio juu ya Basic kwenye Fastmail, chini ya Settings, kisha Billing & Plan."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "మీరు Fastmail Basic ప్లాన్‌లో ఉన్నారా? Basic ఖాతాలు JMAP Connect సహా ఇతర యాప్‌లకు కనెక్ట్ కాలేవు. Fastmail‌లో Settings, ఆపై Billing & Plan‌లో Basic కంటే పై ప్లాన్‌కు మారండి."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ใช้แผน Basic ของ Fastmail อยู่หรือไม่ บัญชี Basic เชื่อมต่อกับแอปอื่นไม่ได้ รวมถึง JMAP Connect ด้วย เปลี่ยนเป็นแผนที่สูงกว่า Basic ใน Fastmail ได้ที่ Settings แล้วไปที่ Billing & Plan"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fastmail'in Basic planında mısınız? Basic hesaplar, JMAP Connect dahil başka uygulamalara bağlanamaz. Fastmail'de Settings, ardından Billing & Plan bölümünden Basic'ten yüksek bir plana geçin."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "У вас тариф Basic у Fastmail? Облікові записи Basic не можуть підключатися до інших застосунків, зокрема до JMAP Connect. Перейдіть на тариф вищий за Basic у Fastmail: Settings, потім Billing & Plan."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "کیا آپ Fastmail کے Basic پلان پر ہیں؟ Basic اکاؤنٹ دوسری ایپس سے نہیں جڑ سکتے، JMAP Connect سمیت۔ Fastmail میں Settings، پھر Billing & Plan میں جا کر Basic سے اوپر کا پلان لیں۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bạn đang dùng gói Basic của Fastmail? Tài khoản Basic không thể kết nối với ứng dụng khác, kể cả JMAP Connect. Hãy chuyển sang gói cao hơn Basic trong Fastmail, tại Settings, rồi Billing & Plan."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用的是 Fastmail 的 Basic 套餐？Basic 账户无法连接其他 App，包括 JMAP Connect。请在 Fastmail 的 Settings 中打开 Billing & Plan，换成高于 Basic 的套餐。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用的是 Fastmail 的 Basic 方案？Basic 帳號無法連接其他 App，包括 JMAP Connect。請在 Fastmail 的 Settings 中開啟 Billing & Plan，換成高於 Basic 的方案。"
+          }
+        }
+      }
+    },
     "On my way.": {
       "extractionState": "manual",
       "localizations": {

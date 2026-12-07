@@ -152,7 +152,22 @@ struct AddAccountView: View {
             } catch FastmailOAuth.Failure.cancelled {
             } catch {
                 problem = signInProblem(error)
+                if Self.mightBeBasicPlan(error) { problem = signInProblem(error) + "\n\n" + String(localized: Self.basicPlanHint) }
             }
+        }
+    }
+
+    /// Fastmail's Basic plans (personal and business) can't connect to other apps: no API tokens, and Fastmail turns
+    /// the sign in away. Fastmail doesn't say "Basic" when it does, so any refused Fastmail sign in adds this
+    /// (Bburg's community question, 6 Dec 2026). Matches jmapconnect.app/help/#basic-plan.
+    static let basicPlanHint: String.LocalizationValue = "On Fastmail's Basic plan? Basic accounts can't connect to other apps, including JMAP Connect. Move to a plan above Basic in Fastmail, under Settings, then Billing & Plan."
+
+    static func mightBeBasicPlan(_ error: Error) -> Bool {
+        if let e = error as? FastmailOAuth.Failure, case .refused = e { return true }
+        guard let e = error as? JMAPError else { return false }
+        switch e {
+        case .signIn, .fastmailSignIn: return true
+        default: return false
         }
     }
 
