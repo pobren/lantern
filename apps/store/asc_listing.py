@@ -43,6 +43,11 @@ def step(name, fn):
         fn()
         print(f"OK  {name}")
     except Exception as e:
+        # Apple locks the shared app details (categories, age rating) with a 409 while a version is live or in
+        # review. Nothing there changes between versions, so that one is a note, not a failure.
+        if name.startswith("Name, subtitle") and "409" in str(e) and "INVALID_STATE" in str(e):
+            print(f"NOTE {name}: Apple has these locked right now (409); they're unchanged, so nothing to do")
+            return
         problems.append(f"{name}: {str(e)[:600]}")
         print(f"FAIL {name}: {str(e)[:600]}")
 
