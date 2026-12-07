@@ -87,8 +87,12 @@ struct InvitationCard: View {
                             .disabled(turningOn)
                     }
                 } else {
-                    AnswerButtons(current: answered ?? model.myAnswer(uid: event?.uid ?? "", account: s) ?? me.status, working: working) { status in
+                    let current = answered ?? model.myAnswer(uid: event?.uid ?? "", account: s) ?? me.status
+                    AnswerButtons(current: current, working: working) { status in
                         Task { await answer(status) }
+                    }
+                    if working == nil, let note = Self.yourAnswer(current, to: event?.organizer?.label) {
+                        Label(note, systemImage: "checkmark.circle.fill").font(.callout).foregroundStyle(.secondary)
                     }
                 }
                 if let problem { Text(problem).font(.callout).foregroundStyle(.red) }
@@ -103,6 +107,17 @@ struct InvitationCard: View {
         case "DECLINED": return String(localized: "\(who) declined.")
         case "TENTATIVE": return String(localized: "\(who) said maybe.")
         default: return String(localized: "\(who) replied.")
+        }
+    }
+
+    /// Says plainly what you answered, so it's clear the answer went.
+    static func yourAnswer(_ status: String, to organiser: String?) -> String? {
+        let who = organiser ?? ""
+        switch status {
+        case "ACCEPTED": return who.isEmpty ? String(localized: "You accepted.") : String(localized: "You accepted. \(who) has been told.")
+        case "DECLINED": return who.isEmpty ? String(localized: "You declined.") : String(localized: "You declined. \(who) has been told.")
+        case "TENTATIVE": return who.isEmpty ? String(localized: "You said maybe.") : String(localized: "You said maybe. \(who) has been told.")
+        default: return nil
         }
     }
 

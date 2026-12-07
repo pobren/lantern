@@ -822,6 +822,9 @@ struct EventDetail: View {
                         AnswerButtons(current: answered ?? me.status, working: working) { status in
                             Task { await answer(status) }
                         }
+                        if working == nil, let note = InvitationCard.yourAnswer(answered ?? me.status, to: event.organizer?.label) {
+                            Label(note, systemImage: "checkmark.circle.fill").font(Look.size(14.5)).foregroundStyle(.secondary)
+                        }
                         if let problem { Text(problem).font(Look.size(14.5)).foregroundStyle(.red) }
                     } header: { Text("Going?") }
                 }
@@ -949,7 +952,7 @@ struct AnswerButtons: View {
         Button { answer(status) } label: {
             HStack(spacing: 5) {
                 if working == status { ProgressView().controlSize(.small) } else { Image(systemName: on ? icon + ".circle.fill" : icon) }
-                Text(title)
+                Text(title).lineLimit(1).minimumScaleFactor(0.6)
             }
             .frame(maxWidth: .infinity)
             .foregroundStyle(on ? Color.white : tint)

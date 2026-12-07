@@ -19,8 +19,13 @@ struct CalPerson: Hashable, Identifiable {
     var label: String { name.isEmpty ? email : name }
 
     init(_ p: ICalProperty) {
-        name = p.param("CN") ?? ""
-        email = CalPerson.address(p.raw)
+        // Apple writes names HTML escaped (O&apos;Brien), so turn those back into characters.
+        name = (p.param("CN") ?? "").replacingOccurrences(of: "&apos;", with: "'").replacingOccurrences(of: "&#39;", with: "'")
+            .replacingOccurrences(of: "&quot;", with: "\"").replacingOccurrences(of: "&lt;", with: "<")
+            .replacingOccurrences(of: "&gt;", with: ">").replacingOccurrences(of: "&amp;", with: "&")
+        // iCloud gives the organiser as a web address, with the email in an EMAIL parameter; use that.
+        let raw = CalPerson.address(p.raw)
+        if !raw.contains("@"), let e = p.param("EMAIL"), e.contains("@") { email = CalPerson.address(e) } else { email = raw }
         status = (p.param("PARTSTAT") ?? "NEEDS-ACTION").uppercased()
     }
     static func address(_ raw: String) -> String {
