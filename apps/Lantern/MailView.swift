@@ -13,6 +13,9 @@ struct RootView: View {
     @Environment(\.dynamicTypeSize) private var systemTextSize
     @State private var composing: ComposeDraft?
     @State private var settings = false
+    /// Website feature shots: Masked Email and Out of office opened straight away.
+    @State private var maskShot: AccountState?
+    @State private var awayShot: AccountState?
     /// Contacts chosen in the sidebar: the middle and right columns show contacts instead of mail.
     @State private var contacts = false
     @StateObject private var people = ContactsModel()
@@ -29,7 +32,8 @@ struct RootView: View {
     @State private var compact: NavigationSplitViewColumn = {
         switch Demo.screen {
         case "folders": return .sidebar
-        case "email", "compose": return .detail
+        case "email", "compose", "contact", "newsletter", "tracker": return .detail
+        case "smart": return .sidebar
         default: return .content
         }
     }()
@@ -130,6 +134,26 @@ struct RootView: View {
             composing = d
         case "settings":
             settings = true
+        case "contacts", "contact":
+            showContacts()
+            await people.load(store)
+            people.chosen = people.shown.first { $0.full == "Maya Chen" }?.id ?? people.shown.first?.id
+            if screen == "contact" { compact = .detail }
+        case "newsletters", "newsletter":
+            newsletters = true
+            contacts = false
+            await lists.load(store)
+            lists.chosen = lists.shown.first { $0.name == "Outdoor Deals" }?.id ?? lists.shown.first?.id
+            compact = screen == "newsletter" ? .detail : .content
+        case "tracker":
+            store.selection = store.list.first { ($0.email.subject ?? "").hasPrefix("Five things") }?.id
+        case "smart":
+            SmartFolders.shared.add("from:maya")
+            SmartFolders.shared.add("has:attachment")
+        case "masked":
+            maskShot = store.accounts.first
+        case "away":
+            awayShot = store.accounts.first
         default:
             break
         }
@@ -165,6 +189,8 @@ struct RootView: View {
         .sheet(isPresented: $settings) { SettingsView().environmentObject(store) }
         .sheet(item: $store.labelPicking) { LabelPicker(target: $0).environmentObject(store) }
         .labelEditing()
+        .sheet(item: $maskShot) { s in MaskedEmailView(state: s) }
+        .sheet(item: $awayShot) { s in OutOfOfficeView(state: s).environmentObject(store) }
         .onReceive(NotificationCenter.default.publisher(for: .lanternCompose)) { _ in composing = ComposeDraft.new(store: store) }
         // A new email from Siri, Shortcuts or a mail link, and a search from Shortcuts (MailIntents.swift).
         .onReceive(MailLinks.shared.$compose) { draft in

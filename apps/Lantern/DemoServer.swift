@@ -15,6 +15,9 @@ enum Demo {
     static var launchedForScreens: Bool { ProcessInfo.processInfo.arguments.contains("-JCDemo") }
     /// Grabs of the first run screens (welcome, and the other provider form) start with no accounts at all.
     static var welcomeShot: Bool { ["welcome", "other"].contains(screen ?? "") }
+    /// Website feature shots (-JCSite): sample contacts, Masked Email, newsletters and the rest, for jmapconnect.app only.
+    /// The App Store screenshots and "Try it with sample mail" never pass it, so they stay as they are.
+    static var siteShots: Bool { ProcessInfo.processInfo.arguments.contains("-JCSite") }
     static var screen: String? {
         let a = ProcessInfo.processInfo.arguments
         guard let i = a.firstIndex(of: "-JCScreen"), i + 1 < a.count else { return nil }
@@ -78,6 +81,7 @@ final class DemoServer: @unchecked Sendable {
         var messageId: String
         var inReplyTo: String? = nil
         var references: [String] = []
+        var list = false
     }
     private struct Who { var id: String; var name: String; var email: String; var signature: String; var replyTo: [EmailAddress]? }
 
@@ -130,10 +134,17 @@ final class DemoServer: @unchecked Sendable {
             "downloadUrl": "https://\(Demo.host)/jmap/download/{accountId}/{blobId}/{name}?type={type}",
             "uploadUrl": "https://\(Demo.host)/jmap/upload/{accountId}",
             "username": Demo.me.email,
-            "primaryAccounts": [JMAPClient.mail: "demo", JMAPClient.submission: "demo"],
+            "primaryAccounts": Demo.siteShots
+                ? [JMAPClient.mail: "demo", JMAPClient.submission: "demo", JMAPClient.vacation: "demo",
+                   JMAPClient.contacts: "demo", JMAPClient.masked: "demo"]
+                : [JMAPClient.mail: "demo", JMAPClient.submission: "demo"],
             "state": "1",
-            "capabilities": [:] as [String: Any],
-            "accounts": [:] as [String: Any]
+            "capabilities": Demo.siteShots
+                ? [JMAPClient.vacation: [:] as [String: Any], JMAPClient.contacts: [:] as [String: Any], JMAPClient.masked: [:] as [String: Any]]
+                : [:] as [String: Any],
+            "accounts": Demo.siteShots
+                ? ["demo": ["name": Demo.me.email, "accountCapabilities": [JMAPClient.submission: ["maxDelayedSend": 2_592_000]]]]
+                : [:] as [String: Any]
         ]
     }
 
@@ -160,6 +171,19 @@ final class DemoServer: @unchecked Sendable {
             case "Identity/set": answer = identitySet(args)
             case "Email/set": answer = emailSet(args, &created)
             case "EmailSubmission/set": answer = submissionSet(args, &created)
+            case "AddressBook/get": answer = ["accountId": "demo", "state": "1", "notFound": [String](),
+                                              "list": [["id": "book", "name": "Personal", "isDefault": true]]]
+            case "ContactCard/get": answer = ["accountId": "demo", "state": "1", "notFound": [String](), "list": Self.people]
+            case "ContactCard/set": answer = ["accountId": "demo", "created": [:] as [String: Any], "updated": [:] as [String: Any]]
+            case "MaskedEmail/get": answer = ["accountId": "demo", "state": "1", "notFound": [String](), "list": Self.masks]
+            case "VacationResponse/get":
+                answer = ["accountId": "demo", "state": "1", "notFound": [String](), "list": [[
+                    "id": "singleton", "isEnabled": true, "subject": "Out of office",
+                    "fromDate": Self.iso.string(from: Date().addingTimeInterval(86_400 * 3)),
+                    "toDate": Self.iso.string(from: Date().addingTimeInterval(86_400 * 10)),
+                    "textBody": "Thanks for your email. I'm away until Monday 21 December and will reply when I'm back.\n\nSam"]]]
+            case "EmailSubmission/query": answer = ["accountId": "demo", "queryState": "1", "ids": [String](), "position": 0]
+            case "EmailSubmission/get": answer = ["accountId": "demo", "state": "1", "list": [[String: Any]](), "notFound": [String]()]
             default:
                 out.append(["error", ["type": "unknownMethod"], id])
                 continue
@@ -206,14 +230,7 @@ final class DemoServer: @unchecked Sendable {
 
     private func emailQuery(_ args: [String: Any]) -> [String: Any] {
         let filter = (args["filter"] as? [String: Any]) ?? [:]
-        var found = Array(mails.values)
-        if let box = filter["inMailbox"] as? String { found = found.filter { $0.mailboxIds[box] == true } }
-        if let skip = filter["inMailboxOtherThan"] as? [String] { found = found.filter { m in !m.mailboxIds.keys.contains { skip.contains($0) } } }
-        if let words = (filter["text"] as? String)?.lowercased(), !words.isEmpty {
-            found = found.filter { m in
-                ([m.subject, m.text] + m.from.map(\.full) + m.to.map(\.full)).contains { $0.lowercased().contains(words) }
-            }
-        }
+        var found = Array(mails.values).filter { matches($0, filter) }
         found.sort { $0.received > $1.received }
         if (args["collapseThreads"] as? Bool) == true {
             var seen = Set<String>()
@@ -223,6 +240,30 @@ final class DemoServer: @unchecked Sendable {
         let limit = (args["limit"] as? Int) ?? 100
         let ids = found.dropFirst(position).prefix(limit).map(\.id)
         return ["accountId": "demo", "queryState": "1", "position": position, "ids": Array(ids), "total": found.count]
+    }
+
+    /// The parts of a JMAP Email/query filter the app uses: folders, words, people, headers, dates and AND / OR / NOT.
+    private func matches(_ m: Mail, _ f: [String: Any]) -> Bool {
+        if let op = f["operator"] as? String {
+            let parts = ((f["conditions"] as? [[String: Any]]) ?? []).map { matches(m, $0) }
+            switch op {
+            case "OR": return parts.contains(true)
+            case "NOT": return !parts.contains(true)
+            default: return !parts.contains(false)
+            }
+        }
+        if let box = f["inMailbox"] as? String, m.mailboxIds[box] != true { return false }
+        if let skip = f["inMailboxOtherThan"] as? [String], m.mailboxIds.keys.contains(where: { skip.contains($0) }) { return false }
+        if let words = (f["text"] as? String)?.lowercased(), !words.isEmpty,
+           !([m.subject, m.text] + m.from.map(\.full) + m.to.map(\.full)).contains(where: { $0.lowercased().contains(words) }) { return false }
+        for (key, list) in [("from", m.from), ("to", m.to), ("cc", m.cc)] {
+            if let who = (f[key] as? String)?.lowercased(), !who.isEmpty,
+               !list.contains(where: { $0.full.lowercased().contains(who) }) { return false }
+        }
+        if let header = f["header"] as? [String], header.first?.lowercased() == "list-unsubscribe", !m.list { return false }
+        if let after = (f["after"] as? String).flatMap({ Self.iso.date(from: $0) ?? Email.isoPlain.date(from: $0) }), m.received < after { return false }
+        if let word = f["hasKeyword"] as? String, m.keywords[word] != true { return false }
+        return true
     }
 
     private static let iso: ISO8601DateFormatter = {
@@ -407,7 +448,7 @@ final class DemoServer: @unchecked Sendable {
         var n = 0
         func add(_ box: String, _ from: EmailAddress, to: [EmailAddress] = [Demo.me], cc: [EmailAddress] = [], _ subject: String,
                  _ text: String, html: String? = nil, _ when: Date, read: Bool = true, starred: Bool = false,
-                 files: [(String, String, String, Int)] = [], thread: String? = nil, replyTo: String? = nil) -> Mail {
+                 files: [(String, String, String, Int)] = [], thread: String? = nil, replyTo: String? = nil, list: Bool = false) -> Mail {
             n += 1
             let id = "s\(n)"
             var k: [String: Bool] = [:]
@@ -418,8 +459,10 @@ final class DemoServer: @unchecked Sendable {
                          subject: subject, text: text, html: html, received: when,
                          files: files.map { (blobId: $0.0, name: $0.1, type: $0.2, size: $0.3) },
                          messageId: "\(id)@sample.example", inReplyTo: replyTo, references: replyTo.map { [$0] } ?? [])
-            mails[id] = m
-            return m
+            var made = m
+            made.list = list
+            mails[id] = made
+            return made
         }
 
         _ = add("inbox", maya, "Sketches for the spring launch", """
@@ -539,7 +582,76 @@ final class DemoServer: @unchecked Sendable {
 
         Quick thought on the launch timings: could we move the press preview to the Wednesday?
         """, at(0, 7, 40))
+
+        // Website feature shots only: newsletters for the newsletter manager, one with a tracking pixel.
+        guard Demo.siteShots else { return }
+        let weekly = EmailAddress(name: "The Weekly Brief", email: "brief@weeklybrief.example")
+        let garden = EmailAddress(name: "Garden Notes", email: "hello@gardennotes.example")
+        let deals = EmailAddress(name: "Outdoor Deals", email: "offers@outdoordeals.example")
+        let design = EmailAddress(name: "Type & Grid", email: "letters@typeandgrid.example")
+        let pixel = #"<img src="https://news.weeklybrief.example/open.gif?u=8812" width="1" height="1" alt="">"#
+        _ = add("inbox", weekly, "Five things worth reading this week", """
+        Good morning. This week: a small town that runs on solar, why paper maps are back and the best winter walks.
+        """, html: """
+        <div style="font-family:Georgia,serif;max-width:560px;margin:0 auto;color:#222">
+        <div style="font-size:26px;font-weight:700;padding:18px 0;border-bottom:3px solid #222">The Weekly Brief</div>
+        <p style="font-size:17px;line-height:1.5">Good morning. This week: a small town that runs on solar, why paper maps are back and the best winter walks.</p>
+        <p style="font-size:17px;line-height:1.5"><strong>1.</strong> The town that runs on sunshine</p>
+        <p style="font-size:17px;line-height:1.5"><strong>2.</strong> Paper maps are back</p>
+        <p style="font-size:17px;line-height:1.5"><strong>3.</strong> Ten winter walks</p>
+        \(pixel)</div>
+        """, at(0, 6, 30), read: false, list: true)
+        for d in [7, 14, 21, 28, 35, 42, 49, 56, 63, 70, 77, 84] {
+            _ = add("archive", weekly, "This week's brief", "Five things worth reading this week.", at(d, 6, 30), read: d % 21 != 0, list: true)
+        }
+        for d in [2, 9, 16, 23, 30, 37, 44, 51, 58, 65, 72, 79, 86] {
+            _ = add(d < 10 ? "inbox" : "archive", deals, "Up to 40% off winter jackets", "This weekend only.", at(d, 8, 0), read: false, list: true)
+            _ = add("archive", deals, "New in: walking boots", "Fresh stock for the new season.", at(d + 3, 8, 0), read: false, list: true)
+        }
+        for d in [5, 19, 33, 47, 61, 75, 89] {
+            _ = add("archive", garden, "What to sow this month", "Garden jobs for the weeks ahead.", at(d, 7, 0), read: true, list: true)
+        }
+        for d in [4, 34, 64] {
+            _ = add("archive", design, "Letters on type, issue \(d)", "This month: grids that breathe.", at(d, 18, 0), read: d != 64, list: true)
+        }
     }
+
+    /// Sample address book for the website shots (JSContact, as Fastmail sends it).
+    private static let people: [[String: Any]] = [
+        card("c1", "Maya", "Chen", "Studio North", "Creative director", ["maya@studio-north.example"], ["+44 20 7946 0123"], "12 Canal Street, Manchester", "Prefers calls before 10am."),
+        card("c2", "Tom", "Okafor", "", "", ["tom@okafor.example"], ["+44 7700 900456"], nil, nil),
+        card("c3", "Leo", "Park", "", "", ["leo@parkfamily.example"], ["+44 7700 900789"], nil, nil),
+        card("c4", "Ana", "Rodrigues", "Rodrigues Law", "Partner", ["ana@rodrigues-law.example"], ["+44 20 7946 0456"], nil, nil),
+        card("c5", "Priya", "Shah", "Brightwell", "Product lead", ["priya@brightwell.example"], [], nil, nil),
+        card("c6", "Jonas", "Weber", "Weber Design", "", ["jonas@weber-design.example"], ["+49 30 901820"], nil, nil),
+        card("c7", "Hannah", "Lewis", "", "", ["hannah@lewis.example"], ["+44 7700 900111"], nil, nil),
+        card("c8", "Owen", "Bryant", "Bryant & Co", "Accountant", ["owen@bryant.example"], ["+44 20 7946 0999"], nil, nil),
+        card("c9", "Elena", "Rossi", "", "", ["elena@rossi.example"], [], nil, nil)
+    ]
+
+    private static func card(_ id: String, _ given: String, _ surname: String, _ company: String, _ title: String, _ emails: [String],
+                             _ phones: [String], _ address: String?, _ note: String?) -> [String: Any] {
+        var c: [String: Any] = [
+            "id": id, "kind": "individual", "addressBookIds": ["book": true],
+            "name": ["full": "\(given) \(surname)", "components": [["kind": "given", "value": given], ["kind": "surname", "value": surname]]],
+            "emails": Dictionary(uniqueKeysWithValues: emails.enumerated().map { ("e\($0.offset)", ["address": $0.element, "contexts": ["work": true]] as [String: Any]) }),
+            "phones": Dictionary(uniqueKeysWithValues: phones.enumerated().map { ("p\($0.offset)", ["number": $0.element, "features": ["mobile": true]] as [String: Any]) })
+        ]
+        if !company.isEmpty { c["organizations"] = ["o": ["name": company]] }
+        if !title.isEmpty { c["titles"] = ["t": ["name": title]] }
+        if let address { c["addresses"] = ["a": ["full": address]] }
+        if let note { c["notes"] = ["n": ["note": note]] }
+        return c
+    }
+
+    /// Sample Masked Email addresses for the website shots.
+    private static let masks: [[String: Any]] = [
+        ["id": "m1", "email": "quiet.river4821@fastmail.example", "state": "enabled", "forDomain": "https://hillside-books.example", "description": "Hillside Books", "createdAt": "2026-10-02T09:00:00Z"],
+        ["id": "m2", "email": "amber.fox2290@fastmail.example", "state": "enabled", "forDomain": "https://railbooking.example", "description": "Train tickets", "createdAt": "2026-09-14T09:00:00Z"],
+        ["id": "m3", "email": "calm.otter7310@fastmail.example", "state": "enabled", "forDomain": "https://northwind-coffee.example", "description": "Coffee loyalty card", "createdAt": "2026-08-20T09:00:00Z"],
+        ["id": "m4", "email": "brisk.pine0617@fastmail.example", "state": "enabled", "forDomain": "https://weeklybrief.example", "description": "The Weekly Brief", "createdAt": "2026-07-01T09:00:00Z"],
+        ["id": "m5", "email": "loud.parrot5502@fastmail.example", "state": "disabled", "forDomain": "https://prize-desk.example", "description": "Competition entry", "createdAt": "2026-05-11T09:00:00Z"]
+    ]
 
     /// A one page PDF, so sample attachments open in Quick Look.
     private static let pdf: Data = {
