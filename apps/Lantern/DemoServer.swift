@@ -129,23 +129,29 @@ final class DemoServer: @unchecked Sendable {
     private func json(_ value: Any) -> Data { (try? JSONSerialization.data(withJSONObject: value)) ?? Data() }
 
     private func session() -> [String: Any] {
-        [
-            "apiUrl": "https://\(Demo.host)/jmap/api",
-            "downloadUrl": "https://\(Demo.host)/jmap/download/{accountId}/{blobId}/{name}?type={type}",
-            "uploadUrl": "https://\(Demo.host)/jmap/upload/{accountId}",
-            "username": Demo.me.email,
-            "primaryAccounts": Demo.siteShots
-                ? [JMAPClient.mail: "demo", JMAPClient.submission: "demo", JMAPClient.vacation: "demo",
-                   JMAPClient.contacts: "demo", JMAPClient.masked: "demo"]
-                : [JMAPClient.mail: "demo", JMAPClient.submission: "demo"],
-            "state": "1",
-            "capabilities": Demo.siteShots
-                ? [JMAPClient.vacation: [:] as [String: Any], JMAPClient.contacts: [:] as [String: Any], JMAPClient.masked: [:] as [String: Any]]
-                : [:] as [String: Any],
-            "accounts": Demo.siteShots
-                ? ["demo": ["name": Demo.me.email, "accountCapabilities": [JMAPClient.submission: ["maxDelayedSend": 2_592_000]]]]
-                : [:] as [String: Any]
-        ]
+        var primary: [String: Any] = [JMAPClient.mail: "demo", JMAPClient.submission: "demo"]
+        var caps: [String: Any] = [:]
+        var accounts: [String: Any] = [:]
+        if Demo.siteShots {
+            for c in [JMAPClient.vacation, JMAPClient.contacts, JMAPClient.masked] {
+                primary[c] = "demo"
+                caps[c] = [String: Any]()
+            }
+            let submission: [String: Any] = ["maxDelayedSend": 2_592_000]
+            let accountCaps: [String: Any] = [JMAPClient.submission: submission]
+            let demo: [String: Any] = ["name": Demo.me.email, "accountCapabilities": accountCaps]
+            accounts["demo"] = demo
+        }
+        var out: [String: Any] = [:]
+        out["apiUrl"] = "https://\(Demo.host)/jmap/api"
+        out["downloadUrl"] = "https://\(Demo.host)/jmap/download/{accountId}/{blobId}/{name}?type={type}"
+        out["uploadUrl"] = "https://\(Demo.host)/jmap/upload/{accountId}"
+        out["username"] = Demo.me.email
+        out["primaryAccounts"] = primary
+        out["state"] = "1"
+        out["capabilities"] = caps
+        out["accounts"] = accounts
+        return out
     }
 
     // MARK: Methods
@@ -176,12 +182,7 @@ final class DemoServer: @unchecked Sendable {
             case "ContactCard/get": answer = ["accountId": "demo", "state": "1", "notFound": [String](), "list": Self.people]
             case "ContactCard/set": answer = ["accountId": "demo", "created": [:] as [String: Any], "updated": [:] as [String: Any]]
             case "MaskedEmail/get": answer = ["accountId": "demo", "state": "1", "notFound": [String](), "list": Self.masks]
-            case "VacationResponse/get":
-                answer = ["accountId": "demo", "state": "1", "notFound": [String](), "list": [[
-                    "id": "singleton", "isEnabled": true, "subject": "Out of office",
-                    "fromDate": Self.iso.string(from: Date().addingTimeInterval(86_400 * 3)),
-                    "toDate": Self.iso.string(from: Date().addingTimeInterval(86_400 * 10)),
-                    "textBody": "Thanks for your email. I'm away until Monday 21 December and will reply when I'm back.\n\nSam"]]]
+            case "VacationResponse/get": answer = vacation()
             case "EmailSubmission/query": answer = ["accountId": "demo", "queryState": "1", "ids": [String](), "position": 0]
             case "EmailSubmission/get": answer = ["accountId": "demo", "state": "1", "list": [[String: Any]](), "notFound": [String]()]
             default:
@@ -240,6 +241,15 @@ final class DemoServer: @unchecked Sendable {
         let limit = (args["limit"] as? Int) ?? 100
         let ids = found.dropFirst(position).prefix(limit).map(\.id)
         return ["accountId": "demo", "queryState": "1", "position": position, "ids": Array(ids), "total": found.count]
+    }
+
+    private func vacation() -> [String: Any] {
+        var v: [String: Any] = ["id": "singleton", "isEnabled": true, "subject": "Out of office"]
+        v["fromDate"] = Self.iso.string(from: Date().addingTimeInterval(86_400 * 3))
+        v["toDate"] = Self.iso.string(from: Date().addingTimeInterval(86_400 * 10))
+        v["textBody"] = "Thanks for your email. I'm away until Monday 21 December and will reply when I'm back.\n\nSam"
+        let list: [[String: Any]] = [v]
+        return ["accountId": "demo", "state": "1", "notFound": [String](), "list": list]
     }
 
     /// The parts of a JMAP Email/query filter the app uses: folders, words, people, headers, dates and AND / OR / NOT.
@@ -596,12 +606,23 @@ final class DemoServer: @unchecked Sendable {
 
     private static func card(_ id: String, _ given: String, _ surname: String, _ company: String, _ title: String, _ emails: [String],
                              _ phones: [String], _ address: String?, _ note: String?) -> [String: Any] {
-        var c: [String: Any] = [
-            "id": id, "kind": "individual", "addressBookIds": ["book": true],
-            "name": ["full": "\(given) \(surname)", "components": [["kind": "given", "value": given], ["kind": "surname", "value": surname]]],
-            "emails": Dictionary(uniqueKeysWithValues: emails.enumerated().map { ("e\($0.offset)", ["address": $0.element, "contexts": ["work": true]] as [String: Any]) }),
-            "phones": Dictionary(uniqueKeysWithValues: phones.enumerated().map { ("p\($0.offset)", ["number": $0.element, "features": ["mobile": true]] as [String: Any]) })
-        ]
+        var c: [String: Any] = ["id": id, "kind": "individual"]
+        c["addressBookIds"] = ["book": true]
+        let parts: [[String: Any]] = [["kind": "given", "value": given], ["kind": "surname", "value": surname]]
+        let name: [String: Any] = ["full": given + " " + surname, "components": parts]
+        c["name"] = name
+        var mails: [String: Any] = [:]
+        for (n, a) in emails.enumerated() {
+            let e: [String: Any] = ["address": a, "contexts": ["work": true]]
+            mails["e\(n)"] = e
+        }
+        c["emails"] = mails
+        var tels: [String: Any] = [:]
+        for (n, t) in phones.enumerated() {
+            let e: [String: Any] = ["number": t, "features": ["mobile": true]]
+            tels["p\(n)"] = e
+        }
+        c["phones"] = tels
         if !company.isEmpty { c["organizations"] = ["o": ["name": company]] }
         if !title.isEmpty { c["titles"] = ["t": ["name": title]] }
         if let address { c["addresses"] = ["a": ["full": address]] }
