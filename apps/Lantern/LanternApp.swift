@@ -63,7 +63,10 @@ struct LanternApp: App {
             window
         }
         .onChange(of: phase) { _, now in
-            if now == .background { Self.scheduleRefresh() }
+            if now == .background {
+                Self.scheduleRefresh()
+                UndoSend.shared.flushInBackground()
+            }
             if now == .active {
                 Task { await InstantAlerts.shared.sync(store) }
                 WatchLink.shared.start(store)

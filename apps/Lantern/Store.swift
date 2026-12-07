@@ -859,10 +859,25 @@ final class Store: ObservableObject {
 
     func send(account: Account, identity: Identity, as address: String? = nil, to: [EmailAddress], cc: [EmailAddress], bcc: [EmailAddress] = [], subject: String, text: String,
               threading: (inReplyTo: String?, references: [String]), attachments: [Outgoing] = [], replacing: String? = nil,
-              sendAt: Date? = nil, undoDraft: ComposeDraft? = nil) async throws {
+              sendAt: Date? = nil, undoDraft: ComposeDraft? = nil, appHeld: Bool = false) async throws {
         guard let s = state(for: account), let drafts = s.box("drafts"), let sent = s.box("sent") else { throw JMAPError.missing("Drafts or Sent") }
+        let undo = sendAt == nil && !isSample(s) && !appHeld ? UndoSend.seconds : 0
+        // Undo send on servers we can't trust to hold mail (everyone but Fastmail: Faivelo refuses HOLDUNTIL yet
+        // sometimes sends anyway): the app holds the email itself for the Undo window, then sends it plainly.
+        if undo > 0, !s.client.trustsServerHold, let draft = undoDraft {
+            UndoSend.shared.holdLocally(account: account, draft: draft, seconds: undo) { [weak self] in
+                guard let self else { return }
+                do {
+                    try await self.send(account: account, identity: identity, as: address, to: to, cc: cc, bcc: bcc, subject: subject,
+                                        text: text, threading: threading, attachments: attachments, replacing: replacing, appHeld: true)
+                } catch {
+                    self.problem = "Your email couldn't be sent: \(error.localizedDescription) It's still in Drafts."
+                }
+            }
+            return
+        }
         do {
-            let hold = sendAt == nil && !isSample(s) ? UndoSend.seconds : 0
+            let hold = undo
             let sentEmail = try await s.client.send(from: identity, as: address, to: to, cc: cc, bcc: bcc, subject: subject, text: text,
                                     inReplyTo: threading.inReplyTo, references: threading.references,
                                     attachments: attachments, drafts: drafts.id, sent: sent.id, scheduled: s.scheduledBox?.id,

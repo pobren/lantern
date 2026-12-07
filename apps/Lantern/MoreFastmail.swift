@@ -63,6 +63,8 @@ extension JMAPClient {
     /// From then on this account sends straight away: no Undo send and no Send later.
     private var holdsKey: String { "holdsRefused." + sessionURL.absoluteString + "|" + (accountId ?? "") }
     var holdsRefused: Bool { UserDefaults.standard.bool(forKey: holdsKey) }
+    /// Undo send uses the server's hold only on Fastmail, where it's known to work; elsewhere the app holds the email.
+    var trustsServerHold: Bool { !holdsRefused && maxDelayedSend > 0 && (sessionURL.host ?? "").hasSuffix("fastmail.com") }
     func markHoldsRefused() { UserDefaults.standard.set(true, forKey: holdsKey) }
 
     /// Whether an email has gone after all: a submission exists for it, or it's no longer a draft.
