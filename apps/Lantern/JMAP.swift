@@ -675,7 +675,7 @@ final class JMAPClient: @unchecked Sendable {
                     // close the compose window and say so calmly. The next send from this account goes with no hold.
                     return SentEmail(emailId: emailId, submissionId: "", heldUntil: nil, filedIn: drafts,
                                      notice: "Your mail server doesn't support Undo send, so it's now off for this account. "
-                                        + "It usually sends anyway: check Sent before sending again from Drafts.")
+                                        + "Check Sent: if the email isn't there, send it again from Drafts.")
                 }
             }
             throw JMAPError.method(first["type"] as? String ?? "notSent", first["description"] as? String)
