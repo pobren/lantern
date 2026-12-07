@@ -62,7 +62,7 @@ final class NewslettersModel: ObservableObject {
         problem = nil
         defer { loading = false }
         let since = Email.isoPlain.string(from: Date().addingTimeInterval(-91 * 86_400))
-        let accounts = store.shownAccounts.filter { !store.isSample($0) }
+        let accounts = store.shownAccounts.filter { !store.isSample($0) || Demo.siteShots }
         // Outside the page's own task, so a redraw can't stop it half way (as happened with Contacts).
         let found = await Task { @MainActor () -> ([Newsletter], String?) in
             var groups: [String: Newsletter] = [:]
