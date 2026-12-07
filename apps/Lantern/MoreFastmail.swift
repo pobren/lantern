@@ -55,7 +55,29 @@ extension JMAPClient {
 
     /// How far ahead the server will hold an email, in seconds. 0 means it won't.
     var maxDelayedSend: Int {
-        ((accountCapabilities[Self.submission] as? [String: Any])?["maxDelayedSend"] as? NSNumber)?.intValue ?? 0
+        if holdsRefused { return 0 }
+        return ((accountCapabilities[Self.submission] as? [String: Any])?["maxDelayedSend"] as? NSNumber)?.intValue ?? 0
+    }
+
+    /// Set once a server has turned down a held send (Faivelo refuses HOLDUNTIL even though it lists maxDelayedSend).
+    /// From then on this account sends straight away: no Undo send and no Send later.
+    private var holdsKey: String { "holdsRefused." + sessionURL.absoluteString + "|" + (accountId ?? "") }
+    var holdsRefused: Bool { UserDefaults.standard.bool(forKey: holdsKey) }
+    func markHoldsRefused() { UserDefaults.standard.set(true, forKey: holdsKey) }
+
+    /// Whether an email has gone after all: a submission exists for it, or it's no longer a draft.
+    func alreadySent(_ emailId: String, drafts: String) async throws -> (sent: Bool, inDrafts: Bool, submissionId: String?) {
+        guard let acc = accountId else { throw JMAPError.missing("an account") }
+        let r = try await call([
+            ["EmailSubmission/query", ["accountId": acc, "filter": ["emailIds": [emailId]]], "q"],
+            ["Email/get", ["accountId": acc, "ids": [emailId], "properties": ["keywords", "mailboxIds"]], "g"]
+        ], using: [Self.core, Self.mail, Self.submission])
+        let submissionId = (r["q"]?["ids"] as? [String])?.first
+        let email = (r["g"]?["list"] as? [[String: Any]])?.first
+        let draft = ((email?["keywords"] as? [String: Any])?["$draft"] as? Bool) == true
+        let inDrafts = (email?["mailboxIds"] as? [String: Any])?[drafts] != nil
+        // No email to look at counts as gone too: sending it twice is worse than a missing Undo.
+        return (submissionId != nil || email == nil || !draft, inDrafts, submissionId)
     }
 
     // MARK: Out of office
