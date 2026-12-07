@@ -71,7 +71,10 @@ struct EmailWebView: PlatformViewRepresentable {
         <style>
           html { -webkit-text-size-adjust: 100%; background: #fff; }
           body { margin: 0 !important; padding: 18px 12px 48px !important; background: #fff; font: \(Int((CGFloat(Look.bodyPoints) * Look.textFactor).rounded()))px/1.55 -apple-system, BlinkMacSystemFont, sans-serif; color: #16191D; word-wrap: break-word; overflow-wrap: anywhere; }
-          img { max-width: 100%; height: auto; }
+          img { max-width: 100%; }
+          /* height:auto only where a width is also given. Emails that size a picture by height alone (Apple's
+             invitation icons) would otherwise draw at full size on top of their buttons. */
+          img[width] { height: auto; }
           table { max-width: 100% !important; }
           .lantern-text { white-space: pre-wrap; }
           a { color: #2F5BD3; }

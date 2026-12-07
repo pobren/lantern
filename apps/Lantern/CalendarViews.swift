@@ -954,7 +954,8 @@ struct AnswerButtons: View {
             .frame(maxWidth: .infinity)
         }
         .buttonStyle(.bordered)
-        .tint(on ? tint : .secondary)
+        // Always in its colour so all three read as buttons; the chosen answer gets the filled icon.
+        .tint(tint)
         .disabled(working != nil)
         .accessibilityAddTraits(on ? .isSelected : [])
     }
