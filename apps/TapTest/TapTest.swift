@@ -55,4 +55,16 @@ final class TapTest: XCTestCase {
         rows.element(boundBy: 0).tap()
         XCTAssertTrue(openTitle.waitForExistence(timeout: 10), "After Done, tapping an email didn't open it")
     }
+
+    /// An email with a calendar invitation shows the invite card with Accept, Maybe and Decline above the email.
+    /// Added 7 Dec 2026: in 1.3 build 312 the card never loaded, so invites only had the sender's own web buttons.
+    func testInvitationShowsAnswerButtons() {
+        waitForInbox()
+        let invite = rows.containing(NSPredicate(format: "label CONTAINS 'Launch planning'")).firstMatch
+        XCTAssertTrue(invite.waitForExistence(timeout: 10), "The sample invitation isn't in the inbox")
+        invite.tap()
+        XCTAssertTrue(openTitle.waitForExistence(timeout: 10), "Tapping the invitation didn't open it")
+        XCTAssertTrue(app.buttons["Accept"].firstMatch.waitForExistence(timeout: 10), "The invitation card with Accept never showed")
+        XCTAssertTrue(app.buttons["Decline"].firstMatch.exists, "The invitation card has no Decline")
+    }
 }

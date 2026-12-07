@@ -479,6 +479,41 @@ final class DemoServer: @unchecked Sendable {
 
         Leo
         """, at(2, 10, 12), thread: lisbon.threadId, replyTo: lisbon.messageId)
+        // An invitation sent the way iCloud sends them (time zone block, quoted EMAIL parameters, .ics attachment),
+        // so sample mail shows the invite card and the tap test can check it loads.
+        let inviteDay = cal.date(byAdding: .day, value: 3, to: now) ?? now
+        let inviteStart = cal.date(bySettingHour: 10, minute: 30, second: 0, of: inviteDay) ?? inviteDay
+        let local = DateFormatter()
+        local.locale = Locale(identifier: "en_US_POSIX")
+        local.dateFormat = "yyyyMMdd'T'HHmmss"
+        let invite = """
+        BEGIN:VCALENDAR\r
+        VERSION:2.0\r
+        PRODID:-//Apple Inc.//iPhone OS 26.1//EN\r
+        METHOD:REQUEST\r
+        CALSCALE:GREGORIAN\r
+        BEGIN:VTIMEZONE\r
+        TZID:\(TimeZone.current.identifier)\r
+        END:VTIMEZONE\r
+        BEGIN:VEVENT\r
+        UID:launch-planning-sample@brightwell.example\r
+        DTSTAMP:\(ICal.stamp(now))\r
+        DTSTART;TZID=\(TimeZone.current.identifier):\(local.string(from: inviteStart))\r
+        DTEND;TZID=\(TimeZone.current.identifier):\(local.string(from: inviteStart.addingTimeInterval(3_600)))\r
+        SUMMARY:Launch planning\r
+        LOCATION:Brightwell office\\, 2nd floor\r
+        ORGANIZER;CN="Priya Shah";EMAIL="priya@brightwell.example":mailto:priya@brightwell.example\r
+        ATTENDEE;CN="Priya Shah";CUTYPE=INDIVIDUAL;EMAIL="priya@brightwell.example";PARTSTAT=ACCEPTED;ROLE=CHAIR:mailto:priya@brightwell.example\r
+        ATTENDEE;CN="Sam Taylor";CUTYPE=INDIVIDUAL;EMAIL="\(Demo.me.email)";PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;RSVP=TRUE:mailto:\(Demo.me.email)\r
+        SEQUENCE:0\r
+        END:VEVENT\r
+        END:VCALENDAR\r
+
+        """
+        blobs["ics1"] = (Data(invite.utf8), "text/calendar")
+        _ = add("inbox", EmailAddress(name: "Priya Shah", email: "priya@brightwell.example"), "Invitation: Launch planning", """
+        Priya Shah has invited you to Launch planning.
+        """, at(2, 15, 30), read: false, files: [("ics1", "invite.ics", "text/calendar", invite.utf8.count)])
         _ = add("inbox", EmailAddress(name: "Priya Shah", email: "priya@brightwell.example"), "Notes from Tuesday's review", """
         Hi Sam,
 

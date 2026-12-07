@@ -28,7 +28,8 @@ struct ComposeWindow: View {
     @State private var looked = false
 
     var body: some View {
-        Group {
+        // A ZStack, not a Group: an empty Group is no view at all, so .onAppear never fired and the window stayed blank.
+        ZStack {
             if let draft {
                 ComposeView(draft: draft, inWindow: true)
             } else if looked {

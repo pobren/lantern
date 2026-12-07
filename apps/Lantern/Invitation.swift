@@ -34,7 +34,8 @@ struct InvitationCard: View {
     }
 
     var body: some View {
-        Group {
+        // A VStack, not a Group: an empty Group is no view at all, so its .task never ran and the card never loaded.
+        VStack(spacing: 0) {
             if let event {
                 VStack(alignment: .leading, spacing: 10) {
                     HStack(alignment: .top, spacing: 12) {
