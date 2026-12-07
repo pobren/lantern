@@ -286,15 +286,18 @@ def fill(platform):
         call("PATCH", f"/v1/appStoreReviewDetails/{detail['id']}", {"data": {"type": "appStoreReviewDetails", "id": detail["id"], "attributes": review_attrs}})
 
     # The build.
-    if BUILD:
-        builds = call("GET", f"/v1/builds?filter[app]={APP}&filter[version]={BUILD}&filter[preReleaseVersion.platform]={platform}&fields[builds]=version,processingState")["data"]
+    # BUILD is one number for both, or "338/339" for iPhone and iPad then Mac (when one upload had to be redone).
+    nums = BUILD.split("/")
+    num = (nums[1] if platform == "MAC_OS" and len(nums) > 1 else nums[0]).strip()
+    if num:
+        builds = call("GET", f"/v1/builds?filter[app]={APP}&filter[version]={num}&filter[preReleaseVersion.platform]={platform}&fields[builds]=version,processingState")["data"]
         if not builds:
-            raise RuntimeError(f"build {BUILD} for {platform} isn't in App Store Connect yet")
+            raise RuntimeError(f"build {num} for {platform} isn't in App Store Connect yet")
         b = builds[0]
         if b["attributes"]["processingState"] != "VALID":
-            raise RuntimeError(f"build {BUILD} for {platform} is still {b['attributes']['processingState']}")
+            raise RuntimeError(f"build {num} for {platform} is still {b['attributes']['processingState']}")
         call("PATCH", f"/v1/appStoreVersions/{vid}/relationships/build", {"data": {"type": "builds", "id": b["id"]}})
-        print(f"   build {BUILD} attached")
+        print(f"   build {num} attached")
 
 
 step("iPhone and iPad version", lambda: fill("IOS"))

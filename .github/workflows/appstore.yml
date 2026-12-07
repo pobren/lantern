@@ -27,6 +27,6 @@ jobs:
           BUILD: ${{ inputs.build }}
           MSG: ${{ github.event.head_commit.message }}
         run: |
-          if [ -z "$BUILD" ]; then BUILD=$(printf '%s' "$MSG" | grep -o '\[listing [0-9]*\]' | grep -o '[0-9]*' | head -1); fi
+          if [ -z "$BUILD" ]; then BUILD=$(printf '%s' "$MSG" | grep -o '\[listing [0-9/]*\]' | grep -o '[0-9/][0-9/]*' | head -1); fi
           echo "Build to attach: ${BUILD:-none}"
           BUILD="$BUILD" python3 apps/store/asc_listing.py
