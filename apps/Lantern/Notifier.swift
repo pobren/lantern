@@ -89,6 +89,37 @@ enum Notifier {
     }
 }
 
+/// Which folders tell you about new mail, for each account (community idea 26, Michael: Fastmail rules file mail
+/// away and every folder was alerting). Nothing saved means the Inbox only. Saved as mailbox ids; the instant alerts
+/// extension gets a copy in each account's PushRecord.
+@MainActor
+enum AlertFolders {
+    private static func key(_ account: String) -> String { "alertFolders-" + account }
+
+    /// The chosen folders, or nil for the Inbox only.
+    static func chosen(_ account: String) -> [String]? { UserDefaults.standard.stringArray(forKey: key(account)) }
+
+    /// Saves the choice. Just the Inbox is saved as nothing, so it stays the default.
+    static func set(_ ids: [String]?, account: String, inbox: String?) {
+        if let ids, ids != [inbox].compactMap({ $0 }) {
+            UserDefaults.standard.set(ids, forKey: key(account))
+        } else {
+            UserDefaults.standard.removeObject(forKey: key(account))
+        }
+        #if os(iOS)
+        if var r = PushRecords.read(account), r.folders != chosen(account) {
+            r.folders = chosen(account)
+            PushRecords.save(r)
+        }
+        #endif
+    }
+
+    /// Folders it makes no sense to be told about: your own mail, and mail on its way out.
+    static func offered(_ tree: [FolderEntry]) -> [FolderEntry] {
+        tree.filter { !["drafts", "sent", "trash", "junk", "scheduled"].contains($0.box.role ?? "") }
+    }
+}
+
 /// Shows notifications even while Lantern is open.
 // Main actor on purpose: iOS calls the completion handler behind these async methods on whatever thread the
 // method finishes on, and UIKit aborts (updating the app's snapshot) if that isn't the main thread. Tapping an

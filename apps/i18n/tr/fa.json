@@ -705,5 +705,15 @@
   "You said maybe.": "گفتید شاید.",
   "You said maybe. %@ has been told.": "گفتید شاید. به %@ اطلاع داده شد.",
   "Your email couldn't be sent: %@ It's still in Drafts.": "ایمیل شما ارسال نشد: %@ هنوز در پیش‌نویس‌ها است.",
-  "Your mail server doesn't support Undo send, so it's now off for this account. ": "سرور ایمیل شما از واگرد ارسال پشتیبانی نمی‌کند، بنابراین اکنون برای این حساب خاموش است. "
+  "Your mail server doesn't support Undo send, so it's now off for this account. ": "سرور ایمیل شما از واگرد ارسال پشتیبانی نمی‌کند، بنابراین اکنون برای این حساب خاموش است. ",
+  "No folders": "بدون پوشه",
+  "Inbox only": "فقط صندوق ورودی",
+  "Alerts for %@": "هشدارهای %@",
+  "Alert me about": "هشدارها",
+  "Only these folders alert you. With instant alerts, mail that rules file in other folders still comes in quietly, with no sound, and waits in Notification Centre.": "فقط این پوشه‌ها به شما هشدار می‌دهند. با هشدارهای فوری، نامه‌هایی که قوانین به پوشه‌های دیگر می‌برند همچنان بی‌صدا می‌رسند و در مرکز اعلان منتظر می‌مانند.",
+  "%lld folders": {
+    "one": "%lld پوشه",
+    "other": "%lld پوشه"
+  },
+  "Only these folders tell you about new mail.": "فقط این پوشه‌ها نامهٔ تازه را خبر می‌دهند."
 }

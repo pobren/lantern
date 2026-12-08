@@ -705,5 +705,14 @@
   "You said maybe.": "Bạn đã trả lời có thể.",
   "You said maybe. %@ has been told.": "Bạn đã trả lời có thể. Đã báo cho %@.",
   "Your email couldn't be sent: %@ It's still in Drafts.": "Không thể gửi email của bạn: %@ Email vẫn nằm trong Thư nháp.",
-  "Your mail server doesn't support Undo send, so it's now off for this account. ": "Máy chủ thư của bạn không hỗ trợ hoàn tác gửi, nên tính năng này giờ đã tắt cho tài khoản này. "
+  "Your mail server doesn't support Undo send, so it's now off for this account. ": "Máy chủ thư của bạn không hỗ trợ hoàn tác gửi, nên tính năng này giờ đã tắt cho tài khoản này. ",
+  "No folders": "Không có thư mục",
+  "Inbox only": "Chỉ Hộp thư đến",
+  "Alerts for %@": "Cảnh báo cho %@",
+  "Alert me about": "Cảnh báo cho",
+  "Only these folders alert you. With instant alerts, mail that rules file in other folders still comes in quietly, with no sound, and waits in Notification Centre.": "Chỉ những thư mục này báo cho bạn. Với cảnh báo tức thì, thư mà quy tắc chuyển vào thư mục khác vẫn đến lặng lẽ, không có âm thanh, và nằm trong Trung tâm thông báo.",
+  "%lld folders": {
+    "other": "%lld thư mục"
+  },
+  "Only these folders tell you about new mail.": "Chỉ những thư mục này báo thư mới."
 }

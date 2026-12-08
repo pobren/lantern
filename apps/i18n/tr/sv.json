@@ -720,5 +720,15 @@
   "You said maybe.": "Du har svarat kanske.",
   "You said maybe. %@ has been told.": "Du har svarat kanske. %@ har fått besked.",
   "Your email couldn't be sent: %@ It's still in Drafts.": "Mejlet kunde inte skickas: %@ Det finns kvar i Utkast.",
-  "Your mail server doesn't support Undo send, so it's now off for this account. ": "Din e-postserver stöder inte ångra skicka, så det är nu avstängt för det här kontot. "
+  "Your mail server doesn't support Undo send, so it's now off for this account. ": "Din e-postserver stöder inte ångra skicka, så det är nu avstängt för det här kontot. ",
+  "No folders": "Inga mappar",
+  "Inbox only": "Bara Inkorg",
+  "Alerts for %@": "Notiser för %@",
+  "Alert me about": "Notiser för",
+  "Only these folders alert you. With instant alerts, mail that rules file in other folders still comes in quietly, with no sound, and waits in Notification Centre.": "Bara de här mapparna ger notiser. Med direktnotiser kommer mejl som regler sorterar till andra mappar ändå tyst, utan ljud, och väntar i notiscenter.",
+  "%lld folders": {
+    "one": "%lld mapp",
+    "other": "%lld mappar"
+  },
+  "Only these folders tell you about new mail.": "Bara de här mapparna meddelar ny post."
 }

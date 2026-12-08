@@ -705,5 +705,14 @@
   "You said maybe.": "你回复了“可能”。",
   "You said maybe. %@ has been told.": "你回复了“可能”。已通知 %@。",
   "Your email couldn't be sent: %@ It's still in Drafts.": "你的邮件无法发送：%@ 它仍在“草稿”中。",
-  "Your mail server doesn't support Undo send, so it's now off for this account. ": "你的邮件服务器不支持撤销发送，因此此账户的该功能现已关闭。 "
+  "Your mail server doesn't support Undo send, so it's now off for this account. ": "你的邮件服务器不支持撤销发送，因此此账户的该功能现已关闭。 ",
+  "No folders": "无文件夹",
+  "Inbox only": "仅收件箱",
+  "Alerts for %@": "%@ 的提醒",
+  "Alert me about": "提醒的文件夹",
+  "Only these folders alert you. With instant alerts, mail that rules file in other folders still comes in quietly, with no sound, and waits in Notification Centre.": "只有这些文件夹会提醒你。开启即时提醒后，被规则归入其他文件夹的邮件仍会静默送达，没有声音，留在通知中心。",
+  "%lld folders": {
+    "other": "%lld 个文件夹"
+  },
+  "Only these folders tell you about new mail.": "只有这些文件夹会提醒新邮件。"
 }

@@ -705,5 +705,14 @@
   "You said maybe.": "미정으로 답했습니다.",
   "You said maybe. %@ has been told.": "미정으로 답했습니다. %@에게 알렸습니다.",
   "Your email couldn't be sent: %@ It's still in Drafts.": "이메일을 보낼 수 없습니다: %@ 아직 임시 보관함에 있습니다.",
-  "Your mail server doesn't support Undo send, so it's now off for this account. ": "메일 서버가 보내기 취소를 지원하지 않아 이 계정에서는 이제 꺼져 있습니다. "
+  "Your mail server doesn't support Undo send, so it's now off for this account. ": "메일 서버가 보내기 취소를 지원하지 않아 이 계정에서는 이제 꺼져 있습니다. ",
+  "No folders": "폴더 없음",
+  "Inbox only": "받은 편지함만",
+  "Alerts for %@": "%@ 알림",
+  "Alert me about": "알림 받을 폴더",
+  "Only these folders alert you. With instant alerts, mail that rules file in other folders still comes in quietly, with no sound, and waits in Notification Centre.": "이 폴더만 알림을 보냅니다. 즉시 알림을 켜면 규칙에 따라 다른 폴더로 분류된 메일도 소리 없이 조용히 도착해 알림 센터에 남습니다.",
+  "%lld folders": {
+    "other": "폴더 %lld개"
+  },
+  "Only these folders tell you about new mail.": "새 메일은 이 폴더에서만 알려 줍니다."
 }

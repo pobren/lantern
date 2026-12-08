@@ -717,5 +717,15 @@
   "You said maybe.": "Vastasit ehkä.",
   "You said maybe. %@ has been told.": "Vastasit ehkä. %@ on saanut tiedon.",
   "Your email couldn't be sent: %@ It's still in Drafts.": "Viestiä ei voitu lähettää: %@ Se on yhä Luonnoksissa.",
-  "Your mail server doesn't support Undo send, so it's now off for this account. ": "Sähköpostipalvelimesi ei tue lähetyksen kumoamista, joten se on nyt pois päältä tältä tililtä. "
+  "Your mail server doesn't support Undo send, so it's now off for this account. ": "Sähköpostipalvelimesi ei tue lähetyksen kumoamista, joten se on nyt pois päältä tältä tililtä. ",
+  "No folders": "Ei kansioita",
+  "Inbox only": "Vain Saapuneet",
+  "Alerts for %@": "Ilmoitukset: %@",
+  "Alert me about": "Ilmoitukset",
+  "Only these folders alert you. With instant alerts, mail that rules file in other folders still comes in quietly, with no sound, and waits in Notification Centre.": "Vain nämä kansiot ilmoittavat. Pikailmoituksilla sääntöjen muihin kansioihin siirtämä posti tulee silti hiljaa ilman ääntä ja odottaa Ilmoituskeskuksessa.",
+  "%lld folders": {
+    "one": "%lld kansio",
+    "other": "%lld kansiota"
+  },
+  "Only these folders tell you about new mail.": "Vain nämä kansiot ilmoittavat uudesta postista."
 }

@@ -705,5 +705,14 @@
   "You said maybe.": "未定と回答しました。",
   "You said maybe. %@ has been told.": "未定と回答しました。%@に伝えました。",
   "Your email couldn't be sent: %@ It's still in Drafts.": "メールを送信できませんでした: %@ 下書きに残っています。",
-  "Your mail server doesn't support Undo send, so it's now off for this account. ": "お使いのメールサーバは送信の取り消しに対応していないため、このアカウントではオフになりました。 "
+  "Your mail server doesn't support Undo send, so it's now off for this account. ": "お使いのメールサーバは送信の取り消しに対応していないため、このアカウントではオフになりました。 ",
+  "No folders": "フォルダなし",
+  "Inbox only": "受信のみ",
+  "Alerts for %@": "%@ の通知",
+  "Alert me about": "通知するフォルダ",
+  "Only these folders alert you. With instant alerts, mail that rules file in other folders still comes in quietly, with no sound, and waits in Notification Centre.": "これらのフォルダだけが通知します。即時通知では、ルールでほかのフォルダに振り分けられたメールもサウンドなしで静かに届き、通知センターに表示されます。",
+  "%lld folders": {
+    "other": "%lld 個のフォルダ"
+  },
+  "Only these folders tell you about new mail.": "新着メールを知らせるのはこれらのフォルダだけです。"
 }

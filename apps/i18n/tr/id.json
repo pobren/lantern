@@ -705,5 +705,14 @@
   "You said maybe.": "Anda menjawab mungkin.",
   "You said maybe. %@ has been told.": "Anda menjawab mungkin. %@ sudah diberi tahu.",
   "Your email couldn't be sent: %@ It's still in Drafts.": "Email Anda tidak dapat dikirim: %@ Email masih ada di Draf.",
-  "Your mail server doesn't support Undo send, so it's now off for this account. ": "Server email Anda tidak mendukung urungkan kirim, jadi fitur itu kini mati untuk akun ini. "
+  "Your mail server doesn't support Undo send, so it's now off for this account. ": "Server email Anda tidak mendukung urungkan kirim, jadi fitur itu kini mati untuk akun ini. ",
+  "No folders": "Tidak ada folder",
+  "Inbox only": "Hanya Kotak Masuk",
+  "Alerts for %@": "Peringatan untuk %@",
+  "Alert me about": "Peringatan untuk",
+  "Only these folders alert you. With instant alerts, mail that rules file in other folders still comes in quietly, with no sound, and waits in Notification Centre.": "Hanya folder ini yang memberi peringatan. Dengan peringatan instan, email yang dipindahkan aturan ke folder lain tetap masuk diam-diam, tanpa suara, dan menunggu di Pusat Pemberitahuan.",
+  "%lld folders": {
+    "other": "%lld folder"
+  },
+  "Only these folders tell you about new mail.": "Hanya folder ini yang memberi tahu email baru."
 }

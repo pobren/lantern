@@ -705,5 +705,15 @@
   "You said maybe.": "Jy het miskien gesê.",
   "You said maybe. %@ has been told.": "Jy het miskien gesê. %@ is laat weet.",
   "Your email couldn't be sent: %@ It's still in Drafts.": "Jou e-pos kon nie gestuur word nie: %@ Dit is steeds in Konsepte.",
-  "Your mail server doesn't support Undo send, so it's now off for this account. ": "Jou e-posbediener ondersteun nie Ontdoen stuur nie, so dit is nou af vir hierdie rekening. "
+  "Your mail server doesn't support Undo send, so it's now off for this account. ": "Jou e-posbediener ondersteun nie Ontdoen stuur nie, so dit is nou af vir hierdie rekening. ",
+  "No folders": "Geen vouers",
+  "Inbox only": "Net Inkassie",
+  "Alerts for %@": "Waarskuwings vir %@",
+  "Alert me about": "Waarskuwings vir",
+  "Only these folders alert you. With instant alerts, mail that rules file in other folders still comes in quietly, with no sound, and waits in Notification Centre.": "Net hierdie vouers waarsku jou. Met kitswaarskuwings kom e-pos wat reëls na ander vouers skuif steeds stil in, sonder klank, en wag in die Kennisgewingsentrum.",
+  "%lld folders": {
+    "one": "%lld vouer",
+    "other": "%lld vouers"
+  },
+  "Only these folders tell you about new mail.": "Net hierdie vouers laat weet jou van nuwe e-pos."
 }
