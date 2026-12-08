@@ -7,15 +7,23 @@ import SwiftUI
 /// An account the person added. Saved in settings; its token is in the Keychain.
 struct Account: Codable, Identifiable, Hashable {
     let id: String
-    let kind: String          // "fastmail", "mailapp", "other" or "demo" (sample mail)
+    let kind: String          // a ServerKind id ("fastmail", "stalwart", "other" and so on) or "demo" (sample mail)
     let sessionURL: String
     var username: String
 
-    var colour: Color { kind == "fastmail" || kind == Demo.kind ? Look.fastmail : kind == "mailapp" ? Look.mailApp : Look.other }
-    var kindName: String { kind == Demo.kind ? "Sample mail" : kind == "fastmail" ? "Fastmail" : kind == "mailapp" ? "Mail App" : "JMAP" }
+    var saved: SavedKeys.Saved { SavedKeys.Saved(kind: kind, sessionURL: sessionURL, username: username) }
+    /// Mail App, even if it was added under another provider by mistake: only Mail App serves JMAP at /api/ext/jmap.
+    var isMailApp: Bool { kind == ServerKind.mailApp.id || sessionURL.contains("/api/ext/jmap/") }
+    var colour: Color { kind == "fastmail" || kind == Demo.kind ? Look.fastmail : isMailApp ? Look.mailApp : Look.other }
+    var kindName: String {
+        if kind == Demo.kind { return "Sample mail" }
+        if isMailApp { return ServerKind.mailApp.name }
+        if kind == ServerKind.other.id { return "JMAP" }
+        return ServerKind.named(kind)?.name ?? "JMAP"
+    }
     var label: String {
         if kind == Demo.kind { return "Sample mail" }
-        return username.isEmpty ? (kind == "fastmail" ? "Fastmail" : kind == "mailapp" ? "Mail App" : "Mail") : username
+        return username.isEmpty ? (kind == ServerKind.other.id ? "Mail" : kindName) : username
     }
 }
 
@@ -45,7 +53,21 @@ final class AccountState: ObservableObject, Identifiable {
     @Published var mailboxes: [Mailbox] = []
     @Published var identities: [Identity] = []
     @Published var inbox: [Email] = []
+    /// The address book (Fastmail contacts) plus people in the inbox, for filling in To, Cc and Bcc.
+    @Published var contacts: [Contact] = []
+    var contactsLoaded = false
     var id: String { account.id }
+
+    func loadContacts() async {
+        guard !contactsLoaded else { return }
+        contactsLoaded = true
+        var seen = Set<String>()
+        var all: [Contact] = []
+        let book = (try? await client.contactList()) ?? []
+        let people = inbox.flatMap { ($0.from ?? []) + ($0.to ?? []) + ($0.cc ?? []) }.map { Contact(name: $0.name ?? "", email: $0.email) }
+        for c in book + people where seen.insert(c.id).inserted { all.append(c) }
+        contacts = all
+    }
 
     init(account: Account, client: JMAPClient) {
         self.account = account
@@ -53,6 +75,8 @@ final class AccountState: ObservableObject, Identifiable {
     }
 
     func box(_ role: String) -> Mailbox? { mailboxes.first { $0.role == role } }
+    /// Fastmail's Scheduled folder, where mail waits to send later.
+    var scheduledBox: Mailbox? { box("scheduled") ?? mailboxes.first { $0.parentId == nil && $0.name == "Scheduled" } }
     func box(id: String) -> Mailbox? { mailboxes.first { $0.id == id } }
 
     /// Folders in sidebar order, each with how deep it sits under its parents.
@@ -101,7 +125,7 @@ final class Store: ObservableObject {
     @Published var search = ""
     /// Where a search looks: every folder (apart from Bin and Spam) in every account, or just the folder on screen.
     @Published var searchScope: SearchScope = .allMail
-    private var listLimit = 100
+    var listLimit = 100
     @Published var mayHaveMore = false
 
     // The reading pane.
@@ -113,6 +137,26 @@ final class Store: ObservableObject {
     }
 
     private var listeners: [String: Task<Void, Never>] = [:]
+
+    // Mail kept on the device (Offline.swift does the filling and the catching up).
+    let cache = MailCache.shared
+    /// No connection to the server right now: lists, reading and search come from the device.
+    @Published var offline = false
+    /// Emails written offline, waiting to send.
+    @Published var outbox = 0
+    /// The folder last chosen from Move to, for Move again (⌥⌘T on the Mac, like Apple Mail).
+    @Published var lastMove: (account: String, box: String)?
+    /// Show only unread, starred or with attachments in the list (Apple Mail's filter button).
+    @Published var listFilter: ListFilter = .all
+    /// The smart folder open in the list, if any (its name shows as the list's title).
+    @Published var smartFolder: SmartFolder?
+    /// Select several emails: whether the list shows tick circles, and which are ticked.
+    @Published var selecting = false
+    @Published var picked: Set<Item.ID> = []
+    var syncs: [String: Task<Void, Never>] = [:]
+    var resync: Set<String> = []
+    var flushing = false
+    var network: NetworkWatch?
     private let savedKey = "accounts"
 
     init() {
@@ -123,7 +167,7 @@ final class Store: ObservableObject {
                   let url = URL(string: account.sessionURL) else { continue }
             accounts.append(AccountState(account: account, client: JMAPClient(sessionURL: url, token: token)))
         }
-        if Demo.launchedForScreens && !hasDemo { accounts.append(Self.demoState()) }
+        if Demo.launchedForScreens && !hasDemo && !Demo.welcomeShot { accounts.append(Self.demoState()) }
         if Demo.launchedForScreens { NSLog("JCDEBUG store ready, %d accounts", accounts.count) }
     }
 
@@ -141,24 +185,111 @@ final class Store: ObservableObject {
     // MARK: Accounts
 
     func add(kind: ServerKind, address: String, token: String) async throws {
-        var session = address.trimmingCharacters(in: .whitespacesAndNewlines)
-        if session.isEmpty { session = kind.sessionURL }
+        try await add(kind: kind, sessions: [Self.sessionAddress(address.isEmpty ? kind.sessionURL : address)],
+                      secret: token.trimmingCharacters(in: .whitespacesAndNewlines))
+    }
+
+    /// Adds a Fastmail account after "Sign in with Fastmail" (OAuth). `secret` is "oauth:<key id>" from FastmailOAuth.
+    func addSignedIn(secret: String) async throws {
+        do {
+            try await add(kind: .fastmail, sessions: [FastmailOAuth.sessionURL], secret: secret)
+        } catch {
+            await FastmailOAuth.signOut(secret)
+            throw error
+        }
+    }
+
+    /// Adds an account that signs in with an email address and app password (Stalwart, Thundermail, Mailbux, Cyrus
+    /// and other JMAP servers). With no server given, it's found from the email address's domain. With no email
+    /// address, the password is used as an API token, for servers that hand those out instead.
+    func add(kind: ServerKind, email: String, password: String, server: String) async throws {
+        let email = email.trimmingCharacters(in: .whitespacesAndNewlines)
+        let password = password.trimmingCharacters(in: .newlines)
+        let server = server.trimmingCharacters(in: .whitespacesAndNewlines)
+        let secret = email.isEmpty ? password.trimmingCharacters(in: .whitespaces) : JMAPAuth.basic(user: email, password: password)
+        var sessions: [String] = []
+        if !server.isEmpty {
+            if kind.id == ServerKind.mailApp.id { sessions.append(Self.mailAppSession(server)) }
+            else {
+                sessions.append(Self.sessionAddress(server))
+                // Mail App picked by mistake as another provider: its JMAP isn't at /.well-known/jmap, so try its own address too.
+                if !server.contains("/jmap") && !server.contains("well-known") { sessions.append(Self.mailAppSession(server)) }
+            }
+        }
+        else if !kind.sessionURL.isEmpty { sessions.append(kind.sessionURL) }
+        else if let domain = email.split(separator: "@").last.map(String.init)?.lowercased(), email.contains("@"), domain.contains(".") {
+            // The domain's _jmap._tcp record first (how Faivelo points your own domain at its server), then the usual guesses.
+            sessions = await SRV.jmapSessions(for: domain)
+            sessions += ["https://\(domain)/.well-known/jmap", "https://mail.\(domain)/.well-known/jmap", "https://jmap.\(domain)/.well-known/jmap"]
+        }
+        guard !sessions.isEmpty else { throw JMAPError.needServer }
+        try await add(kind: kind, sessions: sessions, secret: secret, typedEmail: email)
+    }
+
+    /// Tries each possible session address in turn. A wrong password stops at once: the server was found.
+    private func add(kind: ServerKind, sessions: [String], secret: String, typedEmail: String = "") async throws {
+        var lastError: Error = JMAPError.badServer
+        var refusal: Error?
+        for session in sessions {
+            guard let url = URL(string: session) else { continue }
+            let client = JMAPClient(sessionURL: url, token: secret)
+            let s: JMAPSession
+            do { s = try await client.connect() }
+            catch JMAPError.signIn { throw JMAPError.signIn }
+            catch JMAPError.fastmailSignIn { throw JMAPError.fastmailSignIn }
+            catch {
+                // A server that was found but refused (anything but "not found") says more than "couldn't find one".
+                var code = 0
+                if case JMAPError.refused(let c, _) = error { code = c }
+                if case JMAPError.http(let c) = error { code = c }
+                if code != 0, code != 404, refusal == nil { refusal = error }
+                lastError = error
+                continue
+            }
+            let found = client.finalSessionURL?.absoluteString ?? session
+            let account = Account(id: UUID().uuidString, kind: found.contains("/api/ext/jmap/") ? ServerKind.mailApp.id : kind.id, sessionURL: found,
+                                  username: Self.accountName(server: s.username, typed: typedEmail))
+            Keychain.save(account.id, secret)
+            // A Fastmail sign in belongs to this device only (Fastmail's rule), so it never goes to iCloud Keychain.
+            if !FastmailOAuth.isOAuth(secret) { SavedKeys.save(account.saved, token: secret) }
+            let state = AccountState(account: account, client: client)
+            accounts.append(state)
+            save()
+            await load(state)
+            listen(state)
+            keepSynced(state)
+            await reloadList()
+            return
+        }
+        if let refusal { throw refusal }
+        throw sessions.count > 1 ? JMAPError.notFound : lastError
+    }
+
+    /// Mail App keeps JMAP under /api/ext/jmap, the only part of it Cloudflare Access lets apps reach, so its
+    /// /.well-known/jmap can't be used: mail.example.com becomes https://mail.example.com/api/ext/jmap/session.
+    static func mailAppSession(_ typed: String) -> String {
+        var session = typed.trimmingCharacters(in: .whitespacesAndNewlines)
+        if !session.hasPrefix("http") { session = "https://" + session }
+        if session.contains("/api/ext/jmap") { return session }
+        guard let url = URL(string: session), let host = url.host else { return session }
+        return "https://\(host)\(url.port.map { ":\($0)" } ?? "")/api/ext/jmap/session"
+    }
+
+    /// The name an account is shown by. Some servers give a key's name (Mail App's keys are often all called
+    /// "JMAP Connect"), so when that isn't an email address the address the person typed is used instead.
+    static func accountName(server: String, typed: String) -> String {
+        let typed = typed.trimmingCharacters(in: .whitespacesAndNewlines)
+        return !server.contains("@") && typed.contains("@") ? typed : server
+    }
+
+    /// Turns what someone typed (mail.example.com, a full https address) into a JMAP session address.
+    static func sessionAddress(_ typed: String) -> String {
+        var session = typed.trimmingCharacters(in: .whitespacesAndNewlines)
         if !session.hasPrefix("http") { session = "https://" + session }
         if !session.contains("/jmap") && !session.contains("well-known") {
             session = session.trimmingCharacters(in: CharacterSet(charactersIn: "/")) + "/.well-known/jmap"
         }
-        guard let url = URL(string: session) else { throw JMAPError.badServer }
-        let secret = token.trimmingCharacters(in: .whitespacesAndNewlines)
-        let client = JMAPClient(sessionURL: url, token: secret)
-        let s = try await client.connect()
-        let account = Account(id: UUID().uuidString, kind: kind.id, sessionURL: session, username: s.username)
-        Keychain.save(account.id, secret)
-        let state = AccountState(account: account, client: client)
-        accounts.append(state)
-        save()
-        await load(state)
-        listen(state)
-        await reloadList()
+        return session
     }
 
     /// Adds the sample mail account: made up emails answered inside the app, for trying it without an account.
@@ -171,9 +302,47 @@ final class Store: ObservableObject {
         await reloadList()
     }
 
-    func remove(_ state: AccountState) {
+    /// Saved keys (iCloud Keychain) for accounts that aren't added on this device, so they can come back in one tap.
+    func savedKeys(kind: ServerKind) -> [SavedKeys.Saved] { savedKeys(kinds: [kind]) }
+
+    func savedKeys(kinds: [ServerKind]) -> [SavedKeys.Saved] {
+        let here = Set(accounts.map(\.account.saved.id))
+        let ids = Set(kinds.map(\.id))
+        return SavedKeys.all().filter { ids.contains($0.kind) && !here.contains($0.id) }.sorted { $0.username < $1.username }
+    }
+
+    /// Signs back in with a saved key. If Fastmail no longer accepts it (deleted on the website), it's forgotten.
+    func add(saved: SavedKeys.Saved) async throws {
+        guard let token = SavedKeys.token(saved), let kind = ServerKind.named(saved.kind) else {
+            throw JMAPError.missing("the saved key")
+        }
+        do {
+            try await add(kind: kind, address: saved.sessionURL, token: token)
+        } catch JMAPError.signIn {
+            SavedKeys.delete(saved)
+            throw JMAPError.missing("a working key: it was deleted in \(kind.name), so make a new one")
+        }
+    }
+
+    func remove(_ state: AccountState, forgetKey: Bool = false) {
+        if forgetKey { SavedKeys.delete(state.account.saved) }
         listeners[state.id]?.cancel()
         listeners[state.id] = nil
+        syncs[state.id]?.cancel()
+        syncs[state.id] = nil
+        let gone = state.id
+        Task { await cache.clear(account: gone, keepPending: false); await countOutbox() }
+        if let secret = Keychain.read(state.id), FastmailOAuth.isOAuth(secret) {
+            // Instant alerts are stopped first, while the sign in still works; then Fastmail is told we're done.
+            Task {
+                #if os(iOS)
+                await InstantAlerts.shared.forget(gone)
+                #endif
+                await FastmailOAuth.signOut(secret)
+            }
+        }
+        CalendarModel.forget(accountId: state.id)
+        MaskedKey.forget(accountId: state.id)
         Keychain.delete(state.id)
         accounts.removeAll { $0.id == state.id }
         if case .mailbox(let account, _) = folder, account == state.id { folder = .allInboxes }
@@ -183,13 +352,19 @@ final class Store: ObservableObject {
 
     private func save() {
         if let data = try? JSONEncoder().encode(accounts.map(\.account)) { UserDefaults.standard.set(data, forKey: savedKey) }
+        #if os(iOS)
+        WatchLink.shared.start(self)
+        #endif
     }
 
     // MARK: Loading
 
     func start() async {
+        await loadSaved()
+        watchNetwork()
         await refresh()
         for state in accounts { listen(state) }
+        for state in accounts { keepSynced(state) }
     }
 
     func refresh() async {
@@ -197,6 +372,7 @@ final class Store: ObservableObject {
             for state in accounts { group.addTask { await self.load(state) } }
         }
         await reloadList()
+        saveWidget()
     }
 
     /// Folders, addresses and the inbox for one account.
@@ -204,14 +380,19 @@ final class Store: ObservableObject {
         do {
             if state.client.session == nil { try await state.client.connect() }
             state.mailboxes = try await state.client.mailboxes()
+            if let scheduled = state.scheduledBox, let sent = state.box("sent"), !isSample(state) {
+                try? await state.client.releaseScheduled(scheduled: scheduled.id, sent: sent.id)
+            }
             if state.identities.isEmpty { state.identities = (try? await state.client.identities()) ?? [] }
             if let inbox = state.box("inbox") {
                 state.inbox = try await state.client.emails(filter: ["inMailbox": inbox.id], limit: 100)
                 Notifier.newMail(in: state.inbox, account: state.account)
             }
             problem = nil
+            backOnline()
+            await remember(state)
         } catch {
-            problem = "\(state.account.label): \(error.localizedDescription)"
+            report(state, error)
         }
         objectWillChange.send()
         Notifier.badge(unreadInboxes)
@@ -237,6 +418,7 @@ final class Store: ObservableObject {
     private func changed(_ id: String) async {
         guard let state = state(id: id) else { return }
         await load(state)
+        keepSynced(state)
         switch folder {
         case .allInboxes: await reloadList(quietly: true)
         case .mailbox(let account, _) where account == id: await reloadList(quietly: true)
@@ -247,6 +429,11 @@ final class Store: ObservableObject {
     // MARK: The list
 
     func open(_ f: Folder) async {
+        // Leaving a smart folder: its search goes too.
+        if let smart = smartFolder {
+            smartFolder = nil
+            if search.trimmingCharacters(in: .whitespaces) == smart.search { search = "" }
+        }
         guard f != folder || list.isEmpty else { return }
         folder = f
         selection = nil
@@ -262,49 +449,110 @@ final class Store: ObservableObject {
     }
 
     /// Fetches the middle column again: the folder on screen, narrowed by the search box if anything is typed in it.
+    /// Mail saved on the device shows first when the list is empty (opening a folder, a new search, starting up,
+    /// or offline), then the server's answer replaces it.
     func reloadList(quietly: Bool = false) async {
-        if !quietly { listLoading = true }
-        defer { listLoading = false }
         let words = search.trimmingCharacters(in: .whitespacesAndNewlines)
         let wanted = folder
         let scope = searchScope
+        let only = listFilter
+        func current() -> Bool {
+            wanted == folder && scope == searchScope && only == listFilter && words == search.trimmingCharacters(in: .whitespacesAndNewlines)
+        }
+        /// The list filter (unread, starred, attachments) on top of the folder or search.
+        func narrowed(_ f: [String: Any]) -> [String: Any] {
+            guard let c = only.condition else { return f }
+            return ["operator": "AND", "conditions": [f, c]]
+        }
+        if list.isEmpty || offline {
+            let saved = await savedItems(words: words, folder: wanted, scope: scope, limit: listLimit).filter { only.matches($0.email) }
+            if current() && (!saved.isEmpty || offline) {
+                list = saved
+                mayHaveMore = saved.count >= listLimit
+            }
+        }
+        if !quietly && list.isEmpty { listLoading = true }
+        defer { listLoading = false }
         var items: [Item] = []
+        var reached = false
+        let query = SearchQuery(words)
         if !words.isEmpty && scope == .allMail {
-            for s in accounts {
-                var filter: [String: Any] = ["text": words]
+            for s in shownAccounts {
                 let skip = [s.box("trash")?.id, s.box("junk")?.id].compactMap { $0 }
-                if !skip.isEmpty { filter["inMailboxOtherThan"] = skip }
+                let base: [String: Any] = skip.isEmpty ? [:] : ["inMailboxOtherThan": skip]
+                let filter = narrowed(query.filter(adding: base))
                 do {
                     items += try await s.client.emails(filter: filter, limit: listLimit).map { Item(account: s.account, email: $0) }
-                } catch { problem = "\(s.account.label): \(error.localizedDescription)" }
+                    reached = true
+                } catch { report(s, error) }
             }
         } else {
             switch wanted {
             case .allInboxes:
-                if words.isEmpty && listLimit <= 100 {
-                    items = accounts.flatMap { s in s.inbox.map { Item(account: s.account, email: $0) } }
+                if words.isEmpty && listLimit <= 100 && only == .all {
+                    items = shownAccounts.flatMap { s in s.inbox.map { Item(account: s.account, email: $0) } }
+                    reached = !offline
                 } else {
-                    for s in accounts {
+                    for s in shownAccounts {
                         guard let inbox = s.box("inbox") else { continue }
-                        var filter: [String: Any] = ["inMailbox": inbox.id]
-                        if !words.isEmpty { filter["text"] = words }
+                        let filter = narrowed(words.isEmpty ? ["inMailbox": inbox.id] : query.filter(adding: ["inMailbox": inbox.id]))
                         do {
                             items += try await s.client.emails(filter: filter, limit: listLimit).map { Item(account: s.account, email: $0) }
-                        } catch { problem = "\(s.account.label): \(error.localizedDescription)" }
+                            reached = true
+                        } catch { report(s, error) }
                     }
                 }
             case .mailbox(let accountId, let boxId):
                 guard let s = state(id: accountId) else { break }
-                var filter: [String: Any] = ["inMailbox": boxId]
-                if !words.isEmpty { filter["text"] = words }
+                let filter = narrowed(words.isEmpty ? ["inMailbox": boxId] : query.filter(adding: ["inMailbox": boxId]))
                 do {
                     items = try await s.client.emails(filter: filter, limit: listLimit).map { Item(account: s.account, email: $0) }
-                } catch { problem = "\(s.account.label): \(error.localizedDescription)" }
+                    reached = true
+                } catch { report(s, error) }
             }
         }
-        guard wanted == folder, scope == searchScope, words == search.trimmingCharacters(in: .whitespacesAndNewlines) else { return }  // the person moved on while this was loading
-        list = items.sorted { $0.email.date > $1.email.date }
+        guard current() else { return }  // the person moved on while this was loading
+        guard reached else { return }     // offline: the saved list stays on screen
+        backOnline()
+        list = items.filter { only.matches($0.email) }.sorted { $0.email.date > $1.email.date }
         mayHaveMore = items.count >= listLimit
+        await remember(items)
+    }
+
+    /// Searches saved mail as you type, before anything goes to the server.
+    func searchSaved() async {
+        let words = search.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !words.isEmpty else { return }
+        // from:, to: and the like: saved mail can't answer those, so ask the server straight away.
+        if SearchQuery(words).narrowed { await reloadList(); return }
+        let found = await savedItems(words: words, folder: folder, scope: searchScope, limit: listLimit).filter { listFilter.matches($0.email) }
+        // Nothing saved yet (a new account, or sample mail): leave the list for the server's search.
+        guard !found.isEmpty, words == search.trimmingCharacters(in: .whitespacesAndNewlines) else { return }
+        list = found
+        mayHaveMore = false
+    }
+
+    /// The middle column from mail saved on the device.
+    func savedItems(words: String, folder wanted: Folder, scope: SearchScope, limit: Int) async -> [Item] {
+        var items: [Item] = []
+        for s in accounts where !isSample(s) {
+            let id = s.id
+            let skip = [s.box("trash")?.id, s.box("junk")?.id].compactMap { $0 }
+            var box: String?
+            switch wanted {
+            case .allInboxes: box = s.box("inbox")?.id
+            case .mailbox(let a, let b): box = a == id ? b : nil
+            }
+            if words.isEmpty {
+                guard let box else { continue }
+                items += await cache.list(box: box, account: id, limit: limit).map { Item(account: s.account, email: $0) }
+            } else if scope == .allMail {
+                items += await cache.search(words, account: id, box: nil, skip: skip, limit: limit).map { Item(account: s.account, email: $0) }
+            } else if let box {
+                items += await cache.search(words, account: id, box: box, skip: [], limit: limit).map { Item(account: s.account, email: $0) }
+            }
+        }
+        return Array(items.sorted { $0.email.date > $1.email.date }.prefix(limit))
     }
 
     var folderTitle: String {
@@ -320,7 +568,10 @@ final class Store: ObservableObject {
     }
 
     /// The middle column's title: the folder, or "All mail" while searching everywhere.
-    var listTitle: String { searchingAllMail ? "All mail" : folderTitle }
+    var listTitle: String {
+        if let f = smartFolder, f.search == search.trimmingCharacters(in: .whitespaces) { return f.name }
+        return searchingAllMail ? "All mail" : folderTitle
+    }
 
     /// The folder an email lives in, shown on search results from every folder.
     func place(of item: Item) -> String? {
@@ -330,7 +581,7 @@ final class Store: ObservableObject {
 
     /// Unread across every inbox, for the sidebar and the Dock.
     var unreadInboxes: Int {
-        accounts.reduce(0) { $0 + ($1.box("inbox")?.unreadEmails ?? 0) }
+        shownAccounts.reduce(0) { $0 + ($1.box("inbox")?.unreadEmails ?? 0) }
     }
 
     /// The folder an item is being looked at in, so archive and move know where to take it from.
@@ -348,10 +599,19 @@ final class Store: ObservableObject {
     // MARK: Reading
 
     private var pages: [String: (html: String, attachments: [Attachment])] = [:]
+    func clearPages() { pages = [:] }
 
     func conversation(_ item: Item) async -> [Email] {
         guard let s = state(for: item.account) else { return [item.email] }
-        let all = (try? await s.client.thread(item.email.threadId)) ?? [item.email]
+        var all: [Email]
+        do {
+            all = try await s.client.thread(item.email.threadId)
+            await remember(all, in: s)
+        } catch {
+            report(s, error, quietly: true)
+            all = isSample(s) ? [] : await cache.thread(item.email.threadId, account: s.id)
+            if all.isEmpty { all = [item.email] }
+        }
         // Keep drafts and anything in the bin out of a conversation, unless that's where you're looking.
         let trash = s.box("trash")?.id
         let lookingInTrash = source(for: item, in: s)?.role == "trash"
@@ -360,32 +620,84 @@ final class Store: ObservableObject {
     }
 
     /// The email laid out as its sender designed it, plus its attachments.
+    /// How to leave the mailing list an email came from, if it says. Nothing while offline or for sample mail.
+    /// When this email is waiting to send later, the pending send.
+    func waiting(_ email: Email, account: Account) async -> Waiting? {
+        guard let s = state(for: account), !isSample(s), !offline else { return nil }
+        let held = email.mailboxIds.keys.contains { $0 == s.scheduledBox?.id || $0 == s.box("sent")?.id }
+        guard held else { return nil }
+        return try? await s.client.waiting(email.id)
+    }
+
+    /// Stops a scheduled email and puts it back in Drafts.
+    func cancelScheduled(_ email: Email, waiting: Waiting, account: Account) async -> Bool {
+        guard let s = state(for: account), let drafts = s.box("drafts") else { return false }
+        do {
+            try await s.client.cancelScheduled(email.id, waiting: waiting, scheduled: s.scheduledBox?.id, drafts: drafts.id)
+            await refresh()
+            return true
+        } catch {
+            report(s, error)
+            return false
+        }
+    }
+
+    func unsubscribe(_ email: Email, account: Account) async -> Unsubscribe? {
+        guard let s = state(for: account), !isSample(s), !offline else { return nil }
+        let u = try? await s.client.unsubscribe(for: email.id)
+        return u?.any == true ? u : nil
+    }
+
     func page(_ email: Email, account: Account) async -> (html: String, attachments: [Attachment])? {
         let key = account.id + "/" + email.id
         if let cached = pages[key] { return cached }
-        guard let s = state(for: account), let page = try? await s.client.page(of: email.id) else { return nil }
-        pages[key] = page
-        return page
+        guard let s = state(for: account) else { return nil }
+        let saved = isSample(s) ? nil : await cache.page(email.id, account: account.id)
+        if let saved, saved.complete {
+            pages[key] = (saved.html, saved.attachments)
+            return pages[key]
+        }
+        do {
+            let page = try await s.client.page(of: email.id)
+            pages[key] = page
+            if !isSample(s) {
+                let text = saved?.text ?? JMAPClient.plain(page.html)
+                await cache.savePage(SavedPage(html: page.html, text: text, attachments: page.attachments, complete: true),
+                                     id: email.id, account: account.id)
+            }
+            return page
+        } catch {
+            report(s, error, quietly: true)
+            guard let saved else { return nil }
+            return (saved.html, saved.attachments)
+        }
     }
 
     func text(_ email: Email, account: Account) async -> String {
         guard let s = state(for: account) else { return email.preview ?? "" }
-        return (try? await s.client.body(of: email.id)) ?? (email.preview ?? "")
+        do { return try await s.client.body(of: email.id) } catch {
+            report(s, error, quietly: true)
+            if let saved = await cache.page(email.id, account: account.id), !saved.text.isEmpty { return saved.text }
+            return email.preview ?? ""
+        }
     }
 
     /// Saves an attachment to a temporary file, ready to preview or share.
     func file(_ a: Attachment, account: Account) async -> URL? {
         guard let s = state(for: account) else { return nil }
+        // Kept with the saved mail, so an attachment opened once opens again offline.
+        let folder = MailCache.files.appendingPathComponent(account.id, isDirectory: true).appendingPathComponent(a.blobId, isDirectory: true)
+        let safe = a.name.replacingOccurrences(of: "/", with: "-")
+        let url = folder.appendingPathComponent(safe.isEmpty ? "Attachment" : safe)
+        if FileManager.default.fileExists(atPath: url.path) { return url }
         do {
             let data = try await s.client.download(blobId: a.blobId, type: a.type)
-            let folder = FileManager.default.temporaryDirectory.appendingPathComponent(a.blobId, isDirectory: true)
             try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
-            let safe = a.name.replacingOccurrences(of: "/", with: "-")
-            let url = folder.appendingPathComponent(safe.isEmpty ? "Attachment" : safe)
             try data.write(to: url)
             return url
         } catch {
-            problem = "Couldn't open \(a.name): \(error.localizedDescription)"
+            if Self.isOffline(error) { goOffline(); problem = "\(a.name) hasn't been opened before, so it needs a connection." }
+            else { problem = String(localized: "Couldn't open \(a.name): \(error.localizedDescription)") }
             return nil
         }
     }
@@ -396,22 +708,32 @@ final class Store: ObservableObject {
         let ids = emails.filter(\.isUnread).map(\.id)
         guard !ids.isEmpty, let s = state(for: account) else { return }
         replace(account: account, ids: Set(ids)) { $0.with(keyword: "$seen", on: true) }
-        await act(s, reloadList: false) {
-            try await s.client.update(Dictionary(uniqueKeysWithValues: ids.map { ($0, ["keywords/$seen": true] as [String: Any]) }))
-        }
+        await apply(Dictionary(uniqueKeysWithValues: ids.map { ($0, ["keywords/$seen": true] as [String: Any]) }), in: s)
     }
 
     func setUnread(_ item: Item, _ unread: Bool) async {
         guard let s = state(for: item.account) else { return }
         replace(account: item.account, ids: [item.email.id]) { $0.with(keyword: "$seen", on: !unread) }
-        await act(s, reloadList: false) { try await s.client.update([item.email.id: ["keywords/$seen": unread ? NSNull() as Any : true as Any]]) }
+        await apply([item.email.id: ["keywords/$seen": unread ? NSNull() as Any : true as Any]], in: s)
     }
 
     func flag(_ item: Item) async {
         guard let s = state(for: item.account) else { return }
         let on = !item.email.isFlagged
         replace(account: item.account, ids: [item.email.id]) { $0.with(keyword: "$flagged", on: on) }
-        await act(s, reloadList: false) { try await s.client.update([item.email.id: ["keywords/$flagged": on ? true as Any : NSNull() as Any]]) }
+        await apply([item.email.id: ["keywords/$flagged": on ? true as Any : NSNull() as Any]], in: s)
+    }
+
+    /// Mute (Paul, 20 Nov 2026, after Fastmail's): marks every email in the conversation $muted, the keyword
+    /// Fastmail uses, so later replies skip the inbox; muting also archives it. Unmute takes the mark off again.
+    func mute(_ item: Item, _ on: Bool) async {
+        guard let s = state(for: item.account) else { return }
+        var thread = (try? await s.client.thread(item.email.threadId)) ?? []
+        if thread.isEmpty { thread = [item.email] }
+        let ids = Set(thread.map(\.id))
+        replace(account: item.account, ids: ids) { $0.with(keyword: "$muted", on: on) }
+        await apply(Dictionary(uniqueKeysWithValues: ids.map { ($0, ["keywords/$muted": on ? true as Any : NSNull() as Any] as [String: Any]) }), in: s)
+        if on, let inbox = s.box("inbox"), source(for: item, in: s)?.id == inbox.id { await archive(item) }
     }
 
     func archive(_ item: Item) async {
@@ -439,7 +761,7 @@ final class Store: ObservableObject {
     /// keywords tell Fastmail's spam filter, so it learns from it, the same as doing it on the web.
     func markSpam(_ item: Item, _ spam: Bool) async {
         guard let s = state(for: item.account) else { return }
-        guard let target = s.box(spam ? "junk" : "inbox") else { problem = "\(item.account.label) has no \(spam ? "Spam" : "Inbox") folder."; return }
+        guard let target = s.box(spam ? "junk" : "inbox") else { problem = spam ? String(localized: "\(item.account.label) has no Spam folder.") : String(localized: "\(item.account.label) has no Inbox folder."); return }
         let keys: [String: Any] = spam ? ["keywords/$junk": true, "keywords/$notjunk": NSNull()] : ["keywords/$notjunk": true, "keywords/$junk": NSNull()]
         await move(item, to: target, also: keys)
     }
@@ -453,7 +775,12 @@ final class Store: ObservableObject {
     /// With folders an email is only ever in one mailbox, so all three come out the same as a plain move.
     func move(_ item: Item, to target: Mailbox, also extra: [String: Any] = [:], keepLabels: Bool = false) async {
         guard let s = state(for: item.account), let from = source(for: item, in: s), from.id != target.id else { return }
-        let thread = (try? await s.client.thread(item.email.threadId)) ?? [item.email]
+        var thread: [Email]
+        do { thread = try await s.client.thread(item.email.threadId) } catch {
+            report(s, error, quietly: true)
+            thread = isSample(s) ? [] : await cache.thread(item.email.threadId, account: s.id)
+            if thread.isEmpty { thread = [item.email] }
+        }
         var emails = thread.filter { $0.mailboxIds[from.id] == true }
         if emails.isEmpty { emails = [item.email] }
         let exclusive = target.role == "trash" || target.role == "junk"
@@ -469,11 +796,63 @@ final class Store: ObservableObject {
             }
             patches[e.id] = patch.merging(extra) { a, _ in a }
         }
+        // Undo (⌘Z) puts every email back in the mailboxes it was in, with the spam marks as they were.
+        var restore: [String: [String: Any]] = [:]
+        for e in emails {
+            var back: [String: Any] = ["mailboxIds": e.mailboxIds.filter(\.value)]
+            for key in extra.keys where key.hasPrefix("keywords/") {
+                let name = String(key.dropFirst("keywords/".count))
+                back[key] = e.keywords?[name] == true ? true as Any : NSNull() as Any
+            }
+            restore[e.id] = back
+        }
+        let done: String
+        switch target.role {
+        case "trash": done = "Deleted"
+        case "archive": done = "Archived"
+        case "junk": done = "Marked as spam"
+        default: done = from.role == "junk" && target.role == "inbox" ? "Moved to Inbox" : String(localized: "Moved to \(target.name)")
+        }
+        UndoMove.shared.offer(UndoMove.Done(title: done, account: item.account, patches: restore))
+        // Move again repeats a move you chose from Move to (not Archive, Delete or Spam).
+        if extra.isEmpty && !keepLabels && !exclusive && target.role != "archive" {
+            lastMove = (account: s.id, box: target.id)
+        }
         takeOut(item)
         if from.role == "inbox" || exclusive { s.inbox.removeAll { $0.threadId == item.email.threadId } }
-        await act(s, reloadList: false) {
-            try await s.client.update(patches)
+        await apply(patches, in: s)
+    }
+
+    /// Adds or takes off a label (Fastmail mailbox) on the whole conversation, keeping its other labels.
+    /// An email has to stay somewhere, so the last label can't come off (archive it instead).
+    func setLabel(_ item: Item, _ box: Mailbox, on: Bool) async {
+        guard let s = state(for: item.account) else { return }
+        var thread = (try? await s.client.thread(item.email.threadId)) ?? []
+        if thread.isEmpty { thread = [item.email] }
+        var patches: [String: [String: Any]] = [:]
+        for e in thread {
+            if on, e.mailboxIds[box.id] != true { patches[e.id] = ["mailboxIds/\(box.id)": true] }
+            if !on, e.mailboxIds[box.id] == true {
+                guard e.mailboxIds.keys.contains(where: { $0 != box.id }) else {
+                    problem = "That's the only label on this email. Archive or move it instead."
+                    return
+                }
+                patches[e.id] = ["mailboxIds/\(box.id)": NSNull()]
+            }
         }
+        await apply(patches, in: s)
+        await reloadList(quietly: true)
+    }
+
+    /// The labels an email can take: every folder except Bin, Spam, Drafts and Sent.
+    /// Settings key: show the Labels menu. Off by default, because Fastmail uses folders unless you switch to labels
+    /// in its own settings, and JMAP doesn't tell apps which (Paul uses folders, 20 Nov 2026).
+    static let labelsKey = "showLabels"
+    var showsLabels: Bool { UserDefaults.standard.bool(forKey: Self.labelsKey) }
+
+    func labels(for item: Item) -> [FolderEntry] {
+        guard let s = state(for: item.account) else { return [] }
+        return s.tree.filter { !["trash", "junk", "drafts", "sent"].contains($0.box.role ?? "") }
     }
 
     /// The In-Reply-To and References headers for an answer to this email.
@@ -482,11 +861,45 @@ final class Store: ObservableObject {
     }
 
     func send(account: Account, identity: Identity, as address: String? = nil, to: [EmailAddress], cc: [EmailAddress], bcc: [EmailAddress] = [], subject: String, text: String,
-              threading: (inReplyTo: String?, references: [String]), attachments: [Outgoing] = [], replacing: String? = nil) async throws {
+              threading: (inReplyTo: String?, references: [String]), attachments: [Outgoing] = [], replacing: String? = nil,
+              sendAt: Date? = nil, undoDraft: ComposeDraft? = nil, appHeld: Bool = false) async throws {
         guard let s = state(for: account), let drafts = s.box("drafts"), let sent = s.box("sent") else { throw JMAPError.missing("Drafts or Sent") }
-        try await s.client.send(from: identity, as: address, to: to, cc: cc, bcc: bcc, subject: subject, text: text,
-                                inReplyTo: threading.inReplyTo, references: threading.references,
-                                attachments: attachments, drafts: drafts.id, sent: sent.id, replacing: replacing)
+        let undo = sendAt == nil && !isSample(s) && !appHeld ? UndoSend.seconds : 0
+        // Undo send on servers we can't trust to hold mail (everyone but Fastmail: Faivelo refuses HOLDUNTIL yet
+        // sometimes sends anyway): the app holds the email itself for the Undo window, then sends it plainly.
+        if undo > 0, !s.client.trustsServerHold, let draft = undoDraft {
+            UndoSend.shared.holdLocally(account: account, draft: draft, seconds: undo) { [weak self] in
+                guard let self else { return }
+                do {
+                    try await self.send(account: account, identity: identity, as: address, to: to, cc: cc, bcc: bcc, subject: subject,
+                                        text: text, threading: threading, attachments: attachments, replacing: replacing, appHeld: true)
+                } catch {
+                    self.problem = "Your email couldn't be sent: \(error.localizedDescription) It's still in Drafts."
+                }
+            }
+            return
+        }
+        do {
+            let hold = undo
+            let sentEmail = try await s.client.send(from: identity, as: address, to: to, cc: cc, bcc: bcc, subject: subject, text: text,
+                                    inReplyTo: threading.inReplyTo, references: threading.references,
+                                    attachments: attachments, drafts: drafts.id, sent: sent.id, scheduled: s.scheduledBox?.id,
+                                    replacing: replacing, sendAt: sendAt, holdFor: hold)
+            if hold > 0, let sentEmail, sentEmail.heldUntil != nil, let draft = undoDraft {
+                offerUndo(sentEmail, account: account, draft: draft)
+            }
+            if let note = sentEmail?.notice { UndoSend.shared.notice = note }
+        } catch let error where Self.isOffline(error) && !isSample(s) && sendAt == nil {
+            // No connection: it waits in the Outbox and sends itself when the connection is back.
+            goOffline()
+            let mail = OutboxEmail(identityId: identity.id, address: address, to: to, cc: cc, bcc: bcc, subject: subject, text: text,
+                                   inReplyTo: threading.inReplyTo, references: threading.references,
+                                   attachments: attachments.map { OutgoingFile(blobId: $0.blobId, name: $0.name, type: $0.type, size: $0.size) },
+                                   replacing: replacing)
+            await cache.queue(Pending(account: s.id, kind: "send", data: try JSONEncoder().encode(mail)))
+            await countOutbox()
+            return
+        }
         await load(s)
     }
 
@@ -500,6 +913,14 @@ final class Store: ObservableObject {
                                               attachments: attachments, drafts: drafts.id, replacing: replacing)
         await load(s)
         return id
+    }
+
+    /// Removes a draft kept while writing, when the email is thrown away. Only ever a copy in Drafts.
+    func discardDraft(_ id: String, account: Account) async {
+        guard let s = state(for: account), let drafts = s.box("drafts") else { return }
+        if let e = list.first(where: { $0.email.id == id })?.email, e.mailboxIds[drafts.id] != true { return }
+        try? await s.client.destroy([id])
+        await load(s)
     }
 
     /// Whether this email is a saved draft you can pick up and carry on writing.
@@ -560,6 +981,15 @@ final class Store: ObservableObject {
 
     // MARK: Opening and saving one email
 
+    /// Opens an email from a tapped alert: every inbox on screen, with that email selected.
+    func show(_ ref: MessageRef) async {
+        if search.isEmpty == false { search = "" }
+        if folder != .allInboxes { await open(.allInboxes) } else if list.isEmpty { await reloadList() }
+        guard let item = await item(ref) else { return }
+        if !list.contains(where: { $0.id == item.id }) { list.insert(item, at: 0) }
+        selection = item.id
+    }
+
     /// An email for its own window: from the list if it's there, otherwise fetched.
     func item(_ ref: MessageRef) async -> Item? {
         if let hit = list.first(where: { $0.account.id == ref.account && $0.email.id == ref.email }) { return hit }
@@ -576,7 +1006,7 @@ final class Store: ObservableObject {
             guard let blob else { throw JMAPError.missing("the original email") }
             return try await s.client.download(blobId: blob, type: "message/rfc822")
         } catch {
-            problem = "Couldn't save the email: \(error.localizedDescription)"
+            problem = String(localized: "Couldn't save the email: \(error.localizedDescription)")
             return nil
         }
     }
@@ -602,7 +1032,7 @@ final class Store: ObservableObject {
             objectWillChange.send()
             return true
         } catch {
-            problem = "Couldn't save the reply to address: \(error.localizedDescription)"
+            problem = String(localized: "Couldn't save the reply to address: \(error.localizedDescription)")
             return false
         }
     }
@@ -630,7 +1060,7 @@ final class Store: ObservableObject {
             s.identities = (try? await s.client.identities()) ?? s.identities
             objectWillChange.send()
         } catch {
-            problem = "Couldn't save the signature: \(error.localizedDescription)"
+            problem = String(localized: "Couldn't save the signature: \(error.localizedDescription)")
         }
     }
 
@@ -649,7 +1079,10 @@ final class Store: ObservableObject {
     }
 
     private func act(_ s: AccountState, reloadList again: Bool = true, _ work: () async throws -> Void) async {
-        do { try await work() } catch { problem = "\(s.account.label): \(error.localizedDescription)" }
+        do { try await work() } catch {
+            if Self.isOffline(error) { goOffline(); problem = "You're offline. Try that again once you're connected." }
+            else { report(s, error) }
+        }
         // Unread counts and folders come back from the server; the list itself was already changed on screen.
         if let boxes = try? await s.client.mailboxes() { s.mailboxes = boxes; objectWillChange.send() }
         if again { await reloadList(quietly: true) }

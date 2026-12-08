@@ -26,6 +26,8 @@ struct ComposeDraft: Identifiable {
     var savedThreading: (inReplyTo: String?, references: [String])?
     /// Files already on a saved draft.
     var attachments: [Outgoing] = []
+    /// For a scheduled email opened to edit: the time it was due to go, kept unless changed.
+    var sendAt: Date?
 
     var threading: (inReplyTo: String?, references: [String]) { savedThreading ?? Store.threading(replyTo) }
 
@@ -127,7 +129,7 @@ struct ComposeDraft: Identifiable {
     /// "On Wed 18 Nov 2026 at 10:47, Maya Chen wrote:" and the email below it, each line marked with >.
     private static func quote(_ e: Email, _ text: String) -> String {
         let lines = text.trimmingCharacters(in: .whitespacesAndNewlines).components(separatedBy: "\n").map { $0.isEmpty ? ">" : "> " + $0 }
-        return "On \(When.long(e.date)), \(e.sender.display) wrote:\n" + lines.joined(separator: "\n")
+        return String(localized: "On \(When.long(e.date)), \(e.sender.display) wrote:\n") + lines.joined(separator: "\n")
     }
 }
 
@@ -135,8 +137,8 @@ struct ComposeView: View {
     @EnvironmentObject var store: Store
     @Environment(\.dismiss) private var dismiss
     @State var draft: ComposeDraft
-    @State private var showCc = false
-    @State private var showBcc = false
+    /// Cc, Bcc and From shown in full, rather than folded into one line under To.
+    @State private var more = false
     @State private var sending = false
     @State private var problem: String?
     @FocusState private var focus: Field?
@@ -151,13 +153,35 @@ struct ComposeView: View {
     @State private var photos: [PhotosPickerItem] = []
     #endif
 
-    private enum Field { case to, body }
+    private enum Field { case to, cc, bcc, body }
+    /// When to send, for Send later. Nil sends now.
+    @State private var sendAt: Date?
+    @State private var pickingTime = false
+    @State private var pickedTime = Date().addingTimeInterval(3600)
 
-    init(draft: ComposeDraft) {
+    /// True in a compose window of its own (Mac, or iPad after Open in new window), where the window has its own
+    /// title bar and can be any size.
+    let inWindow: Bool
+    /// The email as it opened, to put a saved draft back as it was if the changes are thrown away.
+    private let original: ComposeDraft
+    /// Keeps the email in Drafts as it's written, so a slow email is never lost (DraftKeeper).
+    @State private var keeper: DraftKeeper
+    @State private var pause: Task<Void, Never>?
+    /// Sent, thrown away or handed to another window: nothing more to keep.
+    @State private var finished = false
+    #if os(iOS)
+    @Environment(\.supportsMultipleWindows) private var multipleWindows
+    @Environment(\.openWindow) private var openWindow
+    #endif
+
+    init(draft: ComposeDraft, inWindow: Bool = false) {
+        self.inWindow = inWindow
+        original = draft
+        _keeper = State(initialValue: DraftKeeper(draftId: draft.draftId, snapshot: Self.snapshot(draft, draft.attachments)))
         _draft = State(initialValue: draft)
-        _showCc = State(initialValue: !draft.cc.isEmpty)
-        _showBcc = State(initialValue: !draft.bcc.isEmpty)
+        _more = State(initialValue: !draft.cc.isEmpty || !draft.bcc.isEmpty)
         _files = State(initialValue: draft.attachments)
+        _sendAt = State(initialValue: draft.sendAt.flatMap { $0 > Date() ? $0 : nil })
         _start = State(initialValue: Self.snapshot(draft, draft.attachments))
     }
 
@@ -177,21 +201,103 @@ struct ComposeView: View {
         guard let account = draft.account, let s = store.state(for: account),
               let identity = s.identities.first(where: { $0.id == draft.identityId }) else { problem = "Choose who it's from first."; return }
         savingDraft = true; problem = nil
+        pause?.cancel()
+        await keeper.idle()
         do {
             let address = identity.isWildcard && !draft.fromEmail.isEmpty ? draft.fromEmail.trimmingCharacters(in: .whitespaces) : nil
-            try await store.saveDraft(account: account, identity: identity, as: address, to: EmailAddress.parse(draft.to),
+            let id = try await store.saveDraft(account: account, identity: identity, as: address, to: EmailAddress.parse(draft.to),
                                       cc: EmailAddress.parse(draft.cc), bcc: EmailAddress.parse(draft.bcc), subject: draft.subject, text: draft.text,
-                                      threading: draft.threading, attachments: files, replacing: draft.draftId)
+                                      threading: draft.threading, attachments: files, replacing: keeper.draftId)
+            keeper.saved(id, Self.snapshot(draft, files))
+            finished = true
             dismiss()
         } catch {
-            problem = "Couldn't save the draft: \(error.localizedDescription)"
+            problem = String(localized: "Couldn't save the draft: \(error.localizedDescription)")
         }
         savingDraft = false
     }
 
+    // MARK: Keeping it in Drafts as you write
+
+    /// After a few seconds without typing, the email is saved to Drafts (replacing the copy before), so it's safe
+    /// if the window closes, the app quits or the device restarts, and you can carry on from any device.
+    private func typed() {
+        pause?.cancel()
+        guard !finished else { return }
+        pause = Task {
+            try? await Task.sleep(nanoseconds: 4_000_000_000)
+            if Task.isCancelled { return }
+            keep()
+        }
+    }
+
+    /// Saves what's written now, if it changed since it opened and since the last save.
+    private func keep() {
+        let now = Self.snapshot(draft, files)
+        guard !finished, !sending, uploading == 0, now != start, now != keeper.snapshot,
+              let account = draft.account, let s = store.state(for: account),
+              let identity = s.identities.first(where: { $0.id == draft.identityId }) else { return }
+        let d = draft, f = files, store = store
+        let address = identity.isWildcard && !d.fromEmail.isEmpty ? d.fromEmail.trimmingCharacters(in: .whitespaces) : nil
+        keeper.save(now) { replacing in
+            try await store.saveDraft(account: account, identity: identity, as: address, to: EmailAddress.parse(d.to),
+                                      cc: EmailAddress.parse(d.cc), bcc: EmailAddress.parse(d.bcc), subject: d.subject, text: d.text,
+                                      threading: d.threading, attachments: f, replacing: replacing)
+        }
+    }
+
+    /// The window or sheet went away without Send or a choice (the window's close button or ⌘W): keep the latest.
+    private func leaving() {
+        guard !finished else { return }
+        pause?.cancel()
+        keep()
+        finished = true
+    }
+
+    /// Delete or Discard changes: removes the copy kept while writing, or puts a saved draft back as it was.
+    private func throwAway() async {
+        finished = true
+        pause?.cancel()
+        await keeper.idle()
+        if keeper.madeCopy, let id = keeper.draftId, let account = draft.account {
+            if original.draftId != nil, let s = store.state(for: account),
+               let identity = s.identities.first(where: { $0.id == original.identityId }) {
+                let o = original
+                let address = identity.isWildcard && !o.fromEmail.isEmpty ? o.fromEmail : nil
+                _ = try? await store.saveDraft(account: account, identity: identity, as: address, to: EmailAddress.parse(o.to),
+                                               cc: EmailAddress.parse(o.cc), bcc: EmailAddress.parse(o.bcc), subject: o.subject, text: o.text,
+                                               threading: o.threading, attachments: o.attachments, replacing: id)
+            } else {
+                await store.discardDraft(id, account: account)
+            }
+        }
+        dismiss()
+    }
+
+    #if os(iOS)
+    /// iPad: carries on writing in a window of its own, beside the mail.
+    private func moveToWindow() async {
+        pause?.cancel()
+        finished = true
+        // Any save still going finishes first, so the window carries on from the copy it made.
+        await keeper.idle()
+        var d = written
+        d.draftId = keeper.draftId
+        d.sendAt = sendAt
+        // The new window starts from here, so it asks before closing only if it changes again.
+        ComposeWindows.shared.hold(d)
+        openWindow(value: d.id)
+        dismiss()
+    }
+
+    private var canMoveToWindow: Bool {
+        multipleWindows && UIDevice.current.userInterfaceIdiom == .pad && !inWindow
+    }
+    #endif
+
     @ViewBuilder private var closeChoices: some View {
         Button("Save to Drafts") { Task { await saveAndClose() } }
-        Button(draft.draftId == nil ? "Delete" : "Discard changes", role: .destructive) { dismiss() }
+        Button(original.draftId == nil ? "Delete" : "Discard changes", role: .destructive) { Task { await throwAway() } }
         Button("Keep writing", role: .cancel) {}
     }
 
@@ -239,14 +345,16 @@ struct ComposeView: View {
     var body: some View {
         #if os(macOS)
         VStack(spacing: 0) {
-            HStack {
-                Text(title).font(Look.size(15, weight: .semibold))
-                Spacer()
-                Button { close() } label: { Image(systemName: "xmark") }
-                    .buttonStyle(.borderless).keyboardShortcut(.cancelAction).accessibilityLabel("Close")
+            if !inWindow {
+                HStack {
+                    Text(title).font(Look.size(15, weight: .semibold))
+                    Spacer()
+                    Button { close() } label: { Image(systemName: "xmark") }
+                        .buttonStyle(.borderless).keyboardShortcut(.cancelAction).accessibilityLabel("Close")
+                }
+                .padding(.horizontal, 20).frame(height: 48)
+                Divider()
             }
-            .padding(.horizontal, 20).frame(height: 48)
-            Divider()
             form
             Divider()
             HStack {
@@ -261,14 +369,19 @@ struct ComposeView: View {
             }
             .padding(.horizontal, 20).frame(height: 54)
         }
-        .frame(width: 680, height: 580)
+        .frame(minWidth: inWindow ? 520 : 680, idealWidth: 680, maxWidth: inWindow ? .infinity : 680,
+               minHeight: inWindow ? 400 : 580, idealHeight: 580, maxHeight: inWindow ? .infinity : 580)
         .background(Look.paper)
+        .navigationTitle(windowTitle)
         .onAppear { focus = draft.to.isEmpty ? .to : .body }
+        .task { for s in store.accounts { await s.loadContacts() } }
         .confirmationDialog("Save this email to Drafts?", isPresented: $askingToClose, titleVisibility: .visible) { closeChoices }
             message: { Text("You can pick it up again from your Drafts folder.") }
         .interactiveDismissDisabled(changed)
         .disabled(savingDraft)
         .focusedSceneValue(\.composing, true)
+        .onChange(of: Self.snapshot(draft, files)) { _, _ in typed() }
+        .onDisappear { leaving() }
         #else
         NavigationStack {
             VStack(spacing: 0) {
@@ -288,6 +401,9 @@ struct ComposeView: View {
                     }
                     Button { picking = true } label: { Label("Files", systemImage: "paperclip") }
                     Spacer()
+                    if canMoveToWindow {
+                        Button { Task { await moveToWindow() } } label: { Label("Open in new window", systemImage: "macwindow.badge.plus") }
+                    }
                 }
             }
             .onChange(of: photos) { _, items in
@@ -297,12 +413,21 @@ struct ComposeView: View {
             }
         }
         .onAppear { focus = draft.to.isEmpty ? .to : .body }
+        .task { for s in store.accounts { await s.loadContacts() } }
         .confirmationDialog("Save this email to Drafts?", isPresented: $askingToClose, titleVisibility: .visible) { closeChoices }
             message: { Text("You can pick it up again from your Drafts folder.") }
         .interactiveDismissDisabled(changed)
         .disabled(savingDraft)
         .focusedSceneValue(\.composing, true)
+        .onChange(of: Self.snapshot(draft, files)) { _, _ in typed() }
+        .onDisappear { leaving() }
         #endif
+    }
+
+    /// The window's title: the subject once there is one.
+    private var windowTitle: String {
+        let s = draft.subject.trimmingCharacters(in: .whitespaces)
+        return s.isEmpty ? title : s
     }
 
     private var title: String {
@@ -312,11 +437,165 @@ struct ComposeView: View {
     }
 
     private var sendButton: some View {
-        Button { Task { await send() } } label: {
-            if sending { ProgressView().controlSize(.small) } else { Label("Send", systemImage: "paperplane") }
+        HStack(spacing: 8) {
+            if canSendLater { laterMenu }
+            Button { Task { await send() } } label: {
+                if sending { ProgressView().controlSize(.small) }
+                // Spelt out, not just an icon: Paul picked "In an hour" and couldn't tell which clock sends it.
+                else if sendAt != nil { Label("Schedule", systemImage: "clock.badge.checkmark").labelStyle(.titleAndIcon).bold() }
+                else { Label("Send", systemImage: "paperplane") }
+            }
+            .keyboardShortcut(.return, modifiers: .command)
+            .disabled(!canSend)
         }
-        .keyboardShortcut(.return, modifiers: .command)
-        .disabled(!canSend)
+        .sheet(isPresented: $pickingTime) { timePicker }
+    }
+
+    // MARK: Send later
+
+    /// Fastmail holds the email and sends it at the time chosen. Shown only when the server says it can.
+    private var canSendLater: Bool {
+        guard let account = draft.account, let s = store.state(for: account) else { return false }
+        return s.client.maxDelayedSend > 0
+    }
+
+    private var laterLimit: Date {
+        guard let account = draft.account, let s = store.state(for: account) else { return Date() }
+        return Date().addingTimeInterval(TimeInterval(s.client.maxDelayedSend))
+    }
+
+    private var laterMenu: some View {
+        Menu {
+            ForEach(Self.laterChoices(), id: \.1) { name, date in
+                if date <= laterLimit {
+                    Button { sendAt = date } label: { Label(name, systemImage: "clock") }
+                }
+            }
+            Button { pickedTime = sendAt ?? Date().addingTimeInterval(3600); pickingTime = true } label: {
+                Label("Choose a time", systemImage: "calendar")
+            }
+            if sendAt != nil {
+                Button { sendAt = nil } label: { Label("Send now instead", systemImage: "paperplane") }
+            }
+        } label: {
+            Label("Send later", systemImage: "clock")
+        }
+        .help("Send later")
+        #if os(macOS)
+        .menuStyle(.borderlessButton).fixedSize()
+        #endif
+    }
+
+    /// Later today, this evening, tomorrow morning and Monday morning, whichever are still ahead.
+    static func laterChoices(now: Date = Date()) -> [(String, Date)] {
+        let cal = Calendar.current
+        func at(_ day: Date, _ hour: Int) -> Date { cal.date(bySettingHour: hour, minute: 0, second: 0, of: day) ?? day }
+        var out: [(String, Date)] = []
+        let inHour = now.addingTimeInterval(3600)
+        out.append(("In an hour", inHour))
+        let evening = at(now, 18)
+        if evening > inHour { out.append(("This evening at 6pm", evening)) }
+        let tomorrow = cal.date(byAdding: .day, value: 1, to: now) ?? now
+        out.append(("Tomorrow at 8am", at(tomorrow, 8)))
+        if let monday = cal.nextDate(after: now, matching: DateComponents(weekday: 2), matchingPolicy: .nextTime),
+           !cal.isDate(monday, inSameDayAs: tomorrow) {
+            out.append(("Monday at 8am", at(monday, 8)))
+        }
+        return out
+    }
+
+    private var timePicker: some View {
+        NavigationStack {
+            Form {
+                DatePicker("Send at", selection: $pickedTime, in: Date().addingTimeInterval(120)...laterLimit)
+                    #if os(iOS)
+                    .datePickerStyle(.graphical)
+                    #endif
+                Text("Your mail server keeps the email and sends it then, even if this device is off.")
+                    .font(.caption).foregroundStyle(.secondary)
+            }
+            .formStyle(.grouped)
+            .navigationTitle("Send later")
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) {
+                    Button { sendAt = pickedTime; pickingTime = false } label: { Label("Set time", systemImage: "checkmark") }
+                }
+                ToolbarItem(placement: .cancellationAction) {
+                    Button { pickingTime = false } label: { Label("Cancel", systemImage: "xmark") }
+                }
+            }
+        }
+        #if os(macOS)
+        .frame(minWidth: 380, minHeight: 300)
+        #endif
+    }
+
+    // MARK: Contacts
+
+    private func text(_ field: Field) -> Binding<String> {
+        switch field {
+        case .cc: return $draft.cc
+        case .bcc: return $draft.bcc
+        default: return $draft.to
+        }
+    }
+
+    /// People matching what's being typed after the last comma, from Fastmail contacts and the inbox.
+    private func matches(_ field: Field) -> [Contact] {
+        let typed = text(field).wrappedValue.split(separator: ",", omittingEmptySubsequences: false).last
+            .map { $0.trimmingCharacters(in: .whitespaces).lowercased() } ?? ""
+        guard typed.count >= 2, !typed.contains("<") else { return [] }
+        let already = Set(EmailAddress.parse(draft.to + "," + draft.cc + "," + draft.bcc).map { $0.email.lowercased() })
+        let all = store.accounts.flatMap(\.contacts)
+        var seen = Set<String>()
+        return all.filter { c in
+            !already.contains(c.id) && seen.insert(c.id).inserted
+                && (c.email.lowercased().hasPrefix(typed) || c.name.lowercased().split(separator: " ").contains { $0.hasPrefix(typed) }
+                    || c.name.lowercased().hasPrefix(typed))
+        }
+        .prefix(5).map { $0 }
+    }
+
+    @ViewBuilder private func suggestions(_ field: Field) -> some View {
+        let found = matches(field)
+        if !found.isEmpty {
+            VStack(spacing: 0) {
+                ForEach(found) { c in
+                    Button { pick(c, field) } label: {
+                        HStack(spacing: 10) {
+                            Image(systemName: "person.crop.circle").foregroundStyle(.secondary)
+                            VStack(alignment: .leading, spacing: 1) {
+                                if !c.name.isEmpty { Text(c.name).font(Look.size(14)) }
+                                Text(c.email).font(Look.size(12.5)).foregroundStyle(.secondary)
+                            }
+                            Spacer()
+                        }
+                        .contentShape(Rectangle())
+                        .padding(.horizontal, 20).padding(.vertical, 6)
+                    }
+                    .buttonStyle(.plain)
+                }
+                Divider().padding(.leading, 20)
+            }
+            .background(Look.ground.opacity(0.5))
+        }
+    }
+
+    private func pick(_ c: Contact, _ field: Field) {
+        var parts = text(field).wrappedValue.split(separator: ",", omittingEmptySubsequences: false).map { $0.trimmingCharacters(in: .whitespaces) }
+        if !parts.isEmpty { parts.removeLast() }
+        parts.append(c.line)
+        text(field).wrappedValue = parts.filter { !$0.isEmpty }.joined(separator: ", ") + ", "
+    }
+
+    private func pickFirst(_ field: Field) {
+        if let first = matches(field).first { pick(first, field) }
+    }
+
+    /// The address this will be sent from, for the folded line under To.
+    private var fromAddress: String {
+        if !draft.fromEmail.isEmpty { return draft.fromEmail }
+        return chosen?.email ?? ""
     }
 
     private var form: some View {
@@ -334,7 +613,7 @@ struct ComposeView: View {
                                 }
                                 draft.unmatched = nil
                             } catch {
-                                problem = "Couldn't add \(address): \(error.localizedDescription)"
+                                problem = String(localized: "Couldn't add \(address): \(error.localizedDescription)")
                             }
                         }
                     } label: { Label("Reply from it", systemImage: "plus.circle") }
@@ -343,7 +622,61 @@ struct ComposeView: View {
                 .padding(.horizontal, 20).frame(minHeight: 38)
                 Divider().padding(.leading, 20)
             }
-            if choices.count > 1 || chosen?.isWildcard == true {
+            row("To") {
+                TextField("", text: $draft.to)
+                    .textFieldStyle(.plain)
+                    .focused($focus, equals: .to)
+                    .onSubmit { pickFirst(.to) }
+                    #if os(iOS)
+                    .keyboardType(.emailAddress)
+                    .textInputAutocapitalization(.never)
+                    .autocorrectionDisabled()
+                    #endif
+            }
+            if focus == .to { suggestions(.to) }
+            // Like Apple Mail: Cc, Bcc and From fold into one quiet line under To until you tap it.
+            if !more {
+                Button { withAnimation(.snappy) { more = true } } label: {
+                    HStack(spacing: 6) {
+                        Text("Cc/Bcc, From:").foregroundStyle(.secondary)
+                        Text(fromAddress).foregroundStyle(.secondary).lineLimit(1).truncationMode(.middle)
+                        Spacer()
+                    }
+                    .font(Look.size(14))
+                    .padding(.horizontal, 20).frame(minHeight: 42)
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("Cc, Bcc and From: \(fromAddress)")
+                Divider().padding(.leading, 20)
+            }
+            if more {
+                row("Cc") {
+                    TextField("", text: $draft.cc)
+                        .textFieldStyle(.plain)
+                        .focused($focus, equals: .cc)
+                        #if os(iOS)
+                        .keyboardType(.emailAddress)
+                        .textInputAutocapitalization(.never)
+                        .autocorrectionDisabled()
+                        #endif
+                }
+            }
+            if more && focus == .cc { suggestions(.cc) }
+            if more {
+                row("Bcc") {
+                    TextField("", text: $draft.bcc)
+                        .textFieldStyle(.plain)
+                        .focused($focus, equals: .bcc)
+                        #if os(iOS)
+                        .keyboardType(.emailAddress)
+                        .textInputAutocapitalization(.never)
+                        .autocorrectionDisabled()
+                        #endif
+                }
+            }
+            if more && focus == .bcc { suggestions(.bcc) }
+            if more && (choices.count > 1 || chosen?.isWildcard == true) {
                 row("From") {
                     Picker("From", selection: chosenKey) {
                         ForEach(choices.indices, id: \.self) { i in
@@ -356,7 +689,7 @@ struct ComposeView: View {
                     Spacer()
                 }
             }
-            if let id = chosen, id.isWildcard {
+            if more, let id = chosen, id.isWildcard {
                 row("As") {
                     TextField("you@\(id.domain)", text: $draft.fromEmail)
                         .textFieldStyle(.plain)
@@ -370,43 +703,20 @@ struct ComposeView: View {
                     }
                 }
             }
-            row("To") {
-                TextField("", text: $draft.to)
-                    .textFieldStyle(.plain)
-                    .focused($focus, equals: .to)
-                    #if os(iOS)
-                    .keyboardType(.emailAddress)
-                    .textInputAutocapitalization(.never)
-                    .autocorrectionDisabled()
-                    #endif
-                if !showCc { Button("Cc") { showCc = true }.buttonStyle(.borderless) }
-                if !showBcc { Button("Bcc") { showBcc = true }.buttonStyle(.borderless) }
-            }
-            if showCc {
-                row("Cc") {
-                    TextField("", text: $draft.cc)
-                        .textFieldStyle(.plain)
-                        #if os(iOS)
-                        .keyboardType(.emailAddress)
-                        .textInputAutocapitalization(.never)
-                        .autocorrectionDisabled()
-                        #endif
+            if let sendAt {
+                HStack(spacing: 10) {
+                    Image(systemName: "clock").foregroundStyle(Look.accent)
+                    Text("Sends \(When.long(sendAt))").font(Look.size(13))
+                    Spacer()
+                    Button { self.sendAt = nil } label: { Label("Send now instead", systemImage: "xmark.circle") }
+                        .buttonStyle(.borderless).font(Look.size(13))
                 }
-            }
-            if showBcc {
-                row("Bcc") {
-                    TextField("", text: $draft.bcc)
-                        .textFieldStyle(.plain)
-                        #if os(iOS)
-                        .keyboardType(.emailAddress)
-                        .textInputAutocapitalization(.never)
-                        .autocorrectionDisabled()
-                        #endif
-                }
+                .padding(.horizontal, 20).frame(minHeight: 38)
+                Divider().padding(.leading, 20)
             }
             row("Subject") { TextField("", text: $draft.subject).textFieldStyle(.plain) }
             if !files.isEmpty || uploading > 0 { attachments }
-            TextEditor(text: $draft.text)
+            BodyEditor(text: $draft.text, focused: focus == .body)
                 .font(Look.size(15)).lineSpacing(3)
                 .scrollContentBackground(.hidden)
                 .focused($focus, equals: .body)
@@ -450,7 +760,7 @@ struct ComposeView: View {
     private func addFile(_ url: URL) async {
         let open = url.startAccessingSecurityScopedResource()
         defer { if open { url.stopAccessingSecurityScopedResource() } }
-        guard let data = try? Data(contentsOf: url) else { problem = "Couldn't read \(url.lastPathComponent)."; return }
+        guard let data = try? Data(contentsOf: url) else { problem = String(localized: "Couldn't read \(url.lastPathComponent)."); return }
         let type = UTType(filenameExtension: url.pathExtension)?.preferredMIMEType ?? "application/octet-stream"
         await upload(data, name: url.lastPathComponent, type: type)
     }
@@ -483,19 +793,186 @@ struct ComposeView: View {
         }
     }
 
+    /// What's written now, to open again if the email is called back with Undo send.
+    private var written: ComposeDraft {
+        var d = draft
+        d.attachments = files
+        d.sendAt = nil
+        return d
+    }
+
     private func send() async {
         guard let account = draft.account, let s = store.state(for: account),
               let identity = s.identities.first(where: { $0.id == draft.identityId }) else { return }
         sending = true; problem = nil
+        // Let any save to Drafts finish first, so the copy it made is the one replaced.
+        pause?.cancel()
+        await keeper.idle()
         do {
             let address = identity.isWildcard ? draft.fromEmail.trimmingCharacters(in: .whitespaces) : nil
             try await store.send(account: account, identity: identity, as: address, to: EmailAddress.parse(draft.to),
                                  cc: EmailAddress.parse(draft.cc), bcc: EmailAddress.parse(draft.bcc), subject: draft.subject, text: draft.text,
-                                 threading: draft.threading, attachments: files, replacing: draft.draftId)
+                                 threading: draft.threading, attachments: files, replacing: keeper.draftId, sendAt: sendAt,
+                                 undoDraft: written)
+            finished = true
             dismiss()
         } catch {
             problem = error.localizedDescription
         }
         sending = false
     }
+}
+
+/// The message body. When you first move into it (Tab from Subject, or a tap), the cursor goes to the top,
+/// on the blank line above the signature, rather than after "Paul" at the end. (Paul, 19 Nov.)
+struct BodyEditor: View {
+    @Binding var text: String
+    let focused: Bool
+
+    var body: some View {
+        if #available(iOS 18, macOS 15, *) {
+            TopCursorEditor(text: $text, focused: focused)
+        } else {
+            TextEditor(text: $text)
+        }
+    }
+}
+
+@available(iOS 18, macOS 15, *)
+private struct TopCursorEditor: View {
+    @Binding var text: String
+    let focused: Bool
+    @State private var selection: TextSelection?
+    @State private var placed = false
+
+    @State private var linking = false
+    @State private var linkAddress = "https://"
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            formatBar
+            TextEditor(text: $text, selection: $selection)
+                .onAppear { place(focused) }
+                .onChange(of: focused) { _, f in place(f) }
+        }
+        .alert("Add a link", isPresented: $linking) {
+            TextField("https://", text: $linkAddress)
+                #if os(iOS)
+                .keyboardType(.URL).textInputAutocapitalization(.never)
+                #endif
+            Button("Cancel", role: .cancel) {}
+            Button("Add") { link(linkAddress) }
+        } message: { Text("The selected words link to this address.") }
+    }
+
+    /// Bold, italic, underline, lists and a link (Paul, 20 Nov 2026). They wrap the selected words in simple marks,
+    /// and the email goes out formatted (Formatting.swift).
+    private var formatBar: some View {
+        HStack(spacing: 2) {
+            tool("Bold", "bold", key: "b") { wrap("**") }
+            tool("Italic", "italic", key: "i") { wrap("*") }
+            tool("Underline", "underline", key: "u") { wrap("__") }
+            Divider().frame(height: 16).padding(.horizontal, 4)
+            tool("Bulleted list", "list.bullet", key: nil) { lines { _ in "- " } }
+            tool("Numbered list", "list.number", key: nil) { lines { "\($0 + 1). " } }
+            tool("Link", "link", key: "k") { linkAddress = "https://"; linking = true }
+            Spacer()
+        }
+        .font(.callout)
+        .foregroundStyle(.secondary)
+    }
+
+    private func tool(_ name: String, _ icon: String, key: Character?, action: @escaping () -> Void) -> some View {
+        let button = Button(action: action) {
+            Label(name, systemImage: icon).labelStyle(.iconOnly).frame(width: 26, height: 24).contentShape(Rectangle())
+        }
+        .buttonStyle(.borderless)
+        .help(key.map { "\(name) (⌘\(String($0).uppercased()))" } ?? name)
+        return Group {
+            if let key { button.keyboardShortcut(KeyEquivalent(key), modifiers: .command) } else { button }
+        }
+    }
+
+    /// The selected range, or the cursor as an empty range.
+    private var picked: Range<String.Index> {
+        if case .selection(let r) = selection?.indices, r.lowerBound >= text.startIndex, r.upperBound <= text.endIndex { return r }
+        return text.endIndex..<text.endIndex
+    }
+
+    /// Puts a mark either side of the selection; with nothing selected, the cursor lands between the marks.
+    private func wrap(_ mark: String) {
+        let r = picked
+        let inner = String(text[r])
+        let start = text.distance(from: text.startIndex, to: r.lowerBound)
+        text.replaceSubrange(r, with: mark + inner + mark)
+        let from = text.index(text.startIndex, offsetBy: start + mark.count)
+        let to = text.index(from, offsetBy: inner.count)
+        selection = TextSelection(range: from..<to)
+    }
+
+    /// Starts each selected line (or the current line) with a bullet or number.
+    private func lines(_ prefix: (Int) -> String) {
+        let r = picked
+        let lineStart = text[..<r.lowerBound].lastIndex(of: "\n").map { text.index(after: $0) } ?? text.startIndex
+        let lineEnd = text[r.upperBound...].firstIndex(of: "\n") ?? text.endIndex
+        let chunk = text[lineStart..<lineEnd].components(separatedBy: "\n")
+        let done = chunk.enumerated().map { prefix($0.offset) + $0.element }.joined(separator: "\n")
+        let start = text.distance(from: text.startIndex, to: lineStart)
+        text.replaceSubrange(lineStart..<lineEnd, with: done)
+        selection = TextSelection(insertionPoint: text.index(text.startIndex, offsetBy: start + done.count))
+    }
+
+    private func link(_ address: String) {
+        let url = address.trimmingCharacters(in: .whitespaces)
+        guard url.count > 8 || url.hasPrefix("mailto:") else { return }
+        let r = picked
+        let words = r.isEmpty ? url : String(text[r])
+        let start = text.distance(from: text.startIndex, to: r.lowerBound)
+        let made = "[\(words)](\(url))"
+        text.replaceSubrange(r, with: made)
+        selection = TextSelection(insertionPoint: text.index(text.startIndex, offsetBy: start + made.count))
+    }
+
+    private func place(_ f: Bool) {
+        guard f, !placed else { return }
+        placed = true
+        selection = TextSelection(insertionPoint: text.startIndex)
+    }
+}
+
+/// Keeps the email being written in Drafts, one save at a time, each replacing the copy before it.
+@MainActor
+final class DraftKeeper {
+    /// The copy in Drafts now (the draft it was opened from, until the first save).
+    private(set) var draftId: String?
+    /// What was written at the last save.
+    private(set) var snapshot: String
+    /// True once a save here has made a new copy (so Delete has something to remove).
+    private(set) var madeCopy = false
+    private var last: Task<Void, Never>?
+
+    init(draftId: String?, snapshot: String) {
+        self.draftId = draftId
+        self.snapshot = snapshot
+    }
+
+    /// Runs a save after any before it. `work` gets the copy to replace and returns the new copy's id.
+    func save(_ now: String, _ work: @escaping (String?) async throws -> String) {
+        let before = last
+        last = Task { @MainActor in
+            await before?.value
+            if let id = try? await work(self.draftId), !id.isEmpty { self.saved(id, now) }
+        }
+    }
+
+    /// Notes a save made elsewhere (Save to Drafts).
+    func saved(_ id: String, _ now: String) {
+        guard !id.isEmpty else { return }
+        draftId = id
+        snapshot = now
+        madeCopy = true
+    }
+
+    /// Waits for any save still going.
+    func idle() async { await last?.value }
 }

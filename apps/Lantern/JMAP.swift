@@ -6,17 +6,26 @@ import Foundation
 enum JMAPError: LocalizedError {
     case badServer
     case signIn
+    /// Signed in with Fastmail (OAuth) and Fastmail refused it: no token or password to check, so say what to do instead.
+    case fastmailSignIn
     case http(Int)
+    case refused(Int, String)
     case method(String, String?)
     case missing(String)
+    case notFound
+    case needServer
 
     var errorDescription: String? {
         switch self {
         case .badServer: return "That doesn't look like a JMAP server address."
-        case .signIn: return "The server didn't accept that token. Check it and try again."
-        case .http(let code): return "The server answered with an error (\(code)). Try again in a moment."
+        case .signIn: return "The server didn't accept that sign in. Check the token or app password and try again."
+        case .fastmailSignIn: return "Fastmail didn't accept this sign in. Remove the account in Settings, then add it again with Sign in with Fastmail."
+        case .http(let code): return String(localized: "The server answered with an error (\(code)). Try again in a moment.")
+        case .refused(let code, let why): return String(localized: "The server answered with an error (\(code): \(why)).")
         case .method(let type, let detail): return "The server couldn't do that (\(type)\(detail.map { ": \($0)" } ?? ""))."
-        case .missing(let what): return "The server left out \(what)."
+        case .missing(let what): return String(localized: "The server left out \(what).")
+        case .notFound: return "Couldn't find a JMAP server for that email address. Enter the server's address instead."
+        case .needServer: return "Enter your email address or the server's address."
         }
     }
 }
@@ -27,29 +36,87 @@ struct ServerKind: Identifiable, Hashable {
     let name: String
     let sessionURL: String
     let tokenHelp: String
+    /// Signs in with an email address and app password rather than an API token.
+    var usesPassword = false
+    /// Self hosted, so the server's address is asked for (or found from the email address).
+    var asksServer = false
 
-    /// Fastmail only for the first release; Mail App and other JMAP servers come back once they're tested.
-    static let fastmailOnly = true
+    /// Fastmail stays the main choice; the other JMAP providers sit underneath it, smaller (Paul, 19 Nov).
+    static let otherProviders = true
 
     static let fastmail = ServerKind(
         id: "fastmail", name: "Fastmail",
         sessionURL: "https://api.fastmail.com/jmap/session",
-        tokenHelp: "In Fastmail, open Settings, then Privacy & Security, then Manage API tokens. Make a new token with Email access, and Email submission so you can send.")
+        tokenHelp: "In Fastmail, open Settings, then Privacy & Security, then Manage API tokens. Make a new token with Email access, Email submission so you can send, and Masked Email and Contacts if you use them.")
     static let mailApp = ServerKind(
         id: "mailapp", name: "Mail App",
         sessionURL: "",
-        tokenHelp: "In Mail App, open Settings, then App passwords, and make one for this Mac. Use your Mail App address as the server.")
+        tokenHelp: "In Mail App, open Admin, then API & webhooks, and make a new key with Read, Organise, Send and Delete for your mailboxes. Use your email address, the key as the password and your Mail App address as the server.",
+        usesPassword: true, asksServer: true)
+    static let stalwart = ServerKind(
+        id: "stalwart", name: "Stalwart",
+        sessionURL: "",
+        tokenHelp: "In Stalwart's web interface, open your account's security settings and make an app password for JMAP Connect. The server is the address you open Stalwart's web interface on.",
+        usesPassword: true, asksServer: true)
+    static let thundermail = ServerKind(
+        id: "thundermail", name: "Thundermail",
+        sessionURL: "https://mail.thundermail.com/.well-known/jmap",
+        tokenHelp: "In your Thundermail dashboard, open Email Settings and press Create app password. Use your Thundermail address and that app password.",
+        usesPassword: true)
+    static let mailbux = ServerKind(
+        id: "mailbux", name: "Mailbux",
+        sessionURL: "https://my.mailbux.com/jmap/session",
+        tokenHelp: "Use your Mailbux email address and password, or an app password if you've made one.",
+        usesPassword: true)
+    static let cyrus = ServerKind(
+        id: "cyrus", name: "Cyrus",
+        sessionURL: "",
+        tokenHelp: "Use the email address and password (or app password) from whoever runs your Cyrus server, and its address.",
+        usesPassword: true, asksServer: true)
     static let other = ServerKind(
         id: "other", name: "Another JMAP server",
         sessionURL: "",
-        tokenHelp: "Use the server's JMAP session address (it often ends /.well-known/jmap) and an API token from your provider.")
+        tokenHelp: "Use your email address and an app password. Leave the server empty to find it from your email address, or enter the address your provider gives for JMAP. If your provider gives you an API token instead, leave the email address empty.",
+        usesPassword: true, asksServer: true)
+
+    /// The smaller choices under Fastmail. Mail App comes first, so it's the one already picked (Chris, 20 Nov).
+    static let providers: [ServerKind] = [mailApp, stalwart, thundermail, mailbux, cyrus, other]
+    static let all: [ServerKind] = [fastmail] + providers
+    static func named(_ id: String) -> ServerKind? { all.first { $0.id == id } }
+}
+
+/// Follows a redirect from /.well-known/jmap with the sign in still attached, but only over https and only to the
+/// same server or another server under the same domain (mail.example.com to jmap.example.com), never elsewhere.
+final class KeepSignIn: NSObject, URLSessionTaskDelegate, @unchecked Sendable {
+    private let base: String
+    private let header: String
+
+    init(from url: URL, header: String) {
+        let labels = (url.host ?? "").lowercased().split(separator: ".")
+        // Two labels (example.com), or three for country domains such as example.co.uk.
+        let short = labels.count >= 3 && labels.last?.count == 2 && (labels.dropLast().last?.count ?? 0) <= 3
+        base = labels.suffix(short ? 3 : 2).joined(separator: ".")
+        self.header = header
+    }
+
+    func urlSession(_ session: URLSession, task: URLSessionTask, willPerformHTTPRedirection response: HTTPURLResponse,
+                    newRequest request: URLRequest, completionHandler: @escaping (URLRequest?) -> Void) {
+        var next = request
+        let host = (request.url?.host ?? "").lowercased()
+        if request.url?.scheme == "https", !base.isEmpty, host == base || host.hasSuffix("." + base) {
+            next.setValue(header, forHTTPHeaderField: "Authorization")
+        } else {
+            next.setValue(nil, forHTTPHeaderField: "Authorization")
+        }
+        completionHandler(next)
+    }
 }
 
 struct JMAPSession: Decodable {
-    let apiUrl: String
-    let downloadUrl: String
-    let uploadUrl: String
-    let eventSourceUrl: String?
+    var apiUrl: String
+    var downloadUrl: String
+    var uploadUrl: String
+    var eventSourceUrl: String?
     let username: String
     let primaryAccounts: [String: String]
     let state: String
@@ -63,11 +130,19 @@ final class JMAPClient: @unchecked Sendable {
     let sessionURL: URL
     private let token: String
     private(set) var session: JMAPSession?
+    /// Where the session really lives once any /.well-known/jmap redirect is followed; saved so later starts skip it.
+    private(set) var finalSessionURL: URL?
+    /// What the server says it can do (the session's capabilities), and what the mail account can do.
+    private(set) var capabilities: [String: Any] = [:]
+    private(set) var accountCapabilities: [String: Any] = [:]
     private let http: URLSession
+    /// False for a client that only makes Masked Email addresses (a Masked Email only API token has no mail account).
+    private let needsMail: Bool
 
-    init(sessionURL: URL, token: String) {
+    init(sessionURL: URL, token: String, needsMail: Bool = true) {
         self.sessionURL = sessionURL
         self.token = token
+        self.needsMail = needsMail
         let config = URLSessionConfiguration.default
         config.timeoutIntervalForRequest = 30
         config.httpAdditionalHeaders = ["Accept": "application/json"]
@@ -78,10 +153,15 @@ final class JMAPClient: @unchecked Sendable {
 
     var accountId: String? { session?.primaryAccounts[Self.mail] }
 
-    private func request(_ url: URL, method: String = "GET", body: Data? = nil, contentType: String = "application/json") -> URLRequest {
+    /// Signed in with Fastmail (OAuth) rather than an API token or app password.
+    var usesOAuth: Bool { FastmailOAuth.isOAuth(token) }
+
+    private func request(_ url: URL, method: String = "GET", body: Data? = nil, contentType: String = "application/json",
+                         fresh: Bool = false) async throws -> URLRequest {
         var r = URLRequest(url: url)
         r.httpMethod = method
-        r.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization")
+        // A Fastmail sign in gets a new access token first when its current one is about to run out.
+        r.setValue(try await FastmailOAuth.header(token, force: fresh), forHTTPHeaderField: "Authorization")
         if let body {
             r.httpBody = body
             r.setValue(contentType, forHTTPHeaderField: "Content-Type")
@@ -91,25 +171,84 @@ final class JMAPClient: @unchecked Sendable {
 
     @discardableResult
     func connect() async throws -> JMAPSession {
-        let (data, response) = try await http.data(for: request(sessionURL))
-        let code = (response as? HTTPURLResponse)?.statusCode ?? 0
-        if code == 401 || code == 403 { throw JMAPError.signIn }
-        guard code == 200 else { throw JMAPError.http(code) }
-        guard let s = try? JSONDecoder().decode(JMAPSession.self, from: data) else { throw JMAPError.badServer }
-        guard s.primaryAccounts[Self.mail] != nil else { throw JMAPError.missing("a mail account") }
+        // /.well-known/jmap usually redirects to the real session address; keep signing in across that hop.
+        var first = try await request(sessionURL)
+        var (data, response) = try await http.data(for: first, delegate: KeepSignIn(from: sessionURL, header: first.value(forHTTPHeaderField: "Authorization") ?? ""))
+        var code = (response as? HTTPURLResponse)?.statusCode ?? 0
+        if code == 401 && usesOAuth {
+            // The access token ended early (or was revoked): get a new one and try once more.
+            first = try await request(sessionURL, fresh: true)
+            (data, response) = try await http.data(for: first, delegate: KeepSignIn(from: sessionURL, header: first.value(forHTTPHeaderField: "Authorization") ?? ""))
+            code = (response as? HTTPURLResponse)?.statusCode ?? 0
+        }
+        if code == 401 || code == 403 { throw usesOAuth ? JMAPError.fastmailSignIn : JMAPError.signIn }
+        guard code == 200 else { throw Self.failure(code, data) }
+        guard var s = try? JSONDecoder().decode(JMAPSession.self, from: data) else { throw JMAPError.badServer }
+        // Stalwart gives addresses relative to the session (apiUrl "/jmap/"); Fastmail gives full ones.
+        let base = response.url ?? sessionURL
+        finalSessionURL = base
+        s.apiUrl = JMAPAuth.resolve(s.apiUrl, against: base)
+        s.downloadUrl = JMAPAuth.resolve(s.downloadUrl, against: base)
+        s.uploadUrl = JMAPAuth.resolve(s.uploadUrl, against: base)
+        s.eventSourceUrl = s.eventSourceUrl.map { JMAPAuth.resolve($0, against: base) }
+        guard let mailAccount = s.primaryAccounts[Self.mail] ?? (needsMail ? nil : s.primaryAccounts.values.first) else {
+            throw JMAPError.missing("a mail account")
+        }
+        if let raw = try? JSONSerialization.jsonObject(with: data) as? [String: Any] {
+            capabilities = raw["capabilities"] as? [String: Any] ?? [:]
+            accountCapabilities = ((raw["accounts"] as? [String: Any])?[mailAccount] as? [String: Any])?["accountCapabilities"] as? [String: Any] ?? [:]
+        }
         session = s
         return s
+    }
+
+    /// At most four requests to this server at once: Stalwart's default limit (Faivelo uses it), and plenty for the
+    /// app. A server that allows more is simply asked a little less at a time.
+    private let gate = RequestGate(limit: 4)
+
+    /// The type of a JMAP request level problem (RFC 8620 3.6.1), such as urn:ietf:params:jmap:error:limit.
+    static func problemType(_ data: Data) -> String? {
+        (try? JSONSerialization.jsonObject(with: data) as? [String: Any])?["type"] as? String
+    }
+
+    /// An error that says why, when the server explains (RFC 7807 problem details), or just the code when it doesn't.
+    static func failure(_ code: Int, _ data: Data) -> JMAPError {
+        guard let root = try? JSONSerialization.jsonObject(with: data) as? [String: Any] else { return .http(code) }
+        let type = (root["type"] as? String).flatMap { $0 == "about:blank" ? nil : $0.split(separator: ":").last.map(String.init) }
+        let why = [type, root["limit"] as? String, root["detail"] as? String ?? root["title"] as? String]
+            .compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: ", ")
+        return why.isEmpty ? .http(code) : .refused(code, why)
     }
 
     /// One round trip with any number of method calls. Returns each call's arguments by its call id.
     func call(_ calls: [[Any]], using: [String] = [JMAPClient.core, JMAPClient.mail]) async throws -> [String: [String: Any]] {
         if session == nil { try await connect() }
         guard let s = session, let url = URL(string: s.apiUrl) else { throw JMAPError.badServer }
-        let body = try JSONSerialization.data(withJSONObject: ["using": using, "methodCalls": calls])
-        let (data, response) = try await http.data(for: request(url, method: "POST", body: body))
-        let code = (response as? HTTPURLResponse)?.statusCode ?? 0
-        if code == 401 || code == 403 { throw JMAPError.signIn }
-        guard code == 200 else { throw JMAPError.http(code) }
+        let body = try JSONSerialization.data(withJSONObject: ["using": using, "methodCalls": calls], options: [.withoutEscapingSlashes])
+        // Servers cap how many requests may run at once (Faivelo and Stalwart's default: 4). Keep within it, and if
+        // the server still says we're over a limit (400 "limit", or 429), wait a moment and try again.
+        // A Fastmail sign in token that has just run out gets one retry with a fresh token.
+        var data = Data()
+        var attempt = 0
+        var refreshed = false
+        while true {
+            await gate.enter()
+            let answer: (Data, URLResponse)
+            do { answer = try await http.data(for: request(url, method: "POST", body: body, fresh: refreshed)) }
+            catch { await gate.leave(); throw error }
+            await gate.leave()
+            data = answer.0
+            let code = (answer.1 as? HTTPURLResponse)?.statusCode ?? 0
+            if code == 401 && usesOAuth && !refreshed { refreshed = true; continue }
+            if code == 401 || code == 403 { throw usesOAuth ? JMAPError.fastmailSignIn : JMAPError.signIn }
+            if code == 200 { break }
+            attempt += 1
+            if attempt < 4, code == 429 || (code == 400 && Self.problemType(data)?.hasSuffix("limit") == true) {
+                try await Task.sleep(nanoseconds: UInt64(attempt) * 1_000_000_000)
+                continue
+            }
+            throw Self.failure(code, data)
+        }
         guard let root = try JSONSerialization.jsonObject(with: data) as? [String: Any],
               let responses = root["methodResponses"] as? [[Any]] else { throw JMAPError.missing("an answer") }
         var out: [String: [String: Any]] = [:]
@@ -128,7 +267,7 @@ final class JMAPClient: @unchecked Sendable {
 
     static func decode<T: Decodable>(_ type: T.Type, from value: Any?) throws -> T {
         guard let value else { throw JMAPError.missing("data") }
-        let data = try JSONSerialization.data(withJSONObject: value)
+        let data = try JSONSerialization.data(withJSONObject: value, options: [.withoutEscapingSlashes])
         return try JSONDecoder().decode(T.self, from: data)
     }
 
@@ -168,7 +307,13 @@ final class JMAPClient: @unchecked Sendable {
     func identities() async throws -> [Identity] {
         guard let acc = accountId else { throw JMAPError.missing("an account") }
         let r = try await call([["Identity/get", ["accountId": acc], "i"]], using: [Self.core, Self.mail, Self.submission])
-        return try Self.decode([Identity].self, from: r["i"]?["list"])
+        let list = try Self.decode([Identity].self, from: r["i"]?["list"])
+        // Some servers (Cyrus, as some hosts set it up) leave the address empty; the sign in name is the address then.
+        guard let me = session?.username, me.contains("@") else { return list }
+        return list.map { i in
+            guard i.email.isEmpty else { return i }
+            return Identity(id: i.id, name: i.name, email: me, textSignature: i.textSignature, replyTo: i.replyTo)
+        }
     }
 
     /// The newest emails matching a filter, with what the lists need (no bodies). `position` pages further down.
@@ -184,6 +329,95 @@ final class JMAPClient: @unchecked Sendable {
                            "properties": Email.listProperties], "g"]
         ])
         return try Self.decode([Email].self, from: r["g"]?["list"])
+    }
+
+    // MARK: Keeping a copy on the device
+
+    /// The server's current state string for emails, to ask later what changed since.
+    func emailState() async throws -> String {
+        guard let acc = accountId else { throw JMAPError.missing("an account") }
+        let r = try await call([["Email/get", ["accountId": acc, "ids": [String](), "properties": ["id"]], "g"]])
+        guard let state = r["g"]?["state"] as? String else { throw JMAPError.missing("a state") }
+        return state
+    }
+
+    /// One page of every email in the account, newest first, after the email `anchor` (the last of the page before).
+    func allEmails(after anchor: String?, limit: Int) async throws -> [Email] {
+        guard let acc = accountId else { throw JMAPError.missing("an account") }
+        var query: [String: Any] = ["accountId": acc, "sort": [["property": "receivedAt", "isAscending": false]],
+                                    "limit": limit, "collapseThreads": false]
+        if let anchor { query["anchor"] = anchor; query["anchorOffset"] = 1 } else { query["position"] = 0 }
+        let r = try await call([
+            ["Email/query", query, "q"],
+            ["Email/get", ["accountId": acc, "#ids": ["resultOf": "q", "name": "Email/query", "path": "/ids"],
+                           "properties": Email.listProperties], "g"]
+        ])
+        return try Self.decode([Email].self, from: r["g"]?["list"])
+    }
+
+    /// What changed since a state: emails added or changed, and ids removed. Throws `JMAPError.method` with
+    /// "cannotCalculateChanges" when the server has forgotten that state and everything must be fetched again.
+    func emailChanges(since state: String) async throws -> (changed: [String], removed: [String], state: String, more: Bool) {
+        guard let acc = accountId else { throw JMAPError.missing("an account") }
+        let r = try await call([["Email/changes", ["accountId": acc, "sinceState": state, "maxChanges": 500], "c"]])
+        guard let c = r["c"], let newState = c["newState"] as? String else { throw JMAPError.missing("changes") }
+        let changed = ((c["created"] as? [String]) ?? []) + ((c["updated"] as? [String]) ?? [])
+        return (changed, (c["destroyed"] as? [String]) ?? [], newState, (c["hasMoreChanges"] as? Bool) ?? false)
+    }
+
+    /// Emails by id, with what the lists need. Ids the server no longer has are left out.
+    func emails(ids: [String]) async throws -> [Email] {
+        guard let acc = accountId else { throw JMAPError.missing("an account") }
+        guard !ids.isEmpty else { return [] }
+        let r = try await call([["Email/get", ["accountId": acc, "ids": ids, "properties": Email.listProperties], "g"]])
+        return try Self.decode([Email].self, from: r["g"]?["list"])
+    }
+
+    /// The readable text of several emails at once, for reading and searching offline. Pictures sent inside an
+    /// email aren't fetched here; opening the email fills them in.
+    func contents(of ids: [String]) async throws -> [String: SavedPage] {
+        guard let acc = accountId else { throw JMAPError.missing("an account") }
+        guard !ids.isEmpty else { return [:] }
+        let r = try await call([["Email/get", ["accountId": acc, "ids": ids,
+                                               "properties": ["id", "htmlBody", "textBody", "bodyValues", "attachments"],
+                                               "bodyProperties": ["partId", "blobId", "type", "cid", "name", "size"],
+                                               "fetchHTMLBodyValues": true, "fetchTextBodyValues": true,
+                                               "maxBodyValueBytes": 1_000_000], "p"]])
+        var out: [String: SavedPage] = [:]
+        for item in (r["p"]?["list"] as? [[String: Any]]) ?? [] {
+            guard let id = item["id"] as? String else { continue }
+            let values = (item["bodyValues"] as? [String: [String: Any]]) ?? [:]
+            let htmlParts = (item["htmlBody"] as? [[String: Any]]) ?? []
+            let textParts = (item["textBody"] as? [[String: Any]]) ?? []
+            var html = ""
+            for part in htmlParts.isEmpty ? textParts : htmlParts {
+                guard let pid = part["partId"] as? String, let value = values[pid]?["value"] as? String else { continue }
+                if (part["type"] as? String)?.lowercased() == "text/html" { html += value }
+                else { html += "<div class=\"lantern-text\" dir=\"auto\">" + Self.escape(value) + "</div>" }
+            }
+            let text = textParts.compactMap { $0["partId"] as? String }.compactMap { values[$0]?["value"] as? String }
+                .joined(separator: "\n\n").replacingOccurrences(of: "\r\n", with: "\n")
+            let files: [Attachment] = ((item["attachments"] as? [[String: Any]]) ?? []).compactMap { f in
+                guard let blobId = f["blobId"] as? String else { return nil }
+                // Pictures shown inside the email aren't listed as files to open.
+                if f["cid"] is String, let t = f["type"] as? String, t.lowercased().hasPrefix("image/"),
+                   html.range(of: "cid:", options: .caseInsensitive) != nil { return nil }
+                return Attachment(blobId: blobId, name: (f["name"] as? String) ?? "Attachment",
+                                  type: (f["type"] as? String) ?? "application/octet-stream", size: (f["size"] as? Int) ?? 0)
+            }
+            out[id] = SavedPage(html: html, text: text.isEmpty ? Self.plain(html) : text, attachments: files, complete: false)
+        }
+        return out
+    }
+
+    /// Rough plain text from HTML, for the search index when an email has no plain text part.
+    static func plain(_ html: String) -> String {
+        var s = html.replacingOccurrences(of: "<(style|script)[^>]*>[\\s\\S]*?</\\1>", with: " ", options: [.regularExpression, .caseInsensitive])
+        s = s.replacingOccurrences(of: "<[^>]+>", with: " ", options: .regularExpression)
+        for (a, b) in [("&nbsp;", " "), ("&amp;", "&"), ("&lt;", "<"), ("&gt;", ">"), ("&quot;", "\""), ("&#39;", "'")] {
+            s = s.replacingOccurrences(of: a, with: b)
+        }
+        return s.replacingOccurrences(of: "\\s+", with: " ", options: .regularExpression)
     }
 
     /// Every email in a conversation, oldest first.
@@ -226,7 +460,7 @@ final class JMAPClient: @unchecked Sendable {
         for part in parts {
             guard let pid = part["partId"] as? String, let value = values[pid]?["value"] as? String else { continue }
             if (part["type"] as? String)?.lowercased() == "text/html" { html += value }
-            else { html += "<div class=\"lantern-text\">" + Self.escape(value) + "</div>" }
+            else { html += "<div class=\"lantern-text\" dir=\"auto\">" + Self.escape(value) + "</div>" }
         }
         // Pictures inside the email, linked by cid:, become data: addresses.
         let files = (first["attachments"] as? [[String: Any]]) ?? []
@@ -263,7 +497,8 @@ final class JMAPClient: @unchecked Sendable {
             .replacingOccurrences(of: "{type}", with: enc(type))
             .replacingOccurrences(of: "{name}", with: "file")
         guard let url = URL(string: address) else { throw JMAPError.badServer }
-        let (data, response) = try await http.data(for: request(url))
+        var (data, response) = try await http.data(for: request(url))
+        if (response as? HTTPURLResponse)?.statusCode == 401 && usesOAuth { (data, response) = try await http.data(for: request(url, fresh: true)) }
         guard (response as? HTTPURLResponse)?.statusCode == 200 else { throw JMAPError.http((response as? HTTPURLResponse)?.statusCode ?? 0) }
         return data
     }
@@ -274,7 +509,7 @@ final class JMAPClient: @unchecked Sendable {
         guard let s = session, let acc = accountId else { throw JMAPError.missing("an account") }
         let enc = acc.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed.subtracting(CharacterSet(charactersIn: "/"))) ?? acc
         guard let url = URL(string: s.uploadUrl.replacingOccurrences(of: "{accountId}", with: enc)) else { throw JMAPError.badServer }
-        var r = request(url, method: "POST", body: data, contentType: type)
+        var r = try await request(url, method: "POST", body: data, contentType: type)
         r.timeoutInterval = 300
         let (out, response) = try await http.data(for: r)
         let code = (response as? HTTPURLResponse)?.statusCode ?? 0
@@ -329,9 +564,16 @@ final class JMAPClient: @unchecked Sendable {
         }
     }
 
+    /// Removes emails for good (a draft kept while writing that was then thrown away).
+    func destroy(_ ids: [String]) async throws {
+        guard let acc = accountId, !ids.isEmpty else { return }
+        _ = try await call([["Email/set", ["accountId": acc, "destroy": ids], "d"]])
+    }
+
     /// The email as JMAP wants it, ready to save in Drafts (and, when sending, to submit).
     private func message(from identity: Identity, as address: String?, to: [EmailAddress], cc: [EmailAddress], bcc: [EmailAddress], subject: String, text: String,
-                         inReplyTo: String?, references: [String], attachments: [Outgoing], drafts: String) -> [String: Any] {
+                         inReplyTo: String?, references: [String], attachments: [Outgoing], drafts: String,
+                         formatted: Bool = false) -> [String: Any] {
         // Apple Mail shows attachments straight after the last line of text, so end on a blank line
         // to give them a line of their own.
         var body = text
@@ -348,6 +590,11 @@ final class JMAPClient: @unchecked Sendable {
             "bodyValues": ["body": ["value": body]],
             "textBody": [["partId": "body", "type": "text/plain"]]
         ]
+        // Bold, lists and links: sent as HTML with a plain text copy (drafts keep the marks so they can be edited).
+        if formatted && Formatting.used(in: body) {
+            draft["bodyValues"] = ["body": ["value": Formatting.plain(body)], "html": ["value": Formatting.html(body)]]
+            draft["htmlBody"] = [["partId": "html", "type": "text/html"]]
+        }
         if !attachments.isEmpty {
             draft["attachments"] = attachments.map { ["blobId": $0.blobId, "type": $0.type, "name": $0.name, "disposition": "attachment"] }
         }
@@ -381,27 +628,75 @@ final class JMAPClient: @unchecked Sendable {
 
     /// Sends a plain text email: saves it as a draft, submits it, then files it in Sent. When the email started
     /// life as a saved draft, that copy is removed.
+    /// `holdFor` (seconds) is Undo send: the server holds the email that long, filed in Sent, so it can still be
+    /// called back (cancelScheduled). Only used when the server can hold mail (maxDelayedSend).
+    @discardableResult
     func send(from identity: Identity, as address: String? = nil, to: [EmailAddress], cc: [EmailAddress], bcc: [EmailAddress] = [], subject: String, text: String,
               inReplyTo: String?, references: [String] = [], attachments: [Outgoing] = [],
-              drafts: String, sent: String, replacing: String? = nil) async throws {
+              drafts: String, sent: String, scheduled: String? = nil, replacing: String? = nil, sendAt: Date? = nil,
+              holdFor: Int = 0) async throws -> SentEmail? {
         guard let acc = accountId else { throw JMAPError.missing("an account") }
+        var submission: [String: Any] = ["identityId": identity.id, "emailId": "#draft"]
+        // Sent mail is filed in Sent. Mail held to send later waits in Scheduled (when the account has one, as
+        // Fastmail does), and moves on to Sent once it has gone (releaseScheduled).
+        var filed = sent
+        var hold: Date?
+        if let sendAt, sendAt > Date().addingTimeInterval(30) {
+            if let scheduled { filed = scheduled }
+            hold = sendAt
+        } else if sendAt == nil, holdFor > 0, maxDelayedSend >= holdFor {
+            hold = Date().addingTimeInterval(TimeInterval(holdFor))
+        }
+        if let hold {
+            // Send later (RFC 4865 FUTURERELEASE through JMAP): the server holds the email until then.
+            let from = address ?? identity.email
+            let all = (to + cc + bcc).map { ["email": $0.email] }
+            submission["envelope"] = ["mailFrom": ["email": from, "parameters": ["HOLDUNTIL": Self.utc(hold)]], "rcptTo": all]
+        }
         let draft = message(from: identity, as: address, to: to, cc: cc, bcc: bcc, subject: subject, text: text,
-                            inReplyTo: inReplyTo, references: references, attachments: attachments, drafts: drafts)
+                            inReplyTo: inReplyTo, references: references, attachments: attachments, drafts: drafts, formatted: true)
         var create: [String: Any] = ["accountId": acc, "create": ["draft": draft]]
         if let replacing { create["destroy"] = [replacing] }
         let r = try await call([
             ["Email/set", create, "c"],
             ["EmailSubmission/set", ["accountId": acc,
-                                      "create": ["send": ["identityId": identity.id, "emailId": "#draft"]],
-                                      "onSuccessUpdateEmail": ["#send": ["mailboxIds/\(drafts)": NSNull(), "mailboxIds/\(sent)": true,
+                                      "create": ["send": submission],
+                                      "onSuccessUpdateEmail": ["#send": ["mailboxIds/\(drafts)": NSNull(), "mailboxIds/\(filed)": true,
                                                                          "keywords/$draft": NSNull()]]], "s"]
         ], using: [Self.core, Self.mail, Self.submission])
         if let failed = r["c"]?["notCreated"] as? [String: Any], let first = failed.values.first as? [String: Any] {
             throw JMAPError.method(first["type"] as? String ?? "notCreated", first["description"] as? String)
         }
+        let emailId = ((r["c"]?["created"] as? [String: Any])?["draft"] as? [String: Any])?["id"] as? String
         if let failed = r["s"]?["notCreated"] as? [String: Any], let first = failed.values.first as? [String: Any] {
+            // Some servers (Faivelo, which is Stalwart based) refuse the HOLDUNTIL envelope parameter, yet may still
+            // send the email. Remember that this account can't hold mail (Undo send and Send later are then off for
+            // it), check whether the email went, and never submit it a second time.
+            if first["type"] as? String == "invalidProperties", hold != nil, let emailId {
+                markHoldsRefused()
+                if let went = try? await alreadySent(emailId, drafts: drafts) {
+                    if went.sent {
+                        if went.inDrafts {
+                            _ = try? await call([["Email/set", ["accountId": acc, "update": [emailId: [
+                                "mailboxIds/\(drafts)": NSNull(), "mailboxIds/\(sent)": true, "keywords/$draft": NSNull()]]], "u"]],
+                                using: [Self.core, Self.mail])
+                        }
+                        return SentEmail(emailId: emailId, submissionId: went.submissionId ?? "", heldUntil: nil, filedIn: sent,
+                                         notice: "Sent. Your mail server doesn't support Undo send, so it's now off for this account.")
+                    }
+                    // No sign it went, but Faivelo can send while reporting the error, and its email stays a draft
+                    // because the server skips onSuccessUpdateEmail. Never risk sending it twice: leave it in Drafts,
+                    // close the compose window and say so calmly. The next send from this account goes with no hold.
+                    return SentEmail(emailId: emailId, submissionId: "", heldUntil: nil, filedIn: drafts,
+                                     notice: "Your mail server doesn't support Undo send, so it's now off for this account. "
+                                        + "Check Sent: if the email isn't there, send it again from Drafts.")
+                }
+            }
             throw JMAPError.method(first["type"] as? String ?? "notSent", first["description"] as? String)
         }
+        guard let emailId,
+              let submissionId = ((r["s"]?["created"] as? [String: Any])?["send"] as? [String: Any])?["id"] as? String else { return nil }
+        return SentEmail(emailId: emailId, submissionId: submissionId, heldUntil: hold, filedIn: filed)
     }
 
     /// Opens the server's push channel. Each time mail changes, `changed` runs; the stream ends when the task is cancelled.
@@ -411,11 +706,12 @@ final class JMAPClient: @unchecked Sendable {
             .replacingOccurrences(of: "{closeafter}", with: "no")
             .replacingOccurrences(of: "{ping}", with: "60")
         guard let url = URL(string: address) else { return }
-        var r = request(url)
-        r.setValue("text/event-stream", forHTTPHeaderField: "Accept")
-        r.timeoutInterval = 600
         while !Task.isCancelled {
             do {
+                // Made afresh each time round, so a Fastmail sign in reconnects with a current access token.
+                var r = try await request(url)
+                r.setValue("text/event-stream", forHTTPHeaderField: "Accept")
+                r.timeoutInterval = 600
                 let (bytes, _) = try await http.bytes(for: r)
                 for try await line in bytes.lines {
                     if Task.isCancelled { return }
@@ -445,5 +741,24 @@ enum Quote {
             kept.append(line)
         }
         return kept.joined(separator: "\n").trimmingCharacters(in: .whitespacesAndNewlines)
+    }
+}
+
+/// Lets at most `limit` requests to one server run at the same time; the rest wait their turn.
+actor RequestGate {
+    private let limit: Int
+    private var running = 0
+    private var waiting: [CheckedContinuation<Void, Never>] = []
+
+    init(limit: Int) { self.limit = limit }
+
+    func enter() async {
+        if running < limit { running += 1; return }
+        await withCheckedContinuation { waiting.append($0) }
+    }
+
+    func leave() {
+        if waiting.isEmpty { running = max(0, running - 1) }
+        else { waiting.removeFirst().resume() }   // the slot passes straight to the next in line
     }
 }

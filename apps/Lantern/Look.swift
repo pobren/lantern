@@ -3,9 +3,14 @@
 
 import SwiftUI
 import CryptoKit
+#if os(iOS)
+import UIKit
+#endif
 
 enum Look {
     static let accent = Color(red: 0x2F / 255, green: 0x5B / 255, blue: 0xD3 / 255)
+    /// Delete on swipe: a softer red than the system's, easy on the eye in light and dark.
+    static let softRed = Color(red: 0xE0 / 255, green: 0x5A / 255, blue: 0x55 / 255)
     static let fastmail = Color(red: 0x2F / 255, green: 0x5B / 255, blue: 0xD3 / 255)
     static let mailApp = Color(red: 0xD9 / 255, green: 0x82 / 255, blue: 0x2B / 255)
     static let other = Color(red: 0x2E / 255, green: 0x9E / 255, blue: 0x5B / 255)
@@ -20,7 +25,24 @@ enum Look {
     static let bodyPoints = 17
     #endif
     static func size(_ points: CGFloat, weight: Font.Weight = .regular) -> Font {
-        .system(size: (points * scale).rounded(), weight: weight)
+        .system(size: (points * scale * textFactor).rounded(), weight: weight)
+    }
+
+    /// How much bigger or smaller than normal the text is: the iPhone or iPad's own text size (Settings, Display and
+    /// Brightness), moved up or down by the app's Text size setting. On the Mac only the app's setting counts.
+    /// Asked for in the community, 6 Dec 2026: the email list was too big and couldn't be changed.
+    static var textFactor: CGFloat {
+        #if os(macOS)
+        switch TextSize.current {
+        case .smaller: return 0.9
+        case .standard: return 1
+        case .larger: return 1.1
+        case .largest: return 1.2
+        }
+        #else
+        let system = DynamicTypeSize(UIApplication.shared.preferredContentSizeCategory) ?? .large
+        return TextSize.factor(TextSize.effective(system))
+        #endif
     }
 
     #if os(macOS)
@@ -118,5 +140,123 @@ struct AccountDot: View {
     var size: CGFloat = 7
     var body: some View {
         Circle().fill(account.colour).frame(width: size, height: size).accessibilityLabel(account.label)
+    }
+}
+
+/// On the Mac, sheets have no title bar, so they looked bare. This gives each one the same header as the
+/// Settings pages: a large coloured icon, its name and a line on what it's for. On iPhone and iPad the
+/// navigation title already does this job, so nothing changes there.
+struct SheetHeader: ViewModifier {
+    let title: String
+    let icon: String
+    let tint: Color
+    let blurb: String
+
+    func body(content: Content) -> some View {
+        #if os(macOS)
+        VStack(spacing: 0) {
+            HStack(spacing: 14) {
+                Image(systemName: icon)
+                    .font(.system(size: 20, weight: .medium))
+                    .foregroundStyle(tint)
+                    .frame(width: 44, height: 44)
+                    .background(RoundedRectangle(cornerRadius: 11, style: .continuous).fill(tint.opacity(0.14)))
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(title).font(.title2.weight(.semibold))
+                    Text(blurb).font(.callout).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+                }
+                Spacer()
+            }
+            .padding(.horizontal, 24).padding(.top, 20).padding(.bottom, 2)
+            content
+        }
+        #else
+        content
+        #endif
+    }
+}
+
+extension View {
+    func sheetHeader(_ title: String, icon: String, tint: Color, blurb: String) -> some View {
+        modifier(SheetHeader(title: title, icon: icon, tint: tint, blurb: blurb))
+    }
+}
+
+/// Links to the JMAP Connect community on jmapconnect.app. Bug reports arrive with the app version, device and
+/// system already filled in, so people don't have to look them up.
+enum Community {
+    enum Kind: String { case bug, idea }
+
+    static let home = URL(string: "https://jmapconnect.app/community/")!
+
+    static func new(_ kind: Kind) -> URL {
+        let info = Bundle.main.infoDictionary
+        let app = "\(info?["CFBundleShortVersionString"] as? String ?? "") (\(info?["CFBundleVersion"] as? String ?? ""))"
+        var c = URLComponents(string: "https://jmapconnect.app/community/new/")!
+        c.queryItems = [URLQueryItem(name: "kind", value: kind.rawValue), URLQueryItem(name: "app", value: app),
+                        URLQueryItem(name: "device", value: device), URLQueryItem(name: "os", value: system)]
+        return c.url ?? home
+    }
+
+    private static var device: String {
+        var s = utsname()
+        uname(&s)
+        let id = withUnsafeBytes(of: &s.machine) { raw in String(decoding: raw.prefix { $0 != 0 }, as: UTF8.self) }
+        #if os(macOS)
+        return "Mac (\(id))"
+        #else
+        return id   // such as iPhone17,1
+        #endif
+    }
+
+    private static var system: String {
+        let v = ProcessInfo.processInfo.operatingSystemVersion
+        #if os(macOS)
+        let name = "macOS"
+        #else
+        let name = UIDevice.current.userInterfaceIdiom == .pad ? "iPadOS" : "iOS"
+        #endif
+        return "\(name) \(v.majorVersion).\(v.minorVersion)" + (v.patchVersion > 0 ? ".\(v.patchVersion)" : "")
+    }
+}
+
+
+/// The app's Text size setting (Settings > Reading), one or two steps either side of the device's own text size.
+enum TextSize: String, CaseIterable {
+    case smaller, standard, larger, largest
+    static let key = "textSize"
+
+    static var current: TextSize { TextSize(rawValue: UserDefaults.standard.string(forKey: key) ?? "") ?? .standard }
+
+    var steps: Int {
+        switch self {
+        case .smaller: return -1
+        case .standard: return 0
+        case .larger: return 1
+        case .largest: return 2
+        }
+    }
+
+    /// The device's text size moved by the app's setting.
+    static func effective(_ system: DynamicTypeSize) -> DynamicTypeSize {
+        let all = DynamicTypeSize.allCases
+        let i = all.firstIndex(of: system) ?? all.firstIndex(of: .large) ?? 3
+        return all[min(max(i + current.steps, 0), all.count - 1)]
+    }
+
+    /// Apple's body text size at each setting, against the normal 17 points, kept below 1.6 so rows still fit.
+    static func factor(_ size: DynamicTypeSize) -> CGFloat {
+        let body: CGFloat
+        switch size {
+        case .xSmall: body = 14
+        case .small: body = 15
+        case .medium: body = 16
+        case .large: body = 17
+        case .xLarge: body = 19
+        case .xxLarge: body = 21
+        case .xxxLarge: body = 23
+        default: body = 27
+        }
+        return min(body / 17, 1.6)
     }
 }

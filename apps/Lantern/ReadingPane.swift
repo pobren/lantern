@@ -8,6 +8,13 @@ import UniformTypeIdentifiers
 struct ReadingPane: View {
     @EnvironmentObject var store: Store
     @AppStorage("remoteImages") private var remoteImages = true
+    @AppStorage(Trackers.key) private var blockTrackers = true
+    @AppStorage(PrivateAI.key) private var aiOn = false
+    /// The email with its trackers taken out, worked out once each time the email or the setting changes.
+    @State private var cleaned: (html: String, blocked: Int)?
+    private var blocked: Int { cleaned?.blocked ?? 0 }
+    private var shownHTML: String { cleaned?.html ?? page?.html ?? "" }
+    @AppStorage(Store.labelsKey) private var showLabels = false
     let item: Item
     let compose: (ComposeDraft) -> Void
 
@@ -18,7 +25,15 @@ struct ReadingPane: View {
     @State private var showImagesOnce = false
     @State private var preview: URL?
     @State private var saving: EmailFile?
+    /// Dates, addresses and numbers found in the email (shown above it on the Mac).
+    @State private var found: [FoundItem] = []
     @State private var failed = false
+    @State private var unsub: Unsubscribe?
+    @State private var askingUnsub = false
+    @State private var unsubDone: String?
+    @State private var waiting: Waiting?
+    @State private var cancelled = false
+    @Environment(\.openURL) private var openURL
 
     private var shown: Email { thread.first { $0.id == open } ?? thread.last ?? item.email }
     private var earlier: [Email] { thread.filter { $0.id != shown.id } }
@@ -27,6 +42,7 @@ struct ReadingPane: View {
         VStack(alignment: .leading, spacing: 0) {
             HStack(alignment: .firstTextBaseline, spacing: 10) {
                 Text(item.email.title)
+                    .accessibilityIdentifier("open-email-title")
                     .font(Look.size(21, weight: .semibold))
                     .textSelection(.enabled)
                     .lineLimit(3)
@@ -79,7 +95,67 @@ struct ReadingPane: View {
                 .padding(.bottom, 10)
             }
 
-            if !remoteImages && !showImagesOnce && (page?.html.contains("http") ?? false) {
+            if let files = page?.attachments, InvitationCard.file(in: files) != nil {
+                InvitationCard(files: files, account: item.account)
+            }
+
+            if cancelled {
+                Label("Not sent. It's back in Drafts.", systemImage: "checkmark.circle")
+                    .font(.callout).foregroundStyle(.secondary)
+                    .padding(.horizontal, 22).padding(.bottom, 8)
+            } else if let waiting {
+                HStack(spacing: 10) {
+                    Image(systemName: "clock")
+                    Text(waiting.sendAt.map { String(localized: "Sends \($0.formatted(date: .abbreviated, time: .shortened))") } ?? "Waiting to send")
+                        .font(.callout)
+                    Spacer()
+                    Button { editScheduled(waiting) } label: { Label("Edit", systemImage: "pencil") }
+                        .buttonStyle(.borderless)
+                    Button {
+                        Task { if await store.cancelScheduled(shown, waiting: waiting, account: item.account) { cancelled = true } }
+                    } label: { Label("Don't send", systemImage: "xmark.circle") }
+                        .buttonStyle(.borderless)
+                }
+                .foregroundStyle(.secondary)
+                .padding(.horizontal, 22).padding(.bottom, 8)
+            }
+
+            if let unsubDone {
+                Label(unsubDone, systemImage: "checkmark.circle")
+                    .font(.callout).foregroundStyle(.secondary)
+                    .padding(.horizontal, 22).padding(.bottom, 8)
+            } else if let unsub {
+                HStack(spacing: 10) {
+                    Image(systemName: "envelope.badge")
+                    Text("From a mailing list.").font(.callout)
+                    Spacer()
+                    Button { askingUnsub = true } label: { Label("Unsubscribe", systemImage: "hand.raised") }
+                        .buttonStyle(.borderless)
+                }
+                .foregroundStyle(.secondary)
+                .padding(.horizontal, 22).padding(.bottom, 8)
+                .confirmationDialog("Unsubscribe from \(shown.sender.display)?", isPresented: $askingUnsub, titleVisibility: .visible) {
+                    Button { Task { await leave(unsub) } } label: { Label("Unsubscribe", systemImage: "hand.raised") }
+                    Button("Cancel", role: .cancel) {}
+                } message: {
+                    Text(unsub.oneClick != nil ? "We'll tell the sender to stop, straight away."
+                         : unsub.web != nil ? "The sender's unsubscribe page opens in your browser."
+                         : "An email asking to unsubscribe opens, ready to send.")
+                }
+            }
+
+            if aiOn && PrivateAI.available {
+                AIEmailTools(email: shown, account: item.account, compose: compose)
+                    .padding(.horizontal, 22).padding(.bottom, 8)
+            }
+
+            if blockTrackers && blocked > 0 {
+                TrackersBlocked(count: blocked)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(.horizontal, 22).padding(.bottom, 8)
+            }
+
+            if !remoteImages && !showImagesOnce && (page != nil && shownHTML.contains("http")) {
                 HStack(spacing: 10) {
                     Image(systemName: "eye.slash")
                     Text("Pictures from the web are hidden.").font(.callout)
@@ -91,12 +167,18 @@ struct ReadingPane: View {
                 .padding(.horizontal, 22).padding(.bottom, 8)
             }
 
+            #if os(macOS)
+            if !found.isEmpty {
+                FoundInEmail(items: found, subject: shown.title)
+                    .padding(.horizontal, 22).padding(.bottom, 8)
+            }
+            #endif
             Divider()
             Group {
                 if let page {
                     // A white margin around every email, like Apple Mail, even when the email's own styles
                     // take its edges away.
-                    EmailWebView(html: page.html, remoteImages: remoteImages || showImagesOnce)
+                    EmailWebView(html: cleaned?.html ?? page.html, remoteImages: remoteImages || showImagesOnce)
                         #if os(macOS)
                         .padding(.horizontal, 24).padding(.top, 10)
                         #else
@@ -120,11 +202,21 @@ struct ReadingPane: View {
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .background(Color.white)
         }
+        #if os(macOS)
+        .onChange(of: page?.html, initial: true) { _, html in
+            found = FoundItem.find(in: String((html.map(EmailText.plain) ?? "").prefix(20_000)))
+        }
+        #endif
+        .onChange(of: page?.html, initial: true) { _, html in cleaned = html.map(Trackers.clean) }
+        .onChange(of: blockTrackers) { _, _ in cleaned = page.map { Trackers.clean($0.html) } }
         .background(Look.paper)
         .quickLookPreview($preview)
         .fileExporter(isPresented: Binding(get: { saving != nil }, set: { if !$0 { saving = nil } }),
                       document: saving, contentType: .emailMessage, defaultFilename: EmailFile.name(for: shown)) { _ in saving = nil }
         .toolbar { tools }
+        #if os(macOS)
+        .touchBar { touchBarButtons }
+        #endif
         .focusedSceneValue(\.messageActions, actions)
         #if os(iOS)
         .navigationBarTitleDisplayMode(.inline)
@@ -142,12 +234,46 @@ struct ReadingPane: View {
         Task { await load() }
     }
 
+    private func leave(_ u: Unsubscribe) async {
+        if let url = u.oneClick {
+            do {
+                try await JMAPClient.oneClickUnsubscribe(url)
+                unsubDone = "Unsubscribed. It can take the sender a few days to stop."
+                return
+            } catch {
+                // The one click address didn't answer: fall back to the page or an email.
+            }
+        }
+        if let url = u.web {
+            openURL(url)
+            unsubDone = "The unsubscribe page opened in your browser."
+        } else if let address = u.mail {
+            var d = ComposeDraft.new(store: store)
+            d.to = address
+            d.subject = "Unsubscribe"
+            d.text = "Unsubscribe" + d.text
+            compose(d)
+        }
+    }
+
     private func load() async {
         loading = true
         page = nil
         failed = false
         showImagesOnce = false
+        unsub = nil
+        unsubDone = nil
+        waiting = nil
+        cancelled = false
         let e = shown, account = item.account
+        Task { @MainActor in
+            let w = await store.waiting(e, account: account)
+            if open == e.id || (open == nil && e.id == shown.id) { waiting = w }
+        }
+        Task { @MainActor in
+            let u = await store.unsubscribe(e, account: account)
+            if open == e.id || (open == nil && e.id == shown.id) { unsub = u }
+        }
         // Fetched outside this view's task, so a list refresh that redraws the view can't cancel it halfway
         // and leave only the preview line showing. Tried twice before giving up.
         page = await Task { @MainActor () -> (html: String, attachments: [Attachment])? in
@@ -194,6 +320,23 @@ struct ReadingPane: View {
         #endif
     }
 
+    #if os(macOS)
+    /// The Touch Bar on MacBook Pros that have one: the everyday actions for the open email.
+    @ViewBuilder private var touchBarButtons: some View {
+        Button { reply(all: false) } label: { Label("Reply", systemImage: "arrowshape.turn.up.left") }
+        Button { reply(all: true) } label: { Label("Reply all", systemImage: "arrowshape.turn.up.left.2") }
+        Button { forward() } label: { Label("Forward", systemImage: "arrowshape.turn.up.right") }
+        Button { Task { await store.archive(item) } } label: { Label("Archive", systemImage: "archivebox") }
+        Button { Task { await store.delete(item) } } label: { Label("Delete", systemImage: "trash") }
+        Button { Task { await store.flag(item) } } label: {
+            Label(item.email.isFlagged ? "Unstar" : "Star", systemImage: item.email.isFlagged ? "star.slash" : "star")
+        }
+        Button { Task { await store.markSpam(item, !store.inSpam(item)) } } label: {
+            Label(store.inSpam(item) ? "Not spam" : "Spam", systemImage: store.inSpam(item) ? "tray.and.arrow.up" : "xmark.bin")
+        }
+    }
+    #endif
+
     private var spamButton: some View {
         let spam = store.inSpam(item)
         return Button { Task { await store.markSpam(item, !spam) } } label: {
@@ -216,6 +359,9 @@ struct ReadingPane: View {
             .help("Reply all (⇧⌘R)")
         Button { forward() } label: { Label("Forward", systemImage: "arrowshape.turn.up.right") }
             .help("Forward (⇧⌘F)")
+        #if os(iOS)
+        Button { forwardAttached() } label: { Label("Forward as attachment", systemImage: "paperclip") }
+        #endif
     }
 
     /// Everything the Mac's Message menu can do to this email.
@@ -226,7 +372,27 @@ struct ReadingPane: View {
                        toggleUnread: { Task { await store.setUnread(item, !item.email.isUnread) } },
                        toggleStar: { Task { await store.flag(item) } },
                        editDraft: store.isEditableDraft(item, shown) ? { editDraft() } : nil,
-                       inSpam: store.inSpam(item), unread: item.email.isUnread, starred: item.email.isFlagged)
+                       inSpam: store.inSpam(item), unread: item.email.isUnread, starred: item.email.isFlagged,
+                       mute: { Task { await store.mute(item, !item.email.isMuted) } }, muted: item.email.isMuted,
+                       print: { printEmail() }, forwardAttached: { forwardAttached() },
+                       moveAgain: store.moveAgainTarget(for: item) == nil ? nil : { Task { await store.moveAgain(item) } },
+                       moveAgainName: store.moveAgainTarget(for: item)?.name,
+                       addSender: canAddSender ? { addSender() } : nil)
+    }
+
+    /// Paul: scheduled emails sit in Scheduled "so you can edit them". Stops the send, then opens it to change,
+    /// with the same send time already set. Sending or scheduling it again replaces the copy in Drafts.
+    private func editScheduled(_ w: Waiting) {
+        let e = shown
+        Task {
+            let text = await store.text(e, account: item.account)
+            let files = page?.attachments ?? []
+            guard await store.cancelScheduled(e, waiting: w, account: item.account) else { return }
+            cancelled = true
+            var d = ComposeDraft.editing(e, account: item.account, text: text, attachments: files, store: store)
+            d.sendAt = w.sendAt
+            compose(d)
+        }
     }
 
     /// Opens a saved draft for writing again; saving or sending it replaces the old copy.
@@ -245,13 +411,45 @@ struct ReadingPane: View {
                 Label(item.email.isFlagged ? "Remove star" : "Star", systemImage: item.email.isFlagged ? "star.slash" : "star")
             }
             Button { Task { await store.setUnread(item, true) } } label: { Label("Mark as unread", systemImage: "envelope.badge") }
+            if let again = store.moveAgainTarget(for: item) {
+                Button { Task { await store.moveAgain(item) } } label: { Label("Move again to \(again.name)", systemImage: "folder.badge.plus") }
+                    .help("Move again (⌥⌘T)")
+            }
+            #if os(macOS)
+            Button { forwardAttached() } label: { Label("Forward as attachment", systemImage: "paperclip") }
+            #endif
+            if canAddSender {
+                Button { addSender() } label: { Label("Add sender to Contacts", systemImage: "person.crop.circle.badge.plus") }
+            }
+            Button { Task { await store.mute(item, !item.email.isMuted) } } label: {
+                Label(item.email.isMuted ? "Unmute conversation" : "Mute conversation",
+                      systemImage: item.email.isMuted ? "bell" : "bell.slash")
+            }
+            .help(item.email.isMuted ? "Let replies to this conversation into the inbox again" : "Replies to this conversation skip the inbox (⇧⌘M)")
+            // Folders (Fastmail's default) move mail with the folder button; Labels only when turned on in Settings.
+            if showLabels { Menu {
+                ForEach(store.labels(for: item)) { entry in
+                    let on = item.email.mailboxIds[entry.box.id] == true
+                    Button { Task { await store.setLabel(item, entry.box, on: !on) } } label: {
+                        Label(String(repeating: "  ", count: entry.depth) + entry.box.name, systemImage: on ? "checkmark" : "tag")
+                    }
+                }
+            } label: { Label("Labels", systemImage: "tag") } }
             #if os(iOS)
             spamButton
             #endif
             Divider()
+            ShareLink(item: EmailText.forSharing(shown, html: page?.html), subject: Text(shown.title)) {
+                Label("Share…", systemImage: "square.and.arrow.up")
+            }
+            Button { printEmail() } label: { Label("Print…", systemImage: "printer") }
             Button { save() } label: { Label("Save as…", systemImage: "square.and.arrow.down") }
                 .keyboardShortcut("s", modifiers: [.command, .shift])
         } label: { Label("More", systemImage: "ellipsis.circle") }
+    }
+
+    private func printEmail() {
+        EmailPrinter.print(shown, html: page.map { _ in shownHTML } ?? EmailWebView.plain(shown.preview ?? ""), remoteImages: remoteImages || showImagesOnce)
     }
 
     /// Saves the email exactly as it arrived, as an .eml file any mail app can open.
@@ -266,6 +464,21 @@ struct ReadingPane: View {
             let text = await store.text(e, account: item.account)
             compose(ComposeDraft.reply(to: e, account: item.account, all: all, quoting: text, store: store))
         }
+    }
+
+    /// Contacts need an account with Contacts access, and a sender with an address.
+    private var canAddSender: Bool {
+        !shown.sender.email.isEmpty && (store.state(for: item.account)?.client.canContacts ?? false)
+    }
+
+    private func addSender() {
+        let who = shown.sender
+        AddContactRequest(name: who.name ?? "", email: who.email, account: item.account.id).post()
+    }
+
+    private func forwardAttached() {
+        let e = shown
+        Task { if let d = await ComposeDraft.forwardAsAttachment(e, account: item.account, store: store) { compose(d) } }
     }
 
     private func forward() {
@@ -338,7 +551,10 @@ struct EmailFile: FileDocument {
     static func name(for e: Email) -> String {
         let bad = CharacterSet(charactersIn: "/\\:?%*|\"<>")
         let clean = e.title.components(separatedBy: bad).joined(separator: " ").trimmingCharacters(in: .whitespaces)
-        return String((clean.isEmpty ? "Email" : clean).prefix(80))
+        // The .eml goes on the name itself: left to the save panel, the Mac saved it with no extension, so Finder
+        // couldn't tell it was an email (Paul, 20 Nov 2026). Long subjects are kept whole up to 200 characters.
+        let base = String((clean.isEmpty ? "Email" : clean).prefix(200)).trimmingCharacters(in: .whitespaces)
+        return base + ".eml"
     }
 }
 
@@ -367,7 +583,7 @@ struct MessageWindow: View {
             }
         }
         .navigationTitle(item?.email.title ?? "Email")
-        .sheet(item: $composing) { draft in ComposeView(draft: draft).environmentObject(store) }
+        .composing($composing)
         .task {
             if item == nil {
                 fetched = await store.item(ref)

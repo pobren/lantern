@@ -75,6 +75,16 @@ enum Snapshot {
 final class ScreenshotAppDelegate: NSObject, NSApplicationDelegate {
     private var extra: NSWindow?
 
+    /// Quitting while the app holds an email for Undo send: send it first, then quit.
+    func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
+        guard UndoSend.shared.holdingLocally else { return .terminateNow }
+        Task { @MainActor in
+            await UndoSend.shared.flushLocal()
+            NSApp.reply(toApplicationShouldTerminate: true)
+        }
+        return .terminateLater
+    }
+
     func applicationDidFinishLaunching(_ notification: Notification) {
         guard Demo.launchedForScreens else { return }
         NSApp.setActivationPolicy(.regular)

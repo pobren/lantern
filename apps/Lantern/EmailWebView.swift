@@ -20,6 +20,10 @@ struct EmailWebView: PlatformViewRepresentable {
         let config = WKWebViewConfiguration()
         config.defaultWebpagePreferences.allowsContentJavaScript = false
         config.websiteDataStore = .nonPersistent()          // no cookies kept between emails
+        #if os(iOS)
+        // Dates, times, addresses and numbers are underlined, and a tap offers Add to Calendar, Maps or Call, as in Apple Mail.
+        config.dataDetectorTypes = [.calendarEvent, .phoneNumber, .address, .link, .flightNumber, .trackingNumber]
+        #endif
         let view = WKWebView(frame: .zero, configuration: config)
         view.navigationDelegate = context.coordinator
         #if os(macOS)
@@ -53,7 +57,7 @@ struct EmailWebView: PlatformViewRepresentable {
     /// Plain text as email HTML, for when only the text could be fetched.
     static func plain(_ text: String) -> String {
         let safe = text.replacingOccurrences(of: "&", with: "&amp;").replacingOccurrences(of: "<", with: "&lt;").replacingOccurrences(of: ">", with: "&gt;")
-        return "<div class=\"lantern-text\">" + safe + "</div>"
+        return "<div class=\"lantern-text\" dir=\"auto\">" + safe + "</div>"
     }
 
     static func wrap(_ html: String, remoteImages: Bool) -> String {
@@ -66,18 +70,40 @@ struct EmailWebView: PlatformViewRepresentable {
         <meta name="color-scheme" content="light only">
         <style>
           html { -webkit-text-size-adjust: 100%; background: #fff; }
-          body { margin: 0 !important; padding: 18px 12px 48px !important; background: #fff; font: \(Look.bodyPoints)px/1.55 -apple-system, BlinkMacSystemFont, sans-serif; color: #16191D; word-wrap: break-word; overflow-wrap: anywhere; }
-          img { max-width: 100%; height: auto; }
-          table { max-width: 100% !important; }
+          body { margin: 0 !important; padding: 18px 12px 48px !important; background: #fff; font: \(Int((CGFloat(Look.bodyPoints) * Look.textFactor).rounded()))px/1.55 -apple-system, BlinkMacSystemFont, sans-serif; color: #16191D; word-wrap: break-word; overflow-wrap: anywhere; }
+          img { max-width: 100%; }
+          /* height:auto only where a width is also given. Emails that size a picture by height alone (Apple's
+             invitation icons) would otherwise draw at full size on top of their buttons. */
+          img[width] { height: auto; }
+          html:not(.jc-fit) table { max-width: 100% !important; }
+          /* Apple's iCalendar invitations push each button's icon 100 points right on phone screens
+             (.icon-margin-left in their own @media rule), so the buttons look off centre. Straighten them. */
+          .button .icon-margin-left { margin-left: 0 !important; }
           .lantern-text { white-space: pre-wrap; }
           a { color: #2F5BD3; }
-          blockquote { margin: 0 0 0 10px; padding-left: 12px; border-left: 3px solid #E3E6EB; color: #5B6570; }
+          blockquote { margin: 0; margin-inline-start: 10px; padding-inline-start: 12px; border-inline-start: 3px solid #E3E6EB; color: #5B6570; }
         </style></head><body>\(html)</body></html>
         """
     }
 
     @MainActor final class Coordinator: NSObject, WKNavigationDelegate {
         var loaded: String?
+
+        /// Emails laid out wider than the screen (Apple's invitations are 680 points) are shown whole and shrunk to
+        /// fit, as Apple Mail does. Squeezing only their tables left fixed width parts behind, so buttons drew off centre.
+        /// Runs in the app's own script world: the email's scripts stay switched off.
+        static let fitScript = """
+        const d = document.documentElement;
+        const w = window.innerWidth;
+        d.classList.add('jc-fit');
+        const full = d.scrollWidth;
+        if (w > 0 && full > w + 2) { document.body.style.zoom = String(w / full); }
+        else { d.classList.remove('jc-fit'); }
+        """
+
+        func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
+            webView.callAsyncJavaScript(Self.fitScript, arguments: [:], in: nil, in: .defaultClient, completionHandler: nil)
+        }
 
         /// Only our own page loads in place. A link the reader clicks opens in their browser,
         /// and anything else the email tries (a redirect, a form) is stopped.
