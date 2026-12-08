@@ -705,5 +705,8 @@
   "You said maybe.": "আপনি হয়তো বলেছেন।",
   "You said maybe. %@ has been told.": "আপনি হয়তো বলেছেন। %@-কে জানানো হয়েছে।",
   "Your email couldn't be sent: %@ It's still in Drafts.": "আপনার ইমেল পাঠানো যায়নি: %@ এটি এখনও খসড়ায় আছে।",
-  "Your mail server doesn't support Undo send, so it's now off for this account. ": "আপনার মেল সার্ভার পাঠানো পূর্বাবস্থায় ফেরানো সমর্থন করে না, তাই এই অ্যাকাউন্টে এটি এখন বন্ধ। "
+  "Your mail server doesn't support Undo send, so it's now off for this account. ": "আপনার মেল সার্ভার পাঠানো পূর্বাবস্থায় ফেরানো সমর্থন করে না, তাই এই অ্যাকাউন্টে এটি এখন বন্ধ। ",
+  "Show sender pictures": "প্রেরকের ছবি দেখান",
+  "Each sender's Gravatar picture, or their initials. Turn this off for a tidier list.": "প্রত্যেক প্রেরকের Gravatar ছবি, বা নামের আদ্যক্ষর। তালিকা আরও পরিচ্ছন্ন রাখতে এটি বন্ধ করুন।",
+  "Shows who sent it, and when": "কে এবং কখন পাঠিয়েছে দেখায়"
 }

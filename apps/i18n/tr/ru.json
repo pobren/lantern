@@ -810,5 +810,8 @@
   "You said maybe.": "Вы ответили «возможно».",
   "You said maybe. %@ has been told.": "Вы ответили «возможно». %@ получит ответ.",
   "Your email couldn't be sent: %@ It's still in Drafts.": "Не удалось отправить письмо: %@ Оно по-прежнему в «Черновиках».",
-  "Your mail server doesn't support Undo send, so it's now off for this account. ": "Ваш почтовый сервер не поддерживает отмену отправки, поэтому для этого аккаунта она теперь выключена. "
+  "Your mail server doesn't support Undo send, so it's now off for this account. ": "Ваш почтовый сервер не поддерживает отмену отправки, поэтому для этого аккаунта она теперь выключена. ",
+  "Show sender pictures": "Показывать фото отправителей",
+  "Each sender's Gravatar picture, or their initials. Turn this off for a tidier list.": "Фото Gravatar каждого отправителя или его инициалы. Выключите, чтобы список был аккуратнее.",
+  "Shows who sent it, and when": "Показывает, кто и когда отправил"
 }

@@ -13,6 +13,8 @@ typealias PlatformViewRepresentable = UIViewRepresentable
 struct EmailWebView: PlatformViewRepresentable {
     let html: String
     let remoteImages: Bool
+    /// Told how far down the email has been scrolled (iPhone and iPad), so the header can fold away.
+    var onScroll: ((CGFloat) -> Void)? = nil
 
     func makeCoordinator() -> Coordinator { Coordinator() }
 
@@ -32,6 +34,8 @@ struct EmailWebView: PlatformViewRepresentable {
         view.isOpaque = false
         view.backgroundColor = .clear
         view.scrollView.backgroundColor = .clear
+        view.scrollView.delegate = context.coordinator
+        context.coordinator.onScroll = onScroll
         #endif
         return view
     }
@@ -48,7 +52,10 @@ struct EmailWebView: PlatformViewRepresentable {
     func updateNSView(_ view: WKWebView, context: Context) { show(view, context) }
     #else
     func makeUIView(context: Context) -> WKWebView { makeView(context) }
-    func updateUIView(_ view: WKWebView, context: Context) { show(view, context) }
+    func updateUIView(_ view: WKWebView, context: Context) {
+        context.coordinator.onScroll = onScroll
+        show(view, context)
+    }
     #endif
 
     /// Wraps the email in a page with a strict content policy: inline styles and data: pictures always,
@@ -88,6 +95,7 @@ struct EmailWebView: PlatformViewRepresentable {
 
     @MainActor final class Coordinator: NSObject, WKNavigationDelegate {
         var loaded: String?
+        var onScroll: ((CGFloat) -> Void)?
 
         /// Emails laid out wider than the screen (Apple's invitations are 680 points) are shown whole and shrunk to
         /// fit, as Apple Mail does. Squeezing only their tables left fixed width parts behind, so buttons drew off centre.
@@ -123,3 +131,13 @@ struct EmailWebView: PlatformViewRepresentable {
         }
     }
 }
+
+#if os(iOS)
+extension EmailWebView.Coordinator: UIScrollViewDelegate {
+    /// Only the reader's own scrolling counts, not the jump when a new email loads.
+    func scrollViewDidScroll(_ scrollView: UIScrollView) {
+        guard scrollView.isTracking || scrollView.isDragging || scrollView.isDecelerating else { return }
+        onScroll?(scrollView.contentOffset.y + scrollView.adjustedContentInset.top)
+    }
+}
+#endif

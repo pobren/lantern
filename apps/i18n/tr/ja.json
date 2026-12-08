@@ -705,5 +705,8 @@
   "You said maybe.": "未定と回答しました。",
   "You said maybe. %@ has been told.": "未定と回答しました。%@に伝えました。",
   "Your email couldn't be sent: %@ It's still in Drafts.": "メールを送信できませんでした: %@ 下書きに残っています。",
-  "Your mail server doesn't support Undo send, so it's now off for this account. ": "お使いのメールサーバは送信の取り消しに対応していないため、このアカウントではオフになりました。 "
+  "Your mail server doesn't support Undo send, so it's now off for this account. ": "お使いのメールサーバは送信の取り消しに対応していないため、このアカウントではオフになりました。 ",
+  "Show sender pictures": "差出人の画像を表示",
+  "Each sender's Gravatar picture, or their initials. Turn this off for a tidier list.": "差出人ごとの Gravatar 画像、または頭文字です。オフにすると一覧がすっきりします。",
+  "Shows who sent it, and when": "差出人と日時を表示します"
 }

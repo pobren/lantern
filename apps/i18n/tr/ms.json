@@ -705,5 +705,8 @@
   "You said maybe.": "Anda menjawab mungkin.",
   "You said maybe. %@ has been told.": "Anda menjawab mungkin. %@ telah dimaklumkan.",
   "Your email couldn't be sent: %@ It's still in Drafts.": "E-mel anda tidak dapat dihantar: %@ Ia masih dalam Draf.",
-  "Your mail server doesn't support Undo send, so it's now off for this account. ": "Pelayan mel anda tidak menyokong buat asal hantar, jadi ia kini dimatikan untuk akaun ini. "
+  "Your mail server doesn't support Undo send, so it's now off for this account. ": "Pelayan mel anda tidak menyokong buat asal hantar, jadi ia kini dimatikan untuk akaun ini. ",
+  "Show sender pictures": "Tunjukkan gambar pengirim",
+  "Each sender's Gravatar picture, or their initials. Turn this off for a tidier list.": "Gambar Gravatar setiap pengirim, atau huruf awal nama mereka. Matikan untuk senarai yang lebih kemas.",
+  "Shows who sent it, and when": "Menunjukkan siapa yang menghantar dan bila"
 }

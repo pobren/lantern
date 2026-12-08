@@ -717,5 +717,8 @@
   "You said maybe.": "Du har svaret måske.",
   "You said maybe. %@ has been told.": "Du har svaret måske. %@ har fået besked.",
   "Your email couldn't be sent: %@ It's still in Drafts.": "Din mail kunne ikke sendes: %@ Den ligger stadig i Kladder.",
-  "Your mail server doesn't support Undo send, so it's now off for this account. ": "Din mailserver understøtter ikke Fortryd afsendelse, så det er nu slået fra for denne konto. "
+  "Your mail server doesn't support Undo send, so it's now off for this account. ": "Din mailserver understøtter ikke Fortryd afsendelse, så det er nu slået fra for denne konto. ",
+  "Show sender pictures": "Vis afsenderbilleder",
+  "Each sender's Gravatar picture, or their initials. Turn this off for a tidier list.": "Hver afsenders Gravatar-billede eller initialer. Slå fra for en mere overskuelig liste.",
+  "Shows who sent it, and when": "Viser, hvem der sendte den, og hvornår"
 }

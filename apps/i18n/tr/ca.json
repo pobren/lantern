@@ -705,5 +705,8 @@
   "You said maybe.": "Has dit potser.",
   "You said maybe. %@ has been told.": "Has dit potser. S'ha avisat %@.",
   "Your email couldn't be sent: %@ It's still in Drafts.": "No s'ha pogut enviar el correu: %@ Encara és a Esborranys.",
-  "Your mail server doesn't support Undo send, so it's now off for this account. ": "El teu servidor de correu no admet desfer l'enviament, així que ara està desactivat per a aquest compte. "
+  "Your mail server doesn't support Undo send, so it's now off for this account. ": "El teu servidor de correu no admet desfer l'enviament, així que ara està desactivat per a aquest compte. ",
+  "Show sender pictures": "Mostra les fotos dels remitents",
+  "Each sender's Gravatar picture, or their initials. Turn this off for a tidier list.": "La foto de Gravatar de cada remitent o les seves inicials. Desactiva-ho per a una llista més neta.",
+  "Shows who sent it, and when": "Mostra qui l’ha enviat i quan"
 }

@@ -705,5 +705,8 @@
   "You said maybe.": "మీరు బహుశా అన్నారు.",
   "You said maybe. %@ has been told.": "మీరు బహుశా అన్నారు. %@కి తెలియజేశాం.",
   "Your email couldn't be sent: %@ It's still in Drafts.": "మీ ఇమెయిల్ పంపలేకపోయాం: %@ అది ఇంకా డ్రాఫ్ట్‌లలో ఉంది.",
-  "Your mail server doesn't support Undo send, so it's now off for this account. ": "మీ మెయిల్ సర్వర్ పంపడం రద్దు చేయడాన్ని సపోర్ట్ చేయదు, కాబట్టి ఈ ఖాతాకు అది ఇప్పుడు ఆఫ్‌లో ఉంది. "
+  "Your mail server doesn't support Undo send, so it's now off for this account. ": "మీ మెయిల్ సర్వర్ పంపడం రద్దు చేయడాన్ని సపోర్ట్ చేయదు, కాబట్టి ఈ ఖాతాకు అది ఇప్పుడు ఆఫ్‌లో ఉంది. ",
+  "Show sender pictures": "పంపినవారి చిత్రాలను చూపు",
+  "Each sender's Gravatar picture, or their initials. Turn this off for a tidier list.": "ప్రతి పంపినవారి Gravatar చిత్రం, లేదా వారి పేరు మొదటి అక్షరాలు. జాబితా చక్కగా ఉండాలంటే దీన్ని ఆఫ్ చేయండి.",
+  "Shows who sent it, and when": "ఎవరు, ఎప్పుడు పంపారో చూపిస్తుంది"
 }

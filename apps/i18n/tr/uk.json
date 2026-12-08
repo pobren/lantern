@@ -810,5 +810,8 @@
   "You said maybe.": "Ви відповіли «можливо».",
   "You said maybe. %@ has been told.": "Ви відповіли «можливо». %@ отримає відповідь.",
   "Your email couldn't be sent: %@ It's still in Drafts.": "Не вдалося надіслати лист: %@ Він досі в «Чернетках».",
-  "Your mail server doesn't support Undo send, so it's now off for this account. ": "Ваш поштовий сервер не підтримує скасування надсилання, тож для цього облікового запису його вимкнено. "
+  "Your mail server doesn't support Undo send, so it's now off for this account. ": "Ваш поштовий сервер не підтримує скасування надсилання, тож для цього облікового запису його вимкнено. ",
+  "Show sender pictures": "Показувати фото відправників",
+  "Each sender's Gravatar picture, or their initials. Turn this off for a tidier list.": "Фото Gravatar кожного відправника або його ініціали. Вимкніть, щоб список був охайнішим.",
+  "Shows who sent it, and when": "Показує, хто і коли надіслав"
 }

@@ -810,5 +810,8 @@
   "You said maybe.": "Odpowiedziano: może.",
   "You said maybe. %@ has been told.": "Odpowiedziano: może. %@ otrzymał(a) informację.",
   "Your email couldn't be sent: %@ It's still in Drafts.": "Nie udało się wysłać wiadomości: %@ Jest nadal w Wersjach roboczych.",
-  "Your mail server doesn't support Undo send, so it's now off for this account. ": "Twój serwer poczty nie obsługuje cofania wysłania, więc dla tego konta jest teraz wyłączone. "
+  "Your mail server doesn't support Undo send, so it's now off for this account. ": "Twój serwer poczty nie obsługuje cofania wysłania, więc dla tego konta jest teraz wyłączone. ",
+  "Show sender pictures": "Pokazuj zdjęcia nadawców",
+  "Each sender's Gravatar picture, or their initials. Turn this off for a tidier list.": "Zdjęcie Gravatar każdego nadawcy lub jego inicjały. Wyłącz, aby lista była bardziej przejrzysta.",
+  "Shows who sent it, and when": "Pokazuje, kto i kiedy wysłał"
 }

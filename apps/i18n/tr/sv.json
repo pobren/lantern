@@ -720,5 +720,8 @@
   "You said maybe.": "Du har svarat kanske.",
   "You said maybe. %@ has been told.": "Du har svarat kanske. %@ har fått besked.",
   "Your email couldn't be sent: %@ It's still in Drafts.": "Mejlet kunde inte skickas: %@ Det finns kvar i Utkast.",
-  "Your mail server doesn't support Undo send, so it's now off for this account. ": "Din e-postserver stöder inte ångra skicka, så det är nu avstängt för det här kontot. "
+  "Your mail server doesn't support Undo send, so it's now off for this account. ": "Din e-postserver stöder inte ångra skicka, så det är nu avstängt för det här kontot. ",
+  "Show sender pictures": "Visa avsändarbilder",
+  "Each sender's Gravatar picture, or their initials. Turn this off for a tidier list.": "Varje avsändares Gravatar-bild eller initialer. Stäng av för en luftigare lista.",
+  "Shows who sent it, and when": "Visar vem som skickade det och när"
 }

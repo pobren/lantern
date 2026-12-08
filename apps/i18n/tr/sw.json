@@ -705,5 +705,8 @@
   "You said maybe.": "Umesema labda.",
   "You said maybe. %@ has been told.": "Umesema labda. %@ amearifiwa.",
   "Your email couldn't be sent: %@ It's still in Drafts.": "Barua pepe yako haikuweza kutumwa: %@ Bado iko kwenye Rasimu.",
-  "Your mail server doesn't support Undo send, so it's now off for this account. ": "Seva yako ya barua haitumii kutendua kutuma, kwa hiyo sasa imezimwa kwa akaunti hii. "
+  "Your mail server doesn't support Undo send, so it's now off for this account. ": "Seva yako ya barua haitumii kutendua kutuma, kwa hiyo sasa imezimwa kwa akaunti hii. ",
+  "Show sender pictures": "Onyesha picha za watumaji",
+  "Each sender's Gravatar picture, or their initials. Turn this off for a tidier list.": "Picha ya Gravatar ya kila mtumaji, au herufi za mwanzo za jina. Zima ili orodha iwe nadhifu zaidi.",
+  "Shows who sent it, and when": "Huonyesha nani aliituma na lini"
 }

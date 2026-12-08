@@ -705,5 +705,8 @@
   "You said maybe.": "Has dicho quizás.",
   "You said maybe. %@ has been told.": "Has dicho quizás. Se ha avisado a %@.",
   "Your email couldn't be sent: %@ It's still in Drafts.": "No se ha podido enviar tu correo: %@ Sigue en Borradores.",
-  "Your mail server doesn't support Undo send, so it's now off for this account. ": "Tu servidor de correo no admite deshacer envío, así que ahora está desactivado para esta cuenta. "
+  "Your mail server doesn't support Undo send, so it's now off for this account. ": "Tu servidor de correo no admite deshacer envío, así que ahora está desactivado para esta cuenta. ",
+  "Show sender pictures": "Mostrar fotos de remitentes",
+  "Each sender's Gravatar picture, or their initials. Turn this off for a tidier list.": "La foto de Gravatar de cada remitente o sus iniciales. Desactívalo para una lista más limpia.",
+  "Shows who sent it, and when": "Muestra quién lo envió y cuándo"
 }

@@ -789,5 +789,8 @@
   "You said maybe.": "Одговорили сте можда.",
   "You said maybe. %@ has been told.": "Одговорили сте можда. %@ је обавештен/а.",
   "Your email couldn't be sent: %@ It's still in Drafts.": "Имејл није могао да се пошаље: %@ Још је у Нацртима.",
-  "Your mail server doesn't support Undo send, so it's now off for this account. ": "Ваш сервер поште не подржава опозив слања, па је сада искључен за овај налог. "
+  "Your mail server doesn't support Undo send, so it's now off for this account. ": "Ваш сервер поште не подржава опозив слања, па је сада искључен за овај налог. ",
+  "Show sender pictures": "Прикажи слике пошиљалаца",
+  "Each sender's Gravatar picture, or their initials. Turn this off for a tidier list.": "Gravatar слика сваког пошиљаоца или његови иницијали. Искључите за уреднију листу.",
+  "Shows who sent it, and when": "Приказује ко је послао и када"
 }

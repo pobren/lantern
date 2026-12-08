@@ -810,5 +810,8 @@
   "You said maybe.": "Odpověděli jste možná.",
   "You said maybe. %@ has been told.": "Odpověděli jste možná. %@ to ví.",
   "Your email couldn't be sent: %@ It's still in Drafts.": "E-mail se nepodařilo odeslat: %@ Je stále v Konceptech.",
-  "Your mail server doesn't support Undo send, so it's now off for this account. ": "Váš poštovní server nepodporuje odvolání odeslání, proto je teď pro tento účet vypnuté. "
+  "Your mail server doesn't support Undo send, so it's now off for this account. ": "Váš poštovní server nepodporuje odvolání odeslání, proto je teď pro tento účet vypnuté. ",
+  "Show sender pictures": "Zobrazovat fotky odesílatelů",
+  "Each sender's Gravatar picture, or their initials. Turn this off for a tidier list.": "Fotka Gravatar každého odesílatele nebo jeho iniciály. Vypněte pro přehlednější seznam.",
+  "Shows who sent it, and when": "Ukáže, kdo a kdy poslal"
 }

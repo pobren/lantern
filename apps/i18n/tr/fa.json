@@ -705,5 +705,8 @@
   "You said maybe.": "گفتید شاید.",
   "You said maybe. %@ has been told.": "گفتید شاید. به %@ اطلاع داده شد.",
   "Your email couldn't be sent: %@ It's still in Drafts.": "ایمیل شما ارسال نشد: %@ هنوز در پیش‌نویس‌ها است.",
-  "Your mail server doesn't support Undo send, so it's now off for this account. ": "سرور ایمیل شما از واگرد ارسال پشتیبانی نمی‌کند، بنابراین اکنون برای این حساب خاموش است. "
+  "Your mail server doesn't support Undo send, so it's now off for this account. ": "سرور ایمیل شما از واگرد ارسال پشتیبانی نمی‌کند، بنابراین اکنون برای این حساب خاموش است. ",
+  "Show sender pictures": "نمایش تصویر فرستندگان",
+  "Each sender's Gravatar picture, or their initials. Turn this off for a tidier list.": "تصویر Gravatar هر فرستنده، یا حروف اول نامش. برای فهرستی مرتب‌تر خاموشش کنید.",
+  "Shows who sent it, and when": "نشان می‌دهد چه کسی و چه زمانی فرستاده"
 }

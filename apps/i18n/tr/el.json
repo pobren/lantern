@@ -735,5 +735,8 @@
   "You said maybe.": "Απαντήσατε ίσως.",
   "You said maybe. %@ has been told.": "Απαντήσατε ίσως. Ενημερώθηκε ο/η %@.",
   "Your email couldn't be sent: %@ It's still in Drafts.": "Δεν ήταν δυνατή η αποστολή του email: %@ Βρίσκεται ακόμη στα Πρόχειρα.",
-  "Your mail server doesn't support Undo send, so it's now off for this account. ": "Ο διακομιστής αλληλογραφίας σας δεν υποστηρίζει αναίρεση αποστολής, οπότε είναι πλέον ανενεργή για αυτόν τον λογαριασμό. "
+  "Your mail server doesn't support Undo send, so it's now off for this account. ": "Ο διακομιστής αλληλογραφίας σας δεν υποστηρίζει αναίρεση αποστολής, οπότε είναι πλέον ανενεργή για αυτόν τον λογαριασμό. ",
+  "Show sender pictures": "Εμφάνιση εικόνων αποστολέων",
+  "Each sender's Gravatar picture, or their initials. Turn this off for a tidier list.": "Η εικόνα Gravatar κάθε αποστολέα ή τα αρχικά του. Απενεργοποιήστε για πιο καθαρή λίστα.",
+  "Shows who sent it, and when": "Δείχνει ποιος το έστειλε και πότε"
 }

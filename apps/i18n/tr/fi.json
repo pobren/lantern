@@ -717,5 +717,8 @@
   "You said maybe.": "Vastasit ehkä.",
   "You said maybe. %@ has been told.": "Vastasit ehkä. %@ on saanut tiedon.",
   "Your email couldn't be sent: %@ It's still in Drafts.": "Viestiä ei voitu lähettää: %@ Se on yhä Luonnoksissa.",
-  "Your mail server doesn't support Undo send, so it's now off for this account. ": "Sähköpostipalvelimesi ei tue lähetyksen kumoamista, joten se on nyt pois päältä tältä tililtä. "
+  "Your mail server doesn't support Undo send, so it's now off for this account. ": "Sähköpostipalvelimesi ei tue lähetyksen kumoamista, joten se on nyt pois päältä tältä tililtä. ",
+  "Show sender pictures": "Näytä lähettäjien kuvat",
+  "Each sender's Gravatar picture, or their initials. Turn this off for a tidier list.": "Kunkin lähettäjän Gravatar-kuva tai nimikirjaimet. Laita pois päältä, niin lista on siistimpi.",
+  "Shows who sent it, and when": "Näyttää lähettäjän ja ajan"
 }

@@ -845,5 +845,8 @@
   "You said maybe.": "لقد قلت ربما.",
   "You said maybe. %@ has been told.": "لقد قلت ربما. تم إبلاغ %@.",
   "Your email couldn't be sent: %@ It's still in Drafts.": "تعذّر إرسال رسالتك: %@ ما زالت في المسودات.",
-  "Your mail server doesn't support Undo send, so it's now off for this account. ": "خادم بريدك لا يدعم التراجع عن الإرسال، لذا أصبح متوقفًا لهذا الحساب. "
+  "Your mail server doesn't support Undo send, so it's now off for this account. ": "خادم بريدك لا يدعم التراجع عن الإرسال، لذا أصبح متوقفًا لهذا الحساب. ",
+  "Show sender pictures": "إظهار صور المرسلين",
+  "Each sender's Gravatar picture, or their initials. Turn this off for a tidier list.": "صورة Gravatar لكل مرسل أو الأحرف الأولى من اسمه. أوقفه لقائمة أكثر ترتيبًا.",
+  "Shows who sent it, and when": "يعرض المرسل ووقت الإرسال"
 }

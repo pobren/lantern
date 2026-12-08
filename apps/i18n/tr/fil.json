@@ -705,5 +705,8 @@
   "You said maybe.": "Sinabi mong baka.",
   "You said maybe. %@ has been told.": "Sinabi mong baka. Nasabihan na si %@.",
   "Your email couldn't be sent: %@ It's still in Drafts.": "Hindi naipadala ang iyong email: %@ Nasa Mga Draft pa rin ito.",
-  "Your mail server doesn't support Undo send, so it's now off for this account. ": "Hindi sinusuportahan ng iyong mail server ang pag-undo ng pagpapadala, kaya naka-off na ito para sa account na ito. "
+  "Your mail server doesn't support Undo send, so it's now off for this account. ": "Hindi sinusuportahan ng iyong mail server ang pag-undo ng pagpapadala, kaya naka-off na ito para sa account na ito. ",
+  "Show sender pictures": "Ipakita ang mga larawan ng nagpadala",
+  "Each sender's Gravatar picture, or their initials. Turn this off for a tidier list.": "Ang larawan sa Gravatar ng bawat nagpadala, o ang kanilang inisyal. I-off para mas malinis ang listahan.",
+  "Shows who sent it, and when": "Ipinapakita kung sino ang nagpadala at kailan"
 }
