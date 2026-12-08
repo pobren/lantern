@@ -237,6 +237,7 @@ struct AddAccountView: View {
 struct OtherAccountView: View {
     @EnvironmentObject var store: Store
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.webAuthenticationSession) private var webAuth
     @State private var provider = ServerKind.providers[0]
     @State private var email = ""
     @State private var password = ""
@@ -270,6 +271,25 @@ struct OtherAccountView: View {
                 ForEach(ServerKind.providers) { Text($0.name).tag($0) }
             }
             .onChange(of: provider) { _, _ in problem = nil }
+            if provider.offersBrowserSignIn {
+                // Thundermail, Mailbux and other Stalwart servers have their own sign in page (1.4): no app password needed.
+                Button { signInWithBrowser() } label: {
+                    Label(provider.asksServer ? String(localized: "Sign in with your browser") : String(localized: "Sign in with \(provider.name)"),
+                          systemImage: "person.badge.key.fill")
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.borderedProminent)
+                .controlSize(.large)
+                .disabled(working || (provider.asksServer && email.isEmpty && server.isEmpty))
+                Group {
+                    if provider.asksServer {
+                        Text("Enter your email address (or the server) first. If your server has no sign in page, use an app password below.")
+                    } else {
+                        Text("Or use your email address and an app password:")
+                    }
+                }
+                .font(.callout).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+            }
             Text(provider.tokenHelp).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
             TextField("Email address", text: $email)
                 .textFieldStyle(.roundedBorder)
@@ -323,6 +343,31 @@ struct OtherAccountView: View {
         .frame(maxHeight: .infinity, alignment: .top)
         .presentationDetents([.medium, .large])
         #endif
+    }
+
+    /// Finds the server's own sign in page, opens it, then adds the account with the tokens it gives.
+    private func signInWithBrowser() {
+        Task {
+            working = true; problem = nil
+            defer { working = false }
+            let kind = provider
+            let sessions = await Store.sessions(kind: kind, email: email, server: kind.asksServer ? server : "")
+            guard !sessions.isEmpty else { problem = signInProblem(JMAPError.needServer); return }
+            guard let found = await ServerOAuth.discover(sessions: sessions) else { problem = signInProblem(ServerOAuth.Failure.none); return }
+            let request = ServerOAuth.start(found.server, hint: email.trimmingCharacters(in: .whitespacesAndNewlines))
+            do {
+                let back = try await webAuth.authenticate(using: request.url, callbackURLScheme: FastmailOAuth.callbackScheme,
+                                                          preferredBrowserSession: .ephemeral)
+                let secret = try await ServerOAuth.finish(back, request: request, server: found.server)
+                try await store.addSignedIn(secret: secret, kind: kind, sessions: found.sessions,
+                                            typedEmail: email.trimmingCharacters(in: .whitespacesAndNewlines))
+                dismiss()
+            } catch let e as ASWebAuthenticationSessionError where e.code == .canceledLogin {
+            } catch FastmailOAuth.Failure.cancelled {
+            } catch {
+                problem = signInProblem(error)
+            }
+        }
     }
 }
 

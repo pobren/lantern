@@ -56,6 +56,8 @@ enum FastmailOAuth {
     static let prefix = "oauth:"
     static func isOAuth(_ secret: String) -> Bool { secret.hasPrefix(prefix) }
     static func keyId(_ secret: String) -> String { String(secret.dropFirst(prefix.count)) }
+    /// A Fastmail sign in, rather than another server's own (ServerOAuth).
+    static func isFastmail(_ secret: String) -> Bool { isOAuth(secret) && OAuthStore.read(keyId(secret))?.server == nil }
 
     // MARK: Starting a sign in
 
@@ -150,7 +152,16 @@ enum FastmailOAuth {
         if t.access != seen && t.expires.timeIntervalSinceNow > 30 { return t.access }
 
         do {
-            var fresh = try await post(["client_id": clientId, "grant_type": "refresh_token", "refresh_token": t.refresh, "resource": resource])
+            var fresh: OAuthTokens
+            if let server = t.server {
+                // Another JMAP server's own sign in (Thundermail, Mailbux, Faivelo): its token address, no resource.
+                // Stalwart only hands out a new refresh token when the old one is nearly used up, so keep the old one.
+                fresh = try await post(["client_id": server.clientId, "grant_type": "refresh_token", "refresh_token": t.refresh],
+                                       to: server.token, keeping: t.refresh)
+                fresh.server = server
+            } else {
+                fresh = try await post(["client_id": clientId, "grant_type": "refresh_token", "refresh_token": t.refresh, "resource": resource])
+            }
             fresh.calendarAccess = t.calendarAccess
             fresh.calendarExpires = t.calendarExpires
             OAuthStore.save(key, fresh)
@@ -158,9 +169,9 @@ enum FastmailOAuth {
             return fresh.access
         } catch TokenError.grant(let temporary, let description) where !temporary {
             t.signedOut = true
-            t.problem = description
+            t.problem = description ?? (t.server != nil ? String(localized: "Your provider signed this account out. Sign in again to carry on.") : nil)
             OAuthStore.save(key, t)
-            throw Failure.signedOut(description)
+            throw Failure.signedOut(t.problem)
         }
     }
 
@@ -206,7 +217,7 @@ enum FastmailOAuth {
     static func signOut(_ secret: String) async {
         guard isOAuth(secret) else { return }
         let key = keyId(secret)
-        if let t = OAuthStore.read(key) {
+        if let t = OAuthStore.read(key), t.server == nil {
             var r = URLRequest(url: revokeURL)
             r.httpMethod = "POST"
             r.setValue("application/x-www-form-urlencoded", forHTTPHeaderField: "Content-Type")
@@ -220,8 +231,8 @@ enum FastmailOAuth {
 
     enum TokenError: Error { case grant(temporary: Bool, description: String?), http(Int) }
 
-    private static func post(_ fields: [String: String]) async throws -> OAuthTokens {
-        var r = URLRequest(url: tokenURL)
+    static func post(_ fields: [String: String], to url: URL = tokenURL, keeping oldRefresh: String? = nil) async throws -> OAuthTokens {
+        var r = URLRequest(url: url)
         r.httpMethod = "POST"
         r.timeoutInterval = 30
         r.setValue("application/x-www-form-urlencoded", forHTTPHeaderField: "Content-Type")
@@ -230,7 +241,8 @@ enum FastmailOAuth {
         let (data, response) = try await URLSession.shared.data(for: r)
         let code = (response as? HTTPURLResponse)?.statusCode ?? 0
         let json = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any] ?? [:]
-        guard code == 200, let access = json["access_token"] as? String, let refresh = json["refresh_token"] as? String else {
+        guard code == 200, let access = json["access_token"] as? String,
+              let refresh = (json["refresh_token"] as? String) ?? oldRefresh else {
             if json["error"] as? String == "invalid_grant" {
                 throw TokenError.grant(temporary: json["temporary"] as? Bool ?? false, description: json["error_description"] as? String)
             }
@@ -242,14 +254,14 @@ enum FastmailOAuth {
                            scope: json["scope"] as? String ?? "")
     }
 
-    private static func form(_ fields: [String: String]) -> Data {
+    static func form(_ fields: [String: String]) -> Data {
         var allowed = CharacterSet.alphanumerics
         allowed.insert(charactersIn: "-._~")
         return Data(fields.map { "\($0.key)=\($0.value.addingPercentEncoding(withAllowedCharacters: allowed) ?? $0.value)" }
             .joined(separator: "&").utf8)
     }
 
-    private static func random(_ bytes: Int) -> String {
+    static func random(_ bytes: Int) -> String {
         var b = [UInt8](repeating: 0, count: bytes)
         _ = SecRandomCopyBytes(kSecRandomDefault, bytes, &b)
         return Data(b).base64URL
@@ -266,6 +278,9 @@ struct OAuthTokens: Codable {
     /// A separate access token for the calendar server (CalDAV), from the same refresh token.
     var calendarAccess: String?
     var calendarExpires: Date?
+    /// Where this sign in came from when it isn't Fastmail (a JMAP server's own sign in). Empty for Fastmail, so sign ins
+    /// kept before 1.4 read as they always did.
+    var server: OAuthServer?
 
     /// Whether this sign in includes a scope (Fastmail may give fewer than were asked for).
     func allows(_ scope: String) -> Bool { self.scope.isEmpty || self.scope.split(separator: " ").contains { $0 == scope } }
