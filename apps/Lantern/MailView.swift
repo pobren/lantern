@@ -624,7 +624,9 @@ struct MessageList: View {
             ToolbarItem(placement: .topBarTrailing) { SelectButton() }
             ToolbarItem(placement: .topBarTrailing) { CatchUpButton() }
             ToolbarItem(placement: .bottomBar) { Spacer() }
-            ToolbarItem(placement: .bottomBar) {
+            // iPad: at the top of the list, as in Apple's Mail. Down in the corner it sat over the emails and got lost
+            // (Paul, 9 Dec). iPhone keeps it at the bottom, within reach of a thumb.
+            ToolbarItem(placement: UIDevice.current.userInterfaceIdiom == .pad ? .topBarTrailing : .bottomBar) {
                 Button(action: compose) { Label("New message", systemImage: "square.and.pencil") }
             }
         }
