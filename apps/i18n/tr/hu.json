@@ -705,5 +705,12 @@
   "You said maybe.": "Azt válaszoltad, talán.",
   "You said maybe. %@ has been told.": "Azt válaszoltad, talán. %@ értesült róla.",
   "Your email couldn't be sent: %@ It's still in Drafts.": "A leveledet nem sikerült elküldeni: %@ Még a Piszkozatokban van.",
-  "Your mail server doesn't support Undo send, so it's now off for this account. ": "A levelezőszervered nem támogatja a küldés visszavonását, ezért ennél a fióknál most ki van kapcsolva. "
+  "Your mail server doesn't support Undo send, so it's now off for this account. ": "A levelezőszervered nem támogatja a küldés visszavonását, ezért ennél a fióknál most ki van kapcsolva. ",
+  "Enter your email address (or the server) first. If your server has no sign in page, use an app password below.": "Először add meg az e‑mail-címedet (vagy a szervert). Ha a szervernek nincs bejelentkezési oldala, használj lent alkalmazásjelszót.",
+  "Or use your email address and an app password:": "Vagy használd az e‑mail-címedet és egy alkalmazásjelszót:",
+  "Sign in with %@": "Bejelentkezés ezzel: %@",
+  "Sign in with your browser": "Bejelentkezés böngészővel",
+  "The server didn't sign you in (%@). Try again, or use an app password instead.": "A szerver nem jelentkeztetett be (%@). Próbáld újra, vagy használj inkább alkalmazásjelszót.",
+  "This server doesn't offer a browser sign in. Use your email address and an app password instead.": "Ez a szerver nem kínál böngészős bejelentkezést. Használd inkább az e‑mail-címedet és egy alkalmazásjelszót.",
+  "Your provider signed this account out. Sign in again to carry on.": "A szolgáltatód kijelentkeztette ezt a fiókot. A folytatáshoz jelentkezz be újra."
 }

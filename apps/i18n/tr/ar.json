@@ -845,5 +845,12 @@
   "You said maybe.": "لقد قلت ربما.",
   "You said maybe. %@ has been told.": "لقد قلت ربما. تم إبلاغ %@.",
   "Your email couldn't be sent: %@ It's still in Drafts.": "تعذّر إرسال رسالتك: %@ ما زالت في المسودات.",
-  "Your mail server doesn't support Undo send, so it's now off for this account. ": "خادم بريدك لا يدعم التراجع عن الإرسال، لذا أصبح متوقفًا لهذا الحساب. "
+  "Your mail server doesn't support Undo send, so it's now off for this account. ": "خادم بريدك لا يدعم التراجع عن الإرسال، لذا أصبح متوقفًا لهذا الحساب. ",
+  "Enter your email address (or the server) first. If your server has no sign in page, use an app password below.": "أدخل عنوان بريدك الإلكتروني (أو الخادم) أولًا. إذا لم يكن لخادمك صفحة تسجيل دخول، فاستخدم كلمة سر خاصة بالتطبيق أدناه.",
+  "Or use your email address and an app password:": "أو استخدم عنوان بريدك الإلكتروني وكلمة سر خاصة بالتطبيق:",
+  "Sign in with %@": "تسجيل الدخول باستخدام %@",
+  "Sign in with your browser": "تسجيل الدخول باستخدام المتصفح",
+  "The server didn't sign you in (%@). Try again, or use an app password instead.": "لم يسجّل الخادم دخولك (%@). حاول مرة أخرى، أو استخدم كلمة سر خاصة بالتطبيق بدلًا من ذلك.",
+  "This server doesn't offer a browser sign in. Use your email address and an app password instead.": "لا يوفّر هذا الخادم تسجيل الدخول عبر المتصفح. استخدم عنوان بريدك الإلكتروني وكلمة سر خاصة بالتطبيق بدلًا من ذلك.",
+  "Your provider signed this account out. Sign in again to carry on.": "سجّل مزوّدك خروج هذا الحساب. سجّل الدخول مرة أخرى للمتابعة."
 }

@@ -705,5 +705,12 @@
   "You said maybe.": "گفتید شاید.",
   "You said maybe. %@ has been told.": "گفتید شاید. به %@ اطلاع داده شد.",
   "Your email couldn't be sent: %@ It's still in Drafts.": "ایمیل شما ارسال نشد: %@ هنوز در پیش‌نویس‌ها است.",
-  "Your mail server doesn't support Undo send, so it's now off for this account. ": "سرور ایمیل شما از واگرد ارسال پشتیبانی نمی‌کند، بنابراین اکنون برای این حساب خاموش است. "
+  "Your mail server doesn't support Undo send, so it's now off for this account. ": "سرور ایمیل شما از واگرد ارسال پشتیبانی نمی‌کند، بنابراین اکنون برای این حساب خاموش است. ",
+  "Enter your email address (or the server) first. If your server has no sign in page, use an app password below.": "ابتدا نشانی ایمیل (یا سرور) را وارد کنید. اگر سرور شما صفحهٔ ورود ندارد، از گذرواژهٔ برنامه در پایین استفاده کنید.",
+  "Or use your email address and an app password:": "یا از نشانی ایمیل و گذرواژهٔ برنامه استفاده کنید:",
+  "Sign in with %@": "ورود با %@",
+  "Sign in with your browser": "ورود با مرورگر",
+  "The server didn't sign you in (%@). Try again, or use an app password instead.": "سرور شما را وارد نکرد (%@). دوباره امتحان کنید یا به‌جای آن از گذرواژهٔ برنامه استفاده کنید.",
+  "This server doesn't offer a browser sign in. Use your email address and an app password instead.": "این سرور ورود با مرورگر را ارائه نمی‌دهد. به‌جای آن از نشانی ایمیل و گذرواژهٔ برنامه استفاده کنید.",
+  "Your provider signed this account out. Sign in again to carry on.": "ارائه‌دهندهٔ شما این حساب را خارج کرد. برای ادامه دوباره وارد شوید."
 }

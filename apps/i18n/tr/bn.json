@@ -705,5 +705,12 @@
   "You said maybe.": "আপনি হয়তো বলেছেন।",
   "You said maybe. %@ has been told.": "আপনি হয়তো বলেছেন। %@-কে জানানো হয়েছে।",
   "Your email couldn't be sent: %@ It's still in Drafts.": "আপনার ইমেল পাঠানো যায়নি: %@ এটি এখনও খসড়ায় আছে।",
-  "Your mail server doesn't support Undo send, so it's now off for this account. ": "আপনার মেল সার্ভার পাঠানো পূর্বাবস্থায় ফেরানো সমর্থন করে না, তাই এই অ্যাকাউন্টে এটি এখন বন্ধ। "
+  "Your mail server doesn't support Undo send, so it's now off for this account. ": "আপনার মেল সার্ভার পাঠানো পূর্বাবস্থায় ফেরানো সমর্থন করে না, তাই এই অ্যাকাউন্টে এটি এখন বন্ধ। ",
+  "Enter your email address (or the server) first. If your server has no sign in page, use an app password below.": "প্রথমে আপনার ইমেল ঠিকানা (বা সার্ভার) লিখুন। আপনার সার্ভারে সাইন ইন পেজ না থাকলে, নিচে একটি অ্যাপ পাসওয়ার্ড ব্যবহার করুন।",
+  "Or use your email address and an app password:": "অথবা আপনার ইমেল ঠিকানা ও একটি অ্যাপ পাসওয়ার্ড ব্যবহার করুন:",
+  "Sign in with %@": "%@ দিয়ে সাইন ইন করুন",
+  "Sign in with your browser": "আপনার ব্রাউজার দিয়ে সাইন ইন করুন",
+  "The server didn't sign you in (%@). Try again, or use an app password instead.": "সার্ভার আপনাকে সাইন ইন করেনি (%@)। আবার চেষ্টা করুন, বা এর বদলে একটি অ্যাপ পাসওয়ার্ড ব্যবহার করুন।",
+  "This server doesn't offer a browser sign in. Use your email address and an app password instead.": "এই সার্ভারে ব্রাউজার দিয়ে সাইন ইনের সুবিধা নেই। এর বদলে আপনার ইমেল ঠিকানা ও একটি অ্যাপ পাসওয়ার্ড ব্যবহার করুন।",
+  "Your provider signed this account out. Sign in again to carry on.": "আপনার প্রদানকারী এই অ্যাকাউন্ট সাইন আউট করেছে। চালিয়ে যেতে আবার সাইন ইন করুন।"
 }

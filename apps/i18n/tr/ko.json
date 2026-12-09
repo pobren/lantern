@@ -705,5 +705,12 @@
   "You said maybe.": "미정으로 답했습니다.",
   "You said maybe. %@ has been told.": "미정으로 답했습니다. %@에게 알렸습니다.",
   "Your email couldn't be sent: %@ It's still in Drafts.": "이메일을 보낼 수 없습니다: %@ 아직 임시 보관함에 있습니다.",
-  "Your mail server doesn't support Undo send, so it's now off for this account. ": "메일 서버가 보내기 취소를 지원하지 않아 이 계정에서는 이제 꺼져 있습니다. "
+  "Your mail server doesn't support Undo send, so it's now off for this account. ": "메일 서버가 보내기 취소를 지원하지 않아 이 계정에서는 이제 꺼져 있습니다. ",
+  "Enter your email address (or the server) first. If your server has no sign in page, use an app password below.": "먼저 이메일 주소(또는 서버)를 입력하십시오. 서버에 로그인 페이지가 없으면 아래에서 앱 암호를 사용하십시오.",
+  "Or use your email address and an app password:": "또는 이메일 주소와 앱 암호 사용:",
+  "Sign in with %@": "%@(으)로 로그인",
+  "Sign in with your browser": "브라우저로 로그인",
+  "The server didn't sign you in (%@). Try again, or use an app password instead.": "서버에서 로그인하지 못했습니다(%@). 다시 시도하거나 앱 암호를 사용하십시오.",
+  "This server doesn't offer a browser sign in. Use your email address and an app password instead.": "이 서버는 브라우저 로그인을 지원하지 않습니다. 이메일 주소와 앱 암호를 사용하십시오.",
+  "Your provider signed this account out. Sign in again to carry on.": "제공업체에서 이 계정을 로그아웃했습니다. 계속하려면 다시 로그인하십시오."
 }

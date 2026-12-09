@@ -735,5 +735,12 @@
   "You said maybe.": "Απαντήσατε ίσως.",
   "You said maybe. %@ has been told.": "Απαντήσατε ίσως. Ενημερώθηκε ο/η %@.",
   "Your email couldn't be sent: %@ It's still in Drafts.": "Δεν ήταν δυνατή η αποστολή του email: %@ Βρίσκεται ακόμη στα Πρόχειρα.",
-  "Your mail server doesn't support Undo send, so it's now off for this account. ": "Ο διακομιστής αλληλογραφίας σας δεν υποστηρίζει αναίρεση αποστολής, οπότε είναι πλέον ανενεργή για αυτόν τον λογαριασμό. "
+  "Your mail server doesn't support Undo send, so it's now off for this account. ": "Ο διακομιστής αλληλογραφίας σας δεν υποστηρίζει αναίρεση αποστολής, οπότε είναι πλέον ανενεργή για αυτόν τον λογαριασμό. ",
+  "Enter your email address (or the server) first. If your server has no sign in page, use an app password below.": "Εισαγάγετε πρώτα τη διεύθυνση email σας (ή τον διακομιστή). Αν ο διακομιστής σας δεν έχει σελίδα σύνδεσης, χρησιμοποιήστε έναν κωδικό εφαρμογής παρακάτω.",
+  "Or use your email address and an app password:": "Ή χρησιμοποιήστε τη διεύθυνση email σας και έναν κωδικό εφαρμογής:",
+  "Sign in with %@": "Σύνδεση με %@",
+  "Sign in with your browser": "Σύνδεση με το πρόγραμμα περιήγησης",
+  "The server didn't sign you in (%@). Try again, or use an app password instead.": "Ο διακομιστής δεν σας συνέδεσε (%@). Δοκιμάστε ξανά ή χρησιμοποιήστε έναν κωδικό εφαρμογής.",
+  "This server doesn't offer a browser sign in. Use your email address and an app password instead.": "Αυτός ο διακομιστής δεν προσφέρει σύνδεση μέσω προγράμματος περιήγησης. Χρησιμοποιήστε τη διεύθυνση email σας και έναν κωδικό εφαρμογής.",
+  "Your provider signed this account out. Sign in again to carry on.": "Ο πάροχός σας αποσύνδεσε αυτόν τον λογαριασμό. Συνδεθείτε ξανά για να συνεχίσετε."
 }

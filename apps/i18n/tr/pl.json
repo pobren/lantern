@@ -810,5 +810,12 @@
   "You said maybe.": "Odpowiedziano: może.",
   "You said maybe. %@ has been told.": "Odpowiedziano: może. %@ otrzymał(a) informację.",
   "Your email couldn't be sent: %@ It's still in Drafts.": "Nie udało się wysłać wiadomości: %@ Jest nadal w Wersjach roboczych.",
-  "Your mail server doesn't support Undo send, so it's now off for this account. ": "Twój serwer poczty nie obsługuje cofania wysłania, więc dla tego konta jest teraz wyłączone. "
+  "Your mail server doesn't support Undo send, so it's now off for this account. ": "Twój serwer poczty nie obsługuje cofania wysłania, więc dla tego konta jest teraz wyłączone. ",
+  "Enter your email address (or the server) first. If your server has no sign in page, use an app password below.": "Najpierw wpisz adres e‑mail (lub serwer). Jeśli serwer nie ma strony logowania, użyj poniżej hasła do aplikacji.",
+  "Or use your email address and an app password:": "Lub użyj adresu e‑mail i hasła do aplikacji:",
+  "Sign in with %@": "Zaloguj się przez %@",
+  "Sign in with your browser": "Zaloguj się w przeglądarce",
+  "The server didn't sign you in (%@). Try again, or use an app password instead.": "Serwer cię nie zalogował (%@). Spróbuj ponownie lub użyj hasła do aplikacji.",
+  "This server doesn't offer a browser sign in. Use your email address and an app password instead.": "Ten serwer nie oferuje logowania w przeglądarce. Użyj adresu e‑mail i hasła do aplikacji.",
+  "Your provider signed this account out. Sign in again to carry on.": "Dostawca wylogował to konto. Zaloguj się ponownie, aby kontynuować."
 }

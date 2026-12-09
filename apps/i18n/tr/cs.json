@@ -810,5 +810,12 @@
   "You said maybe.": "Odpověděli jste možná.",
   "You said maybe. %@ has been told.": "Odpověděli jste možná. %@ to ví.",
   "Your email couldn't be sent: %@ It's still in Drafts.": "E-mail se nepodařilo odeslat: %@ Je stále v Konceptech.",
-  "Your mail server doesn't support Undo send, so it's now off for this account. ": "Váš poštovní server nepodporuje odvolání odeslání, proto je teď pro tento účet vypnuté. "
+  "Your mail server doesn't support Undo send, so it's now off for this account. ": "Váš poštovní server nepodporuje odvolání odeslání, proto je teď pro tento účet vypnuté. ",
+  "Enter your email address (or the server) first. If your server has no sign in page, use an app password below.": "Nejdřív zadejte e‑mailovou adresu (nebo server). Pokud server nemá přihlašovací stránku, použijte níže heslo pro aplikaci.",
+  "Or use your email address and an app password:": "Nebo použijte e‑mailovou adresu a heslo pro aplikaci:",
+  "Sign in with %@": "Přihlásit se přes %@",
+  "Sign in with your browser": "Přihlásit se v prohlížeči",
+  "The server didn't sign you in (%@). Try again, or use an app password instead.": "Server vás nepřihlásil (%@). Zkuste to znovu, nebo použijte heslo pro aplikaci.",
+  "This server doesn't offer a browser sign in. Use your email address and an app password instead.": "Tento server nenabízí přihlášení v prohlížeči. Použijte e‑mailovou adresu a heslo pro aplikaci.",
+  "Your provider signed this account out. Sign in again to carry on.": "Poskytovatel tento účet odhlásil. Pokračujte opětovným přihlášením."
 }

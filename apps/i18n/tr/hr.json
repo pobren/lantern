@@ -789,5 +789,12 @@
   "You said maybe.": "Odgovorili ste možda.",
   "You said maybe. %@ has been told.": "Odgovorili ste možda. %@ je obaviješten/a.",
   "Your email couldn't be sent: %@ It's still in Drafts.": "Vašu e-poštu nije bilo moguće poslati: %@ I dalje je u Skicama.",
-  "Your mail server doesn't support Undo send, so it's now off for this account. ": "Vaš poslužitelj e-pošte ne podržava poništavanje slanja, pa je ono sada isključeno za ovaj račun. "
+  "Your mail server doesn't support Undo send, so it's now off for this account. ": "Vaš poslužitelj e-pošte ne podržava poništavanje slanja, pa je ono sada isključeno za ovaj račun. ",
+  "Enter your email address (or the server) first. If your server has no sign in page, use an app password below.": "Najprije unesite adresu e‑pošte (ili poslužitelj). Ako vaš poslužitelj nema stranicu za prijavu, upotrijebite lozinku za aplikaciju ispod.",
+  "Or use your email address and an app password:": "Ili upotrijebite adresu e‑pošte i lozinku za aplikaciju:",
+  "Sign in with %@": "Prijava putem %@",
+  "Sign in with your browser": "Prijava putem preglednika",
+  "The server didn't sign you in (%@). Try again, or use an app password instead.": "Poslužitelj vas nije prijavio (%@). Pokušajte ponovno ili upotrijebite lozinku za aplikaciju.",
+  "This server doesn't offer a browser sign in. Use your email address and an app password instead.": "Ovaj poslužitelj ne nudi prijavu putem preglednika. Upotrijebite adresu e‑pošte i lozinku za aplikaciju.",
+  "Your provider signed this account out. Sign in again to carry on.": "Vaš pružatelj odjavio je ovaj račun. Prijavite se ponovno za nastavak."
 }

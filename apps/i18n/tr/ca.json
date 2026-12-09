@@ -705,5 +705,12 @@
   "You said maybe.": "Has dit potser.",
   "You said maybe. %@ has been told.": "Has dit potser. S'ha avisat %@.",
   "Your email couldn't be sent: %@ It's still in Drafts.": "No s'ha pogut enviar el correu: %@ Encara és a Esborranys.",
-  "Your mail server doesn't support Undo send, so it's now off for this account. ": "El teu servidor de correu no admet desfer l'enviament, així que ara està desactivat per a aquest compte. "
+  "Your mail server doesn't support Undo send, so it's now off for this account. ": "El teu servidor de correu no admet desfer l'enviament, així que ara està desactivat per a aquest compte. ",
+  "Enter your email address (or the server) first. If your server has no sign in page, use an app password below.": "Primer introdueix la teva adreça de correu (o el servidor). Si el servidor no té pàgina d’inici de sessió, fes servir una contrasenya d’app a sota.",
+  "Or use your email address and an app password:": "O fes servir la teva adreça de correu i una contrasenya d’app:",
+  "Sign in with %@": "Inicia la sessió amb %@",
+  "Sign in with your browser": "Inicia la sessió amb el navegador",
+  "The server didn't sign you in (%@). Try again, or use an app password instead.": "El servidor no t’ha iniciat la sessió (%@). Torna-ho a provar o fes servir una contrasenya d’app.",
+  "This server doesn't offer a browser sign in. Use your email address and an app password instead.": "Aquest servidor no ofereix inici de sessió amb el navegador. Fes servir la teva adreça de correu i una contrasenya d’app.",
+  "Your provider signed this account out. Sign in again to carry on.": "El teu proveïdor ha tancat la sessió d’aquest compte. Torna a iniciar la sessió per continuar."
 }

@@ -705,5 +705,12 @@
   "You said maybe.": "Hai risposto forse.",
   "You said maybe. %@ has been told.": "Hai risposto forse. %@ è stato avvisato.",
   "Your email couldn't be sent: %@ It's still in Drafts.": "Non è stato possibile inviare l’email: %@ È ancora in Bozze.",
-  "Your mail server doesn't support Undo send, so it's now off for this account. ": "Il tuo server di posta non supporta l’annullamento dell’invio, quindi ora è disattivato per questo account. "
+  "Your mail server doesn't support Undo send, so it's now off for this account. ": "Il tuo server di posta non supporta l’annullamento dell’invio, quindi ora è disattivato per questo account. ",
+  "Enter your email address (or the server) first. If your server has no sign in page, use an app password below.": "Inserisci prima il tuo indirizzo email (o il server). Se il server non ha una pagina di accesso, usa una password per app qui sotto.",
+  "Or use your email address and an app password:": "Oppure usa il tuo indirizzo email e una password per app:",
+  "Sign in with %@": "Accedi con %@",
+  "Sign in with your browser": "Accedi con il browser",
+  "The server didn't sign you in (%@). Try again, or use an app password instead.": "Il server non ti ha fatto accedere (%@). Riprova oppure usa una password per app.",
+  "This server doesn't offer a browser sign in. Use your email address and an app password instead.": "Questo server non offre l’accesso dal browser. Usa il tuo indirizzo email e una password per app.",
+  "Your provider signed this account out. Sign in again to carry on.": "Il tuo provider ha disconnesso questo account. Accedi di nuovo per continuare."
 }

@@ -705,5 +705,12 @@
   "You said maybe.": "آپ نے شاید کہا۔",
   "You said maybe. %@ has been told.": "آپ نے شاید کہا۔ %@ کو بتا دیا گیا ہے۔",
   "Your email couldn't be sent: %@ It's still in Drafts.": "آپ کی ای میل نہیں بھیجی جا سکی: %@ یہ ابھی بھی ڈرافٹس میں ہے۔",
-  "Your mail server doesn't support Undo send, so it's now off for this account. ": "آپ کا میل سرور بھیجنا کالعدم کرنے کو سپورٹ نہیں کرتا، اس لیے اس اکاؤنٹ کے لیے یہ اب بند ہے۔ "
+  "Your mail server doesn't support Undo send, so it's now off for this account. ": "آپ کا میل سرور بھیجنا کالعدم کرنے کو سپورٹ نہیں کرتا، اس لیے اس اکاؤنٹ کے لیے یہ اب بند ہے۔ ",
+  "Enter your email address (or the server) first. If your server has no sign in page, use an app password below.": "پہلے اپنا ای میل پتہ (یا سرور) درج کریں۔ اگر آپ کے سرور پر سائن ان صفحہ نہیں ہے تو نیچے ایپ پاس ورڈ استعمال کریں۔",
+  "Or use your email address and an app password:": "یا اپنا ای میل پتہ اور ایپ پاس ورڈ استعمال کریں:",
+  "Sign in with %@": "%@ کے ساتھ سائن ان کریں",
+  "Sign in with your browser": "اپنے براؤزر سے سائن ان کریں",
+  "The server didn't sign you in (%@). Try again, or use an app password instead.": "سرور نے آپ کو سائن ان نہیں کیا (%@)۔ دوبارہ کوشش کریں، یا اس کے بجائے ایپ پاس ورڈ استعمال کریں۔",
+  "This server doesn't offer a browser sign in. Use your email address and an app password instead.": "یہ سرور براؤزر سے سائن ان کی سہولت نہیں دیتا۔ اس کے بجائے اپنا ای میل پتہ اور ایپ پاس ورڈ استعمال کریں۔",
+  "Your provider signed this account out. Sign in again to carry on.": "آپ کے فراہم کنندہ نے اس اکاؤنٹ کو سائن آؤٹ کر دیا ہے۔ جاری رکھنے کے لیے دوبارہ سائن ان کریں۔"
 }

@@ -717,5 +717,12 @@
   "You said maybe.": "Vastasit ehkä.",
   "You said maybe. %@ has been told.": "Vastasit ehkä. %@ on saanut tiedon.",
   "Your email couldn't be sent: %@ It's still in Drafts.": "Viestiä ei voitu lähettää: %@ Se on yhä Luonnoksissa.",
-  "Your mail server doesn't support Undo send, so it's now off for this account. ": "Sähköpostipalvelimesi ei tue lähetyksen kumoamista, joten se on nyt pois päältä tältä tililtä. "
+  "Your mail server doesn't support Undo send, so it's now off for this account. ": "Sähköpostipalvelimesi ei tue lähetyksen kumoamista, joten se on nyt pois päältä tältä tililtä. ",
+  "Enter your email address (or the server) first. If your server has no sign in page, use an app password below.": "Anna ensin sähköpostiosoite (tai palvelin). Jos palvelimellasi ei ole kirjautumissivua, käytä alla appikohtaista salasanaa.",
+  "Or use your email address and an app password:": "Tai käytä sähköpostiosoitetta ja appikohtaista salasanaa:",
+  "Sign in with %@": "Kirjaudu palvelulla %@",
+  "Sign in with your browser": "Kirjaudu selaimella",
+  "The server didn't sign you in (%@). Try again, or use an app password instead.": "Palvelin ei kirjannut sinua sisään (%@). Yritä uudelleen tai käytä appikohtaista salasanaa.",
+  "This server doesn't offer a browser sign in. Use your email address and an app password instead.": "Tämä palvelin ei tarjoa kirjautumista selaimella. Käytä sähköpostiosoitetta ja appikohtaista salasanaa.",
+  "Your provider signed this account out. Sign in again to carry on.": "Palveluntarjoaja kirjasi tämän tilin ulos. Jatka kirjautumalla uudelleen."
 }

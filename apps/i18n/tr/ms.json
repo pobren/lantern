@@ -705,5 +705,12 @@
   "You said maybe.": "Anda menjawab mungkin.",
   "You said maybe. %@ has been told.": "Anda menjawab mungkin. %@ telah dimaklumkan.",
   "Your email couldn't be sent: %@ It's still in Drafts.": "E-mel anda tidak dapat dihantar: %@ Ia masih dalam Draf.",
-  "Your mail server doesn't support Undo send, so it's now off for this account. ": "Pelayan mel anda tidak menyokong buat asal hantar, jadi ia kini dimatikan untuk akaun ini. "
+  "Your mail server doesn't support Undo send, so it's now off for this account. ": "Pelayan mel anda tidak menyokong buat asal hantar, jadi ia kini dimatikan untuk akaun ini. ",
+  "Enter your email address (or the server) first. If your server has no sign in page, use an app password below.": "Masukkan alamat e-mel anda (atau pelayan) dahulu. Jika pelayan anda tiada halaman daftar masuk, gunakan kata laluan app di bawah.",
+  "Or use your email address and an app password:": "Atau gunakan alamat e-mel anda dan kata laluan app:",
+  "Sign in with %@": "Daftar masuk dengan %@",
+  "Sign in with your browser": "Daftar masuk dengan pelayar anda",
+  "The server didn't sign you in (%@). Try again, or use an app password instead.": "Pelayan tidak mendaftarkan masuk anda (%@). Cuba lagi, atau gunakan kata laluan app.",
+  "This server doesn't offer a browser sign in. Use your email address and an app password instead.": "Pelayan ini tidak menawarkan daftar masuk melalui pelayar. Gunakan alamat e-mel anda dan kata laluan app.",
+  "Your provider signed this account out. Sign in again to carry on.": "Penyedia anda telah mendaftar keluar akaun ini. Daftar masuk semula untuk meneruskan."
 }

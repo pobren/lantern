@@ -717,5 +717,12 @@
   "You said maybe.": "Du har svart kanskje.",
   "You said maybe. %@ has been told.": "Du har svart kanskje. %@ har fått beskjed.",
   "Your email couldn't be sent: %@ It's still in Drafts.": "E-posten kunne ikke sendes: %@ Den ligger fortsatt i Utkast.",
-  "Your mail server doesn't support Undo send, so it's now off for this account. ": "E-postserveren din støtter ikke angre sending, så det er nå slått av for denne kontoen. "
+  "Your mail server doesn't support Undo send, so it's now off for this account. ": "E-postserveren din støtter ikke angre sending, så det er nå slått av for denne kontoen. ",
+  "Enter your email address (or the server) first. If your server has no sign in page, use an app password below.": "Skriv inn e‑postadressen (eller serveren) først. Hvis serveren ikke har en påloggingsside, bruker du et appassord nedenfor.",
+  "Or use your email address and an app password:": "Eller bruk e‑postadressen og et appassord:",
+  "Sign in with %@": "Logg på med %@",
+  "Sign in with your browser": "Logg på med nettleseren",
+  "The server didn't sign you in (%@). Try again, or use an app password instead.": "Serveren logget deg ikke på (%@). Prøv igjen, eller bruk et appassord i stedet.",
+  "This server doesn't offer a browser sign in. Use your email address and an app password instead.": "Denne serveren tilbyr ikke pålogging i nettleseren. Bruk e‑postadressen og et appassord i stedet.",
+  "Your provider signed this account out. Sign in again to carry on.": "Leverandøren har logget av denne kontoen. Logg på igjen for å fortsette."
 }

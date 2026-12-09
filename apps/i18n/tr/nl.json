@@ -705,5 +705,12 @@
   "You said maybe.": "Je hebt misschien gezegd.",
   "You said maybe. %@ has been told.": "Je hebt misschien gezegd. %@ is op de hoogte.",
   "Your email couldn't be sent: %@ It's still in Drafts.": "Je e-mail kon niet worden verstuurd: %@ Hij staat nog in Concepten.",
-  "Your mail server doesn't support Undo send, so it's now off for this account. ": "Je mailserver ondersteunt herstel versturen niet, dus het staat nu uit voor dit account. "
+  "Your mail server doesn't support Undo send, so it's now off for this account. ": "Je mailserver ondersteunt herstel versturen niet, dus het staat nu uit voor dit account. ",
+  "Enter your email address (or the server) first. If your server has no sign in page, use an app password below.": "Voer eerst je e‑mailadres (of de server) in. Heeft je server geen inlogpagina, gebruik dan hieronder een app‑wachtwoord.",
+  "Or use your email address and an app password:": "Of gebruik je e‑mailadres en een app‑wachtwoord:",
+  "Sign in with %@": "Log in met %@",
+  "Sign in with your browser": "Log in met je browser",
+  "The server didn't sign you in (%@). Try again, or use an app password instead.": "De server heeft je niet ingelogd (%@). Probeer het opnieuw of gebruik een app‑wachtwoord.",
+  "This server doesn't offer a browser sign in. Use your email address and an app password instead.": "Deze server biedt geen inloggen via de browser. Gebruik je e‑mailadres en een app‑wachtwoord.",
+  "Your provider signed this account out. Sign in again to carry on.": "Je provider heeft dit account uitgelogd. Log opnieuw in om verder te gaan."
 }

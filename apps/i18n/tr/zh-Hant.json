@@ -705,5 +705,12 @@
   "You said maybe.": "你回覆了「可能」。",
   "You said maybe. %@ has been told.": "你回覆了「可能」。已通知 %@。",
   "Your email couldn't be sent: %@ It's still in Drafts.": "你的郵件無法傳送：%@ 它仍在「草稿」中。",
-  "Your mail server doesn't support Undo send, so it's now off for this account. ": "你的郵件伺服器不支援還原傳送，因此此帳號的這項功能現已關閉。 "
+  "Your mail server doesn't support Undo send, so it's now off for this account. ": "你的郵件伺服器不支援還原傳送，因此此帳號的這項功能現已關閉。 ",
+  "Enter your email address (or the server) first. If your server has no sign in page, use an app password below.": "請先輸入電子郵件地址（或伺服器）。如果你的伺服器沒有登入頁面，請使用下方的 App 專用密碼。",
+  "Or use your email address and an app password:": "或使用電子郵件地址和 App 專用密碼：",
+  "Sign in with %@": "使用 %@ 登入",
+  "Sign in with your browser": "使用瀏覽器登入",
+  "The server didn't sign you in (%@). Try again, or use an app password instead.": "伺服器未能讓你登入（%@）。請再試一次，或改用 App 專用密碼。",
+  "This server doesn't offer a browser sign in. Use your email address and an app password instead.": "此伺服器不支援瀏覽器登入。請改用電子郵件地址和 App 專用密碼。",
+  "Your provider signed this account out. Sign in again to carry on.": "你的供應商已將此帳號登出。請重新登入以繼續。"
 }
