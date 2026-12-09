@@ -785,7 +785,9 @@ struct ComposeView: View {
     private func row<Content: View>(_ label: String, @ViewBuilder content: () -> Content) -> some View {
         VStack(spacing: 0) {
             HStack(spacing: 10) {
-                Text(label).font(Look.size(14)).foregroundStyle(.secondary).frame(width: 58, alignment: .leading)
+                // Wider with larger text sizes and never split over two lines ("Subjec t"), whatever the language.
+                Text(label).font(Look.size(14)).foregroundStyle(.secondary).lineLimit(1).fixedSize()
+                    .frame(minWidth: (58 * Look.textFactor).rounded(), alignment: .leading)
                 content()
             }
             .padding(.horizontal, 20).frame(minHeight: 42)
