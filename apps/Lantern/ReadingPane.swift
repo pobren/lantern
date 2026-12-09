@@ -34,12 +34,27 @@ struct ReadingPane: View {
     @State private var waiting: Waiting?
     @State private var cancelled = false
     @Environment(\.openURL) private var openURL
+    #if os(iOS)
+    @Environment(\.horizontalSizeClass) private var sizeClass
+    /// On iPhone the subject, sender and info rows fold away as you scroll down the email, leaving one line with
+    /// the subject, and come back as you scroll up or tap that line.
+    @State private var headerFolded = false
+    @State private var lastScroll: CGFloat = 0
+    @State private var scrollRun: CGFloat = 0
+    private var narrow: Bool { sizeClass == .compact }
+    #else
+    private let headerFolded = false
+    private let narrow = false
+    #endif
 
     private var shown: Email { thread.first { $0.id == open } ?? thread.last ?? item.email }
     private var earlier: [Email] { thread.filter { $0.id != shown.id } }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
+          if headerFolded {
+            foldedHeader
+          } else {
             HStack(alignment: .firstTextBaseline, spacing: 10) {
                 Text(item.email.title)
                     .accessibilityIdentifier("open-email-title")
@@ -124,6 +139,26 @@ struct ReadingPane: View {
                 Label(unsubDone, systemImage: "checkmark.circle")
                     .font(.callout).foregroundStyle(.secondary)
                     .padding(.horizontal, 22).padding(.bottom, 8)
+            } else if narrow {
+                // iPhone: the buttons say it all, so they share one row without the words beside them.
+                if unsub != nil || picturesHidden {
+                    HStack(spacing: 8) {
+                        if unsub != nil {
+                            Button { askingUnsub = true } label: { Label("Unsubscribe", systemImage: "hand.raised") }
+                        }
+                        if picturesHidden {
+                            Button { showImagesOnce = true } label: { Label("Show pictures", systemImage: "photo") }
+                        }
+                        Spacer(minLength: 0)
+                    }
+                    .buttonStyle(.bordered).controlSize(.small)
+                    .font(.callout).lineLimit(1)
+                    .padding(.horizontal, 22).padding(.bottom, 8)
+                    .confirmationDialog("Unsubscribe from \(shown.sender.display)?", isPresented: $askingUnsub, titleVisibility: .visible) {
+                        if let unsub { Button { Task { await leave(unsub) } } label: { Label("Unsubscribe", systemImage: "hand.raised") } }
+                        Button("Cancel", role: .cancel) {}
+                    } message: { unsubMessage }
+                }
             } else if let unsub {
                 HStack(spacing: 10) {
                     Image(systemName: "envelope.badge")
@@ -137,11 +172,7 @@ struct ReadingPane: View {
                 .confirmationDialog("Unsubscribe from \(shown.sender.display)?", isPresented: $askingUnsub, titleVisibility: .visible) {
                     Button { Task { await leave(unsub) } } label: { Label("Unsubscribe", systemImage: "hand.raised") }
                     Button("Cancel", role: .cancel) {}
-                } message: {
-                    Text(unsub.oneClick != nil ? "We'll tell the sender to stop, straight away."
-                         : unsub.web != nil ? "The sender's unsubscribe page opens in your browser."
-                         : "An email asking to unsubscribe opens, ready to send.")
-                }
+                } message: { unsubMessage }
             }
 
             if aiOn && PrivateAI.available {
@@ -155,7 +186,7 @@ struct ReadingPane: View {
                     .padding(.horizontal, 22).padding(.bottom, 8)
             }
 
-            if !remoteImages && !showImagesOnce && (page != nil && shownHTML.contains("http")) {
+            if picturesHidden && (narrow ? unsubDone != nil : true) {
                 HStack(spacing: 10) {
                     Image(systemName: "eye.slash")
                     Text("Pictures from the web are hidden.").font(.callout)
@@ -173,12 +204,14 @@ struct ReadingPane: View {
                     .padding(.horizontal, 22).padding(.bottom, 8)
             }
             #endif
+          }
             Divider()
             Group {
                 if let page {
                     // A white margin around every email, like Apple Mail, even when the email's own styles
                     // take its edges away.
-                    EmailWebView(html: cleaned?.html ?? page.html, remoteImages: remoteImages || showImagesOnce)
+                    EmailWebView(html: cleaned?.html ?? page.html, remoteImages: remoteImages || showImagesOnce,
+                                 onScroll: { scrolled($0) })
                         #if os(macOS)
                         .padding(.horizontal, 24).padding(.top, 10)
                         #else
@@ -229,7 +262,57 @@ struct ReadingPane: View {
         }
     }
 
+    private var picturesHidden: Bool {
+        !remoteImages && !showImagesOnce && page != nil && shownHTML.contains("http")
+    }
+
+    private var unsubMessage: Text {
+        guard let unsub else { return Text("") }
+        return Text(unsub.oneClick != nil ? "We'll tell the sender to stop, straight away."
+                    : unsub.web != nil ? "The sender's unsubscribe page opens in your browser."
+                    : "An email asking to unsubscribe opens, ready to send.")
+    }
+
+    /// The one line left when the header has folded away. Tap it to bring the header back.
+    @ViewBuilder private var foldedHeader: some View {
+        #if os(iOS)
+        Button { withAnimation(.easeOut(duration: 0.2)) { headerFolded = false } } label: {
+            HStack(spacing: 8) {
+                Text(item.email.title).font(Look.size(15, weight: .semibold)).lineLimit(1)
+                Spacer(minLength: 6)
+                Image(systemName: "chevron.down").font(Look.size(12, weight: .semibold)).foregroundStyle(.secondary)
+            }
+            .padding(.horizontal, 22).padding(.vertical, 10)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(item.email.title)
+        .accessibilityHint("Shows who sent it, and when")
+        #endif
+    }
+
+    /// Folds the header after a steady scroll down the email and brings it back after a scroll up or at the top.
+    /// Small wobbles are ignored so it doesn't flicker.
+    private func scrolled(_ y: CGFloat) {
+        #if os(iOS)
+        guard narrow else { return }
+        let step = y - lastScroll
+        lastScroll = y
+        scrollRun = (step >= 0) == (scrollRun >= 0) ? scrollRun + step : step
+        if !headerFolded && y > 60 && scrollRun > 40 {
+            withAnimation(.easeOut(duration: 0.2)) { headerFolded = true }
+        } else if headerFolded && (y <= 0 || scrollRun < -60) {
+            withAnimation(.easeOut(duration: 0.2)) { headerFolded = false }
+        }
+        #endif
+    }
+
     private func choose(_ e: Email) {
+        #if os(iOS)
+        headerFolded = false
+        lastScroll = 0
+        scrollRun = 0
+        #endif
         open = e.id
         Task { await load() }
     }
@@ -493,9 +576,10 @@ struct ReadingPane: View {
 /// An earlier email in the conversation, folded to one line until you open it.
 private struct Folded: View {
     let email: Email
+    @AppStorage(Gravatar.key) private var pictures = true
     var body: some View {
         HStack(spacing: 10) {
-            Avatar(address: email.sender, size: 26)
+            if pictures { Avatar(address: email.sender, size: 26) }
             Text(email.sender.display).font(Look.size(13, weight: .medium)).lineLimit(1)
             Text(email.preview ?? "").font(Look.size(13)).foregroundStyle(.secondary).lineLimit(1)
             Spacer(minLength: 8)
@@ -510,9 +594,10 @@ private struct Folded: View {
 private struct Header: View {
     let email: Email
     let account: Account
+    @AppStorage(Gravatar.key) private var pictures = true
     var body: some View {
         HStack(alignment: .top, spacing: 12) {
-            Avatar(address: email.sender, size: 40)
+            if pictures { Avatar(address: email.sender, size: 40) }
             VStack(alignment: .leading, spacing: 3) {
                 // Name and date share the top line; the address sits underneath, so a long name never
                 // gets squeezed into a narrow column on iPhone.

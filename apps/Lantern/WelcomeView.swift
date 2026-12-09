@@ -609,7 +609,9 @@ struct SettingsView: View {
             Text("Turn this off to stop senders seeing when you open their emails. You can still show pictures on any email.")
         }
         Section {
-            Toggle("Show senders' Gravatar pictures", isOn: $gravatar)
+            Toggle("Show sender pictures", isOn: $gravatar)
+        } footer: {
+            Text("Each sender's Gravatar picture, or their initials. Turn this off for a tidier list.")
         }
         Section {
             Toggle(isOn: $blockTrackers) { Label("Block trackers", systemImage: "eye.trianglebadge.exclamationmark") }

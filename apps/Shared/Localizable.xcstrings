@@ -49638,6 +49638,251 @@
         }
       }
     },
+    "Each sender's Gravatar picture, or their initials. Turn this off for a tidier list.": {
+      "extractionState": "manual",
+      "localizations": {
+        "af": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elke sender se Gravatar-foto, of hul voorletters. Skakel dit af vir ’n netter lys."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "صورة Gravatar لكل مرسل أو الأحرف الأولى من اسمه. أوقفه لقائمة أكثر ترتيبًا."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "প্রত্যেক প্রেরকের Gravatar ছবি, বা নামের আদ্যক্ষর। তালিকা আরও পরিচ্ছন্ন রাখতে এটি বন্ধ করুন।"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La foto de Gravatar de cada remitent o les seves inicials. Desactiva-ho per a una llista més neta."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fotka Gravatar každého odesílatele nebo jeho iniciály. Vypněte pro přehlednější seznam."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hver afsenders Gravatar-billede eller initialer. Slå fra for en mere overskuelig liste."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Gravatar-Bild jedes Absenders oder seine Initialen. Ausschalten für eine aufgeräumtere Liste."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Η εικόνα Gravatar κάθε αποστολέα ή τα αρχικά του. Απενεργοποιήστε για πιο καθαρή λίστα."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La foto de Gravatar de cada remitente o sus iniciales. Desactívalo para una lista más limpia."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تصویر Gravatar هر فرستنده، یا حروف اول نامش. برای فهرستی مرتب‌تر خاموشش کنید."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kunkin lähettäjän Gravatar-kuva tai nimikirjaimet. Laita pois päältä, niin lista on siistimpi."
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ang larawan sa Gravatar ng bawat nagpadala, o ang kanilang inisyal. I-off para mas malinis ang listahan."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La photo Gravatar de chaque expéditeur, ou ses initiales. Désactivez pour une liste plus épurée."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תמונת ה‑Gravatar של כל שולח, או ראשי התיבות שלו. כבו לרשימה נקייה יותר."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "हर भेजने वाले की Gravatar तस्वीर, या उनके नाम के पहले अक्षर। साफ़ सूची के लिए इसे बंद करें।"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gravatar slika svakog pošiljatelja ili njegovi inicijali. Isključite za uredniji popis."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Minden feladó Gravatar-képe vagy monogramja. Kapcsold ki a letisztultabb listáért."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foto Gravatar setiap pengirim, atau inisialnya. Matikan agar daftar lebih rapi."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La foto Gravatar di ogni mittente o le sue iniziali. Disattiva per un elenco più pulito."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "差出人ごとの Gravatar 画像、または頭文字です。オフにすると一覧がすっきりします。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "보낸 사람의 Gravatar 사진 또는 이니셜입니다. 끄면 목록이 더 깔끔해집니다."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gambar Gravatar setiap pengirim, atau huruf awal nama mereka. Matikan untuk senarai yang lebih kemas."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hver avsenders Gravatar-bilde eller initialer. Slå av for en ryddigere liste."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De Gravatar-foto van elke afzender, of de initialen. Zet dit uit voor een rustigere lijst."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zdjęcie Gravatar każdego nadawcy lub jego inicjały. Wyłącz, aby lista była bardziej przejrzysta."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A foto do Gravatar de cada remetente ou as iniciais. Desative para uma lista mais limpa."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Poza Gravatar a fiecărui expeditor sau inițialele sale. Dezactivează pentru o listă mai aerisită."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Фото Gravatar каждого отправителя или его инициалы. Выключите, чтобы список был аккуратнее."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fotka Gravatar každého odosielateľa alebo jeho iniciály. Vypnite pre prehľadnejší zoznam."
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gravatar слика сваког пошиљаоца или његови иницијали. Искључите за уреднију листу."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Varje avsändares Gravatar-bild eller initialer. Stäng av för en luftigare lista."
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Picha ya Gravatar ya kila mtumaji, au herufi za mwanzo za jina. Zima ili orodha iwe nadhifu zaidi."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ప్రతి పంపినవారి Gravatar చిత్రం, లేదా వారి పేరు మొదటి అక్షరాలు. జాబితా చక్కగా ఉండాలంటే దీన్ని ఆఫ్ చేయండి."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "รูป Gravatar ของผู้ส่งแต่ละคน หรืออักษรย่อชื่อ ปิดเพื่อให้รายการดูโล่งขึ้น"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Her gönderenin Gravatar resmi ya da baş harfleri. Daha sade bir liste için kapatın."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Фото Gravatar кожного відправника або його ініціали. Вимкніть, щоб список був охайнішим."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ہر بھیجنے والے کی Gravatar تصویر، یا نام کے ابتدائی حروف۔ صاف فہرست کے لیے اسے بند کریں۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ảnh Gravatar của từng người gửi, hoặc chữ cái đầu tên. Tắt để danh sách gọn hơn."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每位发件人的 Gravatar 图片或姓名首字母。关闭后列表更简洁。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每位寄件人的 Gravatar 圖片或姓名縮寫。關閉後列表更簡潔。"
+          }
+        }
+      }
+    },
     "Edit": {
       "extractionState": "manual",
       "localizations": {
@@ -129685,247 +129930,247 @@
         }
       }
     },
-    "Show senders' Gravatar pictures": {
+    "Show sender pictures": {
       "extractionState": "manual",
       "localizations": {
         "af": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wys senders se Gravatar-prente"
+            "value": "Wys senders se foto’s"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "إظهار صور Gravatar للمرسلين"
+            "value": "إظهار صور المرسلين"
           }
         },
         "bn": {
           "stringUnit": {
             "state": "translated",
-            "value": "প্রেরকদের Gravatar ছবি দেখান"
+            "value": "প্রেরকের ছবি দেখান"
           }
         },
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mostrar les imatges de Gravatar dels remitents"
+            "value": "Mostra les fotos dels remitents"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zobrazovat obrázky odesílatelů z Gravataru"
+            "value": "Zobrazovat fotky odesílatelů"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Vis afsenderes Gravatar-billeder"
+            "value": "Vis afsenderbilleder"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gravatar-Bilder der Absender anzeigen"
+            "value": "Absenderbilder anzeigen"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Εμφάνιση εικόνων Gravatar αποστολέων"
+            "value": "Εμφάνιση εικόνων αποστολέων"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mostrar imágenes de Gravatar de los remitentes"
+            "value": "Mostrar fotos de remitentes"
           }
         },
         "fa": {
           "stringUnit": {
             "state": "translated",
-            "value": "نمایش تصاویر Gravatar فرستندگان"
+            "value": "نمایش تصویر فرستندگان"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Näytä lähettäjien Gravatar-kuvat"
+            "value": "Näytä lähettäjien kuvat"
           }
         },
         "fil": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ipakita ang mga Gravatar na larawan ng mga sender"
+            "value": "Ipakita ang mga larawan ng nagpadala"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Afficher les images Gravatar des expéditeurs"
+            "value": "Afficher les photos des expéditeurs"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "הצג תמונות Gravatar של שולחים"
+            "value": "הצגת תמונות שולחים"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "प्रेषकों की Gravatar तस्वीरें दिखाएँ"
+            "value": "भेजने वालों की तस्वीरें दिखाएँ"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Prikaži Gravatar slike pošiljatelja"
+            "value": "Prikaži slike pošiljatelja"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "A feladók Gravatar-képeinek megjelenítése"
+            "value": "Feladók képeinek mutatása"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tampilkan gambar Gravatar pengirim"
+            "value": "Tampilkan foto pengirim"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mostra le immagini Gravatar dei mittenti"
+            "value": "Mostra le foto dei mittenti"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "差出人のGravatar画像を表示"
+            "value": "差出人の画像を表示"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "발신자의 Gravatar 사진 보기"
+            "value": "보낸 사람 사진 표시"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tunjukkan gambar Gravatar penghantar"
+            "value": "Tunjukkan gambar pengirim"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Vis avsenderes Gravatar-bilder"
+            "value": "Vis avsenderbilder"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Toon Gravatar-afbeeldingen van afzenders"
+            "value": "Toon afzenderfoto’s"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pokazuj zdjęcia nadawców z Gravatar"
+            "value": "Pokazuj zdjęcia nadawców"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mostrar fotos do Gravatar dos remetentes"
+            "value": "Mostrar fotos dos remetentes"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Afișează imaginile Gravatar ale expeditorilor"
+            "value": "Afișează pozele expeditorilor"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Показывать фото отправителей из Gravatar"
+            "value": "Показывать фото отправителей"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zobrazovať obrázky odosielateľov z Gravataru"
+            "value": "Zobrazovať fotky odosielateľov"
           }
         },
         "sr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Прикажи Gravatar слике пошиљалаца"
+            "value": "Прикажи слике пошиљалаца"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Visa avsändarnas Gravatar-bilder"
+            "value": "Visa avsändarbilder"
           }
         },
         "sw": {
           "stringUnit": {
             "state": "translated",
-            "value": "Onyesha picha za Gravatar za watumaji"
+            "value": "Onyesha picha za watumaji"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "పంపినవారి Gravatar చిత్రాలను చూపించు"
+            "value": "పంపినవారి చిత్రాలను చూపు"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "แสดงรูป Gravatar ของผู้ส่ง"
+            "value": "แสดงรูปผู้ส่ง"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Göndericilerin Gravatar resimlerini göster"
+            "value": "Gönderen resimlerini göster"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Показувати фото відправників із Gravatar"
+            "value": "Показувати фото відправників"
           }
         },
         "ur": {
           "stringUnit": {
             "state": "translated",
-            "value": "بھیجنے والوں کی Gravatar تصاویر دکھائیں"
+            "value": "بھیجنے والوں کی تصاویر دکھائیں"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hiện ảnh Gravatar của người gửi"
+            "value": "Hiện ảnh người gửi"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "显示发件人的 Gravatar 头像"
+            "value": "显示发件人图片"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "顯示寄件人的 Gravatar 圖片"
+            "value": "顯示寄件人圖片"
           }
         }
       }
@@ -130416,6 +130661,251 @@
           "stringUnit": {
             "state": "translated",
             "value": "顯示:%@"
+          }
+        }
+      }
+    },
+    "Shows who sent it, and when": {
+      "extractionState": "manual",
+      "localizations": {
+        "af": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wys wie dit gestuur het en wanneer"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يعرض المرسل ووقت الإرسال"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "কে এবং কখন পাঠিয়েছে দেখায়"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostra qui l’ha enviat i quan"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ukáže, kdo a kdy poslal"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Viser, hvem der sendte den, og hvornår"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zeigt, wer sie wann gesendet hat"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Δείχνει ποιος το έστειλε και πότε"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Muestra quién lo envió y cuándo"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نشان می‌دهد چه کسی و چه زمانی فرستاده"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Näyttää lähettäjän ja ajan"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ipinapakita kung sino ang nagpadala at kailan"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Affiche l’expéditeur et la date"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מציג מי שלח ומתי"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "दिखाता है कि किसने और कब भेजा"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prikazuje tko je poslao i kada"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Megmutatja, ki és mikor küldte"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menampilkan pengirim dan waktunya"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostra chi l’ha inviata e quando"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "差出人と日時を表示します"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "보낸 사람과 시간을 표시합니다"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menunjukkan siapa yang menghantar dan bila"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Viser hvem som sendte den, og når"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toont wie het stuurde en wanneer"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pokazuje, kto i kiedy wysłał"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostra quem enviou e quando"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arată cine a trimis-o și când"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Показывает, кто и когда отправил"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ukáže, kto a kedy poslal"
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Приказује ко је послао и када"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Visar vem som skickade det och när"
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Huonyesha nani aliituma na lini"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ఎవరు, ఎప్పుడు పంపారో చూపిస్తుంది"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "แสดงผู้ส่งและเวลาที่ส่ง"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kimin ne zaman gönderdiğini gösterir"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Показує, хто і коли надіслав"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "دکھاتا ہے کہ کس نے اور کب بھیجا"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hiện ai đã gửi và khi nào"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "显示发件人和时间"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "顯示寄件人和時間"
           }
         }
       }

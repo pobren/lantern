@@ -135,6 +135,7 @@ final class NewslettersModel: ObservableObject {
 
 /// The middle column when Newsletters is chosen in the sidebar.
 struct NewslettersList: View {
+    @AppStorage(Gravatar.key) private var pictures = true
     @EnvironmentObject var store: Store
     @ObservedObject var model: NewslettersModel
 
@@ -148,7 +149,7 @@ struct NewslettersList: View {
                 Section {
                     ForEach(model.shown) { n in
                         HStack(spacing: 12) {
-                            Avatar(address: n.sender, size: 40)
+                            if pictures { Avatar(address: n.sender, size: 40) }
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(n.name).font(Look.size(15, weight: .semibold)).lineLimit(1)
                                 Text("\(n.rate) · you read \(n.read) of \(n.count)")
@@ -200,13 +201,31 @@ struct NewsletterDetail: View {
     @ObservedObject var model: NewslettersModel
     let open: (MessageRef) -> Void
     @State private var confirmBin = false
+    @AppStorage(Gravatar.key) private var pictures = true
+
+    /// Unsubscribe, Archive all and Delete all.
+    @ViewBuilder private func actions(_ n: Newsletter) -> some View {
+        Button { Task { await model.unsubscribe(n, store: store) { openURL($0) } } } label: {
+            Label("Unsubscribe", systemImage: "hand.raised.fill").fixedSize().frame(maxWidth: .infinity)
+        }
+        .buttonStyle(.borderedProminent)
+        Button { Task { await model.clearInbox(n, store: store, bin: false) } } label: {
+            Label("Archive all", systemImage: "archivebox").fixedSize().frame(maxWidth: .infinity)
+        }
+        .buttonStyle(.bordered)
+        Button(role: .destructive) { confirmBin = true } label: {
+            Label("Delete all", systemImage: "trash").fixedSize().frame(maxWidth: .infinity)
+        }
+        .buttonStyle(.bordered)
+        .tint(Look.softRed)
+    }
 
     var body: some View {
         if let n = model.chosenOne {
             ScrollView {
                 VStack(spacing: 18) {
                     VStack(spacing: 6) {
-                        Avatar(address: n.sender, size: 84).padding(.bottom, 4)
+                        if pictures { Avatar(address: n.sender, size: 84).padding(.bottom, 4) }
                         Text(n.name).font(Look.size(24, weight: .bold)).multilineTextAlignment(.center)
                         Text(n.email).font(Look.size(14)).foregroundStyle(.secondary).textSelection(.enabled)
                         if store.accounts.count > 1 { Text(n.account.label).font(.caption).foregroundStyle(.secondary) }
@@ -220,21 +239,14 @@ struct NewsletterDetail: View {
                     if let d = model.done[n.id] {
                         Label(d, systemImage: "checkmark.circle.fill").foregroundStyle(Look.other)
                     }
-                    HStack(spacing: 10) {
-                        Button { Task { await model.unsubscribe(n, store: store) { openURL($0) } } } label: {
-                            Label("Unsubscribe", systemImage: "hand.raised.fill").frame(maxWidth: .infinity)
-                        }
-                        .buttonStyle(.borderedProminent)
-                        Button { Task { await model.clearInbox(n, store: store, bin: false) } } label: {
-                            Label("Archive all", systemImage: "archivebox").frame(maxWidth: .infinity)
-                        }
-                        .buttonStyle(.bordered)
-                        Button(role: .destructive) { confirmBin = true } label: {
-                            Label("Delete all", systemImage: "trash").frame(maxWidth: .infinity)
-                        }
-                        .buttonStyle(.bordered)
-                        .tint(Look.softRed)
+                    // Side by side when the words fit on one line; then with the icon above the words; then one
+                    // under another (large text sizes on iPhone), so the words never break up letter by letter.
+                    ViewThatFits(in: .horizontal) {
+                        HStack(spacing: 10) { actions(n) }
+                        HStack(spacing: 10) { actions(n).labelStyle(IconAbove()) }
+                        VStack(spacing: 10) { actions(n) }
                     }
+                    .lineLimit(1)
                     .controlSize(.large)
                     .disabled(model.working.contains(n.id))
                     .frame(maxWidth: 520)
@@ -289,5 +301,15 @@ struct NewsletterDetail: View {
         }
         .frame(maxWidth: .infinity).padding(.vertical, 10)
         .background(RoundedRectangle(cornerRadius: 12).fill(Look.ground))
+    }
+}
+
+/// A button label with its icon above its words, for three buttons side by side on a narrow screen.
+private struct IconAbove: LabelStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        VStack(spacing: 3) {
+            configuration.icon
+            configuration.title.font(.footnote.weight(.medium))
+        }
     }
 }
