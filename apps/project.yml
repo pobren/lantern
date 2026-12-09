@@ -12,7 +12,7 @@ options:
   createIntermediateGroups: true
 settings:
   base:
-    MARKETING_VERSION: "1.3"   # calendar (day and week, invitations); send later, out of office, unsubscribe, contacts, Apple Watch (1.1 is build 149)
+    MARKETING_VERSION: "1.4"   # alert folders, folding iPhone header, Stalwart provider sign in (1.3: calendar); calendar (day and week, invitations); send later, out of office, unsubscribe, contacts, Apple Watch (1.1 is build 149)
     CURRENT_PROJECT_VERSION: "1"
     SWIFT_VERSION: "5.0"
     DEVELOPMENT_TEAM: ${DEVELOPMENT_TEAM}

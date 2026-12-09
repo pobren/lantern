@@ -1,5 +1,5 @@
-WHAT'S NEW IN 1.2
-Sign in with Fastmail (OAuth) in place of pasting an API token, other JMAP mail servers, instant new mail alerts on iPhone and iPad, Private AI on the device (off by default), Contacts, widgets, Focus filters, smart folders, a newsletter manager, tracker blocking, send later, undo send, out of office and an Apple Watch app.
+WHAT'S NEW IN 1.4
+Choose which folders send new mail alerts (Settings > Notifications), a header that folds away as you scroll an email on iPhone, a tidier newsletter page, and Sign in with Thundermail, Mailbux and Faivelo on each provider's own sign in page (OAuth with PKCE). Everything except the provider sign in can be tried with sample mail.
 
 1. PURPOSE AND AUDIENCE
 JMAP Connect is a free email app for people who use Fastmail, a paid email service, or another email service that supports JMAP, the open email standard (RFC 8620 and RFC 8621). It's a fast, native app for iPhone, iPad, Mac and Apple Watch. It has no ads, no tracking and no in app purchases.
@@ -14,7 +14,9 @@ JMAP Connect is a free email app for people who use Fastmail, a paid email servi
 
 3. EXTERNAL SERVICES
 - The person's own JMAP mail server (for most people Fastmail's api.fastmail.com). The device talks straight to it.
+- Calendars come from the same mail server's CalDAV service (for Fastmail, caldav.fastmail.com, using the same Sign in with Fastmail). Answers to invitations are sent by the mail server, as Fastmail's own calendar does.
 - Sign in with Fastmail uses Fastmail's own OAuth pages. The app's public OAuth client file is at https://jmapconnect.app/oauth/client.json.
+- Sign in with Thundermail, Mailbux and Faivelo uses each provider's own OAuth sign in page, in the same way.
 - Instant alerts (iPhone and iPad, off until turned on in Settings) use our small relay at push.jmapconnect.app. The mail server posts a notice to the relay when mail arrives, and the relay wakes the device through Apple push. Each notice is encrypted for a key that never leaves the device, so the relay can't read it, and the relay never holds the mail login. The notification extension fetches the sender and subject from the mail server itself.
 - Private AI (off by default, Settings > Reading) uses Apple Intelligence on the device only. Nothing is sent to any AI service.
 - Gravatar (gravatar.com) for senders' profile pictures. This can be turned off in Settings.
