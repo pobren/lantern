@@ -145,7 +145,7 @@ struct UndoSendBar: View {
                 .padding(.horizontal, 14).padding(.vertical, 8)
                 .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 16))
                 .shadow(color: .black.opacity(0.12), radius: 6, y: 2)
-                .padding(.bottom, 18)
+                .toastAboveButtonBar { undo.notice = nil }
                 .onTapGesture { undo.notice = nil }
                 .task(id: note) {
                     try? await Task.sleep(nanoseconds: 12_000_000_000)
@@ -174,7 +174,7 @@ struct UndoSendBar: View {
                 .padding(.horizontal, 14).padding(.vertical, 8)
                 .background(.regularMaterial, in: Capsule())
                 .shadow(color: .black.opacity(0.12), radius: 6, y: 2)
-                .padding(.bottom, 18)
+                .toastAboveButtonBar { if !undo.working && p.until <= .now { undo.pending = nil } }
                 .task(id: p.id) {
                     // Gone: the bar stays a moment saying "Sent", then goes.
                     let wait = max(0, p.until.timeIntervalSinceNow) + 1.5

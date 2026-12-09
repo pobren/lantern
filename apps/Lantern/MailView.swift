@@ -188,7 +188,7 @@ struct RootView: View {
                     .font(.callout)
                     .padding(.horizontal, 14).padding(.vertical, 10)
                     .background(.regularMaterial, in: Capsule())
-                    .padding(.bottom, 18)
+                    .toastAboveButtonBar { store.problem = nil }
                     .onTapGesture { store.problem = nil }
                     .task(id: problem) {
                         try? await Task.sleep(nanoseconds: 6_000_000_000)

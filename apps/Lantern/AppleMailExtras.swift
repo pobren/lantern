@@ -161,13 +161,32 @@ struct UndoMoveBar: View {
             .padding(.horizontal, 14).padding(.vertical, 8)
             .background(.regularMaterial, in: Capsule())
             .shadow(color: .black.opacity(0.12), radius: 6, y: 2)
-            .padding(.bottom, 18)
+            .toastAboveButtonBar { undo.last = nil }
             .task(id: d.id) {
                 try? await Task.sleep(nanoseconds: 8_000_000_000)
                 if undo.last?.id == d.id && !undo.working { undo.last = nil }
             }
             .transition(.move(edge: .bottom).combined(with: .opacity))
         }
+    }
+}
+
+// MARK: Where notices sit
+
+extension View {
+    /// Notices (Undo, Sent, problems) float at the bottom of the window. On iPhone and iPad the email list and the
+    /// open email have their buttons at the bottom, so the notice sits above them rather than over them,
+    /// and a swipe down puts it away at once. On Mac the buttons are at the top, so it stays near the bottom edge.
+    func toastAboveButtonBar(dismiss: @escaping () -> Void) -> some View {
+        #if os(iOS)
+        return self
+            .padding(.bottom, 64)
+            .gesture(DragGesture(minimumDistance: 12).onEnded { v in
+                if v.translation.height > 20 { withAnimation { dismiss() } }
+            })
+        #else
+        return self.padding(.bottom, 18)
+        #endif
     }
 }
 
