@@ -36,8 +36,8 @@ struct ReadingPane: View {
     @Environment(\.openURL) private var openURL
     #if os(iOS)
     @Environment(\.horizontalSizeClass) private var sizeClass
-    /// On iPhone the subject, sender and info rows fold away as you scroll down the email, leaving one line with
-    /// the subject, and come back as you scroll up or tap that line.
+    /// On iPhone and iPad the subject, sender and info rows fold away as you scroll down the email, leaving one line
+    /// with the subject, and come back as you scroll up or tap that line, as in Apple's Mail.
     @State private var headerFolded = false
     @State private var lastScroll: CGFloat = 0
     @State private var scrollRun: CGFloat = 0
@@ -295,7 +295,6 @@ struct ReadingPane: View {
     /// Small wobbles are ignored so it doesn't flicker.
     private func scrolled(_ y: CGFloat) {
         #if os(iOS)
-        guard narrow else { return }
         let step = y - lastScroll
         lastScroll = y
         scrollRun = (step >= 0) == (scrollRun >= 0) ? scrollRun + step : step

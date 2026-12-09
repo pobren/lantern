@@ -4,6 +4,7 @@ import SwiftUI
 import UniformTypeIdentifiers
 #if os(iOS)
 import PhotosUI
+import AudioToolbox
 #endif
 
 struct ComposeDraft: Identifiable {
@@ -817,6 +818,7 @@ struct ComposeView: View {
                                  threading: draft.threading, attachments: files, replacing: keeper.draftId, sendAt: sendAt,
                                  undoDraft: written)
             finished = true
+            if sendAt == nil { SentSound.play() }
             dismiss()
         } catch {
             problem = error.localizedDescription
@@ -977,4 +979,13 @@ final class DraftKeeper {
 
     /// Waits for any save still going.
     func idle() async { await last?.value }
+}
+
+/// The whoosh as an email goes, as in Apple's Mail (iPhone and iPad). A system sound, so the silent switch mutes it.
+enum SentSound {
+    static func play() {
+        #if os(iOS)
+        AudioServicesPlaySystemSound(1001)   // Mail's own "sent" sound
+        #endif
+    }
 }
