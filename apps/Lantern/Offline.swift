@@ -50,9 +50,16 @@ extension Store {
         return codes.contains(e.code)
     }
 
+    nonisolated static func isCancelled(_ error: Error) -> Bool {
+        error is CancellationError || (error as? URLError)?.code == .cancelled
+    }
+
     /// Shows an error, unless it only means there's no connection: then the app quietly works offline.
     func report(_ s: AccountState, _ error: Error, quietly: Bool = false) {
         if Self.isOffline(error) { goOffline(); return }
+        // A refresh stopped because a newer one started (or the screen closed) isn't a problem: the newer one carries
+        // on. Showing it read as "your.address: cancelled" just after sending (Paul, 9 Dec, 1.4 TestFlight 343).
+        if Self.isCancelled(error) { return }
         if !quietly { problem = "\(s.account.label): \(error.localizedDescription)" }
     }
 
