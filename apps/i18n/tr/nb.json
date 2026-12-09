@@ -730,5 +730,12 @@
     "one": "%lld mappe",
     "other": "%lld mapper"
   },
-  "Only these folders tell you about new mail.": "Bare disse mappene varsler om ny e-post."
+  "Only these folders tell you about new mail.": "Bare disse mappene varsler om ny e-post.",
+  "Enter your email address (or the server) first. If your server has no sign in page, use an app password below.": "Skriv inn e‑postadressen (eller serveren) først. Hvis serveren ikke har en påloggingsside, bruker du et appassord nedenfor.",
+  "Or use your email address and an app password:": "Eller bruk e‑postadressen og et appassord:",
+  "Sign in with %@": "Logg på med %@",
+  "Sign in with your browser": "Logg på med nettleseren",
+  "The server didn't sign you in (%@). Try again, or use an app password instead.": "Serveren logget deg ikke på (%@). Prøv igjen, eller bruk et appassord i stedet.",
+  "This server doesn't offer a browser sign in. Use your email address and an app password instead.": "Denne serveren tilbyr ikke pålogging i nettleseren. Bruk e‑postadressen og et appassord i stedet.",
+  "Your provider signed this account out. Sign in again to carry on.": "Leverandøren har logget av denne kontoen. Logg på igjen for å fortsette."
 }

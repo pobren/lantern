@@ -799,5 +799,12 @@
     "two": "%lld תיקיות",
     "other": "%lld תיקיות"
   },
-  "Only these folders tell you about new mail.": "רק התיקיות האלה מודיעות על דואר חדש."
+  "Only these folders tell you about new mail.": "רק התיקיות האלה מודיעות על דואר חדש.",
+  "Enter your email address (or the server) first. If your server has no sign in page, use an app password below.": "הזינו קודם את כתובת הדוא״ל (או את השרת). אם לשרת אין דף התחברות, השתמשו בסיסמה ליישום למטה.",
+  "Or use your email address and an app password:": "או השתמשו בכתובת הדוא״ל ובסיסמה ליישום:",
+  "Sign in with %@": "התחברות עם %@",
+  "Sign in with your browser": "התחברות עם הדפדפן",
+  "The server didn't sign you in (%@). Try again, or use an app password instead.": "השרת לא חיבר אתכם (%@). נסו שוב, או השתמשו בסיסמה ליישום.",
+  "This server doesn't offer a browser sign in. Use your email address and an app password instead.": "השרת הזה לא מציע התחברות דרך הדפדפן. השתמשו בכתובת הדוא״ל ובסיסמה ליישום.",
+  "Your provider signed this account out. Sign in again to carry on.": "הספק ניתק את החשבון הזה. התחברו שוב כדי להמשיך."
 }

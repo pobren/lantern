@@ -718,5 +718,12 @@
     "one": "%lld vouer",
     "other": "%lld vouers"
   },
-  "Only these folders tell you about new mail.": "Net hierdie vouers laat weet jou van nuwe e-pos."
+  "Only these folders tell you about new mail.": "Net hierdie vouers laat weet jou van nuwe e-pos.",
+  "Enter your email address (or the server) first. If your server has no sign in page, use an app password below.": "Voer eers jou e‑posadres (of die bediener) in. As jou bediener geen aanmeldbladsy het nie, gebruik ’n toepwagwoord hieronder.",
+  "Or use your email address and an app password:": "Of gebruik jou e‑posadres en ’n toepwagwoord:",
+  "Sign in with %@": "Meld aan met %@",
+  "Sign in with your browser": "Meld aan met jou blaaier",
+  "The server didn't sign you in (%@). Try again, or use an app password instead.": "Die bediener het jou nie aangemeld nie (%@). Probeer weer, of gebruik eerder ’n toepwagwoord.",
+  "This server doesn't offer a browser sign in. Use your email address and an app password instead.": "Hierdie bediener bied nie aanmelding via ’n blaaier nie. Gebruik eerder jou e‑posadres en ’n toepwagwoord.",
+  "Your provider signed this account out. Sign in again to carry on.": "Jou verskaffer het hierdie rekening afgemeld. Meld weer aan om voort te gaan."
 }

@@ -803,5 +803,12 @@
     "few": "%lld dosare",
     "other": "%lld de dosare"
   },
-  "Only these folders tell you about new mail.": "Doar aceste dosare anunță mesajele noi."
+  "Only these folders tell you about new mail.": "Doar aceste dosare anunță mesajele noi.",
+  "Enter your email address (or the server) first. If your server has no sign in page, use an app password below.": "Introdu mai întâi adresa de e-mail (sau serverul). Dacă serverul nu are o pagină de autentificare, folosește mai jos o parolă de aplicație.",
+  "Or use your email address and an app password:": "Sau folosește adresa de e-mail și o parolă de aplicație:",
+  "Sign in with %@": "Autentifică-te cu %@",
+  "Sign in with your browser": "Autentifică-te cu browserul",
+  "The server didn't sign you in (%@). Try again, or use an app password instead.": "Serverul nu te-a autentificat (%@). Încearcă din nou sau folosește o parolă de aplicație.",
+  "This server doesn't offer a browser sign in. Use your email address and an app password instead.": "Acest server nu oferă autentificare prin browser. Folosește adresa de e-mail și o parolă de aplicație.",
+  "Your provider signed this account out. Sign in again to carry on.": "Furnizorul tău a deconectat acest cont. Autentifică-te din nou pentru a continua."
 }

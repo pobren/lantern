@@ -718,5 +718,12 @@
     "one": "folda %lld",
     "other": "folda %lld"
   },
-  "Only these folders tell you about new mail.": "Folda hizi tu ndizo hukujulisha barua mpya."
+  "Only these folders tell you about new mail.": "Folda hizi tu ndizo hukujulisha barua mpya.",
+  "Enter your email address (or the server) first. If your server has no sign in page, use an app password below.": "Weka anwani yako ya barua pepe (au seva) kwanza. Ikiwa seva yako haina ukurasa wa kuingia, tumia nenosiri la programu hapa chini.",
+  "Or use your email address and an app password:": "Au tumia anwani yako ya barua pepe na nenosiri la programu:",
+  "Sign in with %@": "Ingia kwa %@",
+  "Sign in with your browser": "Ingia kwa kivinjari chako",
+  "The server didn't sign you in (%@). Try again, or use an app password instead.": "Seva haikukuingiza (%@). Jaribu tena, au tumia nenosiri la programu badala yake.",
+  "This server doesn't offer a browser sign in. Use your email address and an app password instead.": "Seva hii haitoi kuingia kupitia kivinjari. Tumia anwani yako ya barua pepe na nenosiri la programu badala yake.",
+  "Your provider signed this account out. Sign in again to carry on.": "Mtoa huduma wako ameondoa akaunti hii. Ingia tena ili kuendelea."
 }

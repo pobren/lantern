@@ -717,5 +717,12 @@
   "%lld folders": {
     "other": "%lld 个文件夹"
   },
-  "Only these folders tell you about new mail.": "只有这些文件夹会提醒新邮件。"
+  "Only these folders tell you about new mail.": "只有这些文件夹会提醒新邮件。",
+  "Enter your email address (or the server) first. If your server has no sign in page, use an app password below.": "请先输入电子邮件地址（或服务器）。如果你的服务器没有登录页面，请使用下方的 App 专用密码。",
+  "Or use your email address and an app password:": "或者使用电子邮件地址和 App 专用密码：",
+  "Sign in with %@": "使用 %@ 登录",
+  "Sign in with your browser": "使用浏览器登录",
+  "The server didn't sign you in (%@). Try again, or use an app password instead.": "服务器未能让你登录（%@）。请重试，或改用 App 专用密码。",
+  "This server doesn't offer a browser sign in. Use your email address and an app password instead.": "此服务器不支持浏览器登录。请改用电子邮件地址和 App 专用密码。",
+  "Your provider signed this account out. Sign in again to carry on.": "你的提供商已将此账户退出登录。请重新登录以继续。"
 }

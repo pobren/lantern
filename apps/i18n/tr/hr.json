@@ -803,5 +803,12 @@
     "few": "%lld mape",
     "other": "%lld mapa"
   },
-  "Only these folders tell you about new mail.": "Samo ove mape javljaju novu poštu."
+  "Only these folders tell you about new mail.": "Samo ove mape javljaju novu poštu.",
+  "Enter your email address (or the server) first. If your server has no sign in page, use an app password below.": "Najprije unesite adresu e‑pošte (ili poslužitelj). Ako vaš poslužitelj nema stranicu za prijavu, upotrijebite lozinku za aplikaciju ispod.",
+  "Or use your email address and an app password:": "Ili upotrijebite adresu e‑pošte i lozinku za aplikaciju:",
+  "Sign in with %@": "Prijava putem %@",
+  "Sign in with your browser": "Prijava putem preglednika",
+  "The server didn't sign you in (%@). Try again, or use an app password instead.": "Poslužitelj vas nije prijavio (%@). Pokušajte ponovno ili upotrijebite lozinku za aplikaciju.",
+  "This server doesn't offer a browser sign in. Use your email address and an app password instead.": "Ovaj poslužitelj ne nudi prijavu putem preglednika. Upotrijebite adresu e‑pošte i lozinku za aplikaciju.",
+  "Your provider signed this account out. Sign in again to carry on.": "Vaš pružatelj odjavio je ovaj račun. Prijavite se ponovno za nastavak."
 }

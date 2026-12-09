@@ -825,5 +825,12 @@
     "many": "%lld папок",
     "other": "%lld папки"
   },
-  "Only these folders tell you about new mail.": "Про нову пошту повідомляють лише ці папки."
+  "Only these folders tell you about new mail.": "Про нову пошту повідомляють лише ці папки.",
+  "Enter your email address (or the server) first. If your server has no sign in page, use an app password below.": "Спершу введіть адресу електронної пошти (або сервер). Якщо сервер не має сторінки входу, скористайтеся паролем програми нижче.",
+  "Or use your email address and an app password:": "Або скористайтеся адресою пошти й паролем програми:",
+  "Sign in with %@": "Увійти через %@",
+  "Sign in with your browser": "Увійти через браузер",
+  "The server didn't sign you in (%@). Try again, or use an app password instead.": "Сервер не виконав вхід (%@). Спробуйте ще раз або скористайтеся паролем програми.",
+  "This server doesn't offer a browser sign in. Use your email address and an app password instead.": "Цей сервер не підтримує вхід через браузер. Скористайтеся адресою пошти й паролем програми.",
+  "Your provider signed this account out. Sign in again to carry on.": "Постачальник вийшов із цього облікового запису. Увійдіть знову, щоб продовжити."
 }

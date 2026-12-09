@@ -79,6 +79,10 @@ struct ServerKind: Identifiable, Hashable {
         tokenHelp: "Use your email address and an app password. Leave the server empty to find it from your email address, or enter the address your provider gives for JMAP. If your provider gives you an API token instead, leave the email address empty.",
         usesPassword: true, asksServer: true)
 
+    /// Stalwart based servers have their own sign in page (ServerOAuth): Thundermail, Mailbux, Stalwart itself, and
+    /// "another JMAP server" such as Faivelo. Mail App and Cyrus don't, so they keep the app password only.
+    var offersBrowserSignIn: Bool { ["thundermail", "mailbux", "stalwart", "other"].contains(id) }
+
     /// The smaller choices under Fastmail. Mail App comes first, so it's the one already picked (Chris, 20 Nov).
     static let providers: [ServerKind] = [mailApp, stalwart, thundermail, mailbux, cyrus, other]
     static let all: [ServerKind] = [fastmail] + providers
@@ -155,6 +159,8 @@ final class JMAPClient: @unchecked Sendable {
 
     /// Signed in with Fastmail (OAuth) rather than an API token or app password.
     var usesOAuth: Bool { FastmailOAuth.isOAuth(token) }
+    /// Signed in with Fastmail in particular (another server's own sign in says so differently when refused).
+    var usesFastmailOAuth: Bool { FastmailOAuth.isFastmail(token) }
 
     private func request(_ url: URL, method: String = "GET", body: Data? = nil, contentType: String = "application/json",
                          fresh: Bool = false) async throws -> URLRequest {
@@ -181,7 +187,7 @@ final class JMAPClient: @unchecked Sendable {
             (data, response) = try await http.data(for: first, delegate: KeepSignIn(from: sessionURL, header: first.value(forHTTPHeaderField: "Authorization") ?? ""))
             code = (response as? HTTPURLResponse)?.statusCode ?? 0
         }
-        if code == 401 || code == 403 { throw usesOAuth ? JMAPError.fastmailSignIn : JMAPError.signIn }
+        if code == 401 || code == 403 { throw usesFastmailOAuth ? JMAPError.fastmailSignIn : JMAPError.signIn }
         guard code == 200 else { throw Self.failure(code, data) }
         guard var s = try? JSONDecoder().decode(JMAPSession.self, from: data) else { throw JMAPError.badServer }
         // Stalwart gives addresses relative to the session (apiUrl "/jmap/"); Fastmail gives full ones.
@@ -240,7 +246,7 @@ final class JMAPClient: @unchecked Sendable {
             data = answer.0
             let code = (answer.1 as? HTTPURLResponse)?.statusCode ?? 0
             if code == 401 && usesOAuth && !refreshed { refreshed = true; continue }
-            if code == 401 || code == 403 { throw usesOAuth ? JMAPError.fastmailSignIn : JMAPError.signIn }
+            if code == 401 || code == 403 { throw usesFastmailOAuth ? JMAPError.fastmailSignIn : JMAPError.signIn }
             if code == 200 { break }
             attempt += 1
             if attempt < 4, code == 429 || (code == 400 && Self.problemType(data)?.hasSuffix("limit") == true) {

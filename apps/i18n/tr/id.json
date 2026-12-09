@@ -717,5 +717,12 @@
   "%lld folders": {
     "other": "%lld folder"
   },
-  "Only these folders tell you about new mail.": "Hanya folder ini yang memberi tahu email baru."
+  "Only these folders tell you about new mail.": "Hanya folder ini yang memberi tahu email baru.",
+  "Enter your email address (or the server) first. If your server has no sign in page, use an app password below.": "Masukkan alamat email (atau server) terlebih dahulu. Jika server Anda tidak punya halaman masuk, gunakan kata sandi app di bawah.",
+  "Or use your email address and an app password:": "Atau gunakan alamat email dan kata sandi app:",
+  "Sign in with %@": "Masuk dengan %@",
+  "Sign in with your browser": "Masuk dengan browser",
+  "The server didn't sign you in (%@). Try again, or use an app password instead.": "Server tidak memasukkan Anda (%@). Coba lagi, atau gunakan kata sandi app.",
+  "This server doesn't offer a browser sign in. Use your email address and an app password instead.": "Server ini tidak menyediakan masuk lewat browser. Gunakan alamat email dan kata sandi app.",
+  "Your provider signed this account out. Sign in again to carry on.": "Penyedia Anda mengeluarkan akun ini. Masuk lagi untuk melanjutkan."
 }
