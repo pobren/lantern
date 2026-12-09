@@ -735,5 +735,15 @@
   "You said maybe.": "Απαντήσατε ίσως.",
   "You said maybe. %@ has been told.": "Απαντήσατε ίσως. Ενημερώθηκε ο/η %@.",
   "Your email couldn't be sent: %@ It's still in Drafts.": "Δεν ήταν δυνατή η αποστολή του email: %@ Βρίσκεται ακόμη στα Πρόχειρα.",
-  "Your mail server doesn't support Undo send, so it's now off for this account. ": "Ο διακομιστής αλληλογραφίας σας δεν υποστηρίζει αναίρεση αποστολής, οπότε είναι πλέον ανενεργή για αυτόν τον λογαριασμό. "
+  "Your mail server doesn't support Undo send, so it's now off for this account. ": "Ο διακομιστής αλληλογραφίας σας δεν υποστηρίζει αναίρεση αποστολής, οπότε είναι πλέον ανενεργή για αυτόν τον λογαριασμό. ",
+  "No folders": "Κανένας φάκελος",
+  "Inbox only": "Μόνο Εισερχόμενα",
+  "Alerts for %@": "Ειδοποιήσεις για %@",
+  "Alert me about": "Ειδοποιήσεις για",
+  "Only these folders alert you. With instant alerts, mail that rules file in other folders still comes in quietly, with no sound, and waits in Notification Centre.": "Μόνο αυτοί οι φάκελοι σάς ειδοποιούν. Με τις άμεσες ειδοποιήσεις, τα μηνύματα που οι κανόνες βάζουν σε άλλους φακέλους έρχονται αθόρυβα, χωρίς ήχο, και περιμένουν στο Κέντρο γνωστοποιήσεων.",
+  "%lld folders": {
+    "one": "%lld φάκελος",
+    "other": "%lld φάκελοι"
+  },
+  "Only these folders tell you about new mail.": "Μόνο αυτοί οι φάκελοι ειδοποιούν για νέα μηνύματα."
 }

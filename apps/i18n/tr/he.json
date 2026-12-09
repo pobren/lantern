@@ -785,5 +785,16 @@
   "You said maybe.": "עניתם אולי.",
   "You said maybe. %@ has been told.": "עניתם אולי. %@ קיבל/ה הודעה.",
   "Your email couldn't be sent: %@ It's still in Drafts.": "לא ניתן היה לשלוח את ההודעה: %@ היא עדיין בטיוטות.",
-  "Your mail server doesn't support Undo send, so it's now off for this account. ": "שרת הדואר שלכם לא תומך בביטול שליחה, ולכן האפשרות כבויה עכשיו בחשבון הזה. "
+  "Your mail server doesn't support Undo send, so it's now off for this account. ": "שרת הדואר שלכם לא תומך בביטול שליחה, ולכן האפשרות כבויה עכשיו בחשבון הזה. ",
+  "No folders": "אין תיקיות",
+  "Inbox only": "דואר נכנס בלבד",
+  "Alerts for %@": "התראות עבור %@",
+  "Alert me about": "התראות עבור",
+  "Only these folders alert you. With instant alerts, mail that rules file in other folders still comes in quietly, with no sound, and waits in Notification Centre.": "רק התיקיות האלה שולחות התראה. עם התראות מיידיות, דואר שכללים מעבירים לתיקיות אחרות עדיין מגיע בשקט, בלי צליל, ומחכה במרכז העדכונים.",
+  "%lld folders": {
+    "one": "תיקייה אחת",
+    "two": "%lld תיקיות",
+    "other": "%lld תיקיות"
+  },
+  "Only these folders tell you about new mail.": "רק התיקיות האלה מודיעות על דואר חדש."
 }

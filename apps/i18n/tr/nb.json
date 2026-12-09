@@ -717,5 +717,15 @@
   "You said maybe.": "Du har svart kanskje.",
   "You said maybe. %@ has been told.": "Du har svart kanskje. %@ har fått beskjed.",
   "Your email couldn't be sent: %@ It's still in Drafts.": "E-posten kunne ikke sendes: %@ Den ligger fortsatt i Utkast.",
-  "Your mail server doesn't support Undo send, so it's now off for this account. ": "E-postserveren din støtter ikke angre sending, så det er nå slått av for denne kontoen. "
+  "Your mail server doesn't support Undo send, so it's now off for this account. ": "E-postserveren din støtter ikke angre sending, så det er nå slått av for denne kontoen. ",
+  "No folders": "Ingen mapper",
+  "Inbox only": "Bare Innboks",
+  "Alerts for %@": "Varsler for %@",
+  "Alert me about": "Varsler for",
+  "Only these folders alert you. With instant alerts, mail that rules file in other folders still comes in quietly, with no sound, and waits in Notification Centre.": "Bare disse mappene varsler deg. Med direktevarsler kommer e-post som regler legger i andre mapper, likevel stille inn uten lyd og venter i varslingssenteret.",
+  "%lld folders": {
+    "one": "%lld mappe",
+    "other": "%lld mapper"
+  },
+  "Only these folders tell you about new mail.": "Bare disse mappene varsler om ny e-post."
 }

@@ -107,6 +107,11 @@ final class InstantAlerts: ObservableObject {
             r.badge = badge
             PushRecords.save(r)
         }
+        // And which folders alert, so mail filed elsewhere comes in quietly.
+        for var r in PushRecords.all() where r.folders != AlertFolders.chosen(r.accountId) {
+            r.folders = AlertFolders.chosen(r.accountId)
+            PushRecords.save(r)
+        }
         status = problems.isEmpty ? "On. New mail shows the moment it arrives." : problems.joined(separator: "\n")
     }
 

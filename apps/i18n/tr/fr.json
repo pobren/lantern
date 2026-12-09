@@ -705,5 +705,15 @@
   "You said maybe.": "Vous avez répondu peut-être.",
   "You said maybe. %@ has been told.": "Vous avez répondu peut-être. %@ a été prévenu.",
   "Your email couldn't be sent: %@ It's still in Drafts.": "Votre e-mail n’a pas pu être envoyé : %@ Il est toujours dans Brouillons.",
-  "Your mail server doesn't support Undo send, so it's now off for this account. ": "Votre serveur de messagerie ne prend pas en charge l’annulation d’envoi, elle est donc désactivée pour ce compte. "
+  "Your mail server doesn't support Undo send, so it's now off for this account. ": "Votre serveur de messagerie ne prend pas en charge l’annulation d’envoi, elle est donc désactivée pour ce compte. ",
+  "No folders": "Aucun dossier",
+  "Inbox only": "Réception seulement",
+  "Alerts for %@": "Alertes pour %@",
+  "Alert me about": "Alertes pour",
+  "Only these folders alert you. With instant alerts, mail that rules file in other folders still comes in quietly, with no sound, and waits in Notification Centre.": "Seuls ces dossiers vous alertent. Avec les alertes instantanées, les e-mails que des règles classent dans d’autres dossiers arrivent quand même discrètement, sans son, et attendent dans le centre de notifications.",
+  "%lld folders": {
+    "one": "%lld dossier",
+    "other": "%lld dossiers"
+  },
+  "Only these folders tell you about new mail.": "Seuls ces dossiers signalent les nouveaux e-mails."
 }

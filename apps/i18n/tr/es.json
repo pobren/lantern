@@ -705,5 +705,15 @@
   "You said maybe.": "Has dicho quizás.",
   "You said maybe. %@ has been told.": "Has dicho quizás. Se ha avisado a %@.",
   "Your email couldn't be sent: %@ It's still in Drafts.": "No se ha podido enviar tu correo: %@ Sigue en Borradores.",
-  "Your mail server doesn't support Undo send, so it's now off for this account. ": "Tu servidor de correo no admite deshacer envío, así que ahora está desactivado para esta cuenta. "
+  "Your mail server doesn't support Undo send, so it's now off for this account. ": "Tu servidor de correo no admite deshacer envío, así que ahora está desactivado para esta cuenta. ",
+  "No folders": "Ninguna carpeta",
+  "Inbox only": "Solo Entrada",
+  "Alerts for %@": "Avisos para %@",
+  "Alert me about": "Avisos para",
+  "Only these folders alert you. With instant alerts, mail that rules file in other folders still comes in quietly, with no sound, and waits in Notification Centre.": "Solo estas carpetas te avisan. Con los avisos instantáneos, el correo que las reglas archivan en otras carpetas llega igualmente en silencio, sin sonido, y espera en el centro de notificaciones.",
+  "%lld folders": {
+    "one": "%lld carpeta",
+    "other": "%lld carpetas"
+  },
+  "Only these folders tell you about new mail.": "Solo estas carpetas avisan del correo nuevo."
 }

@@ -44,29 +44,46 @@ enum NewMail {
         if let e = info["e"] as? String, let data = Data(base64Encoded: e), let key = try? r.privateKey() {
             guard (try? PushCrypto.decrypt(data, key: key, auth: r.auth)) != nil else { return }
         }
-        guard let newest = try? await newestEmail(r) else { return }
+        guard let found = try? await newestEmail(r) else { return }
         // The unread count on the icon: this account's new count plus the last one seen for each other account.
-        if r.badge ?? true, let n = newest.unread {
+        if r.badge ?? true, let n = found.unread {
             r.unread = n
             PushRecords.save(r)
             let others = PushRecords.all().filter { $0.accountId != r.accountId }.compactMap(\.unread).reduce(0, +)
             c.badge = NSNumber(value: n + others)
         }
-        // Already shown, or old (mail that went straight to a folder we don't show, such as Spam): keep "New mail".
-        if newest.id == r.lastEmail || newest.received.timeIntervalSinceNow < -15 * 60 { return }
-        c.title = newest.sender
-        c.body = newest.subject.isEmpty ? String(localized: "(no subject)") : newest.subject
-        if let folder = newest.folder { c.subtitle = String(localized: "In \(folder)") }
-        c.userInfo["account"] = r.accountId
-        c.userInfo["email"] = newest.id
-        r.lastEmail = newest.id
-        PushRecords.save(r)
+        // New mail in a folder you chose (the Inbox unless you picked others in Settings): a normal alert.
+        if let newest = found.alerting, newest.id != r.lastEmail, newest.received.timeIntervalSinceNow > -15 * 60 {
+            show(newest, in: c, account: r.accountId)
+            r.lastEmail = newest.id
+            PushRecords.save(r)
+            return
+        }
+        // Otherwise it's mail a rule filed in another folder, or one already shown: it comes in quietly, with no
+        // sound and no banner, and waits in Notification Centre. (Apple doesn't let an app drop an alert altogether.)
+        c.sound = nil
+        c.interruptionLevel = .passive
+        if let other = found.other, other.id != r.lastQuiet, other.received.timeIntervalSinceNow > -15 * 60 {
+            show(other, in: c, account: r.accountId)
+            r.lastQuiet = other.id
+            PushRecords.save(r)
+        }
     }
 
-    struct Newest { let id: String; let sender: String; let subject: String; let received: Date; let folder: String?; let unread: Int? }
+    private static func show(_ e: Newest, in c: UNMutableNotificationContent, account: String) {
+        c.title = e.sender
+        c.body = e.subject.isEmpty ? String(localized: "(no subject)") : e.subject
+        if let folder = e.folder { c.subtitle = String(localized: "In \(folder)") }
+        c.userInfo["account"] = account
+        c.userInfo["email"] = e.id
+    }
 
-    /// The newest email that isn't one of yours (Sent or Drafts), in one request to Fastmail.
-    static func newestEmail(_ r: PushRecord) async throws -> Newest? {
+    struct Newest { let id: String; let sender: String; let subject: String; let received: Date; let folder: String? }
+    struct Found { var alerting: Newest?; var other: Newest?; var unread: Int? }
+
+    /// The newest email in a folder that alerts, and the newest anywhere else, leaving out your own (Sent or Drafts),
+    /// in one request to Fastmail.
+    static func newestEmail(_ r: PushRecord) async throws -> Found? {
         guard let url = URL(string: r.apiURL) else { return nil }
         var req = URLRequest(url: url)
         req.httpMethod = "POST"
@@ -99,6 +116,8 @@ enum NewMail {
             if let role = m["role"] as? String { roles[id] = role }
             if m["role"] as? String == "inbox" { unread = m["unreadEmails"] as? Int }
         }
+        let alerts = Set(r.folders ?? roles.filter { $0.value == "inbox" }.map(\.key))
+        var found = Found(unread: unread)
         let iso = ISO8601DateFormatter()
         for e in (out["g"]?["list"] as? [[String: Any]]) ?? [] {
             let boxes = Array(((e["mailboxIds"] as? [String: Any]) ?? [:]).keys)
@@ -109,9 +128,14 @@ enum NewMail {
             let sender = (name?.isEmpty == false ? name : nil) ?? (from?["email"] as? String) ?? String(localized: "New mail")
             let received = (e["receivedAt"] as? String).flatMap { iso.date(from: $0) } ?? Date()
             let inInbox = boxes.contains { roles[$0] == "inbox" }
-            let folder = inInbox ? nil : boxes.compactMap { names[$0] }.first
-            return Newest(id: id, sender: sender, subject: e["subject"] as? String ?? "", received: received, folder: folder, unread: unread)
+            let alerting = boxes.contains { alerts.contains($0) }
+            // Name the folder when it isn't the Inbox: the one that alerts, or for quiet mail the one it was filed in.
+            let named = alerting ? boxes.first(where: { alerts.contains($0) }) : boxes.first
+            let folder = inInbox ? nil : named.flatMap { names[$0] }
+            let mail = Newest(id: id, sender: sender, subject: e["subject"] as? String ?? "", received: received, folder: folder)
+            if alerting { if found.alerting == nil { found.alerting = mail } } else if found.other == nil { found.other = mail }
+            if found.alerting != nil && found.other != nil { break }
         }
-        return nil
+        return found
     }
 }

@@ -705,5 +705,15 @@
   "You said maybe.": "Azt válaszoltad, talán.",
   "You said maybe. %@ has been told.": "Azt válaszoltad, talán. %@ értesült róla.",
   "Your email couldn't be sent: %@ It's still in Drafts.": "A leveledet nem sikerült elküldeni: %@ Még a Piszkozatokban van.",
-  "Your mail server doesn't support Undo send, so it's now off for this account. ": "A levelezőszervered nem támogatja a küldés visszavonását, ezért ennél a fióknál most ki van kapcsolva. "
+  "Your mail server doesn't support Undo send, so it's now off for this account. ": "A levelezőszervered nem támogatja a küldés visszavonását, ezért ennél a fióknál most ki van kapcsolva. ",
+  "No folders": "Nincs mappa",
+  "Inbox only": "Csak Bejövő",
+  "Alerts for %@": "Értesítések: %@",
+  "Alert me about": "Értesítések",
+  "Only these folders alert you. With instant alerts, mail that rules file in other folders still comes in quietly, with no sound, and waits in Notification Centre.": "Csak ezek a mappák értesítenek. Azonnali értesítésekkel a szabályok által más mappákba tett levelek is megérkeznek, csendben, hang nélkül, és az Értesítési központban várnak.",
+  "%lld folders": {
+    "one": "%lld mappa",
+    "other": "%lld mappa"
+  },
+  "Only these folders tell you about new mail.": "Csak ezek a mappák jeleznek új levelet."
 }

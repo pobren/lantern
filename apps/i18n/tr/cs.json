@@ -810,5 +810,17 @@
   "You said maybe.": "Odpověděli jste možná.",
   "You said maybe. %@ has been told.": "Odpověděli jste možná. %@ to ví.",
   "Your email couldn't be sent: %@ It's still in Drafts.": "E-mail se nepodařilo odeslat: %@ Je stále v Konceptech.",
-  "Your mail server doesn't support Undo send, so it's now off for this account. ": "Váš poštovní server nepodporuje odvolání odeslání, proto je teď pro tento účet vypnuté. "
+  "Your mail server doesn't support Undo send, so it's now off for this account. ": "Váš poštovní server nepodporuje odvolání odeslání, proto je teď pro tento účet vypnuté. ",
+  "No folders": "Žádné složky",
+  "Inbox only": "Jen Přijaté",
+  "Alerts for %@": "Upozornění pro %@",
+  "Alert me about": "Upozornění pro",
+  "Only these folders alert you. With instant alerts, mail that rules file in other folders still comes in quietly, with no sound, and waits in Notification Centre.": "Upozorňují jen tyto složky. S okamžitými upozorněními přijde pošta, kterou pravidla přesunou do jiných složek, i tak potichu, bez zvuku, a počká v Oznamovacím centru.",
+  "%lld folders": {
+    "one": "%lld složka",
+    "few": "%lld složky",
+    "many": "%lld složky",
+    "other": "%lld složek"
+  },
+  "Only these folders tell you about new mail.": "O nové poště upozorňují jen tyto složky."
 }

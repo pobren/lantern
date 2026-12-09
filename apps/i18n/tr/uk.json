@@ -810,5 +810,17 @@
   "You said maybe.": "Ви відповіли «можливо».",
   "You said maybe. %@ has been told.": "Ви відповіли «можливо». %@ отримає відповідь.",
   "Your email couldn't be sent: %@ It's still in Drafts.": "Не вдалося надіслати лист: %@ Він досі в «Чернетках».",
-  "Your mail server doesn't support Undo send, so it's now off for this account. ": "Ваш поштовий сервер не підтримує скасування надсилання, тож для цього облікового запису його вимкнено. "
+  "Your mail server doesn't support Undo send, so it's now off for this account. ": "Ваш поштовий сервер не підтримує скасування надсилання, тож для цього облікового запису його вимкнено. ",
+  "No folders": "Немає папок",
+  "Inbox only": "Лише «Вхідні»",
+  "Alerts for %@": "Сповіщення для %@",
+  "Alert me about": "Сповіщення для",
+  "Only these folders alert you. With instant alerts, mail that rules file in other folders still comes in quietly, with no sound, and waits in Notification Centre.": "Сповіщають лише ці папки. З миттєвими сповіщеннями пошта, яку правила розкладають по інших папках, однаково надходить тихо, без звуку, і чекає в Центрі сповіщень.",
+  "%lld folders": {
+    "one": "%lld папка",
+    "few": "%lld папки",
+    "many": "%lld папок",
+    "other": "%lld папки"
+  },
+  "Only these folders tell you about new mail.": "Про нову пошту повідомляють лише ці папки."
 }

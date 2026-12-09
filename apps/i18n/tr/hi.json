@@ -705,5 +705,15 @@
   "You said maybe.": "आपने शायद कहा।",
   "You said maybe. %@ has been told.": "आपने शायद कहा। %@ को बता दिया गया है।",
   "Your email couldn't be sent: %@ It's still in Drafts.": "आपका ईमेल नहीं भेजा जा सका: %@ यह अभी भी ड्राफ़्ट में है।",
-  "Your mail server doesn't support Undo send, so it's now off for this account. ": "आपका मेल सर्वर भेजना पूर्ववत करने का समर्थन नहीं करता, इसलिए इस खाते के लिए यह अब बंद है। "
+  "Your mail server doesn't support Undo send, so it's now off for this account. ": "आपका मेल सर्वर भेजना पूर्ववत करने का समर्थन नहीं करता, इसलिए इस खाते के लिए यह अब बंद है। ",
+  "No folders": "कोई फ़ोल्डर नहीं",
+  "Inbox only": "केवल इनबॉक्स",
+  "Alerts for %@": "%@ के लिए अलर्ट",
+  "Alert me about": "अलर्ट",
+  "Only these folders alert you. With instant alerts, mail that rules file in other folders still comes in quietly, with no sound, and waits in Notification Centre.": "केवल ये फ़ोल्डर आपको अलर्ट करते हैं। तुरंत अलर्ट के साथ, जो मेल नियम दूसरे फ़ोल्डरों में डालते हैं, वह फिर भी चुपचाप, बिना आवाज़ के आता है और सूचना केंद्र में रहता है।",
+  "%lld folders": {
+    "one": "%lld फ़ोल्डर",
+    "other": "%lld फ़ोल्डर"
+  },
+  "Only these folders tell you about new mail.": "केवल ये फ़ोल्डर नए मेल की सूचना देते हैं।"
 }

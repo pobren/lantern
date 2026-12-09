@@ -512,6 +512,17 @@ struct SettingsView: View {
             Toggle("Unread count on the app icon", isOn: $badge)
                 .onChange(of: badge) { _, _ in Notifier.badge(store.unreadInboxes) }
         } header: { Text("New mail") }
+        if notify && !store.accounts.isEmpty {
+            Section {
+                ForEach(store.accounts) { s in AlertFolderPicker(state: s, named: store.accounts.count > 1) }
+            } header: { Text("Folders") } footer: {
+                #if os(iOS)
+                Text("Only these folders alert you. With instant alerts, mail that rules file in other folders still comes in quietly, with no sound, and waits in Notification Centre.")
+                #else
+                Text("Only these folders tell you about new mail.")
+                #endif
+            }
+        }
         #if os(iOS)
         Section {
             Toggle("Instant alerts", isOn: $instant)
@@ -885,3 +896,52 @@ enum MacPane: String, CaseIterable, Identifiable, Hashable {
     }
 }
 #endif
+
+/// Which folders tell you about new mail, for one account: the Inbox unless you pick others.
+private struct AlertFolderPicker: View {
+    @ObservedObject var state: AccountState
+    let named: Bool
+    @State private var chosen: Set<String> = []
+    @State private var open = false
+
+    private var folders: [FolderEntry] { AlertFolders.offered(state.tree) }
+
+    var body: some View {
+        DisclosureGroup(isExpanded: $open) {
+            ForEach(folders) { f in
+                Toggle(isOn: Binding(get: { chosen.contains(f.box.id) }, set: { on in
+                    if on { chosen.insert(f.box.id) } else { chosen.remove(f.box.id) }
+                    save()
+                })) {
+                    Label(f.box.name, systemImage: f.box.icon)
+                        .padding(.leading, CGFloat(f.depth) * 16)
+                }
+            }
+        } label: {
+            HStack {
+                if named { Text("Alerts for \(state.account.label)") } else { Text("Alert me about") }
+                Spacer()
+                Text(summary).foregroundStyle(.secondary)
+            }
+        }
+        .onAppear(perform: load)
+        .onChange(of: state.mailboxes) { _, _ in load() }
+    }
+
+    private var summary: String {
+        let inbox = state.box("inbox")?.id
+        if chosen.isEmpty { return String(localized: "No folders") }
+        if let inbox, chosen == [inbox] { return String(localized: "Inbox only") }
+        return String(localized: "\(chosen.count) folders")
+    }
+
+    private func load() {
+        chosen = Set(AlertFolders.chosen(state.id) ?? [state.box("inbox")?.id].compactMap { $0 })
+    }
+
+    private func save() {
+        // Kept in folder order, dropping any folder that has since gone.
+        let ids = folders.map(\.box.id).filter { chosen.contains($0) }
+        AlertFolders.set(ids, account: state.id, inbox: state.box("inbox")?.id)
+    }
+}

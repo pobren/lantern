@@ -705,5 +705,15 @@
   "You said maybe.": "Je hebt misschien gezegd.",
   "You said maybe. %@ has been told.": "Je hebt misschien gezegd. %@ is op de hoogte.",
   "Your email couldn't be sent: %@ It's still in Drafts.": "Je e-mail kon niet worden verstuurd: %@ Hij staat nog in Concepten.",
-  "Your mail server doesn't support Undo send, so it's now off for this account. ": "Je mailserver ondersteunt herstel versturen niet, dus het staat nu uit voor dit account. "
+  "Your mail server doesn't support Undo send, so it's now off for this account. ": "Je mailserver ondersteunt herstel versturen niet, dus het staat nu uit voor dit account. ",
+  "No folders": "Geen mappen",
+  "Inbox only": "Alleen Inkomend",
+  "Alerts for %@": "Meldingen voor %@",
+  "Alert me about": "Meldingen voor",
+  "Only these folders alert you. With instant alerts, mail that rules file in other folders still comes in quietly, with no sound, and waits in Notification Centre.": "Alleen deze mappen geven een melding. Met directe meldingen komt mail die regels in andere mappen zetten toch stil binnen, zonder geluid, en wacht in het berichtencentrum.",
+  "%lld folders": {
+    "one": "%lld map",
+    "other": "%lld mappen"
+  },
+  "Only these folders tell you about new mail.": "Alleen deze mappen melden nieuwe mail."
 }

@@ -810,5 +810,17 @@
   "You said maybe.": "Odpowiedziano: może.",
   "You said maybe. %@ has been told.": "Odpowiedziano: może. %@ otrzymał(a) informację.",
   "Your email couldn't be sent: %@ It's still in Drafts.": "Nie udało się wysłać wiadomości: %@ Jest nadal w Wersjach roboczych.",
-  "Your mail server doesn't support Undo send, so it's now off for this account. ": "Twój serwer poczty nie obsługuje cofania wysłania, więc dla tego konta jest teraz wyłączone. "
+  "Your mail server doesn't support Undo send, so it's now off for this account. ": "Twój serwer poczty nie obsługuje cofania wysłania, więc dla tego konta jest teraz wyłączone. ",
+  "No folders": "Brak folderów",
+  "Inbox only": "Tylko Odebrane",
+  "Alerts for %@": "Powiadomienia dla %@",
+  "Alert me about": "Powiadomienia dla",
+  "Only these folders alert you. With instant alerts, mail that rules file in other folders still comes in quietly, with no sound, and waits in Notification Centre.": "Tylko te foldery wysyłają powiadomienia. Przy natychmiastowych powiadomieniach poczta, którą reguły przenoszą do innych folderów, i tak przychodzi po cichu, bez dźwięku, i czeka w centrum powiadomień.",
+  "%lld folders": {
+    "one": "%lld folder",
+    "few": "%lld foldery",
+    "many": "%lld folderów",
+    "other": "%lld folderu"
+  },
+  "Only these folders tell you about new mail.": "Tylko te foldery informują o nowej poczcie."
 }
