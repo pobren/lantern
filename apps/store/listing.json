@@ -28,7 +28,7 @@
       "APP_DESKTOP": "mac-"
     }
   },
-  "build": "",
+  "build": "345",
   "keepScreenshots": true,
   "whatsNew": "Alerts your way, and a tidier iPhone.\n\n• Choose which folders alert you, in Settings > Notifications (thanks to Michael for the idea)\n• On iPhone the email header folds away as you scroll, so you see more of the email\n• Unsubscribe and Show pictures sit side by side above the email\n• Turning off sender pictures now hides them everywhere, including Newsletters\n• Newsletter buttons stay neat at larger text sizes\n• Sign in with Thundermail, Mailbux and Faivelo"
 }
