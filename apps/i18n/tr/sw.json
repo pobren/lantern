@@ -708,5 +708,15 @@
   "Your mail server doesn't support Undo send, so it's now off for this account. ": "Seva yako ya barua haitumii kutendua kutuma, kwa hiyo sasa imezimwa kwa akaunti hii. ",
   "Show sender pictures": "Onyesha picha za watumaji",
   "Each sender's Gravatar picture, or their initials. Turn this off for a tidier list.": "Picha ya Gravatar ya kila mtumaji, au herufi za mwanzo za jina. Zima ili orodha iwe nadhifu zaidi.",
-  "Shows who sent it, and when": "Huonyesha nani aliituma na lini"
+  "Shows who sent it, and when": "Huonyesha nani aliituma na lini",
+  "No folders": "Hakuna folda",
+  "Inbox only": "Kikasha tu",
+  "Alerts for %@": "Arifa za %@",
+  "Alert me about": "Arifa za",
+  "Only these folders alert you. With instant alerts, mail that rules file in other folders still comes in quietly, with no sound, and waits in Notification Centre.": "Folda hizi tu ndizo hukuarifu. Ukiwa na arifa za papo hapo, barua ambazo sheria huziweka kwenye folda nyingine bado hufika kimya, bila sauti, na husubiri kwenye Kituo cha Arifa.",
+  "%lld folders": {
+    "one": "folda %lld",
+    "other": "folda %lld"
+  },
+  "Only these folders tell you about new mail.": "Folda hizi tu ndizo hukujulisha barua mpya."
 }

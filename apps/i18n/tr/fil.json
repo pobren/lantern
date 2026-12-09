@@ -708,5 +708,15 @@
   "Your mail server doesn't support Undo send, so it's now off for this account. ": "Hindi sinusuportahan ng iyong mail server ang pag-undo ng pagpapadala, kaya naka-off na ito para sa account na ito. ",
   "Show sender pictures": "Ipakita ang mga larawan ng nagpadala",
   "Each sender's Gravatar picture, or their initials. Turn this off for a tidier list.": "Ang larawan sa Gravatar ng bawat nagpadala, o ang kanilang inisyal. I-off para mas malinis ang listahan.",
-  "Shows who sent it, and when": "Ipinapakita kung sino ang nagpadala at kailan"
+  "Shows who sent it, and when": "Ipinapakita kung sino ang nagpadala at kailan",
+  "No folders": "Walang folder",
+  "Inbox only": "Inbox lang",
+  "Alerts for %@": "Mga alerto para sa %@",
+  "Alert me about": "Mga alerto para sa",
+  "Only these folders alert you. With instant alerts, mail that rules file in other folders still comes in quietly, with no sound, and waits in Notification Centre.": "Ang mga folder lang na ito ang mag-a-alerto sa iyo. Sa instant alerts, ang mail na inilalagay ng mga patakaran sa ibang folder ay darating pa rin nang tahimik, walang tunog, at maghihintay sa Notification Center.",
+  "%lld folders": {
+    "one": "%lld folder",
+    "other": "%lld na folder"
+  },
+  "Only these folders tell you about new mail.": "Ang mga folder lang na ito ang nagsasabi ng bagong mail."
 }

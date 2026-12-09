@@ -708,5 +708,14 @@
   "Your mail server doesn't support Undo send, so it's now off for this account. ": "เซิร์ฟเวอร์อีเมลของคุณไม่รองรับการเลิกทำการส่ง จึงปิดไว้สำหรับบัญชีนี้แล้ว ",
   "Show sender pictures": "แสดงรูปผู้ส่ง",
   "Each sender's Gravatar picture, or their initials. Turn this off for a tidier list.": "รูป Gravatar ของผู้ส่งแต่ละคน หรืออักษรย่อชื่อ ปิดเพื่อให้รายการดูโล่งขึ้น",
-  "Shows who sent it, and when": "แสดงผู้ส่งและเวลาที่ส่ง"
+  "Shows who sent it, and when": "แสดงผู้ส่งและเวลาที่ส่ง",
+  "No folders": "ไม่มีโฟลเดอร์",
+  "Inbox only": "เฉพาะกล่องเข้า",
+  "Alerts for %@": "การแจ้งเตือนสำหรับ %@",
+  "Alert me about": "แจ้งเตือนจาก",
+  "Only these folders alert you. With instant alerts, mail that rules file in other folders still comes in quietly, with no sound, and waits in Notification Centre.": "เฉพาะโฟลเดอร์เหล่านี้ที่จะแจ้งเตือน เมื่อเปิดการแจ้งเตือนทันที อีเมลที่กฎย้ายไปโฟลเดอร์อื่นจะยังเข้ามาอย่างเงียบๆ ไม่มีเสียง และรออยู่ในศูนย์การแจ้งเตือน",
+  "%lld folders": {
+    "other": "%lld โฟลเดอร์"
+  },
+  "Only these folders tell you about new mail.": "เฉพาะโฟลเดอร์เหล่านี้ที่แจ้งอีเมลใหม่"
 }

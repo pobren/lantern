@@ -708,5 +708,15 @@
   "Your mail server doesn't support Undo send, so it's now off for this account. ": "Dein Mailserver unterstützt kein Senden widerrufen, deshalb ist es für dieses Konto jetzt aus. ",
   "Show sender pictures": "Absenderbilder anzeigen",
   "Each sender's Gravatar picture, or their initials. Turn this off for a tidier list.": "Das Gravatar-Bild jedes Absenders oder seine Initialen. Ausschalten für eine aufgeräumtere Liste.",
-  "Shows who sent it, and when": "Zeigt, wer sie wann gesendet hat"
+  "Shows who sent it, and when": "Zeigt, wer sie wann gesendet hat",
+  "No folders": "Keine Ordner",
+  "Inbox only": "Nur Eingang",
+  "Alerts for %@": "Mitteilungen für %@",
+  "Alert me about": "Mitteilungen für",
+  "Only these folders alert you. With instant alerts, mail that rules file in other folders still comes in quietly, with no sound, and waits in Notification Centre.": "Nur diese Ordner benachrichtigen dich. Mit Sofortmitteilungen kommt E-Mail, die Regeln in andere Ordner sortieren, trotzdem leise an, ohne Ton, und wartet in der Mitteilungszentrale.",
+  "%lld folders": {
+    "one": "%lld Ordner",
+    "other": "%lld Ordner"
+  },
+  "Only these folders tell you about new mail.": "Nur diese Ordner melden neue E-Mails."
 }

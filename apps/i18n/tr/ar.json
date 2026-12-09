@@ -848,5 +848,19 @@
   "Your mail server doesn't support Undo send, so it's now off for this account. ": "خادم بريدك لا يدعم التراجع عن الإرسال، لذا أصبح متوقفًا لهذا الحساب. ",
   "Show sender pictures": "إظهار صور المرسلين",
   "Each sender's Gravatar picture, or their initials. Turn this off for a tidier list.": "صورة Gravatar لكل مرسل أو الأحرف الأولى من اسمه. أوقفه لقائمة أكثر ترتيبًا.",
-  "Shows who sent it, and when": "يعرض المرسل ووقت الإرسال"
+  "Shows who sent it, and when": "يعرض المرسل ووقت الإرسال",
+  "No folders": "لا مجلدات",
+  "Inbox only": "الوارد فقط",
+  "Alerts for %@": "تنبيهات %@",
+  "Alert me about": "التنبيهات",
+  "Only these folders alert you. With instant alerts, mail that rules file in other folders still comes in quietly, with no sound, and waits in Notification Centre.": "هذه المجلدات فقط تنبهك. مع التنبيهات الفورية، يصل البريد الذي تنقله القواعد إلى مجلدات أخرى بهدوء دون صوت، وينتظر في مركز الإشعارات.",
+  "%lld folders": {
+    "zero": "%lld مجلد",
+    "one": "مجلد واحد",
+    "two": "مجلدان",
+    "few": "%lld مجلدات",
+    "many": "%lld مجلدًا",
+    "other": "%lld مجلد"
+  },
+  "Only these folders tell you about new mail.": "هذه المجلدات فقط تخبرك بالبريد الجديد."
 }

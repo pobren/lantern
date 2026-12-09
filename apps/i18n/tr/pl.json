@@ -813,5 +813,17 @@
   "Your mail server doesn't support Undo send, so it's now off for this account. ": "Twój serwer poczty nie obsługuje cofania wysłania, więc dla tego konta jest teraz wyłączone. ",
   "Show sender pictures": "Pokazuj zdjęcia nadawców",
   "Each sender's Gravatar picture, or their initials. Turn this off for a tidier list.": "Zdjęcie Gravatar każdego nadawcy lub jego inicjały. Wyłącz, aby lista była bardziej przejrzysta.",
-  "Shows who sent it, and when": "Pokazuje, kto i kiedy wysłał"
+  "Shows who sent it, and when": "Pokazuje, kto i kiedy wysłał",
+  "No folders": "Brak folderów",
+  "Inbox only": "Tylko Odebrane",
+  "Alerts for %@": "Powiadomienia dla %@",
+  "Alert me about": "Powiadomienia dla",
+  "Only these folders alert you. With instant alerts, mail that rules file in other folders still comes in quietly, with no sound, and waits in Notification Centre.": "Tylko te foldery wysyłają powiadomienia. Przy natychmiastowych powiadomieniach poczta, którą reguły przenoszą do innych folderów, i tak przychodzi po cichu, bez dźwięku, i czeka w centrum powiadomień.",
+  "%lld folders": {
+    "one": "%lld folder",
+    "few": "%lld foldery",
+    "many": "%lld folderów",
+    "other": "%lld folderu"
+  },
+  "Only these folders tell you about new mail.": "Tylko te foldery informują o nowej poczcie."
 }

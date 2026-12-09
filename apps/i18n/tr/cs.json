@@ -813,5 +813,17 @@
   "Your mail server doesn't support Undo send, so it's now off for this account. ": "Váš poštovní server nepodporuje odvolání odeslání, proto je teď pro tento účet vypnuté. ",
   "Show sender pictures": "Zobrazovat fotky odesílatelů",
   "Each sender's Gravatar picture, or their initials. Turn this off for a tidier list.": "Fotka Gravatar každého odesílatele nebo jeho iniciály. Vypněte pro přehlednější seznam.",
-  "Shows who sent it, and when": "Ukáže, kdo a kdy poslal"
+  "Shows who sent it, and when": "Ukáže, kdo a kdy poslal",
+  "No folders": "Žádné složky",
+  "Inbox only": "Jen Přijaté",
+  "Alerts for %@": "Upozornění pro %@",
+  "Alert me about": "Upozornění pro",
+  "Only these folders alert you. With instant alerts, mail that rules file in other folders still comes in quietly, with no sound, and waits in Notification Centre.": "Upozorňují jen tyto složky. S okamžitými upozorněními přijde pošta, kterou pravidla přesunou do jiných složek, i tak potichu, bez zvuku, a počká v Oznamovacím centru.",
+  "%lld folders": {
+    "one": "%lld složka",
+    "few": "%lld složky",
+    "many": "%lld složky",
+    "other": "%lld složek"
+  },
+  "Only these folders tell you about new mail.": "O nové poště upozorňují jen tyto složky."
 }

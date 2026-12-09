@@ -720,5 +720,15 @@
   "Your mail server doesn't support Undo send, so it's now off for this account. ": "Sähköpostipalvelimesi ei tue lähetyksen kumoamista, joten se on nyt pois päältä tältä tililtä. ",
   "Show sender pictures": "Näytä lähettäjien kuvat",
   "Each sender's Gravatar picture, or their initials. Turn this off for a tidier list.": "Kunkin lähettäjän Gravatar-kuva tai nimikirjaimet. Laita pois päältä, niin lista on siistimpi.",
-  "Shows who sent it, and when": "Näyttää lähettäjän ja ajan"
+  "Shows who sent it, and when": "Näyttää lähettäjän ja ajan",
+  "No folders": "Ei kansioita",
+  "Inbox only": "Vain Saapuneet",
+  "Alerts for %@": "Ilmoitukset: %@",
+  "Alert me about": "Ilmoitukset",
+  "Only these folders alert you. With instant alerts, mail that rules file in other folders still comes in quietly, with no sound, and waits in Notification Centre.": "Vain nämä kansiot ilmoittavat. Pikailmoituksilla sääntöjen muihin kansioihin siirtämä posti tulee silti hiljaa ilman ääntä ja odottaa Ilmoituskeskuksessa.",
+  "%lld folders": {
+    "one": "%lld kansio",
+    "other": "%lld kansiota"
+  },
+  "Only these folders tell you about new mail.": "Vain nämä kansiot ilmoittavat uudesta postista."
 }

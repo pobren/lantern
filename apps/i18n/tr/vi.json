@@ -708,5 +708,14 @@
   "Your mail server doesn't support Undo send, so it's now off for this account. ": "Máy chủ thư của bạn không hỗ trợ hoàn tác gửi, nên tính năng này giờ đã tắt cho tài khoản này. ",
   "Show sender pictures": "Hiện ảnh người gửi",
   "Each sender's Gravatar picture, or their initials. Turn this off for a tidier list.": "Ảnh Gravatar của từng người gửi, hoặc chữ cái đầu tên. Tắt để danh sách gọn hơn.",
-  "Shows who sent it, and when": "Hiện ai đã gửi và khi nào"
+  "Shows who sent it, and when": "Hiện ai đã gửi và khi nào",
+  "No folders": "Không có thư mục",
+  "Inbox only": "Chỉ Hộp thư đến",
+  "Alerts for %@": "Cảnh báo cho %@",
+  "Alert me about": "Cảnh báo cho",
+  "Only these folders alert you. With instant alerts, mail that rules file in other folders still comes in quietly, with no sound, and waits in Notification Centre.": "Chỉ những thư mục này báo cho bạn. Với cảnh báo tức thì, thư mà quy tắc chuyển vào thư mục khác vẫn đến lặng lẽ, không có âm thanh, và nằm trong Trung tâm thông báo.",
+  "%lld folders": {
+    "other": "%lld thư mục"
+  },
+  "Only these folders tell you about new mail.": "Chỉ những thư mục này báo thư mới."
 }

@@ -792,5 +792,16 @@
   "Your mail server doesn't support Undo send, so it's now off for this account. ": "Serverul tău de e-mail nu acceptă anularea trimiterii, așa că acum este dezactivată pentru acest cont. ",
   "Show sender pictures": "Afișează pozele expeditorilor",
   "Each sender's Gravatar picture, or their initials. Turn this off for a tidier list.": "Poza Gravatar a fiecărui expeditor sau inițialele sale. Dezactivează pentru o listă mai aerisită.",
-  "Shows who sent it, and when": "Arată cine a trimis-o și când"
+  "Shows who sent it, and when": "Arată cine a trimis-o și când",
+  "No folders": "Niciun dosar",
+  "Inbox only": "Doar Inbox",
+  "Alerts for %@": "Alerte pentru %@",
+  "Alert me about": "Alerte pentru",
+  "Only these folders alert you. With instant alerts, mail that rules file in other folders still comes in quietly, with no sound, and waits in Notification Centre.": "Doar aceste dosare te alertează. Cu alertele instantanee, mesajele pe care regulile le mută în alte dosare sosesc totuși discret, fără sunet, și așteaptă în Centrul de notificări.",
+  "%lld folders": {
+    "one": "%lld dosar",
+    "few": "%lld dosare",
+    "other": "%lld de dosare"
+  },
+  "Only these folders tell you about new mail.": "Doar aceste dosare anunță mesajele noi."
 }

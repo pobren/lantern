@@ -708,5 +708,15 @@
   "Your mail server doesn't support Undo send, so it's now off for this account. ": "Jou e-posbediener ondersteun nie Ontdoen stuur nie, so dit is nou af vir hierdie rekening. ",
   "Show sender pictures": "Wys senders se foto’s",
   "Each sender's Gravatar picture, or their initials. Turn this off for a tidier list.": "Elke sender se Gravatar-foto, of hul voorletters. Skakel dit af vir ’n netter lys.",
-  "Shows who sent it, and when": "Wys wie dit gestuur het en wanneer"
+  "Shows who sent it, and when": "Wys wie dit gestuur het en wanneer",
+  "No folders": "Geen vouers",
+  "Inbox only": "Net Inkassie",
+  "Alerts for %@": "Waarskuwings vir %@",
+  "Alert me about": "Waarskuwings vir",
+  "Only these folders alert you. With instant alerts, mail that rules file in other folders still comes in quietly, with no sound, and waits in Notification Centre.": "Net hierdie vouers waarsku jou. Met kitswaarskuwings kom e-pos wat reëls na ander vouers skuif steeds stil in, sonder klank, en wag in die Kennisgewingsentrum.",
+  "%lld folders": {
+    "one": "%lld vouer",
+    "other": "%lld vouers"
+  },
+  "Only these folders tell you about new mail.": "Net hierdie vouers laat weet jou van nuwe e-pos."
 }

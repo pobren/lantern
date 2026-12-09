@@ -708,5 +708,15 @@
   "Your mail server doesn't support Undo send, so it's now off for this account. ": "আপনার মেল সার্ভার পাঠানো পূর্বাবস্থায় ফেরানো সমর্থন করে না, তাই এই অ্যাকাউন্টে এটি এখন বন্ধ। ",
   "Show sender pictures": "প্রেরকের ছবি দেখান",
   "Each sender's Gravatar picture, or their initials. Turn this off for a tidier list.": "প্রত্যেক প্রেরকের Gravatar ছবি, বা নামের আদ্যক্ষর। তালিকা আরও পরিচ্ছন্ন রাখতে এটি বন্ধ করুন।",
-  "Shows who sent it, and when": "কে এবং কখন পাঠিয়েছে দেখায়"
+  "Shows who sent it, and when": "কে এবং কখন পাঠিয়েছে দেখায়",
+  "No folders": "কোনো ফোল্ডার নেই",
+  "Inbox only": "শুধু ইনবক্স",
+  "Alerts for %@": "%@-এর সতর্কতা",
+  "Alert me about": "সতর্কতা",
+  "Only these folders alert you. With instant alerts, mail that rules file in other folders still comes in quietly, with no sound, and waits in Notification Centre.": "শুধু এই ফোল্ডারগুলো আপনাকে সতর্ক করে। তাৎক্ষণিক সতর্কতায়, নিয়ম যে মেল অন্য ফোল্ডারে রাখে তা তবুও নিঃশব্দে আসে এবং নোটিফিকেশন সেন্টারে থাকে।",
+  "%lld folders": {
+    "one": "%lld টি ফোল্ডার",
+    "other": "%lld টি ফোল্ডার"
+  },
+  "Only these folders tell you about new mail.": "শুধু এই ফোল্ডারগুলো নতুন মেলের খবর দেয়।"
 }

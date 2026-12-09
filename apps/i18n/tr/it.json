@@ -708,5 +708,15 @@
   "Your mail server doesn't support Undo send, so it's now off for this account. ": "Il tuo server di posta non supporta l’annullamento dell’invio, quindi ora è disattivato per questo account. ",
   "Show sender pictures": "Mostra le foto dei mittenti",
   "Each sender's Gravatar picture, or their initials. Turn this off for a tidier list.": "La foto Gravatar di ogni mittente o le sue iniziali. Disattiva per un elenco più pulito.",
-  "Shows who sent it, and when": "Mostra chi l’ha inviata e quando"
+  "Shows who sent it, and when": "Mostra chi l’ha inviata e quando",
+  "No folders": "Nessuna cartella",
+  "Inbox only": "Solo In arrivo",
+  "Alerts for %@": "Avvisi per %@",
+  "Alert me about": "Avvisi per",
+  "Only these folders alert you. With instant alerts, mail that rules file in other folders still comes in quietly, with no sound, and waits in Notification Centre.": "Solo queste cartelle ti avvisano. Con gli avvisi immediati, le email che le regole spostano in altre cartelle arrivano comunque in silenzio, senza suono, e restano nel Centro Notifiche.",
+  "%lld folders": {
+    "one": "%lld cartella",
+    "other": "%lld cartelle"
+  },
+  "Only these folders tell you about new mail.": "Solo queste cartelle segnalano le nuove email."
 }

@@ -708,5 +708,15 @@
   "Your mail server doesn't support Undo send, so it's now off for this account. ": "A levelezőszervered nem támogatja a küldés visszavonását, ezért ennél a fióknál most ki van kapcsolva. ",
   "Show sender pictures": "Feladók képeinek mutatása",
   "Each sender's Gravatar picture, or their initials. Turn this off for a tidier list.": "Minden feladó Gravatar-képe vagy monogramja. Kapcsold ki a letisztultabb listáért.",
-  "Shows who sent it, and when": "Megmutatja, ki és mikor küldte"
+  "Shows who sent it, and when": "Megmutatja, ki és mikor küldte",
+  "No folders": "Nincs mappa",
+  "Inbox only": "Csak Bejövő",
+  "Alerts for %@": "Értesítések: %@",
+  "Alert me about": "Értesítések",
+  "Only these folders alert you. With instant alerts, mail that rules file in other folders still comes in quietly, with no sound, and waits in Notification Centre.": "Csak ezek a mappák értesítenek. Azonnali értesítésekkel a szabályok által más mappákba tett levelek is megérkeznek, csendben, hang nélkül, és az Értesítési központban várnak.",
+  "%lld folders": {
+    "one": "%lld mappa",
+    "other": "%lld mappa"
+  },
+  "Only these folders tell you about new mail.": "Csak ezek a mappák jeleznek új levelet."
 }

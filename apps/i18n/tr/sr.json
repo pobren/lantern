@@ -792,5 +792,16 @@
   "Your mail server doesn't support Undo send, so it's now off for this account. ": "Ваш сервер поште не подржава опозив слања, па је сада искључен за овај налог. ",
   "Show sender pictures": "Прикажи слике пошиљалаца",
   "Each sender's Gravatar picture, or their initials. Turn this off for a tidier list.": "Gravatar слика сваког пошиљаоца или његови иницијали. Искључите за уреднију листу.",
-  "Shows who sent it, and when": "Приказује ко је послао и када"
+  "Shows who sent it, and when": "Приказује ко је послао и када",
+  "No folders": "Нема фасцикли",
+  "Inbox only": "Само Пријемно сандуче",
+  "Alerts for %@": "Обавештења за %@",
+  "Alert me about": "Обавештења за",
+  "Only these folders alert you. With instant alerts, mail that rules file in other folders still comes in quietly, with no sound, and waits in Notification Centre.": "Само ове фасцикле шаљу обавештења. Са тренутним обавештењима пошта коју правила преместе у друге фасцикле и даље стиже тихо, без звука, и чека у Центру за обавештења.",
+  "%lld folders": {
+    "one": "%lld фасцикла",
+    "few": "%lld фасцикле",
+    "other": "%lld фасцикли"
+  },
+  "Only these folders tell you about new mail.": "Само ове фасцикле јављају нову пошту."
 }

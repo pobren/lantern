@@ -708,5 +708,15 @@
   "Your mail server doesn't support Undo send, so it's now off for this account. ": "El teu servidor de correu no admet desfer l'enviament, així que ara està desactivat per a aquest compte. ",
   "Show sender pictures": "Mostra les fotos dels remitents",
   "Each sender's Gravatar picture, or their initials. Turn this off for a tidier list.": "La foto de Gravatar de cada remitent o les seves inicials. Desactiva-ho per a una llista més neta.",
-  "Shows who sent it, and when": "Mostra qui l’ha enviat i quan"
+  "Shows who sent it, and when": "Mostra qui l’ha enviat i quan",
+  "No folders": "Cap carpeta",
+  "Inbox only": "Només Entrada",
+  "Alerts for %@": "Avisos per a %@",
+  "Alert me about": "Avisos per a",
+  "Only these folders alert you. With instant alerts, mail that rules file in other folders still comes in quietly, with no sound, and waits in Notification Centre.": "Només aquestes carpetes t’avisen. Amb els avisos instantanis, el correu que les regles posen en altres carpetes arriba igualment en silenci, sense so, i espera al centre de notificacions.",
+  "%lld folders": {
+    "one": "%lld carpeta",
+    "other": "%lld carpetes"
+  },
+  "Only these folders tell you about new mail.": "Només aquestes carpetes avisen del correu nou."
 }

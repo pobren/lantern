@@ -813,5 +813,17 @@
   "Your mail server doesn't support Undo send, so it's now off for this account. ": "Ваш поштовий сервер не підтримує скасування надсилання, тож для цього облікового запису його вимкнено. ",
   "Show sender pictures": "Показувати фото відправників",
   "Each sender's Gravatar picture, or their initials. Turn this off for a tidier list.": "Фото Gravatar кожного відправника або його ініціали. Вимкніть, щоб список був охайнішим.",
-  "Shows who sent it, and when": "Показує, хто і коли надіслав"
+  "Shows who sent it, and when": "Показує, хто і коли надіслав",
+  "No folders": "Немає папок",
+  "Inbox only": "Лише «Вхідні»",
+  "Alerts for %@": "Сповіщення для %@",
+  "Alert me about": "Сповіщення для",
+  "Only these folders alert you. With instant alerts, mail that rules file in other folders still comes in quietly, with no sound, and waits in Notification Centre.": "Сповіщають лише ці папки. З миттєвими сповіщеннями пошта, яку правила розкладають по інших папках, однаково надходить тихо, без звуку, і чекає в Центрі сповіщень.",
+  "%lld folders": {
+    "one": "%lld папка",
+    "few": "%lld папки",
+    "many": "%lld папок",
+    "other": "%lld папки"
+  },
+  "Only these folders tell you about new mail.": "Про нову пошту повідомляють лише ці папки."
 }

@@ -813,5 +813,17 @@
   "Your mail server doesn't support Undo send, so it's now off for this account. ": "Ваш почтовый сервер не поддерживает отмену отправки, поэтому для этого аккаунта она теперь выключена. ",
   "Show sender pictures": "Показывать фото отправителей",
   "Each sender's Gravatar picture, or their initials. Turn this off for a tidier list.": "Фото Gravatar каждого отправителя или его инициалы. Выключите, чтобы список был аккуратнее.",
-  "Shows who sent it, and when": "Показывает, кто и когда отправил"
+  "Shows who sent it, and when": "Показывает, кто и когда отправил",
+  "No folders": "Нет папок",
+  "Inbox only": "Только «Входящие»",
+  "Alerts for %@": "Уведомления для %@",
+  "Alert me about": "Уведомления для",
+  "Only these folders alert you. With instant alerts, mail that rules file in other folders still comes in quietly, with no sound, and waits in Notification Centre.": "Уведомляют только эти папки. С мгновенными уведомлениями почта, которую правила раскладывают по другим папкам, всё равно приходит тихо, без звука, и ждёт в Центре уведомлений.",
+  "%lld folders": {
+    "one": "%lld папка",
+    "few": "%lld папки",
+    "many": "%lld папок",
+    "other": "%lld папки"
+  },
+  "Only these folders tell you about new mail.": "О новой почте сообщают только эти папки."
 }

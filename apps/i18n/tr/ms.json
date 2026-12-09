@@ -708,5 +708,14 @@
   "Your mail server doesn't support Undo send, so it's now off for this account. ": "Pelayan mel anda tidak menyokong buat asal hantar, jadi ia kini dimatikan untuk akaun ini. ",
   "Show sender pictures": "Tunjukkan gambar pengirim",
   "Each sender's Gravatar picture, or their initials. Turn this off for a tidier list.": "Gambar Gravatar setiap pengirim, atau huruf awal nama mereka. Matikan untuk senarai yang lebih kemas.",
-  "Shows who sent it, and when": "Menunjukkan siapa yang menghantar dan bila"
+  "Shows who sent it, and when": "Menunjukkan siapa yang menghantar dan bila",
+  "No folders": "Tiada folder",
+  "Inbox only": "Peti Masuk sahaja",
+  "Alerts for %@": "Amaran untuk %@",
+  "Alert me about": "Amaran untuk",
+  "Only these folders alert you. With instant alerts, mail that rules file in other folders still comes in quietly, with no sound, and waits in Notification Centre.": "Hanya folder ini yang memberi amaran. Dengan amaran segera, e-mel yang dipindahkan peraturan ke folder lain tetap masuk secara senyap, tanpa bunyi, dan menunggu di Pusat Pemberitahuan.",
+  "%lld folders": {
+    "other": "%lld folder"
+  },
+  "Only these folders tell you about new mail.": "Hanya folder ini yang memberitahu e-mel baharu."
 }

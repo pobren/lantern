@@ -708,5 +708,14 @@
   "Your mail server doesn't support Undo send, so it's now off for this account. ": "お使いのメールサーバは送信の取り消しに対応していないため、このアカウントではオフになりました。 ",
   "Show sender pictures": "差出人の画像を表示",
   "Each sender's Gravatar picture, or their initials. Turn this off for a tidier list.": "差出人ごとの Gravatar 画像、または頭文字です。オフにすると一覧がすっきりします。",
-  "Shows who sent it, and when": "差出人と日時を表示します"
+  "Shows who sent it, and when": "差出人と日時を表示します",
+  "No folders": "フォルダなし",
+  "Inbox only": "受信のみ",
+  "Alerts for %@": "%@ の通知",
+  "Alert me about": "通知するフォルダ",
+  "Only these folders alert you. With instant alerts, mail that rules file in other folders still comes in quietly, with no sound, and waits in Notification Centre.": "これらのフォルダだけが通知します。即時通知では、ルールでほかのフォルダに振り分けられたメールもサウンドなしで静かに届き、通知センターに表示されます。",
+  "%lld folders": {
+    "other": "%lld 個のフォルダ"
+  },
+  "Only these folders tell you about new mail.": "新着メールを知らせるのはこれらのフォルダだけです。"
 }

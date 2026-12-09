@@ -22,6 +22,8 @@ struct PushRecord: Codable {
     var lastEmail: String?
     var unread: Int?            // this account's unread inbox count when the last alert came in
     var badge: Bool?            // the app's "unread count on the app icon" setting
+    var folders: [String]?      // folders that alert (mailbox ids); nil means the Inbox only. Others come in quietly.
+    var lastQuiet: String?      // the last email that came in quietly, from a folder that doesn't alert
 
 
     func privateKey() throws -> P256.KeyAgreement.PrivateKey { try P256.KeyAgreement.PrivateKey(rawRepresentation: key) }

@@ -708,5 +708,15 @@
   "Your mail server doesn't support Undo send, so it's now off for this account. ": "Posta sunucunuz göndermeyi geri almayı desteklemiyor, bu yüzden bu hesap için artık kapalı. ",
   "Show sender pictures": "Gönderen resimlerini göster",
   "Each sender's Gravatar picture, or their initials. Turn this off for a tidier list.": "Her gönderenin Gravatar resmi ya da baş harfleri. Daha sade bir liste için kapatın.",
-  "Shows who sent it, and when": "Kimin ne zaman gönderdiğini gösterir"
+  "Shows who sent it, and when": "Kimin ne zaman gönderdiğini gösterir",
+  "No folders": "Klasör yok",
+  "Inbox only": "Yalnızca Gelen Kutusu",
+  "Alerts for %@": "%@ için uyarılar",
+  "Alert me about": "Uyarılar",
+  "Only these folders alert you. With instant alerts, mail that rules file in other folders still comes in quietly, with no sound, and waits in Notification Centre.": "Yalnızca bu klasörler uyarır. Anında uyarılarla, kuralların başka klasörlere taşıdığı e-postalar yine sessizce, ses çıkarmadan gelir ve Bildirim Merkezi’nde bekler.",
+  "%lld folders": {
+    "one": "%lld klasör",
+    "other": "%lld klasör"
+  },
+  "Only these folders tell you about new mail.": "Yeni e-postayı yalnızca bu klasörler bildirir."
 }

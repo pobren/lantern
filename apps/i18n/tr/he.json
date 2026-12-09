@@ -788,5 +788,16 @@
   "Your mail server doesn't support Undo send, so it's now off for this account. ": "שרת הדואר שלכם לא תומך בביטול שליחה, ולכן האפשרות כבויה עכשיו בחשבון הזה. ",
   "Show sender pictures": "הצגת תמונות שולחים",
   "Each sender's Gravatar picture, or their initials. Turn this off for a tidier list.": "תמונת ה‑Gravatar של כל שולח, או ראשי התיבות שלו. כבו לרשימה נקייה יותר.",
-  "Shows who sent it, and when": "מציג מי שלח ומתי"
+  "Shows who sent it, and when": "מציג מי שלח ומתי",
+  "No folders": "אין תיקיות",
+  "Inbox only": "דואר נכנס בלבד",
+  "Alerts for %@": "התראות עבור %@",
+  "Alert me about": "התראות עבור",
+  "Only these folders alert you. With instant alerts, mail that rules file in other folders still comes in quietly, with no sound, and waits in Notification Centre.": "רק התיקיות האלה שולחות התראה. עם התראות מיידיות, דואר שכללים מעבירים לתיקיות אחרות עדיין מגיע בשקט, בלי צליל, ומחכה במרכז העדכונים.",
+  "%lld folders": {
+    "one": "תיקייה אחת",
+    "two": "%lld תיקיות",
+    "other": "%lld תיקיות"
+  },
+  "Only these folders tell you about new mail.": "רק התיקיות האלה מודיעות על דואר חדש."
 }

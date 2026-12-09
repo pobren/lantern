@@ -708,5 +708,15 @@
   "Your mail server doesn't support Undo send, so it's now off for this account. ": "Je mailserver ondersteunt herstel versturen niet, dus het staat nu uit voor dit account. ",
   "Show sender pictures": "Toon afzenderfoto’s",
   "Each sender's Gravatar picture, or their initials. Turn this off for a tidier list.": "De Gravatar-foto van elke afzender, of de initialen. Zet dit uit voor een rustigere lijst.",
-  "Shows who sent it, and when": "Toont wie het stuurde en wanneer"
+  "Shows who sent it, and when": "Toont wie het stuurde en wanneer",
+  "No folders": "Geen mappen",
+  "Inbox only": "Alleen Inkomend",
+  "Alerts for %@": "Meldingen voor %@",
+  "Alert me about": "Meldingen voor",
+  "Only these folders alert you. With instant alerts, mail that rules file in other folders still comes in quietly, with no sound, and waits in Notification Centre.": "Alleen deze mappen geven een melding. Met directe meldingen komt mail die regels in andere mappen zetten toch stil binnen, zonder geluid, en wacht in het berichtencentrum.",
+  "%lld folders": {
+    "one": "%lld map",
+    "other": "%lld mappen"
+  },
+  "Only these folders tell you about new mail.": "Alleen deze mappen melden nieuwe mail."
 }

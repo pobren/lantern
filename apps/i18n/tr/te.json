@@ -708,5 +708,15 @@
   "Your mail server doesn't support Undo send, so it's now off for this account. ": "మీ మెయిల్ సర్వర్ పంపడం రద్దు చేయడాన్ని సపోర్ట్ చేయదు, కాబట్టి ఈ ఖాతాకు అది ఇప్పుడు ఆఫ్‌లో ఉంది. ",
   "Show sender pictures": "పంపినవారి చిత్రాలను చూపు",
   "Each sender's Gravatar picture, or their initials. Turn this off for a tidier list.": "ప్రతి పంపినవారి Gravatar చిత్రం, లేదా వారి పేరు మొదటి అక్షరాలు. జాబితా చక్కగా ఉండాలంటే దీన్ని ఆఫ్ చేయండి.",
-  "Shows who sent it, and when": "ఎవరు, ఎప్పుడు పంపారో చూపిస్తుంది"
+  "Shows who sent it, and when": "ఎవరు, ఎప్పుడు పంపారో చూపిస్తుంది",
+  "No folders": "ఫోల్డర్‌లు లేవు",
+  "Inbox only": "ఇన్‌బాక్స్ మాత్రమే",
+  "Alerts for %@": "%@ కోసం అలర్ట్‌లు",
+  "Alert me about": "అలర్ట్‌లు",
+  "Only these folders alert you. With instant alerts, mail that rules file in other folders still comes in quietly, with no sound, and waits in Notification Centre.": "ఈ ఫోల్డర్‌లు మాత్రమే మీకు అలర్ట్ ఇస్తాయి. తక్షణ అలర్ట్‌లతో, నియమాలు వేరే ఫోల్డర్‌లలో పెట్టే మెయిల్ కూడా శబ్దం లేకుండా నిశ్శబ్దంగా వచ్చి నోటిఫికేషన్ సెంటర్‌లో ఉంటుంది.",
+  "%lld folders": {
+    "one": "%lld ఫోల్డర్",
+    "other": "%lld ఫోల్డర్‌లు"
+  },
+  "Only these folders tell you about new mail.": "ఈ ఫోల్డర్‌లు మాత్రమే కొత్త మెయిల్ గురించి చెబుతాయి."
 }

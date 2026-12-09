@@ -792,5 +792,16 @@
   "Your mail server doesn't support Undo send, so it's now off for this account. ": "Vaš poslužitelj e-pošte ne podržava poništavanje slanja, pa je ono sada isključeno za ovaj račun. ",
   "Show sender pictures": "Prikaži slike pošiljatelja",
   "Each sender's Gravatar picture, or their initials. Turn this off for a tidier list.": "Gravatar slika svakog pošiljatelja ili njegovi inicijali. Isključite za uredniji popis.",
-  "Shows who sent it, and when": "Prikazuje tko je poslao i kada"
+  "Shows who sent it, and when": "Prikazuje tko je poslao i kada",
+  "No folders": "Nema mapa",
+  "Inbox only": "Samo Ulazna pošta",
+  "Alerts for %@": "Obavijesti za %@",
+  "Alert me about": "Obavijesti za",
+  "Only these folders alert you. With instant alerts, mail that rules file in other folders still comes in quietly, with no sound, and waits in Notification Centre.": "Samo ove mape šalju obavijesti. S trenutačnim obavijestima pošta koju pravila premjeste u druge mape i dalje stiže tiho, bez zvuka, i čeka u Centru obavijesti.",
+  "%lld folders": {
+    "one": "%lld mapa",
+    "few": "%lld mape",
+    "other": "%lld mapa"
+  },
+  "Only these folders tell you about new mail.": "Samo ove mape javljaju novu poštu."
 }

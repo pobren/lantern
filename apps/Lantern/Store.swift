@@ -375,6 +375,19 @@ final class Store: ObservableObject {
         saveWidget()
     }
 
+    /// The mail to tell you about: the Inbox, unless you chose other folders for alerts in Settings, in which case
+    /// the newest mail in those folders too (one extra request, only when you've picked folders beyond the Inbox).
+    private func alertMail(_ state: AccountState, inbox: String) async -> [Email] {
+        guard let chosen = AlertFolders.chosen(state.id) else { return state.inbox }
+        var mail = chosen.contains(inbox) ? state.inbox : []
+        let others = chosen.filter { $0 != inbox && state.box(id: $0) != nil }
+        guard !others.isEmpty, !isSample(state) else { return mail }
+        var filter: [String: Any] = ["inMailbox": others[0]]
+        if others.count > 1 { filter = ["operator": "OR", "conditions": others.map { ["inMailbox": $0] }] }
+        if let extra = try? await state.client.emails(filter: filter, limit: 50) { mail += extra }
+        return mail
+    }
+
     /// Folders, addresses and the inbox for one account.
     private func load(_ state: AccountState) async {
         do {
@@ -386,7 +399,7 @@ final class Store: ObservableObject {
             if state.identities.isEmpty { state.identities = (try? await state.client.identities()) ?? [] }
             if let inbox = state.box("inbox") {
                 state.inbox = try await state.client.emails(filter: ["inMailbox": inbox.id], limit: 100)
-                Notifier.newMail(in: state.inbox, account: state.account)
+                Notifier.newMail(in: await alertMail(state, inbox: inbox.id), account: state.account)
             }
             problem = nil
             backOnline()
