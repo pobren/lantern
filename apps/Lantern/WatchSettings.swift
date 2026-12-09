@@ -43,7 +43,8 @@ struct WatchSettingsPage: View {
     @State private var problem: String?
 
     private var fastmail: [AccountState] {
-        store.accounts.filter { s in Keychain.read(s.account.id).map(FastmailOAuth.isOAuth) ?? false }
+        // Only Fastmail sign ins can be handed to the Watch to refresh on its own (it refreshes with Fastmail).
+        store.accounts.filter { s in Keychain.read(s.account.id).map(FastmailOAuth.isFastmail) ?? false }
     }
 
     var body: some View {

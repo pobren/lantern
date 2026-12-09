@@ -803,5 +803,12 @@
     "few": "%lld фасцикле",
     "other": "%lld фасцикли"
   },
-  "Only these folders tell you about new mail.": "Само ове фасцикле јављају нову пошту."
+  "Only these folders tell you about new mail.": "Само ове фасцикле јављају нову пошту.",
+  "Enter your email address (or the server) first. If your server has no sign in page, use an app password below.": "Прво унесите адресу е‑поште (или сервер). Ако ваш сервер нема страницу за пријаву, користите лозинку за апликацију испод.",
+  "Or use your email address and an app password:": "Или користите адресу е‑поште и лозинку за апликацију:",
+  "Sign in with %@": "Пријава преко %@",
+  "Sign in with your browser": "Пријава преко прегледача",
+  "The server didn't sign you in (%@). Try again, or use an app password instead.": "Сервер вас није пријавио (%@). Покушајте поново или користите лозинку за апликацију.",
+  "This server doesn't offer a browser sign in. Use your email address and an app password instead.": "Овај сервер не нуди пријаву преко прегледача. Користите адресу е‑поште и лозинку за апликацију.",
+  "Your provider signed this account out. Sign in again to carry on.": "Ваш добављач је одјавио овај налог. Пријавите се поново да бисте наставили."
 }

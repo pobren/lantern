@@ -220,7 +220,8 @@ final class CalendarModel: ObservableObject {
         var c = URLComponents()
         c.scheme = scheme; c.host = host; c.port = session.port
         guard let base = c.url else { return nil }
-        return CalDAVClient(base: base) { _ in JMAPAuth.header(secret) }
+        // An app password, or the server's own sign in (refreshed when it's about to run out).
+        return CalDAVClient(base: base) { fresh in try await FastmailOAuth.header(secret, force: fresh) }
     }
 
     /// Asks Fastmail once more, this time including calendars. Someone signed in with Fastmail keeps the same sign in

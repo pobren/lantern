@@ -718,5 +718,12 @@
     "one": "%lld ఫోల్డర్",
     "other": "%lld ఫోల్డర్‌లు"
   },
-  "Only these folders tell you about new mail.": "ఈ ఫోల్డర్‌లు మాత్రమే కొత్త మెయిల్ గురించి చెబుతాయి."
+  "Only these folders tell you about new mail.": "ఈ ఫోల్డర్‌లు మాత్రమే కొత్త మెయిల్ గురించి చెబుతాయి.",
+  "Enter your email address (or the server) first. If your server has no sign in page, use an app password below.": "ముందుగా మీ ఇమెయిల్ చిరునామా (లేదా సర్వర్) నమోదు చేయండి. మీ సర్వర్‌కు సైన్ ఇన్ పేజీ లేకపోతే, దిగువ యాప్ పాస్‌వర్డ్ ఉపయోగించండి.",
+  "Or use your email address and an app password:": "లేదా మీ ఇమెయిల్ చిరునామా మరియు యాప్ పాస్‌వర్డ్ ఉపయోగించండి:",
+  "Sign in with %@": "%@తో సైన్ ఇన్ చేయండి",
+  "Sign in with your browser": "మీ బ్రౌజర్‌తో సైన్ ఇన్ చేయండి",
+  "The server didn't sign you in (%@). Try again, or use an app password instead.": "సర్వర్ మిమ్మల్ని సైన్ ఇన్ చేయలేదు (%@). మళ్లీ ప్రయత్నించండి, లేదా యాప్ పాస్‌వర్డ్ ఉపయోగించండి.",
+  "This server doesn't offer a browser sign in. Use your email address and an app password instead.": "ఈ సర్వర్ బ్రౌజర్ సైన్ ఇన్‌ను అందించదు. బదులుగా మీ ఇమెయిల్ చిరునామా మరియు యాప్ పాస్‌వర్డ్ ఉపయోగించండి.",
+  "Your provider signed this account out. Sign in again to carry on.": "మీ ప్రొవైడర్ ఈ ఖాతాను సైన్ అవుట్ చేసింది. కొనసాగడానికి మళ్లీ సైన్ ఇన్ చేయండి."
 }

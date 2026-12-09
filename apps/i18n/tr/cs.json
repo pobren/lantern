@@ -825,5 +825,12 @@
     "many": "%lld složky",
     "other": "%lld složek"
   },
-  "Only these folders tell you about new mail.": "O nové poště upozorňují jen tyto složky."
+  "Only these folders tell you about new mail.": "O nové poště upozorňují jen tyto složky.",
+  "Enter your email address (or the server) first. If your server has no sign in page, use an app password below.": "Nejdřív zadejte e‑mailovou adresu (nebo server). Pokud server nemá přihlašovací stránku, použijte níže heslo pro aplikaci.",
+  "Or use your email address and an app password:": "Nebo použijte e‑mailovou adresu a heslo pro aplikaci:",
+  "Sign in with %@": "Přihlásit se přes %@",
+  "Sign in with your browser": "Přihlásit se v prohlížeči",
+  "The server didn't sign you in (%@). Try again, or use an app password instead.": "Server vás nepřihlásil (%@). Zkuste to znovu, nebo použijte heslo pro aplikaci.",
+  "This server doesn't offer a browser sign in. Use your email address and an app password instead.": "Tento server nenabízí přihlášení v prohlížeči. Použijte e‑mailovou adresu a heslo pro aplikaci.",
+  "Your provider signed this account out. Sign in again to carry on.": "Poskytovatel tento účet odhlásil. Pokračujte opětovným přihlášením."
 }

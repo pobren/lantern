@@ -717,5 +717,12 @@
   "%lld folders": {
     "other": "%lld thư mục"
   },
-  "Only these folders tell you about new mail.": "Chỉ những thư mục này báo thư mới."
+  "Only these folders tell you about new mail.": "Chỉ những thư mục này báo thư mới.",
+  "Enter your email address (or the server) first. If your server has no sign in page, use an app password below.": "Hãy nhập địa chỉ email (hoặc máy chủ) trước. Nếu máy chủ không có trang đăng nhập, hãy dùng mật khẩu ứng dụng bên dưới.",
+  "Or use your email address and an app password:": "Hoặc dùng địa chỉ email và mật khẩu ứng dụng:",
+  "Sign in with %@": "Đăng nhập bằng %@",
+  "Sign in with your browser": "Đăng nhập bằng trình duyệt",
+  "The server didn't sign you in (%@). Try again, or use an app password instead.": "Máy chủ không đăng nhập cho bạn (%@). Hãy thử lại hoặc dùng mật khẩu ứng dụng.",
+  "This server doesn't offer a browser sign in. Use your email address and an app password instead.": "Máy chủ này không hỗ trợ đăng nhập qua trình duyệt. Hãy dùng địa chỉ email và mật khẩu ứng dụng.",
+  "Your provider signed this account out. Sign in again to carry on.": "Nhà cung cấp đã đăng xuất tài khoản này. Hãy đăng nhập lại để tiếp tục."
 }

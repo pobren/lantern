@@ -733,5 +733,12 @@
     "one": "%lld pasta",
     "other": "%lld pastas"
   },
-  "Only these folders tell you about new mail.": "Só estas pastas avisam sobre e-mails novos."
+  "Only these folders tell you about new mail.": "Só estas pastas avisam sobre e-mails novos.",
+  "Enter your email address (or the server) first. If your server has no sign in page, use an app password below.": "Digite primeiro seu endereço de e-mail (ou o servidor). Se o servidor não tiver página de login, use uma senha de app abaixo.",
+  "Or use your email address and an app password:": "Ou use seu endereço de e-mail e uma senha de app:",
+  "Sign in with %@": "Entrar com %@",
+  "Sign in with your browser": "Entrar com o navegador",
+  "The server didn't sign you in (%@). Try again, or use an app password instead.": "O servidor não fez seu login (%@). Tente novamente ou use uma senha de app.",
+  "This server doesn't offer a browser sign in. Use your email address and an app password instead.": "Este servidor não oferece login pelo navegador. Use seu endereço de e-mail e uma senha de app.",
+  "Your provider signed this account out. Sign in again to carry on.": "Seu provedor desconectou esta conta. Entre novamente para continuar."
 }

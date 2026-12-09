@@ -717,5 +717,12 @@
   "%lld folders": {
     "other": "%lld 個のフォルダ"
   },
-  "Only these folders tell you about new mail.": "新着メールを知らせるのはこれらのフォルダだけです。"
+  "Only these folders tell you about new mail.": "新着メールを知らせるのはこれらのフォルダだけです。",
+  "Enter your email address (or the server) first. If your server has no sign in page, use an app password below.": "先にメールアドレス（またはサーバ）を入力してください。サーバにサインインページがない場合は、下のアプリパスワードを使ってください。",
+  "Or use your email address and an app password:": "または、メールアドレスとアプリパスワードを使用:",
+  "Sign in with %@": "%@でサインイン",
+  "Sign in with your browser": "ブラウザでサインイン",
+  "The server didn't sign you in (%@). Try again, or use an app password instead.": "サーバにサインインできませんでした（%@）。もう一度試すか、アプリパスワードを使ってください。",
+  "This server doesn't offer a browser sign in. Use your email address and an app password instead.": "このサーバはブラウザでのサインインに対応していません。メールアドレスとアプリパスワードを使ってください。",
+  "Your provider signed this account out. Sign in again to carry on.": "プロバイダによってこのアカウントがサインアウトされました。続けるにはもう一度サインインしてください。"
 }

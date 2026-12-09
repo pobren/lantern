@@ -717,5 +717,12 @@
   "%lld folders": {
     "other": "%lld โฟลเดอร์"
   },
-  "Only these folders tell you about new mail.": "เฉพาะโฟลเดอร์เหล่านี้ที่แจ้งอีเมลใหม่"
+  "Only these folders tell you about new mail.": "เฉพาะโฟลเดอร์เหล่านี้ที่แจ้งอีเมลใหม่",
+  "Enter your email address (or the server) first. If your server has no sign in page, use an app password below.": "ป้อนที่อยู่อีเมล (หรือเซิร์ฟเวอร์) ก่อน หากเซิร์ฟเวอร์ของคุณไม่มีหน้าลงชื่อเข้า ให้ใช้รหัสผ่านสำหรับแอปด้านล่าง",
+  "Or use your email address and an app password:": "หรือใช้ที่อยู่อีเมลและรหัสผ่านสำหรับแอป:",
+  "Sign in with %@": "ลงชื่อเข้าด้วย %@",
+  "Sign in with your browser": "ลงชื่อเข้าด้วยเบราว์เซอร์",
+  "The server didn't sign you in (%@). Try again, or use an app password instead.": "เซิร์ฟเวอร์ไม่ได้ให้คุณลงชื่อเข้า (%@) ลองอีกครั้ง หรือใช้รหัสผ่านสำหรับแอปแทน",
+  "This server doesn't offer a browser sign in. Use your email address and an app password instead.": "เซิร์ฟเวอร์นี้ไม่มีการลงชื่อเข้าผ่านเบราว์เซอร์ ใช้ที่อยู่อีเมลและรหัสผ่านสำหรับแอปแทน",
+  "Your provider signed this account out. Sign in again to carry on.": "ผู้ให้บริการของคุณได้ลงชื่อออกบัญชีนี้ ลงชื่อเข้าอีกครั้งเพื่อดำเนินการต่อ"
 }

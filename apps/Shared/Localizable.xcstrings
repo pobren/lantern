@@ -54293,6 +54293,251 @@
         }
       }
     },
+    "Enter your email address (or the server) first. If your server has no sign in page, use an app password below.": {
+      "extractionState": "manual",
+      "localizations": {
+        "af": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voer eers jou e‑posadres (of die bediener) in. As jou bediener geen aanmeldbladsy het nie, gebruik ’n toepwagwoord hieronder."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أدخل عنوان بريدك الإلكتروني (أو الخادم) أولًا. إذا لم يكن لخادمك صفحة تسجيل دخول، فاستخدم كلمة سر خاصة بالتطبيق أدناه."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "প্রথমে আপনার ইমেল ঠিকানা (বা সার্ভার) লিখুন। আপনার সার্ভারে সাইন ইন পেজ না থাকলে, নিচে একটি অ্যাপ পাসওয়ার্ড ব্যবহার করুন।"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Primer introdueix la teva adreça de correu (o el servidor). Si el servidor no té pàgina d’inici de sessió, fes servir una contrasenya d’app a sota."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nejdřív zadejte e‑mailovou adresu (nebo server). Pokud server nemá přihlašovací stránku, použijte níže heslo pro aplikaci."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indtast først din e‑mailadresse (eller serveren). Hvis din server ikke har en loginside, skal du bruge en appadgangskode nedenfor."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gib zuerst deine E-Mail-Adresse (oder den Server) ein. Wenn dein Server keine Anmeldeseite hat, verwende unten ein App-Passwort."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Εισαγάγετε πρώτα τη διεύθυνση email σας (ή τον διακομιστή). Αν ο διακομιστής σας δεν έχει σελίδα σύνδεσης, χρησιμοποιήστε έναν κωδικό εφαρμογής παρακάτω."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Primero introduce tu dirección de correo (o el servidor). Si tu servidor no tiene página de inicio de sesión, usa una contraseña de app abajo."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ابتدا نشانی ایمیل (یا سرور) را وارد کنید. اگر سرور شما صفحهٔ ورود ندارد، از گذرواژهٔ برنامه در پایین استفاده کنید."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anna ensin sähköpostiosoite (tai palvelin). Jos palvelimellasi ei ole kirjautumissivua, käytä alla appikohtaista salasanaa."
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ilagay muna ang iyong email address (o ang server). Kung walang sign in page ang iyong server, gumamit ng app password sa ibaba."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saisissez d’abord votre adresse e-mail (ou le serveur). Si votre serveur n’a pas de page de connexion, utilisez un mot de passe d’app ci-dessous."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הזינו קודם את כתובת הדוא״ל (או את השרת). אם לשרת אין דף התחברות, השתמשו בסיסמה ליישום למטה."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पहले अपना ईमेल पता (या सर्वर) दर्ज करें। यदि आपके सर्वर में साइन इन पेज नहीं है, तो नीचे ऐप पासवर्ड का उपयोग करें।"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Najprije unesite adresu e‑pošte (ili poslužitelj). Ako vaš poslužitelj nema stranicu za prijavu, upotrijebite lozinku za aplikaciju ispod."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Először add meg az e‑mail-címedet (vagy a szervert). Ha a szervernek nincs bejelentkezési oldala, használj lent alkalmazásjelszót."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masukkan alamat email (atau server) terlebih dahulu. Jika server Anda tidak punya halaman masuk, gunakan kata sandi app di bawah."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inserisci prima il tuo indirizzo email (o il server). Se il server non ha una pagina di accesso, usa una password per app qui sotto."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "先にメールアドレス（またはサーバ）を入力してください。サーバにサインインページがない場合は、下のアプリパスワードを使ってください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "먼저 이메일 주소(또는 서버)를 입력하십시오. 서버에 로그인 페이지가 없으면 아래에서 앱 암호를 사용하십시오."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masukkan alamat e-mel anda (atau pelayan) dahulu. Jika pelayan anda tiada halaman daftar masuk, gunakan kata laluan app di bawah."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skriv inn e‑postadressen (eller serveren) først. Hvis serveren ikke har en påloggingsside, bruker du et appassord nedenfor."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voer eerst je e‑mailadres (of de server) in. Heeft je server geen inlogpagina, gebruik dan hieronder een app‑wachtwoord."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Najpierw wpisz adres e‑mail (lub serwer). Jeśli serwer nie ma strony logowania, użyj poniżej hasła do aplikacji."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Digite primeiro seu endereço de e-mail (ou o servidor). Se o servidor não tiver página de login, use uma senha de app abaixo."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Introdu mai întâi adresa de e-mail (sau serverul). Dacă serverul nu are o pagină de autentificare, folosește mai jos o parolă de aplicație."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сначала введите адрес электронной почты (или сервер). Если у сервера нет страницы входа, используйте пароль приложения ниже."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Najprv zadajte e‑mailovú adresu (alebo server). Ak server nemá prihlasovaciu stránku, použite nižšie heslo pre aplikáciu."
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Прво унесите адресу е‑поште (или сервер). Ако ваш сервер нема страницу за пријаву, користите лозинку за апликацију испод."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ange din e‑postadress (eller servern) först. Om din server saknar inloggningssida använder du ett applösenord nedan."
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weka anwani yako ya barua pepe (au seva) kwanza. Ikiwa seva yako haina ukurasa wa kuingia, tumia nenosiri la programu hapa chini."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ముందుగా మీ ఇమెయిల్ చిరునామా (లేదా సర్వర్) నమోదు చేయండి. మీ సర్వర్‌కు సైన్ ఇన్ పేజీ లేకపోతే, దిగువ యాప్ పాస్‌వర్డ్ ఉపయోగించండి."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ป้อนที่อยู่อีเมล (หรือเซิร์ฟเวอร์) ก่อน หากเซิร์ฟเวอร์ของคุณไม่มีหน้าลงชื่อเข้า ให้ใช้รหัสผ่านสำหรับแอปด้านล่าง"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Önce e‑posta adresinizi (veya sunucuyu) girin. Sunucunuzun giriş sayfası yoksa aşağıda bir uygulamaya özel parola kullanın."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Спершу введіть адресу електронної пошти (або сервер). Якщо сервер не має сторінки входу, скористайтеся паролем програми нижче."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "پہلے اپنا ای میل پتہ (یا سرور) درج کریں۔ اگر آپ کے سرور پر سائن ان صفحہ نہیں ہے تو نیچے ایپ پاس ورڈ استعمال کریں۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hãy nhập địa chỉ email (hoặc máy chủ) trước. Nếu máy chủ không có trang đăng nhập, hãy dùng mật khẩu ứng dụng bên dưới."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请先输入电子邮件地址（或服务器）。如果你的服务器没有登录页面，请使用下方的 App 专用密码。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "請先輸入電子郵件地址（或伺服器）。如果你的伺服器沒有登入頁面，請使用下方的 App 專用密碼。"
+          }
+        }
+      }
+    },
     "Enter your email address or the server's address.": {
       "extractionState": "manual",
       "localizations": {
@@ -105219,6 +105464,251 @@
         }
       }
     },
+    "Or use your email address and an app password:": {
+      "extractionState": "manual",
+      "localizations": {
+        "af": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Of gebruik jou e‑posadres en ’n toepwagwoord:"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أو استخدم عنوان بريدك الإلكتروني وكلمة سر خاصة بالتطبيق:"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "অথবা আপনার ইমেল ঠিকানা ও একটি অ্যাপ পাসওয়ার্ড ব্যবহার করুন:"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O fes servir la teva adreça de correu i una contrasenya d’app:"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nebo použijte e‑mailovou adresu a heslo pro aplikaci:"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eller brug din e‑mailadresse og en appadgangskode:"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oder verwende deine E-Mail-Adresse und ein App-Passwort:"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ή χρησιμοποιήστε τη διεύθυνση email σας και έναν κωδικό εφαρμογής:"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O usa tu dirección de correo y una contraseña de app:"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "یا از نشانی ایمیل و گذرواژهٔ برنامه استفاده کنید:"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tai käytä sähköpostiosoitetta ja appikohtaista salasanaa:"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O gamitin ang iyong email address at isang app password:"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ou utilisez votre adresse e-mail et un mot de passe d’app :"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "או השתמשו בכתובת הדוא״ל ובסיסמה ליישום:"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "या अपना ईमेल पता और ऐप पासवर्ड उपयोग करें:"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ili upotrijebite adresu e‑pošte i lozinku za aplikaciju:"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vagy használd az e‑mail-címedet és egy alkalmazásjelszót:"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atau gunakan alamat email dan kata sandi app:"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oppure usa il tuo indirizzo email e una password per app:"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "または、メールアドレスとアプリパスワードを使用:"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "또는 이메일 주소와 앱 암호 사용:"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atau gunakan alamat e-mel anda dan kata laluan app:"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eller bruk e‑postadressen og et appassord:"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Of gebruik je e‑mailadres en een app‑wachtwoord:"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lub użyj adresu e‑mail i hasła do aplikacji:"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ou use seu endereço de e-mail e uma senha de app:"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sau folosește adresa de e-mail și o parolă de aplicație:"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Или используйте адрес почты и пароль приложения:"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alebo použite e‑mailovú adresu a heslo pre aplikáciu:"
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Или користите адресу е‑поште и лозинку за апликацију:"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eller använd din e‑postadress och ett applösenord:"
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Au tumia anwani yako ya barua pepe na nenosiri la programu:"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "లేదా మీ ఇమెయిల్ చిరునామా మరియు యాప్ పాస్‌వర్డ్ ఉపయోగించండి:"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "หรือใช้ที่อยู่อีเมลและรหัสผ่านสำหรับแอป:"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ya da e‑posta adresinizi ve uygulamaya özel bir parola kullanın:"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Або скористайтеся адресою пошти й паролем програми:"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "یا اپنا ای میل پتہ اور ایپ پاس ورڈ استعمال کریں:"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hoặc dùng địa chỉ email và mật khẩu ứng dụng:"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "或者使用电子邮件地址和 App 专用密码："
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "或使用電子郵件地址和 App 專用密碼："
+          }
+        }
+      }
+    },
     "Organiser": {
       "extractionState": "manual",
       "localizations": {
@@ -131890,6 +132380,251 @@
         }
       }
     },
+    "Sign in with %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "af": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meld aan met %@"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تسجيل الدخول باستخدام %@"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ দিয়ে সাইন ইন করুন"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inicia la sessió amb %@"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Přihlásit se přes %@"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Log ind med %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mit %@ anmelden"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Σύνδεση με %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Iniciar sesión con %@"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ورود با %@"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kirjaudu palvelulla %@"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mag-sign in gamit ang %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se connecter avec %@"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "התחברות עם %@"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ से साइन इन करें"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prijava putem %@"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bejelentkezés ezzel: %@"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masuk dengan %@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accedi con %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@でサインイン"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@(으)로 로그인"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daftar masuk dengan %@"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Logg på med %@"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Log in met %@"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zaloguj się przez %@"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entrar com %@"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autentifică-te cu %@"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Войти через %@"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prihlásiť sa cez %@"
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пријава преко %@"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Logga in med %@"
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ingia kwa %@"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@తో సైన్ ఇన్ చేయండి"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ลงชื่อเข้าด้วย %@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ile giriş yap"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Увійти через %@"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ کے ساتھ سائن ان کریں"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đăng nhập bằng %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用 %@ 登录"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用 %@ 登入"
+          }
+        }
+      }
+    },
     "Sign in with Fastmail": {
       "extractionState": "manual",
       "localizations": {
@@ -132376,6 +133111,251 @@
           "stringUnit": {
             "state": "translated",
             "value": "「使用 Fastmail 登入」尚未包含 Masked Email，所以我們只詢問這一次。此權杖只能建立和更改隱藏地址：無法讀取或傳送你的郵件。"
+          }
+        }
+      }
+    },
+    "Sign in with your browser": {
+      "extractionState": "manual",
+      "localizations": {
+        "af": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meld aan met jou blaaier"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تسجيل الدخول باستخدام المتصفح"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "আপনার ব্রাউজার দিয়ে সাইন ইন করুন"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inicia la sessió amb el navegador"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Přihlásit se v prohlížeči"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Log ind med din browser"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mit dem Browser anmelden"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Σύνδεση με το πρόγραμμα περιήγησης"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Iniciar sesión con el navegador"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ورود با مرورگر"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kirjaudu selaimella"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mag-sign in gamit ang iyong browser"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se connecter avec votre navigateur"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "התחברות עם הדפדפן"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अपने ब्राउज़र से साइन इन करें"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prijava putem preglednika"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bejelentkezés böngészővel"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masuk dengan browser"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accedi con il browser"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ブラウザでサインイン"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "브라우저로 로그인"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daftar masuk dengan pelayar anda"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Logg på med nettleseren"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Log in met je browser"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zaloguj się w przeglądarce"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entrar com o navegador"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autentifică-te cu browserul"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Войти через браузер"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prihlásiť sa v prehliadači"
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пријава преко прегледача"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Logga in med webbläsaren"
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ingia kwa kivinjari chako"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "మీ బ్రౌజర్‌తో సైన్ ఇన్ చేయండి"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ลงชื่อเข้าด้วยเบราว์เซอร์"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tarayıcınızla giriş yapın"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Увійти через браузер"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اپنے براؤزر سے سائن ان کریں"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đăng nhập bằng trình duyệt"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用浏览器登录"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用瀏覽器登入"
           }
         }
       }
@@ -145086,6 +146066,251 @@
         }
       }
     },
+    "The server didn't sign you in (%@). Try again, or use an app password instead.": {
+      "extractionState": "manual",
+      "localizations": {
+        "af": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die bediener het jou nie aangemeld nie (%@). Probeer weer, of gebruik eerder ’n toepwagwoord."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لم يسجّل الخادم دخولك (%@). حاول مرة أخرى، أو استخدم كلمة سر خاصة بالتطبيق بدلًا من ذلك."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "সার্ভার আপনাকে সাইন ইন করেনি (%@)। আবার চেষ্টা করুন, বা এর বদলে একটি অ্যাপ পাসওয়ার্ড ব্যবহার করুন।"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El servidor no t’ha iniciat la sessió (%@). Torna-ho a provar o fes servir una contrasenya d’app."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Server vás nepřihlásil (%@). Zkuste to znovu, nebo použijte heslo pro aplikaci."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Serveren loggede dig ikke ind (%@). Prøv igen, eller brug en appadgangskode i stedet."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Server hat dich nicht angemeldet (%@). Versuche es erneut oder verwende stattdessen ein App-Passwort."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ο διακομιστής δεν σας συνέδεσε (%@). Δοκιμάστε ξανά ή χρησιμοποιήστε έναν κωδικό εφαρμογής."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El servidor no ha iniciado tu sesión (%@). Vuelve a intentarlo o usa una contraseña de app."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سرور شما را وارد نکرد (%@). دوباره امتحان کنید یا به‌جای آن از گذرواژهٔ برنامه استفاده کنید."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Palvelin ei kirjannut sinua sisään (%@). Yritä uudelleen tai käytä appikohtaista salasanaa."
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hindi ka na-sign in ng server (%@). Subukang muli, o gumamit na lang ng app password."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le serveur ne vous a pas connecté (%@). Réessayez ou utilisez plutôt un mot de passe d’app."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "השרת לא חיבר אתכם (%@). נסו שוב, או השתמשו בסיסמה ליישום."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सर्वर ने आपको साइन इन नहीं किया (%@)। फिर से कोशिश करें, या इसके बजाय ऐप पासवर्ड का उपयोग करें।"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Poslužitelj vas nije prijavio (%@). Pokušajte ponovno ili upotrijebite lozinku za aplikaciju."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A szerver nem jelentkeztetett be (%@). Próbáld újra, vagy használj inkább alkalmazásjelszót."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Server tidak memasukkan Anda (%@). Coba lagi, atau gunakan kata sandi app."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il server non ti ha fatto accedere (%@). Riprova oppure usa una password per app."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "サーバにサインインできませんでした（%@）。もう一度試すか、アプリパスワードを使ってください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "서버에서 로그인하지 못했습니다(%@). 다시 시도하거나 앱 암호를 사용하십시오."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pelayan tidak mendaftarkan masuk anda (%@). Cuba lagi, atau gunakan kata laluan app."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Serveren logget deg ikke på (%@). Prøv igjen, eller bruk et appassord i stedet."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De server heeft je niet ingelogd (%@). Probeer het opnieuw of gebruik een app‑wachtwoord."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Serwer cię nie zalogował (%@). Spróbuj ponownie lub użyj hasła do aplikacji."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O servidor não fez seu login (%@). Tente novamente ou use uma senha de app."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Serverul nu te-a autentificat (%@). Încearcă din nou sau folosește o parolă de aplicație."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сервер не выполнил вход (%@). Повторите попытку или используйте пароль приложения."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Server vás neprihlásil (%@). Skúste to znova alebo použite heslo pre aplikáciu."
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сервер вас није пријавио (%@). Покушајте поново или користите лозинку за апликацију."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Servern loggade inte in dig (%@). Försök igen eller använd ett applösenord."
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seva haikukuingiza (%@). Jaribu tena, au tumia nenosiri la programu badala yake."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "సర్వర్ మిమ్మల్ని సైన్ ఇన్ చేయలేదు (%@). మళ్లీ ప్రయత్నించండి, లేదా యాప్ పాస్‌వర్డ్ ఉపయోగించండి."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เซิร์ฟเวอร์ไม่ได้ให้คุณลงชื่อเข้า (%@) ลองอีกครั้ง หรือใช้รหัสผ่านสำหรับแอปแทน"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sunucu girişinizi yapmadı (%@). Yeniden deneyin veya bunun yerine uygulamaya özel bir parola kullanın."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сервер не виконав вхід (%@). Спробуйте ще раз або скористайтеся паролем програми."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سرور نے آپ کو سائن ان نہیں کیا (%@)۔ دوبارہ کوشش کریں، یا اس کے بجائے ایپ پاس ورڈ استعمال کریں۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Máy chủ không đăng nhập cho bạn (%@). Hãy thử lại hoặc dùng mật khẩu ứng dụng."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "服务器未能让你登录（%@）。请重试，或改用 App 专用密码。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "伺服器未能讓你登入（%@）。請再試一次，或改用 App 專用密碼。"
+          }
+        }
+      }
+    },
     "The server left out %@.": {
       "extractionState": "manual",
       "localizations": {
@@ -148507,6 +149732,251 @@
           "stringUnit": {
             "state": "translated",
             "value": "此行程會重複，因此時間維持不變。你可以更改標題、地點和備忘錄。"
+          }
+        }
+      }
+    },
+    "This server doesn't offer a browser sign in. Use your email address and an app password instead.": {
+      "extractionState": "manual",
+      "localizations": {
+        "af": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hierdie bediener bied nie aanmelding via ’n blaaier nie. Gebruik eerder jou e‑posadres en ’n toepwagwoord."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا يوفّر هذا الخادم تسجيل الدخول عبر المتصفح. استخدم عنوان بريدك الإلكتروني وكلمة سر خاصة بالتطبيق بدلًا من ذلك."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "এই সার্ভারে ব্রাউজার দিয়ে সাইন ইনের সুবিধা নেই। এর বদলে আপনার ইমেল ঠিকানা ও একটি অ্যাপ পাসওয়ার্ড ব্যবহার করুন।"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aquest servidor no ofereix inici de sessió amb el navegador. Fes servir la teva adreça de correu i una contrasenya d’app."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tento server nenabízí přihlášení v prohlížeči. Použijte e‑mailovou adresu a heslo pro aplikaci."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Denne server tilbyder ikke login via browser. Brug din e‑mailadresse og en appadgangskode i stedet."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dieser Server bietet keine Anmeldung über den Browser. Verwende stattdessen deine E-Mail-Adresse und ein App-Passwort."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Αυτός ο διακομιστής δεν προσφέρει σύνδεση μέσω προγράμματος περιήγησης. Χρησιμοποιήστε τη διεύθυνση email σας και έναν κωδικό εφαρμογής."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Este servidor no ofrece inicio de sesión por navegador. Usa tu dirección de correo y una contraseña de app."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "این سرور ورود با مرورگر را ارائه نمی‌دهد. به‌جای آن از نشانی ایمیل و گذرواژهٔ برنامه استفاده کنید."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tämä palvelin ei tarjoa kirjautumista selaimella. Käytä sähköpostiosoitetta ja appikohtaista salasanaa."
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Walang browser sign in ang server na ito. Gamitin na lang ang iyong email address at isang app password."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce serveur ne propose pas de connexion par navigateur. Utilisez plutôt votre adresse e-mail et un mot de passe d’app."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "השרת הזה לא מציע התחברות דרך הדפדפן. השתמשו בכתובת הדוא״ל ובסיסמה ליישום."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "यह सर्वर ब्राउज़र से साइन इन की सुविधा नहीं देता। इसके बजाय अपना ईमेल पता और ऐप पासवर्ड उपयोग करें।"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ovaj poslužitelj ne nudi prijavu putem preglednika. Upotrijebite adresu e‑pošte i lozinku za aplikaciju."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ez a szerver nem kínál böngészős bejelentkezést. Használd inkább az e‑mail-címedet és egy alkalmazásjelszót."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Server ini tidak menyediakan masuk lewat browser. Gunakan alamat email dan kata sandi app."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Questo server non offre l’accesso dal browser. Usa il tuo indirizzo email e una password per app."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "このサーバはブラウザでのサインインに対応していません。メールアドレスとアプリパスワードを使ってください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 서버는 브라우저 로그인을 지원하지 않습니다. 이메일 주소와 앱 암호를 사용하십시오."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pelayan ini tidak menawarkan daftar masuk melalui pelayar. Gunakan alamat e-mel anda dan kata laluan app."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Denne serveren tilbyr ikke pålogging i nettleseren. Bruk e‑postadressen og et appassord i stedet."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deze server biedt geen inloggen via de browser. Gebruik je e‑mailadres en een app‑wachtwoord."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ten serwer nie oferuje logowania w przeglądarce. Użyj adresu e‑mail i hasła do aplikacji."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Este servidor não oferece login pelo navegador. Use seu endereço de e-mail e uma senha de app."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Acest server nu oferă autentificare prin browser. Folosește adresa de e-mail și o parolă de aplicație."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Этот сервер не поддерживает вход через браузер. Используйте адрес почты и пароль приложения."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tento server neponúka prihlásenie v prehliadači. Použite e‑mailovú adresu a heslo pre aplikáciu."
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Овај сервер не нуди пријаву преко прегледача. Користите адресу е‑поште и лозинку за апликацију."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Den här servern erbjuder inte inloggning via webbläsaren. Använd din e‑postadress och ett applösenord."
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seva hii haitoi kuingia kupitia kivinjari. Tumia anwani yako ya barua pepe na nenosiri la programu badala yake."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ఈ సర్వర్ బ్రౌజర్ సైన్ ఇన్‌ను అందించదు. బదులుగా మీ ఇమెయిల్ చిరునామా మరియు యాప్ పాస్‌వర్డ్ ఉపయోగించండి."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เซิร์ฟเวอร์นี้ไม่มีการลงชื่อเข้าผ่านเบราว์เซอร์ ใช้ที่อยู่อีเมลและรหัสผ่านสำหรับแอปแทน"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu sunucu tarayıcıyla giriş sunmuyor. Bunun yerine e‑posta adresinizi ve uygulamaya özel bir parola kullanın."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Цей сервер не підтримує вхід через браузер. Скористайтеся адресою пошти й паролем програми."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "یہ سرور براؤزر سے سائن ان کی سہولت نہیں دیتا۔ اس کے بجائے اپنا ای میل پتہ اور ایپ پاس ورڈ استعمال کریں۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Máy chủ này không hỗ trợ đăng nhập qua trình duyệt. Hãy dùng địa chỉ email và mật khẩu ứng dụng."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此服务器不支持浏览器登录。请改用电子邮件地址和 App 专用密码。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此伺服器不支援瀏覽器登入。請改用電子郵件地址和 App 專用密碼。"
           }
         }
       }
@@ -171030,6 +172500,251 @@
           "stringUnit": {
             "state": "translated",
             "value": "你的郵件仍保留在供應商處。保留金鑰後,你可以在這裡或其他裝置上點一下就重新登入。忘記金鑰則下次需要新的金鑰。"
+          }
+        }
+      }
+    },
+    "Your provider signed this account out. Sign in again to carry on.": {
+      "extractionState": "manual",
+      "localizations": {
+        "af": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jou verskaffer het hierdie rekening afgemeld. Meld weer aan om voort te gaan."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سجّل مزوّدك خروج هذا الحساب. سجّل الدخول مرة أخرى للمتابعة."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "আপনার প্রদানকারী এই অ্যাকাউন্ট সাইন আউট করেছে। চালিয়ে যেতে আবার সাইন ইন করুন।"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El teu proveïdor ha tancat la sessió d’aquest compte. Torna a iniciar la sessió per continuar."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Poskytovatel tento účet odhlásil. Pokračujte opětovným přihlášením."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Din udbyder har logget denne konto ud. Log ind igen for at fortsætte."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dein Anbieter hat dieses Konto abgemeldet. Melde dich erneut an, um fortzufahren."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ο πάροχός σας αποσύνδεσε αυτόν τον λογαριασμό. Συνδεθείτε ξανά για να συνεχίσετε."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu proveedor ha cerrado la sesión de esta cuenta. Vuelve a iniciar sesión para continuar."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ارائه‌دهندهٔ شما این حساب را خارج کرد. برای ادامه دوباره وارد شوید."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Palveluntarjoaja kirjasi tämän tilin ulos. Jatka kirjautumalla uudelleen."
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Na-sign out ng iyong provider ang account na ito. Mag-sign in muli para magpatuloy."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Votre fournisseur a déconnecté ce compte. Reconnectez-vous pour continuer."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הספק ניתק את החשבון הזה. התחברו שוב כדי להמשיך."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपके प्रदाता ने इस खाते को साइन आउट कर दिया है। जारी रखने के लिए फिर से साइन इन करें।"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vaš pružatelj odjavio je ovaj račun. Prijavite se ponovno za nastavak."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A szolgáltatód kijelentkeztette ezt a fiókot. A folytatáshoz jelentkezz be újra."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Penyedia Anda mengeluarkan akun ini. Masuk lagi untuk melanjutkan."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il tuo provider ha disconnesso questo account. Accedi di nuovo per continuare."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "プロバイダによってこのアカウントがサインアウトされました。続けるにはもう一度サインインしてください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "제공업체에서 이 계정을 로그아웃했습니다. 계속하려면 다시 로그인하십시오."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Penyedia anda telah mendaftar keluar akaun ini. Daftar masuk semula untuk meneruskan."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leverandøren har logget av denne kontoen. Logg på igjen for å fortsette."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je provider heeft dit account uitgelogd. Log opnieuw in om verder te gaan."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dostawca wylogował to konto. Zaloguj się ponownie, aby kontynuować."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seu provedor desconectou esta conta. Entre novamente para continuar."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Furnizorul tău a deconectat acest cont. Autentifică-te din nou pentru a continua."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Провайдер вышел из этой учетной записи. Войдите снова, чтобы продолжить."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Poskytovateľ tento účet odhlásil. Pokračujte opätovným prihlásením."
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ваш добављач је одјавио овај налог. Пријавите се поново да бисте наставили."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Din leverantör loggade ut det här kontot. Logga in igen för att fortsätta."
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mtoa huduma wako ameondoa akaunti hii. Ingia tena ili kuendelea."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "మీ ప్రొవైడర్ ఈ ఖాతాను సైన్ అవుట్ చేసింది. కొనసాగడానికి మళ్లీ సైన్ ఇన్ చేయండి."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ผู้ให้บริการของคุณได้ลงชื่อออกบัญชีนี้ ลงชื่อเข้าอีกครั้งเพื่อดำเนินการต่อ"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sağlayıcınız bu hesabın oturumunu kapattı. Devam etmek için yeniden giriş yapın."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Постачальник вийшов із цього облікового запису. Увійдіть знову, щоб продовжити."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "آپ کے فراہم کنندہ نے اس اکاؤنٹ کو سائن آؤٹ کر دیا ہے۔ جاری رکھنے کے لیے دوبارہ سائن ان کریں۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nhà cung cấp đã đăng xuất tài khoản này. Hãy đăng nhập lại để tiếp tục."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你的提供商已将此账户退出登录。请重新登录以继续。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你的供應商已將此帳號登出。請重新登入以繼續。"
           }
         }
       }

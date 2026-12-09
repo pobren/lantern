@@ -718,5 +718,12 @@
     "one": "%lld folder",
     "other": "%lld na folder"
   },
-  "Only these folders tell you about new mail.": "Ang mga folder lang na ito ang nagsasabi ng bagong mail."
+  "Only these folders tell you about new mail.": "Ang mga folder lang na ito ang nagsasabi ng bagong mail.",
+  "Enter your email address (or the server) first. If your server has no sign in page, use an app password below.": "Ilagay muna ang iyong email address (o ang server). Kung walang sign in page ang iyong server, gumamit ng app password sa ibaba.",
+  "Or use your email address and an app password:": "O gamitin ang iyong email address at isang app password:",
+  "Sign in with %@": "Mag-sign in gamit ang %@",
+  "Sign in with your browser": "Mag-sign in gamit ang iyong browser",
+  "The server didn't sign you in (%@). Try again, or use an app password instead.": "Hindi ka na-sign in ng server (%@). Subukang muli, o gumamit na lang ng app password.",
+  "This server doesn't offer a browser sign in. Use your email address and an app password instead.": "Walang browser sign in ang server na ito. Gamitin na lang ang iyong email address at isang app password.",
+  "Your provider signed this account out. Sign in again to carry on.": "Na-sign out ng iyong provider ang account na ito. Mag-sign in muli para magpatuloy."
 }

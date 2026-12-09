@@ -275,7 +275,7 @@ struct MaskedEmailView: View {
         // Otherwise the account's own sign in, when it includes Masked Email.
         do {
             if state.client.session == nil { try await state.client.connect() }
-            if state.client.usesOAuth && state.client.capabilities[JMAPClient.masked] == nil {
+            if state.client.usesFastmailOAuth && state.client.capabilities[JMAPClient.masked] == nil {
                 needsTurnOn = true
                 return
             }

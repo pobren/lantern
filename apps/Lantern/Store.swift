@@ -190,9 +190,9 @@ final class Store: ObservableObject {
     }
 
     /// Adds a Fastmail account after "Sign in with Fastmail" (OAuth). `secret` is "oauth:<key id>" from FastmailOAuth.
-    func addSignedIn(secret: String) async throws {
+    func addSignedIn(secret: String, kind: ServerKind = .fastmail, sessions: [String] = [FastmailOAuth.sessionURL], typedEmail: String = "") async throws {
         do {
-            try await add(kind: .fastmail, sessions: [FastmailOAuth.sessionURL], secret: secret)
+            try await add(kind: kind, sessions: sessions, secret: secret, typedEmail: typedEmail)
         } catch {
             await FastmailOAuth.signOut(secret)
             throw error
@@ -207,6 +207,15 @@ final class Store: ObservableObject {
         let password = password.trimmingCharacters(in: .newlines)
         let server = server.trimmingCharacters(in: .whitespacesAndNewlines)
         let secret = email.isEmpty ? password.trimmingCharacters(in: .whitespaces) : JMAPAuth.basic(user: email, password: password)
+        let sessions = await Self.sessions(kind: kind, email: email, server: server)
+        guard !sessions.isEmpty else { throw JMAPError.needServer }
+        try await add(kind: kind, sessions: sessions, secret: secret, typedEmail: email)
+    }
+
+    /// Where an account's JMAP might be: the server typed, the provider's own address, or found from the email address.
+    static func sessions(kind: ServerKind, email: String, server: String) async -> [String] {
+        let email = email.trimmingCharacters(in: .whitespacesAndNewlines)
+        let server = server.trimmingCharacters(in: .whitespacesAndNewlines)
         var sessions: [String] = []
         if !server.isEmpty {
             if kind.id == ServerKind.mailApp.id { sessions.append(Self.mailAppSession(server)) }
@@ -222,8 +231,7 @@ final class Store: ObservableObject {
             sessions = await SRV.jmapSessions(for: domain)
             sessions += ["https://\(domain)/.well-known/jmap", "https://mail.\(domain)/.well-known/jmap", "https://jmap.\(domain)/.well-known/jmap"]
         }
-        guard !sessions.isEmpty else { throw JMAPError.needServer }
-        try await add(kind: kind, sessions: sessions, secret: secret, typedEmail: email)
+        return sessions
     }
 
     /// Tries each possible session address in turn. A wrong password stops at once: the server was found.

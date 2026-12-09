@@ -718,5 +718,12 @@
     "one": "%lld klasör",
     "other": "%lld klasör"
   },
-  "Only these folders tell you about new mail.": "Yeni e-postayı yalnızca bu klasörler bildirir."
+  "Only these folders tell you about new mail.": "Yeni e-postayı yalnızca bu klasörler bildirir.",
+  "Enter your email address (or the server) first. If your server has no sign in page, use an app password below.": "Önce e‑posta adresinizi (veya sunucuyu) girin. Sunucunuzun giriş sayfası yoksa aşağıda bir uygulamaya özel parola kullanın.",
+  "Or use your email address and an app password:": "Ya da e‑posta adresinizi ve uygulamaya özel bir parola kullanın:",
+  "Sign in with %@": "%@ ile giriş yap",
+  "Sign in with your browser": "Tarayıcınızla giriş yapın",
+  "The server didn't sign you in (%@). Try again, or use an app password instead.": "Sunucu girişinizi yapmadı (%@). Yeniden deneyin veya bunun yerine uygulamaya özel bir parola kullanın.",
+  "This server doesn't offer a browser sign in. Use your email address and an app password instead.": "Bu sunucu tarayıcıyla giriş sunmuyor. Bunun yerine e‑posta adresinizi ve uygulamaya özel bir parola kullanın.",
+  "Your provider signed this account out. Sign in again to carry on.": "Sağlayıcınız bu hesabın oturumunu kapattı. Devam etmek için yeniden giriş yapın."
 }

@@ -718,5 +718,12 @@
     "one": "%lld Ordner",
     "other": "%lld Ordner"
   },
-  "Only these folders tell you about new mail.": "Nur diese Ordner melden neue E-Mails."
+  "Only these folders tell you about new mail.": "Nur diese Ordner melden neue E-Mails.",
+  "Enter your email address (or the server) first. If your server has no sign in page, use an app password below.": "Gib zuerst deine E-Mail-Adresse (oder den Server) ein. Wenn dein Server keine Anmeldeseite hat, verwende unten ein App-Passwort.",
+  "Or use your email address and an app password:": "Oder verwende deine E-Mail-Adresse und ein App-Passwort:",
+  "Sign in with %@": "Mit %@ anmelden",
+  "Sign in with your browser": "Mit dem Browser anmelden",
+  "The server didn't sign you in (%@). Try again, or use an app password instead.": "Der Server hat dich nicht angemeldet (%@). Versuche es erneut oder verwende stattdessen ein App-Passwort.",
+  "This server doesn't offer a browser sign in. Use your email address and an app password instead.": "Dieser Server bietet keine Anmeldung über den Browser. Verwende stattdessen deine E-Mail-Adresse und ein App-Passwort.",
+  "Your provider signed this account out. Sign in again to carry on.": "Dein Anbieter hat dieses Konto abgemeldet. Melde dich erneut an, um fortzufahren."
 }
