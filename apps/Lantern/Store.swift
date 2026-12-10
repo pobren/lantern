@@ -417,6 +417,7 @@ final class Store: ObservableObject {
             await checkFollowUps(state)
             if let inbox = state.box("inbox") {
                 state.inbox = try await state.client.emails(filter: ["inMailbox": inbox.id], limit: 100)
+                await sweepKeepOut(state)
                 Notifier.newMail(in: await alertMail(state, inbox: inbox.id), account: state.account)
             }
             problem = nil

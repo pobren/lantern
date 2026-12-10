@@ -136,9 +136,14 @@ struct ReadingPane: View {
             }
 
             if let unsubDone {
-                Label(unsubDone, systemImage: "checkmark.circle")
-                    .font(.callout).foregroundStyle(.secondary)
-                    .padding(.horizontal, 22).padding(.bottom, 8)
+                HStack(spacing: 10) {
+                    Label(unsubDone, systemImage: "checkmark.circle")
+                    Spacer(minLength: 0)
+                    // Senders can take days to stop: archive what's here and anything more that comes.
+                    KeepOutButton(address: shown.sender.email).buttonStyle(.borderless)
+                }
+                .font(.callout).foregroundStyle(.secondary)
+                .padding(.horizontal, 22).padding(.bottom, 8)
             } else if narrow {
                 // iPhone: the buttons say it all, so they share one row without the words beside them.
                 if unsub != nil || picturesHidden {
