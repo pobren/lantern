@@ -642,6 +642,7 @@ struct MessageList: View {
         }
         Divider()
         Button { Task { await store.archive(item) } } label: { Label("Archive", systemImage: "archivebox") }
+        SnoozeMenu(item: item, canPick: false)
         MoveMenu(item: item)
         if let again = store.moveAgainTarget(for: item) {
             Button { Task { await store.moveAgain(item) } } label: { Label("Move again to \(again.name)", systemImage: "folder.badge.plus") }

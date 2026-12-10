@@ -382,6 +382,7 @@ struct ReadingPane: View {
             Divider()
             Button { Task { await store.archive(item) } } label: { Label("Archive", systemImage: "archivebox") }
                 .help("Archive (⌃⌘A)")
+            SnoozeMenu(item: item).help("Snooze: back in your inbox later")
             Button { Task { await store.delete(item) } } label: { Label("Delete", systemImage: "trash") }
                 .help("Delete (⌘⌫)")
             MoveMenu(item: item).help("Move to a folder")
@@ -391,6 +392,8 @@ struct ReadingPane: View {
         #else
         ToolbarItemGroup(placement: .bottomBar) {
             Button { Task { await store.archive(item) } } label: { Label("Archive", systemImage: "archivebox") }
+            Spacer()
+            SnoozeMenu(item: item)
             Spacer()
             Button { Task { await store.delete(item) } } label: { Label("Delete", systemImage: "trash") }
             Spacer()

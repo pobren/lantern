@@ -411,6 +411,7 @@ final class Store: ObservableObject {
                 try? await state.client.releaseScheduled(scheduled: scheduled.id, sent: sent.id)
             }
             if state.identities.isEmpty { state.identities = (try? await state.client.identities()) ?? [] }
+            await wakeSnoozed(state)
             if let inbox = state.box("inbox") {
                 state.inbox = try await state.client.emails(filter: ["inMailbox": inbox.id], limit: 100)
                 Notifier.newMail(in: await alertMail(state, inbox: inbox.id), account: state.account)
@@ -614,7 +615,7 @@ final class Store: ObservableObject {
     /// The folder an item is being looked at in, so archive and move know where to take it from.
     /// Search results from every folder come from wherever the email actually lives: the folder on screen if it's
     /// there, then the Inbox, then any other folder or label it's in.
-    private func source(for item: Item, in s: AccountState) -> Mailbox? {
+    func source(for item: Item, in s: AccountState) -> Mailbox? {
         let everywhere = searchingAllMail
         if case .mailbox(let a, let id) = folder, a == s.id, !everywhere || item.email.mailboxIds[id] == true { return s.box(id: id) }
         guard everywhere else { return s.box("inbox") }
@@ -1092,7 +1093,7 @@ final class Store: ObservableObject {
     }
 
     /// Takes an item off the list and moves the selection to the next one down, the way a mail app should.
-    private func takeOut(_ item: Item) {
+    func takeOut(_ item: Item) {
         guard let i = list.firstIndex(where: { $0.id == item.id }) else { return }
         let wasSelected = selection == item.id
         list.remove(at: i)
