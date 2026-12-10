@@ -159,6 +159,9 @@ struct ComposeView: View {
     @State private var sendAt: Date?
     /// Remind me if nobody replies in this many days (follow up reminders). Nil for no reminder.
     @State private var remindDays: Int?
+    /// Text from a template or snippet, waiting to go in at the cursor.
+    @State private var insertText: String?
+    @State private var savingTemplate = false
     @State private var pickingTime = false
     @State private var pickedTime = Date().addingTimeInterval(3600)
 
@@ -366,6 +369,7 @@ struct ComposeView: View {
                     .buttonStyle(.borderless)
                     .help("Attach files (⇧⌘A)")
                     .keyboardShortcut("a", modifiers: [.command, .shift])
+                templatesMenu
                 Spacer()
                 Text("⌘↩ to send").font(.caption).foregroundStyle(.secondary)
                 sendButton.buttonStyle(.borderedProminent)
@@ -403,6 +407,7 @@ struct ComposeView: View {
                         Label("Photos", systemImage: "photo")
                     }
                     Button { picking = true } label: { Label("Files", systemImage: "paperclip") }
+                    templatesMenu
                     Spacer()
                     if canMoveToWindow {
                         Button { Task { await moveToWindow() } } label: { Label("Open in new window", systemImage: "macwindow.badge.plus") }
@@ -453,6 +458,25 @@ struct ComposeView: View {
             .disabled(!canSend)
         }
         .sheet(isPresented: $pickingTime) { timePicker }
+    }
+
+    // MARK: Templates
+
+    private var templatesMenu: some View {
+        TemplatesMenu(account: draft.account, use: { t in
+            if !t.isSnippet && draft.subject.trimmingCharacters(in: .whitespaces).isEmpty { draft.subject = t.subject }
+            insertText = t.text
+        }, saveCurrent: { savingTemplate = true })
+        .sheet(isPresented: $savingTemplate) {
+            SaveTemplateSheet(account: draft.account, text: Self.withoutSignature(draft.text), name: draft.subject)
+                .environmentObject(store)
+        }
+    }
+
+    /// The body without the signature ("-- " and what follows), for saving as a template.
+    static func withoutSignature(_ text: String) -> String {
+        let cut = text.range(of: "\n-- \n").map { String(text[..<$0.lowerBound]) } ?? text
+        return cut.trimmingCharacters(in: .whitespacesAndNewlines)
     }
 
     // MARK: Send later
@@ -720,7 +744,7 @@ struct ComposeView: View {
             }
             row("Subject") { TextField("", text: $draft.subject).textFieldStyle(.plain) }
             if !files.isEmpty || uploading > 0 { attachments }
-            BodyEditor(text: $draft.text, focused: focus == .body)
+            BodyEditor(text: $draft.text, focused: focus == .body, insert: $insertText, account: draft.account?.id)
                 .font(Look.size(15)).lineSpacing(3)
                 .scrollContentBackground(.hidden)
                 .focused($focus, equals: .body)
@@ -838,12 +862,23 @@ struct ComposeView: View {
 struct BodyEditor: View {
     @Binding var text: String
     let focused: Bool
+    /// Text from a template or snippet to put in at the cursor (cleared once it's in).
+    var insert: Binding<String?> = .constant(nil)
+    /// The account being written from, for finding snippets.
+    var account: String? = nil
 
     var body: some View {
         if #available(iOS 18, macOS 15, *) {
-            TopCursorEditor(text: $text, focused: focused)
+            TopCursorEditor(text: $text, focused: focused, insert: insert, account: account)
         } else {
             TextEditor(text: $text)
+                .onChange(of: insert.wrappedValue) { _, new in
+                    guard let new else { return }
+                    insert.wrappedValue = nil
+                    // No cursor to go by here: above the signature, or at the end.
+                    if let sig = text.range(of: "\n-- \n") { text.insert(contentsOf: new + "\n", at: sig.lowerBound) }
+                    else { text += (text.isEmpty || text.hasSuffix("\n") ? "" : "\n") + new }
+                }
         }
     }
 }
@@ -852,6 +887,8 @@ struct BodyEditor: View {
 private struct TopCursorEditor: View {
     @Binding var text: String
     let focused: Bool
+    @Binding var insert: String?
+    let account: String?
     @State private var selection: TextSelection?
     @State private var placed = false
 
@@ -864,6 +901,12 @@ private struct TopCursorEditor: View {
             TextEditor(text: $text, selection: $selection)
                 .onAppear { place(focused) }
                 .onChange(of: focused) { _, f in place(f) }
+                .onChange(of: text) { old, new in expandSnippet(old, new) }
+                .onChange(of: insert) { _, new in
+                    guard let new else { return }
+                    insert = nil
+                    put(new)
+                }
         }
         .alert("Add a link", isPresented: $linking) {
             TextField("https://", text: $linkAddress)
@@ -941,6 +984,29 @@ private struct TopCursorEditor: View {
         let made = "[\(words)](\(url))"
         text.replaceSubrange(r, with: made)
         selection = TextSelection(insertionPoint: text.index(text.startIndex, offsetBy: start + made.count))
+    }
+
+    /// Puts text in at the cursor (or over the selection), leaving the cursor after it.
+    private func put(_ new: String) {
+        let r = picked
+        let start = text.distance(from: text.startIndex, to: r.lowerBound)
+        text.replaceSubrange(r, with: new)
+        selection = TextSelection(insertionPoint: text.index(text.startIndex, offsetBy: start + new.count))
+    }
+
+    /// ;name and a space just typed: swap it for the snippet. Works out where the one new character went by
+    /// comparing before and after, so it doesn't depend on the cursor having caught up yet.
+    private func expandSnippet(_ old: String, _ new: String) {
+        guard new.count == old.count + 1, new == text else { return }
+        let at = zip(old, new).prefix { $0 == $1 }.count + 1
+        let cursor = new.index(new.startIndex, offsetBy: at)
+        guard let (range, t) = Templates.shared.expansion(in: new, at: cursor, account: account) else { return }
+        let start = new.distance(from: new.startIndex, to: range.lowerBound)
+        var changed = new
+        changed.replaceSubrange(range, with: t.text)
+        text = changed
+        // After the snippet and the space that set it off.
+        selection = TextSelection(insertionPoint: text.index(text.startIndex, offsetBy: min(text.count, start + t.text.count + 1)))
     }
 
     private func place(_ f: Bool) {
