@@ -15,11 +15,13 @@ struct SearchQuery: Equatable {
     var hasAttachment = false
     var unread = false
     var starred = false
+    /// is:waiting, sent emails waiting for a reply (follow up reminders).
+    var waiting = false
     /// Words to find anywhere.
     var words: [String] = []
 
     /// True when the search uses from:, to: and the like (saved mail can't answer those; the server does).
-    var narrowed: Bool { !from.isEmpty || !to.isEmpty || !subject.isEmpty || hasAttachment || unread || starred }
+    var narrowed: Bool { !from.isEmpty || !to.isEmpty || !subject.isEmpty || hasAttachment || unread || starred || waiting }
     var freeText: String { words.joined(separator: " ") }
 
     init(_ typed: String) {
@@ -36,6 +38,7 @@ struct SearchQuery: Equatable {
             else if lower == "has:attachment" || lower == "has:attachments" { hasAttachment = true }
             else if lower == "is:unread" { unread = true }
             else if lower == "is:starred" || lower == "is:flagged" { starred = true }
+            else if lower == "is:waiting" { waiting = true }
             else { words.append(part.trimmingCharacters(in: CharacterSet(charactersIn: "\""))) }
         }
     }
@@ -64,6 +67,7 @@ struct SearchQuery: Equatable {
         if hasAttachment { conditions.append(["hasAttachment": true]) }
         if unread { conditions.append(["notKeyword": "$seen"]) }
         if starred { conditions.append(["hasKeyword": "$flagged"]) }
+        if waiting { conditions.append(["hasKeyword": "$jcwaiting"]) }
         if !words.isEmpty { conditions.append(["text": freeText]) }
         if conditions.count == 1 { return conditions[0] }
         return ["operator": "AND", "conditions": conditions]

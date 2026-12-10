@@ -157,6 +157,8 @@ struct ComposeView: View {
     private enum Field { case to, cc, bcc, body }
     /// When to send, for Send later. Nil sends now.
     @State private var sendAt: Date?
+    /// Remind me if nobody replies in this many days (follow up reminders). Nil for no reminder.
+    @State private var remindDays: Int?
     @State private var pickingTime = false
     @State private var pickedTime = Date().addingTimeInterval(3600)
 
@@ -439,6 +441,7 @@ struct ComposeView: View {
 
     private var sendButton: some View {
         HStack(spacing: 8) {
+            RemindMenu(days: $remindDays)
             if canSendLater { laterMenu }
             Button { Task { await send() } } label: {
                 if sending { ProgressView().controlSize(.small) }
@@ -818,6 +821,9 @@ struct ComposeView: View {
                                  threading: draft.threading, attachments: files, replacing: keeper.draftId, sendAt: sendAt,
                                  undoDraft: written)
             finished = true
+            if let days = remindDays {
+                FollowUps.track(account: account, subject: draft.subject, to: EmailAddress.parse(draft.to), days: days, sendAt: sendAt)
+            }
             if sendAt == nil { SentSound.play() }
             dismiss()
         } catch {

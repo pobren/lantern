@@ -652,6 +652,9 @@ struct MessageList: View {
         }
         Button(role: .destructive) { Task { await store.delete(item) } } label: { Label("Delete", systemImage: "trash") }
         VIPButton(address: item.email.sender.email)
+        if store.isWaiting(item) {
+            Button { Task { await store.stopWaiting(item) } } label: { Label("Stop waiting for a reply", systemImage: "hourglass.bottomhalf.filled") }
+        }
         if store.inSpam(item) {
             Button { Task { await store.markSpam(item, false) } } label: { Label("Not spam", systemImage: "tray.and.arrow.up") }
         } else {

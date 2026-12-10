@@ -507,6 +507,9 @@ struct ReadingPane: View {
                 Button { addSender() } label: { Label("Add sender to Contacts", systemImage: "person.crop.circle.badge.plus") }
             }
             VIPButton(address: shown.sender.email)
+            if store.isWaiting(item) {
+                Button { Task { await store.stopWaiting(item) } } label: { Label("Stop waiting for a reply", systemImage: "hourglass.bottomhalf.filled") }
+            }
             Button { Task { await store.mute(item, !item.email.isMuted) } } label: {
                 Label(item.email.isMuted ? "Unmute conversation" : "Mute conversation",
                       systemImage: item.email.isMuted ? "bell" : "bell.slash")

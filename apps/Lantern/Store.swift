@@ -414,6 +414,7 @@ final class Store: ObservableObject {
             }
             if state.identities.isEmpty { state.identities = (try? await state.client.identities()) ?? [] }
             await wakeSnoozed(state)
+            await checkFollowUps(state)
             if let inbox = state.box("inbox") {
                 state.inbox = try await state.client.emails(filter: ["inMailbox": inbox.id], limit: 100)
                 Notifier.newMail(in: await alertMail(state, inbox: inbox.id), account: state.account)
@@ -1118,7 +1119,7 @@ final class Store: ObservableObject {
     }
 
     /// Changes emails on screen straight away, before the server confirms.
-    private func replace(account: Account, ids: Set<String>, _ change: (Email) -> Email) {
+    func replace(account: Account, ids: Set<String>, _ change: (Email) -> Email) {
         list = list.map { $0.account.id == account.id && ids.contains($0.email.id) ? Item(account: account, email: change($0.email)) : $0 }
         if let s = state(for: account) { s.inbox = s.inbox.map { ids.contains($0.id) ? change($0) : $0 } }
     }

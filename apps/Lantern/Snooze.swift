@@ -31,6 +31,8 @@ enum Snooze {
     }()
 
     static func keyword(_ until: Date) -> String { keywordPrefix + stamp.string(from: until) }
+    static func stamp(_ d: Date) -> String { stamp.string(from: d) }
+    static func date(stamp text: String) -> Date? { stamp.date(from: text) }
 
     /// When a snoozed email is due back, from its keyword.
     static func until(_ e: Email) -> Date? {
