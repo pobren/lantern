@@ -547,7 +547,7 @@ final class Store: ObservableObject {
         guard reached else { return }     // offline: the saved list stays on screen
         backOnline()
         // A paused inbox keeps new mail from everyone but VIPs out of sight until the pause ends.
-        let holding = words.isEmpty && showsInbox(wanted)
+        let holding = words.isEmpty && isInbox(wanted)
         let shown = items.filter { only.matches($0.email) && !(holding && Quiet.shared.holds($0.email)) }
         held = holding ? items.filter { Quiet.shared.holds($0.email) }.count : 0
         list = shown.sorted { $0.email.date > $1.email.date }
@@ -599,7 +599,7 @@ final class Store: ObservableObject {
     }
 
     /// Whether a folder is an inbox (or every inbox together), where a paused inbox holds mail back.
-    func showsInbox(_ f: Folder) -> Bool {
+    func isInbox(_ f: Folder) -> Bool {
         switch f {
         case .allInboxes: return true
         case .mailbox(let a, let id): return state(id: a)?.box("inbox")?.id == id
@@ -607,7 +607,7 @@ final class Store: ObservableObject {
     }
 
     /// The list on screen is an inbox, with nothing typed in the search box.
-    var showsInbox: Bool { showsInbox(folder) && search.trimmingCharacters(in: .whitespaces).isEmpty }
+    var showsInbox: Bool { isInbox(folder) && search.trimmingCharacters(in: .whitespaces).isEmpty }
 
     /// True while the list shows results from every folder, rather than the folder in the sidebar.
     var searchingAllMail: Bool {

@@ -22,7 +22,7 @@ enum Snooze {
     static let keywordPrefix = "$jcsnooze"
     static var lastLook: [String: Date] = [:]
 
-    private static let stamp: DateFormatter = {
+    private static let stamper: DateFormatter = {
         let f = DateFormatter()
         f.locale = Locale(identifier: "en_US_POSIX")
         f.timeZone = TimeZone(identifier: "UTC")
@@ -30,14 +30,14 @@ enum Snooze {
         return f
     }()
 
-    static func keyword(_ until: Date) -> String { keywordPrefix + stamp.string(from: until) }
-    static func stamp(_ d: Date) -> String { stamp.string(from: d) }
-    static func date(stamp text: String) -> Date? { stamp.date(from: text) }
+    static func keyword(_ until: Date) -> String { keywordPrefix + stamper.string(from: until) }
+    static func stamp(_ d: Date) -> String { stamper.string(from: d) }
+    static func date(stamp text: String) -> Date? { stamper.date(from: text) }
 
     /// When a snoozed email is due back, from its keyword.
     static func until(_ e: Email) -> Date? {
         guard let k = e.keywords?.keys.first(where: { $0.hasPrefix(keywordPrefix) }) else { return nil }
-        return stamp.date(from: String(k.dropFirst(keywordPrefix.count)))
+        return stamper.date(from: String(k.dropFirst(keywordPrefix.count)))
     }
 
     /// A time ahead, short: "18:00", "Tomorrow 08:00", "Sat 09:00", "14 Dec 08:00".
