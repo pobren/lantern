@@ -53,7 +53,8 @@ enum NewMail {
             c.badge = NSNumber(value: n + others)
         }
         // New mail in a folder you chose (the Inbox unless you picked others in Settings): a normal alert.
-        if let newest = found.alerting, newest.id != r.lastEmail, newest.received.timeIntervalSinceNow > -15 * 60 {
+        if let newest = found.alerting, newest.id != r.lastEmail, newest.received.timeIntervalSinceNow > -15 * 60,
+           r.alerts(from: newest.email) {
             show(newest, in: c, account: r.accountId)
             r.lastEmail = newest.id
             PushRecords.save(r)
@@ -63,7 +64,9 @@ enum NewMail {
         // sound and no banner, and waits in Notification Centre. (Apple doesn't let an app drop an alert altogether.)
         c.sound = nil
         c.interruptionLevel = .passive
-        if let other = found.other, other.id != r.lastQuiet, other.received.timeIntervalSinceNow > -15 * 60 {
+        // Inbox mail held back by VIP only mode or a paused inbox comes in quietly the same way.
+        let held = found.alerting.flatMap { r.alerts(from: $0.email) || $0.id == r.lastEmail ? nil : $0 }
+        if let other = held ?? found.other, other.id != r.lastQuiet, other.received.timeIntervalSinceNow > -15 * 60 {
             show(other, in: c, account: r.accountId)
             r.lastQuiet = other.id
             PushRecords.save(r)
@@ -78,7 +81,7 @@ enum NewMail {
         c.userInfo["email"] = e.id
     }
 
-    struct Newest { let id: String; let sender: String; let subject: String; let received: Date; let folder: String? }
+    struct Newest { let id: String; let sender: String; let subject: String; let received: Date; let folder: String?; var email = "" }
     struct Found { var alerting: Newest?; var other: Newest?; var unread: Int? }
 
     /// The newest email in a folder that alerts, and the newest anywhere else, leaving out your own (Sent or Drafts),
@@ -132,7 +135,8 @@ enum NewMail {
             // Name the folder when it isn't the Inbox: the one that alerts, or for quiet mail the one it was filed in.
             let named = alerting ? boxes.first(where: { alerts.contains($0) }) : boxes.first
             let folder = inInbox ? nil : named.flatMap { names[$0] }
-            let mail = Newest(id: id, sender: sender, subject: e["subject"] as? String ?? "", received: received, folder: folder)
+            let mail = Newest(id: id, sender: sender, subject: e["subject"] as? String ?? "", received: received, folder: folder,
+                              email: from?["email"] as? String ?? "")
             if alerting { if found.alerting == nil { found.alerting = mail } } else if found.other == nil { found.other = mail }
             if found.alerting != nil && found.other != nil { break }
         }

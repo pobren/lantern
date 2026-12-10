@@ -33,10 +33,13 @@ enum Notifier {
             UserDefaults.standard.set(newest, forKey: key)
             return
         }
-        let fresh = inbox.filter { $0.isUnread && $0.date > last }.sorted { $0.date < $1.date }
-        guard !fresh.isEmpty else { return }
+        let arrived = inbox.filter { $0.isUnread && $0.date > last }.sorted { $0.date < $1.date }
+        guard !arrived.isEmpty else { return }
         UserDefaults.standard.set(max(newest, last), forKey: key)
         guard enabled else { return }
+        // VIP only alerts, or a paused inbox: only VIPs set off an alert (see VIP.swift).
+        let fresh = arrived.filter { Quiet.shared.alerts(from: $0.sender.email) }
+        guard !fresh.isEmpty else { return }
         #if os(iOS)
         // Instant alerts already tell you about each email for this account, even once you've tapped the alert
         // and it's gone from the lock screen. Telling you again from here would show the same email twice.

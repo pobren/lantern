@@ -112,6 +112,14 @@ final class InstantAlerts: ObservableObject {
             r.folders = AlertFolders.chosen(r.accountId)
             PushRecords.save(r)
         }
+        // And who may set off an alert (VIP only alerts, a paused inbox): the phone checks that itself.
+        let quiet = Quiet.shared
+        for var r in PushRecords.all() {
+            r.vips = Array(quiet.vips).sorted()
+            r.vipOnly = quiet.vipOnly
+            r.pausedUntil = quiet.paused ? quiet.pausedUntil : nil
+            PushRecords.save(r)
+        }
         status = problems.isEmpty ? "On. New mail shows the moment it arrives." : problems.joined(separator: "\n")
     }
 

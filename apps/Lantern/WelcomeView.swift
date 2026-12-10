@@ -568,6 +568,7 @@ struct SettingsView: View {
                 #endif
             }
         }
+        VIPSettings()
         #if os(iOS)
         Section {
             Toggle("Instant alerts", isOn: $instant)

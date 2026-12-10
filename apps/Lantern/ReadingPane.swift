@@ -506,6 +506,7 @@ struct ReadingPane: View {
             if canAddSender {
                 Button { addSender() } label: { Label("Add sender to Contacts", systemImage: "person.crop.circle.badge.plus") }
             }
+            VIPButton(address: shown.sender.email)
             Button { Task { await store.mute(item, !item.email.isMuted) } } label: {
                 Label(item.email.isMuted ? "Unmute conversation" : "Mute conversation",
                       systemImage: item.email.isMuted ? "bell" : "bell.slash")
