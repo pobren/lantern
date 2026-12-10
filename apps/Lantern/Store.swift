@@ -367,7 +367,13 @@ final class Store: ObservableObject {
 
     // MARK: Loading
 
+    /// Set once the mail has started: on the Mac the menu bar can start it before any window opens (Open at login),
+    /// and each new main window asks again, so a second ask only checks for mail.
+    private var started = false
+
     func start() async {
+        if started { await refresh(); return }
+        started = true
         await loadSaved()
         watchNetwork()
         await refresh()

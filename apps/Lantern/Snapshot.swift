@@ -86,6 +86,8 @@ final class ScreenshotAppDelegate: NSObject, NSApplicationDelegate {
     }
 
     func applicationDidFinishLaunching(_ notification: Notification) {
+        // Mail starts now, window or not, so alerts come even when the app was opened at login with no window.
+        if !Demo.launchedForScreens { MainActor.assumeIsolated { MacBackground.quietStart(Store.app) } }
         guard Demo.launchedForScreens else { return }
         NSApp.setActivationPolicy(.regular)
         NSApp.activate(ignoringOtherApps: true)
