@@ -20,6 +20,8 @@ extension JMAPClient {
 @MainActor
 enum Snooze {
     static let keywordPrefix = "$jcsnooze"
+    /// Our own folder for snoozed mail on servers that don't snooze for apps.
+    static let folderName = "Snoozed mail"
     static var lastLook: [String: Date] = [:]
 
     private static let stamper: DateFormatter = {
@@ -115,8 +117,13 @@ enum Snooze {
 }
 
 extension AccountState {
-    /// The Snoozed folder: the server's own (role snoozed) or one called Snoozed at the top.
-    var snoozedBox: Mailbox? { box("snoozed") ?? mailboxes.first { $0.parentId == nil && $0.name == "Snoozed" } }
+    /// Where snoozed mail waits. A server that offers snooze to apps: its own Snoozed folder (role snoozed).
+    /// Anywhere else our own folder, never the server's: Fastmail has a Snoozed folder for its website's snooze but
+    /// refuses mail put there by other apps (invalidProperties, TestFlight 349, 11 Dec).
+    var snoozedBox: Mailbox? {
+        if client.serverSnooze, let own = box("snoozed") { return own }
+        return mailboxes.first { $0.parentId == nil && $0.role == nil && $0.name == Snooze.folderName }
+    }
 }
 
 extension Store {
@@ -130,13 +137,13 @@ extension Store {
     private func snoozedFolder(_ s: AccountState) async -> Mailbox? {
         if let box = s.snoozedBox { return box }
         guard let acc = s.client.accountId else { return nil }
-        var box: [String: Any] = ["name": "Snoozed", "parentId": NSNull()]
-        if s.client.serverSnooze { box["role"] = "snoozed" }
         do {
-            let r = try await s.client.call([["Mailbox/set", ["accountId": acc, "create": ["new": box]], "m"]])
-            if r["m"]?["created"] == nil, s.client.serverSnooze {
-                // Some servers keep roles to themselves: make a plain folder instead.
-                _ = try await s.client.call([["Mailbox/set", ["accountId": acc, "create": ["new": ["name": "Snoozed", "parentId": NSNull()]]], "m"]])
+            if s.client.serverSnooze {
+                _ = try await s.client.call([["Mailbox/set", ["accountId": acc, "create": ["new": ["name": "Snoozed", "parentId": NSNull(), "role": "snoozed"]]], "m"]])
+                s.mailboxes = try await s.client.mailboxes()
+            }
+            if s.snoozedBox == nil {
+                try await s.client.createMailbox(name: Snooze.folderName, parentId: nil)
             }
             s.mailboxes = try await s.client.mailboxes()
             objectWillChange.send()
@@ -171,13 +178,13 @@ extension Store {
         UndoMove.shared.offer(UndoMove.Done(title: String(localized: "Snoozed until \(Snooze.when(date))"), account: item.account, patches: restore))
         takeOut(item)
         if from.role == "inbox" { s.inbox.removeAll { $0.threadId == item.email.threadId } }
-        await apply(patches, in: s)
-        if s.client.serverSnooze, let acc = s.client.accountId {
-            // Also tell the server, so it brings the mail back even with every device off.
+        if s.client.serverSnooze, box.role == "snoozed" {
+            // The server's own Snoozed folder takes mail only with the wake up time in the same change, and then
+            // brings it back itself, even with every device off.
             let wake: [String: Any] = ["until": JMAPClient.utc(date), "moveToMailboxId": back]
-            let server = Dictionary(uniqueKeysWithValues: thread.map { ($0.id, ["snoozed": wake] as [String: Any]) })
-            _ = try? await s.client.call([["Email/set", ["accountId": acc, "update": server], "s"]],
-                                         using: [JMAPClient.core, JMAPClient.mail, JMAPClient.snooze])
+            await snoozeSet(patches.mapValues { $0.merging(["snoozed": wake]) { a, _ in a } }, in: s)
+        } else {
+            await apply(patches, in: s)
         }
         Snooze.forget(item.email, account: item.account)
         Snooze.remind(item.email, account: item.account, at: date)
@@ -222,13 +229,29 @@ extension Store {
             if markUnread { p["keywords/$seen"] = NSNull() }
             patches[e.id] = p
         }
-        await apply(patches, in: s)
-        if s.client.serverSnooze, let acc = s.client.accountId {
-            let clear = Dictionary(uniqueKeysWithValues: emails.map { ($0.id, ["snoozed": NSNull()] as [String: Any]) })
-            _ = try? await s.client.call([["Email/set", ["accountId": acc, "update": clear], "s"]],
-                                         using: [JMAPClient.core, JMAPClient.mail, JMAPClient.snooze])
+        if s.client.serverSnooze, box.role == "snoozed" {
+            await snoozeSet(patches.mapValues { $0.merging(["snoozed": NSNull()]) { a, _ in a } }, in: s)
+        } else {
+            await apply(patches, in: s)
         }
         if let boxes = try? await s.client.mailboxes() { s.mailboxes = boxes; objectWillChange.send() }
+    }
+}
+
+extension Store {
+    /// A change that sets the server's snooze details, which needs the snooze capability named in the request.
+    fileprivate func snoozeSet(_ patches: [String: [String: Any]], in s: AccountState) async {
+        guard let acc = s.client.accountId, !patches.isEmpty else { return }
+        do {
+            let r = try await s.client.call([["Email/set", ["accountId": acc, "update": patches], "s"]],
+                                            using: [JMAPClient.core, JMAPClient.mail, JMAPClient.snooze])
+            if let failed = r["s"]?["notUpdated"] as? [String: Any], let first = failed.values.first as? [String: Any] {
+                throw JMAPError.method(first["type"] as? String ?? "notUpdated", first["description"] as? String)
+            }
+        } catch {
+            report(s, error)
+            await reloadList(quietly: true)
+        }
     }
 }
 

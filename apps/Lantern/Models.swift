@@ -65,7 +65,7 @@ struct Mailbox: Codable, Identifiable, Hashable {
         case "junk": return "xmark.bin"
         case "trash": return "trash"
         case "snoozed": return "clock"
-        default: return parentId == nil && name == "Snoozed" ? "clock" : "folder"
+        default: return parentId == nil && (name == "Snoozed" || name == "Snoozed mail") ? "clock" : "folder"
         }
     }
 
