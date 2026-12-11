@@ -407,6 +407,7 @@ struct ComposeView: View {
                 ToolbarItemGroup(placement: .keyboard) {
                     templatesMenu
                     Spacer()
+                    Button { focus = nil } label: { Label("Hide keyboard", systemImage: "keyboard.chevron.compact.down") }
                 }
                 ToolbarItemGroup(placement: .bottomBar) {
                     PhotosPicker(selection: $photos, matching: .any(of: [.images, .videos])) {
