@@ -120,7 +120,21 @@ final class InstantAlerts: ObservableObject {
             r.pausedUntil = quiet.paused ? quiet.pausedUntil : nil
             PushRecords.save(r)
         }
+        await tellRelayQuiet()
         status = problems.isEmpty ? "On. New mail shows the moment it arrives." : problems.joined(separator: "\n")
+    }
+
+    /// Pause inbox: with no VIPs to let through, the relay sends nothing at all until the pause ends, so no alert
+    /// shows (iOS won't let the extension hide one). With VIPs the relay can't tell who mail is from, so it keeps
+    /// sending and the extension makes non VIP alerts quiet instead. Sent again on every sync, which renews a long pause.
+    func tellRelayQuiet() async {
+        let quiet = Quiet.shared
+        let until = quiet.paused && quiet.vips.isEmpty ? (quiet.pausedUntil ?? .distantPast) : .distantPast
+        let ms = until == .distantFuture ? Date().addingTimeInterval(8 * 86_400).timeIntervalSince1970 * 1000
+            : max(0, until.timeIntervalSince1970 * 1000)
+        for r in PushRecords.all() where r.live {
+            _ = try? await relay("v1/quiet", r, body: ["until": Int64(ms)])
+        }
     }
 
     private func keep(_ s: AccountState, device: String) async throws {

@@ -115,6 +115,7 @@ final class Quiet: ObservableObject {
             r.pausedUntil = paused ? pausedUntil : nil
             PushRecords.save(r)
         }
+        Task { @MainActor in await InstantAlerts.shared.tellRelayQuiet() }
         #endif
         Task { @MainActor in await Store.app.reloadList(quietly: true) }
     }
