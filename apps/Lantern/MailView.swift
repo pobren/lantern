@@ -596,6 +596,7 @@ struct MessageList: View {
             // Saved mail answers as you type; pressing Return asks the server too.
             Task { if words.isEmpty { await store.reloadList() } else { await store.searchSaved() } }
         }
+        .safeAreaInset(edge: .top, spacing: 0) { PausedBar() }
         .safeAreaInset(edge: .bottom, spacing: 0) {
             if store.selecting { SelectionBar() }
             else if store.offline || store.outbox > 0 { OfflineBar() }
@@ -608,6 +609,7 @@ struct MessageList: View {
             ToolbarItem { CatchUpButton() }
             ToolbarItem { SelectButton() }
             ToolbarItem { ListFilterMenu() }
+            ToolbarItem { PauseMenu() }
             ToolbarItem {
                 Button { Task { await store.refresh() } } label: { Label("Check for new mail", systemImage: "arrow.clockwise") }
                     .help("Check for new mail")
@@ -623,6 +625,7 @@ struct MessageList: View {
             ToolbarItem(placement: .topBarTrailing) { PinSearchButton() }
             ToolbarItem(placement: .topBarTrailing) { SelectButton() }
             ToolbarItem(placement: .topBarTrailing) { CatchUpButton() }
+            ToolbarItem(placement: .bottomBar) { PauseMenu() }
             ToolbarItem(placement: .bottomBar) { Spacer() }
             // iPad: at the top of the list, as in Apple's Mail. Down in the corner it sat over the emails and got lost
             // (Paul, 9 Dec). iPhone keeps it at the bottom, within reach of a thumb.
@@ -642,11 +645,16 @@ struct MessageList: View {
         }
         Divider()
         Button { Task { await store.archive(item) } } label: { Label("Archive", systemImage: "archivebox") }
+        SnoozeMenu(item: item, canPick: false)
         MoveMenu(item: item)
         if let again = store.moveAgainTarget(for: item) {
             Button { Task { await store.moveAgain(item) } } label: { Label("Move again to \(again.name)", systemImage: "folder.badge.plus") }
         }
         Button(role: .destructive) { Task { await store.delete(item) } } label: { Label("Delete", systemImage: "trash") }
+        VIPButton(address: item.email.sender.email)
+        if store.isWaiting(item) {
+            Button { Task { await store.stopWaiting(item) } } label: { Label("Stop waiting for a reply", systemImage: "hourglass.bottomhalf.filled") }
+        }
         if store.inSpam(item) {
             Button { Task { await store.markSpam(item, false) } } label: { Label("Not spam", systemImage: "tray.and.arrow.up") }
         } else {

@@ -250,6 +250,7 @@ struct NewsletterDetail: View {
                     .controlSize(.large)
                     .disabled(model.working.contains(n.id))
                     .frame(maxWidth: 520)
+                    KeepOutButton(address: n.email).buttonStyle(.bordered)
                     Text("Archive all and Delete all only touch this sender's emails still in your inbox. Undo puts them back.")
                         .font(.caption).foregroundStyle(.secondary).multilineTextAlignment(.center)
                     VStack(alignment: .leading, spacing: 6) {

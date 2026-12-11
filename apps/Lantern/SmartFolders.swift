@@ -11,6 +11,7 @@ struct SmartFolder: Codable, Identifiable, Hashable {
     /// An icon that fits what it searches for.
     var icon: String {
         let q = SearchQuery(search)
+        if q.waiting { return "hourglass" }
         if q.starred { return "star" }
         if q.unread { return "envelope.badge" }
         if q.hasAttachment { return "paperclip" }
@@ -60,6 +61,7 @@ final class SmartFolders: ObservableObject {
     /// "From bank", "Starred with attachments" and so on, rather than the raw search words.
     static func name(for search: String) -> String {
         let q = SearchQuery(search)
+        if q.waiting && q.words.isEmpty && q.from.isEmpty && q.to.isEmpty { return String(localized: "Waiting for reply") }
         var parts: [String] = []
         if q.unread { parts.append("Unread") }
         if q.starred { parts.append("Starred") }

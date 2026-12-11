@@ -127,6 +127,8 @@ final class Store: ObservableObject {
     @Published var searchScope: SearchScope = .allMail
     var listLimit = 100
     @Published var mayHaveMore = false
+    /// Inbox emails held out of sight while the inbox is paused (see VIP.swift).
+    @Published var held = 0
 
     // The reading pane.
     @Published var selection: Item.ID?
@@ -367,7 +369,13 @@ final class Store: ObservableObject {
 
     // MARK: Loading
 
+    /// Set once the mail has started: on the Mac the menu bar can start it before any window opens (Open at login),
+    /// and each new main window asks again, so a second ask only checks for mail.
+    private var started = false
+
     func start() async {
+        if started { await refresh(); return }
+        started = true
         await loadSaved()
         watchNetwork()
         await refresh()
@@ -405,8 +413,11 @@ final class Store: ObservableObject {
                 try? await state.client.releaseScheduled(scheduled: scheduled.id, sent: sent.id)
             }
             if state.identities.isEmpty { state.identities = (try? await state.client.identities()) ?? [] }
+            await wakeSnoozed(state)
+            await checkFollowUps(state)
             if let inbox = state.box("inbox") {
                 state.inbox = try await state.client.emails(filter: ["inMailbox": inbox.id], limit: 100)
+                await sweepKeepOut(state)
                 Notifier.newMail(in: await alertMail(state, inbox: inbox.id), account: state.account)
             }
             problem = nil
@@ -535,7 +546,11 @@ final class Store: ObservableObject {
         guard current() else { return }  // the person moved on while this was loading
         guard reached else { return }     // offline: the saved list stays on screen
         backOnline()
-        list = items.filter { only.matches($0.email) }.sorted { $0.email.date > $1.email.date }
+        // A paused inbox keeps new mail from everyone but VIPs out of sight until the pause ends.
+        let holding = words.isEmpty && isInbox(wanted)
+        let shown = items.filter { only.matches($0.email) && !(holding && Quiet.shared.holds($0.email)) }
+        held = holding ? items.filter { Quiet.shared.holds($0.email) }.count : 0
+        list = shown.sorted { $0.email.date > $1.email.date }
         mayHaveMore = items.count >= listLimit
         await remember(items)
     }
@@ -583,6 +598,17 @@ final class Store: ObservableObject {
         }
     }
 
+    /// Whether a folder is an inbox (or every inbox together), where a paused inbox holds mail back.
+    func isInbox(_ f: Folder) -> Bool {
+        switch f {
+        case .allInboxes: return true
+        case .mailbox(let a, let id): return state(id: a)?.box("inbox")?.id == id
+        }
+    }
+
+    /// The list on screen is an inbox, with nothing typed in the search box.
+    var showsInbox: Bool { isInbox(folder) && search.trimmingCharacters(in: .whitespaces).isEmpty }
+
     /// True while the list shows results from every folder, rather than the folder in the sidebar.
     var searchingAllMail: Bool {
         searchScope == .allMail && !search.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
@@ -608,7 +634,7 @@ final class Store: ObservableObject {
     /// The folder an item is being looked at in, so archive and move know where to take it from.
     /// Search results from every folder come from wherever the email actually lives: the folder on screen if it's
     /// there, then the Inbox, then any other folder or label it's in.
-    private func source(for item: Item, in s: AccountState) -> Mailbox? {
+    func source(for item: Item, in s: AccountState) -> Mailbox? {
         let everywhere = searchingAllMail
         if case .mailbox(let a, let id) = folder, a == s.id, !everywhere || item.email.mailboxIds[id] == true { return s.box(id: id) }
         guard everywhere else { return s.box("inbox") }
@@ -1086,7 +1112,7 @@ final class Store: ObservableObject {
     }
 
     /// Takes an item off the list and moves the selection to the next one down, the way a mail app should.
-    private func takeOut(_ item: Item) {
+    func takeOut(_ item: Item) {
         guard let i = list.firstIndex(where: { $0.id == item.id }) else { return }
         let wasSelected = selection == item.id
         list.remove(at: i)
@@ -1094,7 +1120,7 @@ final class Store: ObservableObject {
     }
 
     /// Changes emails on screen straight away, before the server confirms.
-    private func replace(account: Account, ids: Set<String>, _ change: (Email) -> Email) {
+    func replace(account: Account, ids: Set<String>, _ change: (Email) -> Email) {
         list = list.map { $0.account.id == account.id && ids.contains($0.email.id) ? Item(account: account, email: change($0.email)) : $0 }
         if let s = state(for: account) { s.inbox = s.inbox.map { ids.contains($0.id) ? change($0) : $0 } }
     }

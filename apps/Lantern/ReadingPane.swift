@@ -136,9 +136,14 @@ struct ReadingPane: View {
             }
 
             if let unsubDone {
-                Label(unsubDone, systemImage: "checkmark.circle")
-                    .font(.callout).foregroundStyle(.secondary)
-                    .padding(.horizontal, 22).padding(.bottom, 8)
+                HStack(spacing: 10) {
+                    Label(unsubDone, systemImage: "checkmark.circle")
+                    Spacer(minLength: 0)
+                    // Senders can take days to stop: archive what's here and anything more that comes.
+                    KeepOutButton(address: shown.sender.email).buttonStyle(.borderless)
+                }
+                .font(.callout).foregroundStyle(.secondary)
+                .padding(.horizontal, 22).padding(.bottom, 8)
             } else if narrow {
                 // iPhone: the buttons say it all, so they share one row without the words beside them.
                 if unsub != nil || picturesHidden {
@@ -382,6 +387,7 @@ struct ReadingPane: View {
             Divider()
             Button { Task { await store.archive(item) } } label: { Label("Archive", systemImage: "archivebox") }
                 .help("Archive (⌃⌘A)")
+            SnoozeMenu(item: item).help("Snooze: back in your inbox later")
             Button { Task { await store.delete(item) } } label: { Label("Delete", systemImage: "trash") }
                 .help("Delete (⌘⌫)")
             MoveMenu(item: item).help("Move to a folder")
@@ -391,6 +397,8 @@ struct ReadingPane: View {
         #else
         ToolbarItemGroup(placement: .bottomBar) {
             Button { Task { await store.archive(item) } } label: { Label("Archive", systemImage: "archivebox") }
+            Spacer()
+            SnoozeMenu(item: item)
             Spacer()
             Button { Task { await store.delete(item) } } label: { Label("Delete", systemImage: "trash") }
             Spacer()
@@ -502,6 +510,10 @@ struct ReadingPane: View {
             #endif
             if canAddSender {
                 Button { addSender() } label: { Label("Add sender to Contacts", systemImage: "person.crop.circle.badge.plus") }
+            }
+            VIPButton(address: shown.sender.email)
+            if store.isWaiting(item) {
+                Button { Task { await store.stopWaiting(item) } } label: { Label("Stop waiting for a reply", systemImage: "hourglass.bottomhalf.filled") }
             }
             Button { Task { await store.mute(item, !item.email.isMuted) } } label: {
                 Label(item.email.isMuted ? "Unmute conversation" : "Mute conversation",

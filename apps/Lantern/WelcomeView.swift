@@ -568,6 +568,7 @@ struct SettingsView: View {
                 #endif
             }
         }
+        VIPSettings()
         #if os(iOS)
         Section {
             Toggle("Instant alerts", isOn: $instant)
@@ -582,6 +583,8 @@ struct SettingsView: View {
                  ? "Your mail server tells our relay the moment mail arrives, and the relay wakes this device. Your email never passes through us: the server encrypts the notice for this device, which then fetches the sender and subject from the server itself."
                  : "Without instant alerts, iPhone and iPad check for mail in the background when iOS allows, usually every 15 minutes or so.")
         }
+        #else
+        MacBackgroundSettings()
         #endif
     }
 

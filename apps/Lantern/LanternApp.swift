@@ -11,6 +11,7 @@ struct LanternApp: App {
     @StateObject private var store = Store.app
     #if os(macOS)
     @NSApplicationDelegateAdaptor(ScreenshotAppDelegate.self) private var screenshots
+    @AppStorage(MacBackground.menuBarKey) private var menuBar = true
     #else
     @UIApplicationDelegateAdaptor(PushAppDelegate.self) private var push
     #endif
@@ -26,7 +27,7 @@ struct LanternApp: App {
 
     var body: some Scene {
         #if os(macOS)
-        WindowGroup {
+        WindowGroup(id: MacBackground.mainWindow) {
             window.frame(minWidth: 900, minHeight: 580)
         }
         .commands {
@@ -61,6 +62,13 @@ struct LanternApp: App {
 
         Settings {
             SettingsView().environmentObject(store)
+        }
+
+        // The envelope in the menu bar: alerts keep coming with every window closed (see MacBackground).
+        MenuBarExtra(isInserted: $menuBar) {
+            MenuBarMenu().environmentObject(store)
+        } label: {
+            MenuBarLabel().environmentObject(store)
         }
         #else
         WindowGroup {

@@ -24,6 +24,16 @@ struct PushRecord: Codable {
     var badge: Bool?            // the app's "unread count on the app icon" setting
     var folders: [String]?      // folders that alert (mailbox ids); nil means the Inbox only. Others come in quietly.
     var lastQuiet: String?      // the last email that came in quietly, from a folder that doesn't alert
+    var vips: [String]?         // VIP addresses, lower case (10 Dec 2026)
+    var vipOnly: Bool?          // only VIPs set off an alert; everyone else comes in quietly
+    var pausedUntil: Date?      // inbox paused: only VIPs alert until then
+
+    /// Whether mail from this address may set off an alert, or should come in quietly (VIP only mode, inbox paused).
+    func alerts(from sender: String) -> Bool {
+        let quiet = vipOnly == true || (pausedUntil.map { $0 > Date() } ?? false)
+        guard quiet else { return true }
+        return (vips ?? []).contains(sender.lowercased())
+    }
 
 
     func privateKey() throws -> P256.KeyAgreement.PrivateKey { try P256.KeyAgreement.PrivateKey(rawRepresentation: key) }
