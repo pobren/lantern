@@ -380,6 +380,7 @@ struct ComposeView: View {
                minHeight: inWindow ? 400 : 580, idealHeight: 580, maxHeight: inWindow ? .infinity : 580)
         .background(Look.paper)
         .navigationTitle(windowTitle)
+        .sheet(isPresented: $savingTemplate) { saveTemplateSheet }
         .onAppear { focus = draft.to.isEmpty ? .to : .body }
         .task { for s in store.accounts { await s.loadContacts() } }
         .confirmationDialog("Save this email to Drafts?", isPresented: $askingToClose, titleVisibility: .visible) { closeChoices }
@@ -402,6 +403,12 @@ struct ComposeView: View {
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Cancel") { close() } }
                 ToolbarItem(placement: .confirmationAction) { sendButton }
+                // While typing the bottom bar is under the keyboard, so Templates also sits just above it (Paul, 11 Dec).
+                ToolbarItemGroup(placement: .keyboard) {
+                    templatesMenu
+                    Spacer()
+                    Button { focus = nil } label: { Label("Hide keyboard", systemImage: "keyboard.chevron.compact.down") }
+                }
                 ToolbarItemGroup(placement: .bottomBar) {
                     PhotosPicker(selection: $photos, matching: .any(of: [.images, .videos])) {
                         Label("Photos", systemImage: "photo")
@@ -414,6 +421,7 @@ struct ComposeView: View {
                     }
                 }
             }
+            .sheet(isPresented: $savingTemplate) { saveTemplateSheet }
             .onChange(of: photos) { _, items in
                 guard !items.isEmpty else { return }
                 photos = []
@@ -467,10 +475,12 @@ struct ComposeView: View {
             if !t.isSnippet && draft.subject.trimmingCharacters(in: .whitespaces).isEmpty { draft.subject = t.subject }
             insertText = t.text
         }, saveCurrent: { savingTemplate = true })
-        .sheet(isPresented: $savingTemplate) {
-            SaveTemplateSheet(account: draft.account, text: Self.withoutSignature(draft.text), name: draft.subject)
-                .environmentObject(store)
-        }
+    }
+
+    /// Save as template: one sheet for the whole window, whichever Templates button asked for it.
+    private var saveTemplateSheet: some View {
+        SaveTemplateSheet(account: draft.account, text: Self.withoutSignature(draft.text), name: draft.subject)
+            .environmentObject(store)
     }
 
     /// The body without the signature ("-- " and what follows), for saving as a template.
