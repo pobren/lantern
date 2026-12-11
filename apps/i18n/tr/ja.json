@@ -792,5 +792,7 @@
   "Waiting for reply": "返信待ち",
   "With the window closed": "ウインドウを閉じているとき",
   "Your inbox is back": "受信が再開されました",
-  "a Templates folder": "テンプレートフォルダ"
+  "a Templates folder": "テンプレートフォルダ",
+  "Kagi Mail": "Kagi Mail",
+  "Use your Kagi Mail address and an app password from your Kagi Mail account settings.": "Kagi Mail のアドレスと、Kagi Mail のアカウント設定で作成したアプリパスワードを使ってください。"
 }

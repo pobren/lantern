@@ -937,5 +937,7 @@
   "Waiting for reply": "بانتظار الرد",
   "With the window closed": "عند إغلاق النافذة",
   "Your inbox is back": "عاد الوارد",
-  "a Templates folder": "مجلد القوالب"
+  "a Templates folder": "مجلد القوالب",
+  "Kagi Mail": "Kagi Mail",
+  "Use your Kagi Mail address and an app password from your Kagi Mail account settings.": "استخدم عنوان Kagi Mail وكلمة سر للتطبيق من إعدادات حسابك في Kagi Mail."
 }

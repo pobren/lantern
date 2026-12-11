@@ -793,5 +793,7 @@
   "Waiting for reply": "Válaszra vár",
   "With the window closed": "Bezárt ablaknál",
   "Your inbox is back": "Visszatértek a Bejövők",
-  "a Templates folder": "egy Sablonok mappát"
+  "a Templates folder": "egy Sablonok mappát",
+  "Kagi Mail": "Kagi Mail",
+  "Use your Kagi Mail address and an app password from your Kagi Mail account settings.": "Használd a Kagi Mail-címedet és a Kagi Mail-fiókod beállításaiban létrehozott alkalmazásjelszót."
 }

@@ -68,6 +68,13 @@ struct ServerKind: Identifiable, Hashable {
         sessionURL: "https://my.mailbux.com/jmap/session",
         tokenHelp: "Use your Mailbux email address and password, or an app password if you've made one.",
         usesPassword: true)
+    /// Kagi Mail runs Stalwart, but its sign in page refuses outside apps ("Client metadata documents are disabled"),
+    /// so it's email address and app password only (Paul, 11 Dec 2026).
+    static let kagi = ServerKind(
+        id: "kagi", name: "Kagi Mail",
+        sessionURL: "https://mail.kagimail.com/jmap/session",
+        tokenHelp: "Use your Kagi Mail address and an app password from your Kagi Mail account settings.",
+        usesPassword: true)
     static let cyrus = ServerKind(
         id: "cyrus", name: "Cyrus",
         sessionURL: "",
@@ -83,8 +90,17 @@ struct ServerKind: Identifiable, Hashable {
     /// "another JMAP server" such as Faivelo. Mail App and Cyrus don't, so they keep the app password only.
     var offersBrowserSignIn: Bool { ["thundermail", "mailbux", "stalwart", "other"].contains(id) }
 
+    /// Servers whose sign in page turns JMAP Connect away, so "another JMAP server" mustn't offer it for them either.
+    static let noBrowserSignIn = ["kagimail.com"]
+    static func refusesBrowserSignIn(_ text: String) -> Bool {
+        var host = text.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+        if let at = host.lastIndex(of: "@") { host = String(host[host.index(after: at)...]) }
+        if let u = URL(string: host.contains("://") ? host : "https://" + host), let h = u.host { host = h }
+        return noBrowserSignIn.contains { host == $0 || host.hasSuffix("." + $0) }
+    }
+
     /// The smaller choices under Fastmail. Mail App comes first, so it's the one already picked (Chris, 20 Nov).
-    static let providers: [ServerKind] = [mailApp, stalwart, thundermail, mailbux, cyrus, other]
+    static let providers: [ServerKind] = [mailApp, stalwart, thundermail, mailbux, kagi, cyrus, other]
     static let all: [ServerKind] = [fastmail] + providers
     static func named(_ id: String) -> ServerKind? { all.first { $0.id == id } }
 }

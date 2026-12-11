@@ -271,7 +271,7 @@ struct OtherAccountView: View {
                 ForEach(ServerKind.providers) { Text($0.name).tag($0) }
             }
             .onChange(of: provider) { _, _ in problem = nil }
-            if provider.offersBrowserSignIn {
+            if provider.offersBrowserSignIn && !ServerKind.refusesBrowserSignIn(email) && !ServerKind.refusesBrowserSignIn(server) {
                 // Thundermail, Mailbux and other Stalwart servers have their own sign in page (1.4): no app password needed.
                 Button { signInWithBrowser() } label: {
                     Label(provider.asksServer ? String(localized: "Sign in with your browser") : String(localized: "Sign in with \(provider.name)"),
@@ -353,6 +353,8 @@ struct OtherAccountView: View {
             let kind = provider
             let sessions = await Store.sessions(kind: kind, email: email, server: kind.asksServer ? server : "")
             guard !sessions.isEmpty else { problem = signInProblem(JMAPError.needServer); return }
+            // Found from the address (an own domain on Kagi Mail, say) but its sign in page turns us away: say so now.
+            if sessions.contains(where: { ServerKind.refusesBrowserSignIn($0) }) { problem = signInProblem(ServerOAuth.Failure.none); return }
             guard let found = await ServerOAuth.discover(sessions: sessions) else { problem = signInProblem(ServerOAuth.Failure.none); return }
             let request = ServerOAuth.start(found.server, hint: email.trimmingCharacters(in: .whitespacesAndNewlines))
             do {

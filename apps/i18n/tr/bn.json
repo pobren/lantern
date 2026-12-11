@@ -793,5 +793,7 @@
   "Waiting for reply": "উত্তরের অপেক্ষায়",
   "With the window closed": "উইন্ডো বন্ধ থাকলে",
   "Your inbox is back": "আপনার ইনবক্স ফিরে এসেছে",
-  "a Templates folder": "একটি টেমপ্লেট ফোল্ডার"
+  "a Templates folder": "একটি টেমপ্লেট ফোল্ডার",
+  "Kagi Mail": "Kagi Mail",
+  "Use your Kagi Mail address and an app password from your Kagi Mail account settings.": "আপনার Kagi Mail ঠিকানা এবং আপনার Kagi Mail অ্যাকাউন্ট সেটিংস থেকে তৈরি একটি অ্যাপ পাসওয়ার্ড ব্যবহার করুন।"
 }

@@ -823,5 +823,7 @@
   "Waiting for reply": "Αναμονή απάντησης",
   "With the window closed": "Με κλειστό το παράθυρο",
   "Your inbox is back": "Τα Εισερχόμενα επέστρεψαν",
-  "a Templates folder": "έναν φάκελο Πρότυπα"
+  "a Templates folder": "έναν φάκελο Πρότυπα",
+  "Kagi Mail": "Kagi Mail",
+  "Use your Kagi Mail address and an app password from your Kagi Mail account settings.": "Χρησιμοποιήστε τη διεύθυνση Kagi Mail σας και έναν κωδικό εφαρμογής από τις ρυθμίσεις του λογαριασμού σας Kagi Mail."
 }

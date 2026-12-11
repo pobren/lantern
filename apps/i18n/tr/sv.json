@@ -808,5 +808,7 @@
   "Waiting for reply": "Väntar på svar",
   "With the window closed": "Med fönstret stängt",
   "Your inbox is back": "Din inkorg är tillbaka",
-  "a Templates folder": "en mallmapp"
+  "a Templates folder": "en mallmapp",
+  "Kagi Mail": "Kagi Mail",
+  "Use your Kagi Mail address and an app password from your Kagi Mail account settings.": "Använd din Kagi Mail-adress och ett appspecifikt lösenord från inställningarna för ditt Kagi Mail-konto."
 }

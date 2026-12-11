@@ -793,5 +793,7 @@
   "Waiting for reply": "Yanıt bekleniyor",
   "With the window closed": "Pencere kapalıyken",
   "Your inbox is back": "Gelen Kutunuz geri döndü",
-  "a Templates folder": "bir Şablonlar klasörü"
+  "a Templates folder": "bir Şablonlar klasörü",
+  "Kagi Mail": "Kagi Mail",
+  "Use your Kagi Mail address and an app password from your Kagi Mail account settings.": "Kagi Mail adresinizi ve Kagi Mail hesap ayarlarınızda oluşturduğunuz bir uygulamaya özel parolayı kullanın."
 }

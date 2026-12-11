@@ -792,5 +792,7 @@
   "Waiting for reply": "等待回复",
   "With the window closed": "窗口关闭时",
   "Your inbox is back": "收件箱已恢复",
-  "a Templates folder": "模板文件夹"
+  "a Templates folder": "模板文件夹",
+  "Kagi Mail": "Kagi Mail",
+  "Use your Kagi Mail address and an app password from your Kagi Mail account settings.": "使用你的 Kagi Mail 地址，以及在 Kagi Mail 帐户设置中创建的 App 专用密码。"
 }

@@ -792,5 +792,7 @@
   "Waiting for reply": "รอการตอบกลับ",
   "With the window closed": "เมื่อปิดหน้าต่าง",
   "Your inbox is back": "กล่องจดหมายเข้ากลับมาแล้ว",
-  "a Templates folder": "โฟลเดอร์แม่แบบ"
+  "a Templates folder": "โฟลเดอร์แม่แบบ",
+  "Kagi Mail": "Kagi Mail",
+  "Use your Kagi Mail address and an app password from your Kagi Mail account settings.": "ใช้ที่อยู่ Kagi Mail ของคุณและรหัสผ่านสำหรับแอปจากการตั้งค่าบัญชี Kagi Mail ของคุณ"
 }

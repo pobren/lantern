@@ -74366,6 +74366,251 @@
         }
       }
     },
+    "Kagi Mail": {
+      "extractionState": "manual",
+      "localizations": {
+        "af": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kagi Mail"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kagi Mail"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kagi Mail"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kagi Mail"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kagi Mail"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kagi Mail"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kagi Mail"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kagi Mail"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kagi Mail"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kagi Mail"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kagi Mail"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kagi Mail"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kagi Mail"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kagi Mail"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kagi Mail"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kagi Mail"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kagi Mail"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kagi Mail"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kagi Mail"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kagi Mail"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kagi Mail"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kagi Mail"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kagi Mail"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kagi Mail"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kagi Mail"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kagi Mail"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kagi Mail"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kagi Mail"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kagi Mail"
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kagi Mail"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kagi Mail"
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kagi Mail"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kagi Mail"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kagi Mail"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kagi Mail"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kagi Mail"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kagi Mail"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kagi Mail"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kagi Mail"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kagi Mail"
+          }
+        }
+      }
+    },
     "Keep full emails for": {
       "extractionState": "manual",
       "localizations": {
@@ -175457,6 +175702,251 @@
           "stringUnit": {
             "state": "translated",
             "value": "使用 Cyrus 伺服器管理者提供的電子郵件地址和密碼(或 App 專用密碼),以及伺服器位址。"
+          }
+        }
+      }
+    },
+    "Use your Kagi Mail address and an app password from your Kagi Mail account settings.": {
+      "extractionState": "manual",
+      "localizations": {
+        "af": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gebruik jou Kagi Mail-adres en ’n app-wagwoord uit jou Kagi Mail-rekeninginstellings."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "استخدم عنوان Kagi Mail وكلمة سر للتطبيق من إعدادات حسابك في Kagi Mail."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "আপনার Kagi Mail ঠিকানা এবং আপনার Kagi Mail অ্যাকাউন্ট সেটিংস থেকে তৈরি একটি অ্যাপ পাসওয়ার্ড ব্যবহার করুন।"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fes servir la teva adreça de Kagi Mail i una contrasenya d’app creada a la configuració del teu compte de Kagi Mail."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Použijte svou adresu Kagi Mail a heslo pro aplikaci z nastavení účtu Kagi Mail."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brug din Kagi Mail-adresse og en appspecifik adgangskode fra indstillingerne for din Kagi Mail-konto."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verwende deine Kagi Mail-Adresse und ein App-Passwort aus den Einstellungen deines Kagi Mail-Accounts."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Χρησιμοποιήστε τη διεύθυνση Kagi Mail σας και έναν κωδικό εφαρμογής από τις ρυθμίσεις του λογαριασμού σας Kagi Mail."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usa tu dirección de Kagi Mail y una contraseña de app creada en los ajustes de tu cuenta de Kagi Mail."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "از نشانی Kagi Mail خود و یک گذرواژه برنامه از تنظیمات حساب Kagi Mail استفاده کنید."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Käytä Kagi Mail -osoitettasi ja Kagi Mail -tilisi asetuksista luotua sovelluskohtaista salasanaa."
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gamitin ang Kagi Mail address mo at isang app password mula sa account settings mo sa Kagi Mail."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utilisez votre adresse Kagi Mail et un mot de passe d’app créé dans les réglages de votre compte Kagi Mail."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יש להשתמש בכתובת Kagi Mail שלך ובסיסמה ליישום מהגדרות החשבון שלך ב‑Kagi Mail."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अपना Kagi Mail पता और अपने Kagi Mail खाते की सेटिंग्ज़ से बनाया गया ऐप पासवर्ड इस्तेमाल करें।"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Upotrijebite svoju adresu Kagi Mail i lozinku za aplikaciju iz postavki računa Kagi Mail."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Használd a Kagi Mail-címedet és a Kagi Mail-fiókod beállításaiban létrehozott alkalmazásjelszót."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gunakan alamat Kagi Mail Anda dan kata sandi app dari pengaturan akun Kagi Mail Anda."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usa il tuo indirizzo Kagi Mail e una password per le app creata nelle impostazioni del tuo account Kagi Mail."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kagi Mail のアドレスと、Kagi Mail のアカウント設定で作成したアプリパスワードを使ってください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kagi Mail 주소와 Kagi Mail 계정 설정에서 만든 앱 암호를 사용하십시오."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gunakan alamat Kagi Mail anda dan kata laluan app daripada seting akaun Kagi Mail anda."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bruk Kagi Mail-adressen din og et appspesifikt passord fra innstillingene for Kagi Mail-kontoen din."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gebruik je Kagi Mail-adres en een app-wachtwoord uit de instellingen van je Kagi Mail-account."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Użyj adresu Kagi Mail i hasła aplikacji utworzonego w ustawieniach konta Kagi Mail."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use seu endereço do Kagi Mail e uma senha de app criada nos ajustes da sua conta Kagi Mail."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Folosește adresa ta Kagi Mail și o parolă de aplicație creată în setările contului Kagi Mail."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Используйте свой адрес Kagi Mail и пароль приложения из настроек учетной записи Kagi Mail."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Použite svoju adresu Kagi Mail a heslo pre apku z nastavení účtu Kagi Mail."
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Користите своју Kagi Mail адресу и лозинку за апликацију из подешавања Kagi Mail налога."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Använd din Kagi Mail-adress och ett appspecifikt lösenord från inställningarna för ditt Kagi Mail-konto."
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tumia anwani yako ya Kagi Mail na nenosiri la programu kutoka kwenye mipangilio ya akaunti yako ya Kagi Mail."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "మీ Kagi Mail చిరునామాను, మీ Kagi Mail ఖాతా సెట్టింగ్‌లలో చేసిన యాప్ పాస్‌వర్డ్‌ను ఉపయోగించండి."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ใช้ที่อยู่ Kagi Mail ของคุณและรหัสผ่านสำหรับแอปจากการตั้งค่าบัญชี Kagi Mail ของคุณ"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kagi Mail adresinizi ve Kagi Mail hesap ayarlarınızda oluşturduğunuz bir uygulamaya özel parolayı kullanın."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Використовуйте свою адресу Kagi Mail і пароль програми з параметрів облікового запису Kagi Mail."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اپنا Kagi Mail پتہ اور اپنی Kagi Mail اکاؤنٹ سیٹنگز سے بنایا گیا ایپ پاس ورڈ استعمال کریں۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dùng địa chỉ Kagi Mail của bạn và mật khẩu ứng dụng từ cài đặt tài khoản Kagi Mail."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用你的 Kagi Mail 地址，以及在 Kagi Mail 帐户设置中创建的 App 专用密码。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用你的 Kagi Mail 地址，以及在 Kagi Mail 帳號設定中建立的 App 專用密碼。"
           }
         }
       }

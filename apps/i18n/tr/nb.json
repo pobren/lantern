@@ -805,5 +805,7 @@
   "Waiting for reply": "Venter på svar",
   "With the window closed": "Med vinduet lukket",
   "Your inbox is back": "Innboksen er tilbake",
-  "a Templates folder": "en malmappe"
+  "a Templates folder": "en malmappe",
+  "Kagi Mail": "Kagi Mail",
+  "Use your Kagi Mail address and an app password from your Kagi Mail account settings.": "Bruk Kagi Mail-adressen din og et appspesifikt passord fra innstillingene for Kagi Mail-kontoen din."
 }
