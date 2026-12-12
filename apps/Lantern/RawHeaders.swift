@@ -182,9 +182,9 @@ struct HeadersSheet: View {
                 }
                 if let headers {
                     ToolbarItem(placement: .primaryAction) {
+                        let title: LocalizedStringKey = copied ? "Copied" : tab == .headers ? "Copy headers" : "Copy source"
                         Button { copy(tab == .headers ? headers.headerText : headers.source) } label: {
-                            Label(copied ? "Copied" : (tab == .headers ? "Copy headers" : "Copy source"),
-                                  systemImage: copied ? "checkmark" : "doc.on.doc")
+                            Label(title, systemImage: copied ? "checkmark" : "doc.on.doc")
                         }
                         .help(tab == .headers ? "Copy every header" : "Copy the whole email source")
                     }

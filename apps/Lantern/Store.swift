@@ -120,7 +120,7 @@ final class Store: ObservableObject {
 
     // The middle column.
     @Published var folder: Folder = .allInboxes
-    @Published var list: [Item] = []
+    @Published var list: [Item] = [] { didSet { LabelBook.shared.saw(list.map(\.email)) } }
     @Published var listLoading = false
     @Published var search = ""
     /// Where a search looks: every folder (apart from Bin and Spam) in every account, or just the folder on screen.
@@ -152,6 +152,8 @@ final class Store: ObservableObject {
     @Published var listFilter: ListFilter = .all
     /// The smart folder open in the list, if any (its name shows as the list's title).
     @Published var smartFolder: SmartFolder?
+    /// The label picker, opened from the list or the selection bar.
+    @Published var labelPicking: LabelTarget?
     /// Select several emails: whether the list shows tick circles, and which are ticked.
     @Published var selecting = false
     @Published var picked: Set<Item.ID> = []

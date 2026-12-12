@@ -117,6 +117,7 @@ struct SelectionBar: View {
                         Button { Task { await store.bulkRead(true) } } label: { Label("Mark as read", systemImage: "envelope.open") }
                         Button { Task { await store.bulkRead(false) } } label: { Label("Mark as unread", systemImage: "envelope.badge") }
                         Button { Task { await store.bulkStar() } } label: { Label("Star", systemImage: "star") }
+                        Button { store.labelPicking = .picked } label: { Label("Labels…", systemImage: "tag") }
                     } label: { Label("More", systemImage: "ellipsis.circle") }
                 }
                 .labelStyle(.iconOnly)

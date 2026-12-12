@@ -12,6 +12,7 @@ struct SmartFolder: Codable, Identifiable, Hashable {
     var icon: String {
         let q = SearchQuery(search)
         if q.waiting { return "hourglass" }
+        if !q.labels.isEmpty { return "tag" }
         if q.starred { return "star" }
         if q.unread { return "envelope.badge" }
         if q.hasAttachment { return "paperclip" }
@@ -70,6 +71,10 @@ final class SmartFolders: ObservableObject {
         if !q.subject.isEmpty { parts.append("Subject " + q.subject.joined(separator: " ")) }
         if !q.words.isEmpty { parts.append(q.freeText) }
         if q.hasAttachment { parts.append(parts.isEmpty ? "With attachments" : "with attachments") }
+        if !q.labels.isEmpty {
+            let names = q.labels.map { LabelBook.shared.fullName($0) }.joined(separator: ", ")
+            parts.append(parts.isEmpty ? String(localized: "Labelled \(names)") : String(localized: "labelled \(names)"))
+        }
         let name = parts.joined(separator: " ")
         return name.isEmpty ? search : name.prefix(1).uppercased() + name.dropFirst()
     }
