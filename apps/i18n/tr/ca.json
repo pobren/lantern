@@ -793,5 +793,7 @@
   "Waiting for reply": "Esperant resposta",
   "With the window closed": "Amb la finestra tancada",
   "Your inbox is back": "La safata d’entrada ha tornat",
-  "a Templates folder": "una carpeta Plantilles"
+  "a Templates folder": "una carpeta Plantilles",
+  "Kagi Mail": "Kagi Mail",
+  "Use your Kagi Mail address and an app password from your Kagi Mail account settings.": "Fes servir la teva adreça de Kagi Mail i una contrasenya d’app creada a la configuració del teu compte de Kagi Mail."
 }

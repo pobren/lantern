@@ -793,5 +793,7 @@
   "Waiting for reply": "Esperando respuesta",
   "With the window closed": "Con la ventana cerrada",
   "Your inbox is back": "Tu bandeja de entrada ha vuelto",
-  "a Templates folder": "una carpeta Plantillas"
+  "a Templates folder": "una carpeta Plantillas",
+  "Kagi Mail": "Kagi Mail",
+  "Use your Kagi Mail address and an app password from your Kagi Mail account settings.": "Usa tu dirección de Kagi Mail y una contraseña de app creada en los ajustes de tu cuenta de Kagi Mail."
 }

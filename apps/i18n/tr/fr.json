@@ -793,5 +793,7 @@
   "Waiting for reply": "En attente de réponse",
   "With the window closed": "Fenêtre fermée",
   "Your inbox is back": "Votre boîte de réception est de retour",
-  "a Templates folder": "un dossier Modèles"
+  "a Templates folder": "un dossier Modèles",
+  "Kagi Mail": "Kagi Mail",
+  "Use your Kagi Mail address and an app password from your Kagi Mail account settings.": "Utilisez votre adresse Kagi Mail et un mot de passe d’app créé dans les réglages de votre compte Kagi Mail."
 }

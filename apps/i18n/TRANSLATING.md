@@ -18,7 +18,7 @@ JMAP Connect speaks English plus the 40 languages in `languages.json`. Every phr
   needs them swapped, number them: `%1$@`, `%2$lld`.
 - A phrase with one `%lld` may be given plural forms instead of one string:
   `{"one": "...", "other": "..."}`, plus `"few"`, `"many"`, `"two"` or `"zero"` where the language uses them.
-- Leave these as they are: JMAP Connect, JMAP, Fastmail, Mail App, Stalwart, Thundermail, Mailbux, Cyrus, Gravatar,
+- Leave these as they are: JMAP Connect, JMAP, Fastmail, Mail App, Stalwart, Thundermail, Mailbux, Kagi Mail, Cyrus, Gravatar,
   API, URL, and keyboard shortcuts such as (⇧⌘J).
 - Apple's own names (Apple Watch, Apple Intelligence, iCloud Keychain, Focus, Settings, Home Screen, Lock Screen,
   Quick Look) and everyday mail words (Inbox, Archive, Drafts, Sent, Spam, Bin, Reply, Forward) use the words Apple

@@ -192,7 +192,7 @@ final class CalendarModel: ObservableObject {
     private var window = DateInterval(start: .distantPast, duration: 0)
     private var loaded = false
 
-    static let enabledKinds: Set<String> = ["fastmail", Demo.kind, "stalwart", "thundermail", "mailbux", "cyrus", "other"]
+    static let enabledKinds: Set<String> = ["fastmail", Demo.kind, "stalwart", "thundermail", "mailbux", "kagi", "cyrus", "other"]
 
     /// Whether an account could have a calendar (Mail App has none).
     static func supports(_ s: AccountState) -> Bool { enabledKinds.contains(s.account.kind) && !s.account.isMailApp }

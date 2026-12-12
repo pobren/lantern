@@ -792,5 +792,7 @@
   "Waiting for reply": "답장 대기 중",
   "With the window closed": "윈도우가 닫혀 있을 때",
   "Your inbox is back": "받은 편지함이 다시 열렸습니다",
-  "a Templates folder": "템플릿 폴더"
+  "a Templates folder": "템플릿 폴더",
+  "Kagi Mail": "Kagi Mail",
+  "Use your Kagi Mail address and an app password from your Kagi Mail account settings.": "Kagi Mail 주소와 Kagi Mail 계정 설정에서 만든 앱 암호를 사용하십시오."
 }

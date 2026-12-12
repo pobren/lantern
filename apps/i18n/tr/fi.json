@@ -805,5 +805,7 @@
   "Waiting for reply": "Odottaa vastausta",
   "With the window closed": "Kun ikkuna on suljettu",
   "Your inbox is back": "Saapuneet ovat taas käytössä",
-  "a Templates folder": "pohjakansio"
+  "a Templates folder": "pohjakansio",
+  "Kagi Mail": "Kagi Mail",
+  "Use your Kagi Mail address and an app password from your Kagi Mail account settings.": "Käytä Kagi Mail -osoitettasi ja Kagi Mail -tilisi asetuksista luotua sovelluskohtaista salasanaa."
 }
