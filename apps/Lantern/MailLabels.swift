@@ -74,7 +74,7 @@ enum MailLabels {
 
     /// The name to show when this device has none: "q3-invoices" is "Q3 invoices"; a nested one shows its own level.
     static func madeName(_ keyword: String) -> String {
-        if let tb = thunderbird[keyword] { return tb }
+        if let tb = thunderbird[keyword] { return NSLocalizedString(tb, comment: "Thunderbird's starter tag") }
         let id = id(keyword) ?? keyword
         let level = id.split(separator: "/").last.map(String.init) ?? id
         let words = level.split(whereSeparator: { $0 == "-" || $0 == "_" }).joined(separator: " ")
@@ -449,7 +449,7 @@ struct LabelRows: View {
                         Menu {
                             ForEach(MailLabels.colours.indices, id: \.self) { i in
                                 Button { book.setColour(k, i) } label: {
-                                    Label(MailLabels.colours[i].name, systemImage: book.colourIndex(k) == i ? "checkmark.circle.fill" : "circle.fill")
+                                    Label(LocalizedStringKey(MailLabels.colours[i].name), systemImage: book.colourIndex(k) == i ? "checkmark.circle.fill" : "circle.fill")
                                 }
                             }
                         } label: { Label("Colour", systemImage: "paintpalette") }
