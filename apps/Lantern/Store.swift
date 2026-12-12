@@ -1045,7 +1045,7 @@ final class Store: ObservableObject {
     }
 
     /// The email exactly as it arrived (an .eml file), to save or share.
-    func original(_ email: Email, account: Account) async -> Data? {
+    func original(_ email: Email, account: Account, quietly: Bool = false) async -> Data? {
         guard let s = state(for: account) else { return nil }
         do {
             var blob = email.blobId
@@ -1053,7 +1053,7 @@ final class Store: ObservableObject {
             guard let blob else { throw JMAPError.missing("the original email") }
             return try await s.client.download(blobId: blob, type: "message/rfc822")
         } catch {
-            problem = String(localized: "Couldn't save the email: \(error.localizedDescription)")
+            if !quietly { problem = String(localized: "Couldn't save the email: \(error.localizedDescription)") }
             return nil
         }
     }

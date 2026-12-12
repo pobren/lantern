@@ -25,6 +25,8 @@ struct ReadingPane: View {
     @State private var showImagesOnce = false
     @State private var preview: URL?
     @State private var saving: EmailFile?
+    /// The email whose headers are showing (Show headers).
+    @State private var headersOf: Email?
     /// Dates, addresses and numbers found in the email (shown above it on the Mac).
     @State private var found: [FoundItem] = []
     @State private var failed = false
@@ -251,6 +253,7 @@ struct ReadingPane: View {
         .quickLookPreview($preview)
         .fileExporter(isPresented: Binding(get: { saving != nil }, set: { if !$0 { saving = nil } }),
                       document: saving, contentType: .emailMessage, defaultFilename: EmailFile.name(for: shown)) { _ in saving = nil }
+        .sheet(item: $headersOf) { e in HeadersSheet(email: e, account: item.account).environmentObject(store) }
         .toolbar { tools }
         #if os(macOS)
         .touchBar { touchBarButtons }
@@ -467,7 +470,8 @@ struct ReadingPane: View {
                        print: { printEmail() }, forwardAttached: { forwardAttached() },
                        moveAgain: store.moveAgainTarget(for: item) == nil ? nil : { Task { await store.moveAgain(item) } },
                        moveAgainName: store.moveAgainTarget(for: item)?.name,
-                       addSender: canAddSender ? { addSender() } : nil)
+                       addSender: canAddSender ? { addSender() } : nil,
+                       showHeaders: { headersOf = shown })
     }
 
     /// Paul: scheduled emails sit in Scheduled "so you can edit them". Stops the send, then opens it to change,
@@ -539,6 +543,8 @@ struct ReadingPane: View {
             Button { printEmail() } label: { Label("Print…", systemImage: "printer") }
             Button { save() } label: { Label("Save as…", systemImage: "square.and.arrow.down") }
                 .keyboardShortcut("s", modifiers: [.command, .shift])
+            Button { headersOf = shown } label: { Label("Show headers", systemImage: "list.bullet.rectangle") }
+                .help("See every header, the SPF, DKIM and DMARC results and the full source (⌥⌘U)")
         } label: { Label("More", systemImage: "ellipsis.circle") }
     }
 

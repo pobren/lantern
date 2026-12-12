@@ -25,6 +25,7 @@ struct MessageActions {
     var moveAgain: (() -> Void)? = nil
     var moveAgainName: String? = nil
     var addSender: (() -> Void)? = nil
+    var showHeaders: (() -> Void)? = nil
 }
 
 private struct MessageActionsKey: FocusedValueKey { typealias Value = MessageActions }
@@ -72,6 +73,8 @@ struct MessageCommands: Commands {
             Button(a?.muted == true ? "Unmute conversation" : "Mute conversation") { a?.mute?() }.keyboardShortcut("m", modifiers: [.command, .shift])
             Divider()
             Button("Add sender to Contacts") { a?.addSender?() }.disabled(a?.addSender == nil)
+            Button("Show headers") { a?.showHeaders?() }.keyboardShortcut("u", modifiers: [.command, .option])
+                .disabled(a?.showHeaders == nil)
             }
             .disabled(a == nil)
         }
