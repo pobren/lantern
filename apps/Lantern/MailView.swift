@@ -159,6 +159,7 @@ struct RootView: View {
         }
         .composing($composing)
         .sheet(isPresented: $settings) { SettingsView().environmentObject(store) }
+        .sheet(item: $store.labelPicking) { LabelPicker(target: $0).environmentObject(store) }
         .onReceive(NotificationCenter.default.publisher(for: .lanternCompose)) { _ in composing = ComposeDraft.new(store: store) }
         .onReceive(NotificationCenter.default.publisher(for: .lanternContacts)) { _ in if store.hasAccounts { showContacts() } }
         .onReceive(AlertRouter.shared.$pending) { ref in
@@ -305,6 +306,13 @@ struct Sidebar: View {
                 }
             }
             SmartFolderRows(opened: {
+                showingContacts?.wrappedValue = false
+                showingNewsletters?.wrappedValue = false
+                showingCalendar?.wrappedValue = false
+                column?.wrappedValue = .content
+                chosen = nil
+            })
+            LabelRows(opened: {
                 showingContacts?.wrappedValue = false
                 showingNewsletters?.wrappedValue = false
                 showingCalendar?.wrappedValue = false
@@ -650,6 +658,7 @@ struct MessageList: View {
         if let again = store.moveAgainTarget(for: item) {
             Button { Task { await store.moveAgain(item) } } label: { Label("Move again to \(again.name)", systemImage: "folder.badge.plus") }
         }
+        Button { store.labelPicking = .one(item) } label: { Label("Labels…", systemImage: "tag") }
         Button(role: .destructive) { Task { await store.delete(item) } } label: { Label("Delete", systemImage: "trash") }
         VIPButton(address: item.email.sender.email)
         if store.isWaiting(item) {
@@ -729,9 +738,13 @@ struct Row: View {
                         .font(Look.size(13, weight: e.isUnread ? .semibold : .regular))
                         .foregroundStyle(e.isUnread ? Look.accent : .secondary)
                 }
-                Text.highlighting(e.title, query?.highlights ?? [])
-                    .font(Look.size(14, weight: e.isUnread ? .medium : .regular))
-                    .lineLimit(1)
+                HStack(spacing: 6) {
+                    Text.highlighting(e.title, query?.highlights ?? [])
+                        .font(Look.size(14, weight: e.isUnread ? .medium : .regular))
+                        .lineLimit(1)
+                    Spacer(minLength: 0)
+                    LabelChips(email: e, small: true).layoutPriority(-1)
+                }
                 if !compact {
                     Text.highlighting(e.preview ?? "", query?.highlights ?? [])
                         .font(Look.size(13.5))

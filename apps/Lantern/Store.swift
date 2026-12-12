@@ -120,7 +120,7 @@ final class Store: ObservableObject {
 
     // The middle column.
     @Published var folder: Folder = .allInboxes
-    @Published var list: [Item] = []
+    @Published var list: [Item] = [] { didSet { LabelBook.shared.saw(list.map(\.email)) } }
     @Published var listLoading = false
     @Published var search = ""
     /// Where a search looks: every folder (apart from Bin and Spam) in every account, or just the folder on screen.
@@ -152,6 +152,8 @@ final class Store: ObservableObject {
     @Published var listFilter: ListFilter = .all
     /// The smart folder open in the list, if any (its name shows as the list's title).
     @Published var smartFolder: SmartFolder?
+    /// The label picker, opened from the list or the selection bar.
+    @Published var labelPicking: LabelTarget?
     /// Select several emails: whether the list shows tick circles, and which are ticked.
     @Published var selecting = false
     @Published var picked: Set<Item.ID> = []
@@ -1045,7 +1047,7 @@ final class Store: ObservableObject {
     }
 
     /// The email exactly as it arrived (an .eml file), to save or share.
-    func original(_ email: Email, account: Account) async -> Data? {
+    func original(_ email: Email, account: Account, quietly: Bool = false) async -> Data? {
         guard let s = state(for: account) else { return nil }
         do {
             var blob = email.blobId
@@ -1053,7 +1055,7 @@ final class Store: ObservableObject {
             guard let blob else { throw JMAPError.missing("the original email") }
             return try await s.client.download(blobId: blob, type: "message/rfc822")
         } catch {
-            problem = String(localized: "Couldn't save the email: \(error.localizedDescription)")
+            if !quietly { problem = String(localized: "Couldn't save the email: \(error.localizedDescription)") }
             return nil
         }
     }

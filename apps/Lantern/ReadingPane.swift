@@ -14,7 +14,6 @@ struct ReadingPane: View {
     @State private var cleaned: (html: String, blocked: Int)?
     private var blocked: Int { cleaned?.blocked ?? 0 }
     private var shownHTML: String { cleaned?.html ?? page?.html ?? "" }
-    @AppStorage(Store.labelsKey) private var showLabels = false
     let item: Item
     let compose: (ComposeDraft) -> Void
 
@@ -25,6 +24,9 @@ struct ReadingPane: View {
     @State private var showImagesOnce = false
     @State private var preview: URL?
     @State private var saving: EmailFile?
+    /// The email whose headers are showing (Show headers).
+    @State private var headersOf: Email?
+    @State private var pickingLabels = false
     /// Dates, addresses and numbers found in the email (shown above it on the Mac).
     @State private var found: [FoundItem] = []
     @State private var failed = false
@@ -71,7 +73,14 @@ struct ReadingPane: View {
                 .help(item.email.isFlagged ? "Remove star" : "Star")
                 .accessibilityLabel(item.email.isFlagged ? "Remove star" : "Star")
             }
-            .padding(.horizontal, 22).padding(.top, 18).padding(.bottom, 10)
+            .padding(.horizontal, 22).padding(.top, 18).padding(.bottom, MailLabels.on(item.email).isEmpty ? 10 : 4)
+
+            if !MailLabels.on(item.email).isEmpty {
+                Button { pickingLabels = true } label: { LabelChips(email: item.email) }
+                    .buttonStyle(.plain)
+                    .help("Change labels (⇧⌘T)")
+                    .padding(.horizontal, 22).padding(.bottom, 10)
+            }
 
             if !earlier.isEmpty {
                 ScrollView {
@@ -251,6 +260,8 @@ struct ReadingPane: View {
         .quickLookPreview($preview)
         .fileExporter(isPresented: Binding(get: { saving != nil }, set: { if !$0 { saving = nil } }),
                       document: saving, contentType: .emailMessage, defaultFilename: EmailFile.name(for: shown)) { _ in saving = nil }
+        .sheet(item: $headersOf) { e in HeadersSheet(email: e, account: item.account).environmentObject(store) }
+        .sheet(isPresented: $pickingLabels) { LabelPicker(target: .one(item)).environmentObject(store) }
         .toolbar { tools }
         #if os(macOS)
         .touchBar { touchBarButtons }
@@ -391,6 +402,8 @@ struct ReadingPane: View {
             Button { Task { await store.delete(item) } } label: { Label("Delete", systemImage: "trash") }
                 .help("Delete (⌘⌫)")
             MoveMenu(item: item).help("Move to a folder")
+            Button { pickingLabels = true } label: { Label("Labels", systemImage: "tag") }
+                .help("Add or take off labels (⇧⌘T)")
             spamButton
             more
         }
@@ -467,7 +480,9 @@ struct ReadingPane: View {
                        print: { printEmail() }, forwardAttached: { forwardAttached() },
                        moveAgain: store.moveAgainTarget(for: item) == nil ? nil : { Task { await store.moveAgain(item) } },
                        moveAgainName: store.moveAgainTarget(for: item)?.name,
-                       addSender: canAddSender ? { addSender() } : nil)
+                       addSender: canAddSender ? { addSender() } : nil,
+                       showHeaders: { headersOf = shown },
+                       labels: { pickingLabels = true })
     }
 
     /// Paul: scheduled emails sit in Scheduled "so you can edit them". Stops the send, then opens it to change,
@@ -520,15 +535,10 @@ struct ReadingPane: View {
                       systemImage: item.email.isMuted ? "bell" : "bell.slash")
             }
             .help(item.email.isMuted ? "Let replies to this conversation into the inbox again" : "Replies to this conversation skip the inbox (⇧⌘M)")
-            // Folders (Fastmail's default) move mail with the folder button; Labels only when turned on in Settings.
-            if showLabels { Menu {
-                ForEach(store.labels(for: item)) { entry in
-                    let on = item.email.mailboxIds[entry.box.id] == true
-                    Button { Task { await store.setLabel(item, entry.box, on: !on) } } label: {
-                        Label(String(repeating: "  ", count: entry.depth) + entry.box.name, systemImage: on ? "checkmark" : "tag")
-                    }
-                }
-            } label: { Label("Labels", systemImage: "tag") } }
+            // Labels kept as keywords (Bulwark's way), plus Fastmail's own folder labels when turned on in Settings.
+            #if os(iOS)
+            Button { pickingLabels = true } label: { Label("Labels…", systemImage: "tag") }
+            #endif
             #if os(iOS)
             spamButton
             #endif
@@ -539,6 +549,8 @@ struct ReadingPane: View {
             Button { printEmail() } label: { Label("Print…", systemImage: "printer") }
             Button { save() } label: { Label("Save as…", systemImage: "square.and.arrow.down") }
                 .keyboardShortcut("s", modifiers: [.command, .shift])
+            Button { headersOf = shown } label: { Label("Show headers", systemImage: "list.bullet.rectangle") }
+                .help("See every header, the SPF, DKIM and DMARC results and the full source (⌥⌘U)")
         } label: { Label("More", systemImage: "ellipsis.circle") }
     }
 

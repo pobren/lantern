@@ -17,11 +17,13 @@ struct SearchQuery: Equatable {
     var starred = false
     /// is:waiting, sent emails waiting for a reply (follow up reminders).
     var waiting = false
+    /// label:work, emails with that label (keyword $label:work; label:$label1 for Thunderbird's tags).
+    var labels: [String] = []
     /// Words to find anywhere.
     var words: [String] = []
 
     /// True when the search uses from:, to: and the like (saved mail can't answer those; the server does).
-    var narrowed: Bool { !from.isEmpty || !to.isEmpty || !subject.isEmpty || hasAttachment || unread || starred || waiting }
+    var narrowed: Bool { !from.isEmpty || !to.isEmpty || !subject.isEmpty || hasAttachment || unread || starred || waiting || !labels.isEmpty }
     var freeText: String { words.joined(separator: " ") }
 
     init(_ typed: String) {
@@ -35,6 +37,7 @@ struct SearchQuery: Equatable {
             if let v = value("from:") { from.append(v) }
             else if let v = value("to:") { to.append(v) }
             else if let v = value("subject:") { subject.append(v) }
+            else if let v = value("label:") { labels.append(v.hasPrefix("$") ? v : MailLabels.prefix + v) }
             else if lower == "has:attachment" || lower == "has:attachments" { hasAttachment = true }
             else if lower == "is:unread" { unread = true }
             else if lower == "is:starred" || lower == "is:flagged" { starred = true }
@@ -68,6 +71,7 @@ struct SearchQuery: Equatable {
         if unread { conditions.append(["notKeyword": "$seen"]) }
         if starred { conditions.append(["hasKeyword": "$flagged"]) }
         if waiting { conditions.append(["hasKeyword": "$jcwaiting"]) }
+        conditions += labels.map { ["hasKeyword": $0] }
         if !words.isEmpty { conditions.append(["text": freeText]) }
         if conditions.count == 1 { return conditions[0] }
         return ["operator": "AND", "conditions": conditions]
@@ -165,6 +169,14 @@ extension Store {
                 if seen.count >= 3 { break }
             }
             out.append(SearchSuggestion(id: "subject:" + lower, icon: "textformat", title: String(localized: "Subject contains \"\(last)\""), search: with("subject:" + quoted(last))))
+        }
+        // Labels whose name starts with what's typed.
+        if !last.isEmpty {
+            let book = LabelBook.shared
+            for k in book.all where book.name(k).lowercased().hasPrefix(lower) {
+                out.append(SearchSuggestion(id: "label:" + k, icon: "tag", title: String(localized: "Labelled \(book.fullName(k))"),
+                                            search: with("label:" + Store.labelSearchValue(k))))
+            }
         }
         // The narrowing words, offered once.
         let query = SearchQuery(text)
