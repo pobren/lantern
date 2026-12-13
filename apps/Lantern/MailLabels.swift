@@ -74,7 +74,7 @@ enum MailLabels {
 
     /// The name to show when this device has none: "q3-invoices" is "Q3 invoices"; a nested one shows its own level.
     static func madeName(_ keyword: String) -> String {
-        if let tb = thunderbird[keyword] { return NSLocalizedString(tb, comment: "Thunderbird's starter tag") }
+        if let tb = thunderbird[keyword] { return NSLocalizedString(tb, comment: "") }
         let id = id(keyword) ?? keyword
         let level = id.split(separator: "/").last.map(String.init) ?? id
         let words = level.split(whereSeparator: { $0 == "-" || $0 == "_" }).joined(separator: " ")
@@ -272,19 +272,93 @@ extension Store {
 /// A label as a small coloured capsule, for the list and the open email.
 struct LabelChip: View {
     @ObservedObject private var book = LabelBook.shared
+    /// Raised when the row is selected (white text on the accent colour): the chip turns white so it stays readable
+    /// (Paul, 13 Dec 2026: "hard to see labels with dark blue background").
+    @Environment(\.backgroundProminence) private var prominence
     let keyword: String
     var small = false
 
     var body: some View {
         let c = book.colour(keyword)
+        let onSelected = prominence == .increased
         Text(book.name(keyword))
-            .font(Look.size(small ? 10.5 : 11.5, weight: .medium))
+            .font(Look.size(small ? 10.5 : 11.5, weight: .semibold))
             .lineLimit(1)
-            .foregroundStyle(c)
+            .foregroundStyle(onSelected ? Color.white : c)
             .padding(.horizontal, small ? 6 : 8).padding(.vertical, small ? 1.5 : 3)
-            .background(Capsule().fill(c.opacity(0.14)))
+            .background(Capsule().fill(onSelected ? Color.white.opacity(0.25) : c.opacity(0.14)))
+            .overlay(Capsule().strokeBorder(onSelected ? Color.white.opacity(0.6) : Color.clear, lineWidth: 0.5))
             .accessibilityLabel(String(localized: "Label \(book.name(keyword))"))
     }
+}
+
+/// Rename, colour and delete for one label, from the sidebar or the picker. The questions they ask hang off the
+/// window itself (labelEditing()), because an alert on a sidebar section never showed on the Mac (Paul, 13 Dec 2026).
+@MainActor
+final class LabelEditor: ObservableObject {
+    static let shared = LabelEditor()
+    @Published var renaming: String?
+    @Published var newName = ""
+    @Published var deleting: String?
+    /// Open label pickers. While one is open it asks the questions, not the window behind it.
+    @Published var pickersOpen = 0
+
+    func rename(_ keyword: String) { newName = LabelBook.shared.name(keyword); renaming = keyword }
+}
+
+/// The Rename, Colour and Delete label choices, for a context menu or a ••• menu.
+struct LabelEditChoices: View {
+    @ObservedObject private var book = LabelBook.shared
+    let keyword: String
+
+    var body: some View {
+        if MailLabels.id(keyword) != nil {
+            Button { LabelEditor.shared.rename(keyword) } label: { Label("Rename label", systemImage: "pencil") }
+        }
+        Menu {
+            ForEach(MailLabels.colours.indices, id: \.self) { i in
+                Button { book.setColour(keyword, i) } label: {
+                    Label(LocalizedStringKey(MailLabels.colours[i].name), systemImage: book.colourIndex(keyword) == i ? "checkmark.circle.fill" : "circle.fill")
+                }
+            }
+        } label: { Label("Colour", systemImage: "paintpalette") }
+        Button(role: .destructive) { LabelEditor.shared.deleting = keyword } label: { Label("Delete label", systemImage: "trash") }
+    }
+}
+
+private struct LabelEditing: ViewModifier {
+    @EnvironmentObject var store: Store
+    let inPicker: Bool
+    @ObservedObject private var editor = LabelEditor.shared
+    @ObservedObject private var book = LabelBook.shared
+
+    private var active: Bool { inPicker || editor.pickersOpen == 0 }
+
+    func body(content: Content) -> some View {
+        content
+            .alert("Rename label", isPresented: Binding(get: { active && editor.renaming != nil }, set: { if !$0 { editor.renaming = nil } })) {
+                TextField("Name", text: $editor.newName)
+                Button("Cancel", role: .cancel) { editor.renaming = nil }
+                Button("Rename") {
+                    if let k = editor.renaming { let n = editor.newName; Task { await store.renameMailLabel(k, to: n) } }
+                    editor.renaming = nil
+                }
+            } message: { Text("Every email with this label gets the new name, here and in other apps such as Bulwark.") }
+            .confirmationDialog(editor.deleting.map { String(localized: "Delete the label \(book.name($0))?") } ?? "",
+                                isPresented: Binding(get: { active && editor.deleting != nil }, set: { if !$0 { editor.deleting = nil } }),
+                                titleVisibility: .visible) {
+                Button("Delete label", role: .destructive) {
+                    if let k = editor.deleting { Task { await store.deleteMailLabel(k) } }
+                    editor.deleting = nil
+                }
+                Button("Cancel", role: .cancel) { editor.deleting = nil }
+            } message: { Text("It comes off every email that has it. The emails themselves stay where they are.") }
+    }
+}
+
+extension View {
+    /// Lets this window ask the Rename and Delete label questions.
+    func labelEditing(inPicker: Bool = false) -> some View { modifier(LabelEditing(inPicker: inPicker)) }
 }
 
 /// The labels on an email in a row; nothing at all when it has none.
@@ -367,6 +441,8 @@ struct LabelPicker: View {
                         }
                         .buttonStyle(.plain)
                         .accessibilityAddTraits(has(k) ? .isSelected : [])
+                        .contextMenu { LabelEditChoices(keyword: k) }
+                        .swipeActions { Button { LabelEditor.shared.rename(k) } label: { Label("Rename", systemImage: "pencil") } }
                     }
                 }
                 if fastmailLabels, case .one(let item) = target {
@@ -388,6 +464,9 @@ struct LabelPicker: View {
                 }
             }
             .searchable(text: $find, prompt: "Find or make a label")
+            .labelEditing(inPicker: true)
+            .onAppear { LabelEditor.shared.pickersOpen += 1 }
+            .onDisappear { LabelEditor.shared.pickersOpen = max(0, LabelEditor.shared.pickersOpen - 1) }
             .navigationTitle("Labels")
             #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
@@ -417,10 +496,6 @@ struct LabelRows: View {
     @EnvironmentObject var store: Store
     @ObservedObject private var book = LabelBook.shared
     let opened: () -> Void
-    @State private var renaming: String?
-    @State private var newName = ""
-    @State private var deleting: String?
-    @State private var working = false
 
     var body: some View {
         if !book.all.isEmpty {
@@ -442,38 +517,10 @@ struct LabelRows: View {
                     }
                     .buttonStyle(.plain)
                     .listRowBackground(on ? RoundedRectangle(cornerRadius: 6).fill(Look.accent.opacity(0.22)).padding(.horizontal, 10) : nil)
-                    .contextMenu {
-                        if MailLabels.id(k) != nil {
-                            Button { newName = book.name(k); renaming = k } label: { Label("Rename", systemImage: "pencil") }
-                        }
-                        Menu {
-                            ForEach(MailLabels.colours.indices, id: \.self) { i in
-                                Button { book.setColour(k, i) } label: {
-                                    Label(LocalizedStringKey(MailLabels.colours[i].name), systemImage: book.colourIndex(k) == i ? "checkmark.circle.fill" : "circle.fill")
-                                }
-                            }
-                        } label: { Label("Colour", systemImage: "paintpalette") }
-                        Button(role: .destructive) { deleting = k } label: { Label("Delete label", systemImage: "trash") }
-                    }
+                    .contextMenu { LabelEditChoices(keyword: k) }
+                    .swipeActions { Button { LabelEditor.shared.rename(k) } label: { Label("Rename", systemImage: "pencil") } }
                 }
             }
-            .alert("Rename label", isPresented: Binding(get: { renaming != nil }, set: { if !$0 { renaming = nil } })) {
-                TextField("Name", text: $newName)
-                Button("Cancel", role: .cancel) { renaming = nil }
-                Button("Rename") {
-                    if let k = renaming { let n = newName; Task { await store.renameMailLabel(k, to: n) } }
-                    renaming = nil
-                }
-            } message: { Text("Every email with this label gets the new name, here and in other apps such as Bulwark.") }
-            .confirmationDialog(deleting.map { String(localized: "Delete the label \(book.name($0))?") } ?? "",
-                                isPresented: Binding(get: { deleting != nil }, set: { if !$0 { deleting = nil } }),
-                                titleVisibility: .visible) {
-                Button("Delete label", role: .destructive) {
-                    if let k = deleting { Task { await store.deleteMailLabel(k) } }
-                    deleting = nil
-                }
-                Button("Cancel", role: .cancel) { deleting = nil }
-            } message: { Text("It comes off every email that has it. The emails themselves stay where they are.") }
         }
     }
 }

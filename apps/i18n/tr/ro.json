@@ -926,5 +926,8 @@
   "To Do": "De făcut",
   "Took": "A durat",
   "labelled %@": "cu eticheta %@",
-  "under a second": "sub o secundă"
+  "under a second": "sub o secundă",
+  "Sent by": "Trimis de",
+  "Sending server": "Server de trimitere",
+  "Delivery time": "Timp de livrare"
 }

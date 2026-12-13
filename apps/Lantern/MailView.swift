@@ -160,6 +160,7 @@ struct RootView: View {
         .composing($composing)
         .sheet(isPresented: $settings) { SettingsView().environmentObject(store) }
         .sheet(item: $store.labelPicking) { LabelPicker(target: $0).environmentObject(store) }
+        .labelEditing()
         .onReceive(NotificationCenter.default.publisher(for: .lanternCompose)) { _ in composing = ComposeDraft.new(store: store) }
         .onReceive(NotificationCenter.default.publisher(for: .lanternContacts)) { _ in if store.hasAccounts { showContacts() } }
         .onReceive(AlertRouter.shared.$pending) { ref in

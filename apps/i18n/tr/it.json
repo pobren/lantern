@@ -841,5 +841,8 @@
   "To Do": "Da fare",
   "Took": "Tempo impiegato",
   "labelled %@": "con etichetta %@",
-  "under a second": "meno di un secondo"
+  "under a second": "meno di un secondo",
+  "Sent by": "Inviata da",
+  "Sending server": "Server di invio",
+  "Delivery time": "Tempo di consegna"
 }

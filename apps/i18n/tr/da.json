@@ -853,5 +853,8 @@
   "To Do": "Opgaver",
   "Took": "Tog",
   "labelled %@": "med etiketten %@",
-  "under a second": "under et sekund"
+  "under a second": "under et sekund",
+  "Sent by": "Sendt af",
+  "Sending server": "Afsenderserver",
+  "Delivery time": "Leveringstid"
 }

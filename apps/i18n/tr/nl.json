@@ -841,5 +841,8 @@
   "To Do": "Te doen",
   "Took": "Duurde",
   "labelled %@": "met label %@",
-  "under a second": "minder dan een seconde"
+  "under a second": "minder dan een seconde",
+  "Sent by": "Verstuurd door",
+  "Sending server": "Verzendende server",
+  "Delivery time": "Bezorgtijd"
 }

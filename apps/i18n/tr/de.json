@@ -841,5 +841,8 @@
   "To Do": "Zu erledigen",
   "Took": "Dauer",
   "labelled %@": "mit Label %@",
-  "under a second": "unter einer Sekunde"
+  "under a second": "unter einer Sekunde",
+  "Sent by": "Gesendet von",
+  "Sending server": "Sendender Server",
+  "Delivery time": "Zustellzeit"
 }

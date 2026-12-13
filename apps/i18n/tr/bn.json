@@ -841,5 +841,8 @@
   "To Do": "করণীয়",
   "Took": "সময় লেগেছে",
   "labelled %@": "%@ লেবেলযুক্ত",
-  "under a second": "এক সেকেন্ডের কম"
+  "under a second": "এক সেকেন্ডের কম",
+  "Sent by": "প্রেরক",
+  "Sending server": "প্রেরক সার্ভার",
+  "Delivery time": "পৌঁছানোর সময়"
 }

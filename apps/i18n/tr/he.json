@@ -922,5 +922,8 @@
   "To Do": "לביצוע",
   "Took": "נמשך",
   "labelled %@": "עם התווית %@",
-  "under a second": "פחות משנייה"
+  "under a second": "פחות משנייה",
+  "Sent by": "נשלח על ידי",
+  "Sending server": "שרת שולח",
+  "Delivery time": "זמן מסירה"
 }

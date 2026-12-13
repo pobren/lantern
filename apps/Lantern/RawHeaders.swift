@@ -72,18 +72,33 @@ struct RawHeaders {
         return out
     }
 
-    /// The server the email first came from: the "from" part of the oldest (bottom) Received header.
-    var sentFrom: String? {
-        guard let first = values("Received").last else { return nil }
-        let parts = first.split(separator: " ")
-        guard let i = parts.firstIndex(where: { $0.lowercased() == "from" }), i + 1 < parts.count else { return nil }
-        var host = String(parts[i + 1])
-        // Prefer the checked name in brackets when there is one: from mail.example.com (mail.example.com [1.2.3.4]).
-        if i + 2 < parts.count, parts[i + 2].hasPrefix("(") {
-            let checked = parts[i + 2].trimmingCharacters(in: CharacterSet(charactersIn: "()"))
-            if checked.contains(".") { host = checked }
+    /// The address it was sent from, as the receiving server recorded it (Return-Path), else the From address.
+    var sentBy: String? {
+        for v in values("Return-Path") + values("From") {
+            if let lt = v.lastIndex(of: "<"), let gt = v.lastIndex(of: ">"), lt < gt {
+                let a = String(v[v.index(after: lt)..<gt]).trimmingCharacters(in: .whitespaces)
+                if a.contains("@") { return a }
+            } else if v.contains("@") { return v.trimmingCharacters(in: .whitespaces) }
         }
-        return host
+        return nil
+    }
+
+    /// The first real mail server on the way: the oldest Received header whose "from" names a host such as
+    /// mail.example.com. Hops inside the sender's own provider often say only "userid" or "localhost", so those
+    /// are skipped (Paul, 13 Dec 2026).
+    var sendingServer: String? {
+        for r in values("Received").reversed() {
+            let parts = r.split(whereSeparator: { $0 == " " || $0 == "\t" })
+            guard let i = parts.firstIndex(where: { $0.lowercased() == "from" }), i + 1 < parts.count else { continue }
+            var host = String(parts[i + 1])
+            // Prefer the checked name in brackets: from helo (mail.example.com [1.2.3.4]).
+            if i + 2 < parts.count, parts[i + 2].hasPrefix("(") {
+                let checked = parts[i + 2].trimmingCharacters(in: CharacterSet(charactersIn: "()[]"))
+                if checked.contains("."), !checked.allSatisfy({ $0.isNumber || $0 == "." }) { host = checked }
+            }
+            if host.contains("."), host.lowercased() != "localhost", !host.hasPrefix("[") { return host }
+        }
+        return nil
     }
 
     /// How long the email took from being sent (its Date) to reaching your provider (the newest Received).
@@ -139,6 +154,25 @@ struct HeadersSheet: View {
     @State private var loading = true
     @State private var find = ""
     @State private var copied = false
+
+    /// The text with each match of the Find box marked in yellow and bold, so it stands out in a long header.
+    static func marked(_ text: String, _ words: [String]) -> Text {
+        var a = AttributedString(text)
+        for w in words {
+            var range = a.startIndex..<a.endIndex
+            while let found = a[range].range(of: w, options: .caseInsensitive) {
+                a[found].inlinePresentationIntent = .stronglyEmphasized
+                a[found].backgroundColor = Color.yellow.opacity(0.45)
+                range = found.upperBound..<a.endIndex
+            }
+        }
+        return Text(a)
+    }
+
+    private var findWords: [String] {
+        let f = find.trimmingCharacters(in: .whitespaces)
+        return f.isEmpty ? [] : [f]
+    }
 
     private var shownFields: [RawHeaders.Field] {
         guard let headers else { return [] }
@@ -237,11 +271,14 @@ struct HeadersSheet: View {
                         }
                     }
                 }
-                if let from = h.sentFrom {
-                    LabeledContent { Text(from).textSelection(.enabled) } label: { Label("Sent from", systemImage: "server.rack") }
+                if let who = h.sentBy {
+                    LabeledContent { Text(who).textSelection(.enabled) } label: { Label("Sent by", systemImage: "envelope") }
+                }
+                if let server = h.sendingServer {
+                    LabeledContent { Text(server).textSelection(.enabled) } label: { Label("Sending server", systemImage: "server.rack") }
                 }
                 if let t = h.transit {
-                    LabeledContent { Text(RawHeaders.took(t)) } label: { Label("Took", systemImage: "clock") }
+                    LabeledContent { Text(RawHeaders.took(t)) } label: { Label("Delivery time", systemImage: "clock") }
                 }
                 LabeledContent { Text("\(h.values("Received").count)") } label: { Label("Servers on the way", systemImage: "arrow.triangle.branch") }
             } header: { Text("In short") }
@@ -249,8 +286,9 @@ struct HeadersSheet: View {
             Section {
                 ForEach(shownFields) { f in
                     VStack(alignment: .leading, spacing: 2) {
-                        Text(f.name).font(.system(.caption, design: .monospaced).weight(.semibold)).foregroundStyle(Look.accent)
-                        Text(f.value).font(.system(.caption, design: .monospaced))
+                        // Matches for the Find box show in bold (Paul, 13 Dec 2026).
+                        HeadersSheet.marked(f.name, findWords).font(.system(.caption, design: .monospaced).weight(.semibold)).foregroundStyle(Look.accent)
+                        HeadersSheet.marked(f.value, findWords).font(.system(.caption, design: .monospaced))
                     }
                     .textSelection(.enabled)
                     .padding(.vertical, 2)

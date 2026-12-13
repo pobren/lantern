@@ -840,5 +840,8 @@
   "To Do": "待办",
   "Took": "用时",
   "labelled %@": "带标签“%@”",
-  "under a second": "不到一秒"
+  "under a second": "不到一秒",
+  "Sent by": "发件人",
+  "Sending server": "发件服务器",
+  "Delivery time": "投递用时"
 }

@@ -841,5 +841,8 @@
   "To Do": "کارهای انجام‌نشده",
   "Took": "طول کشید",
   "labelled %@": "با برچسب %@",
-  "under a second": "کمتر از یک ثانیه"
+  "under a second": "کمتر از یک ثانیه",
+  "Sent by": "فرستنده",
+  "Sending server": "سرور فرستنده",
+  "Delivery time": "زمان تحویل"
 }

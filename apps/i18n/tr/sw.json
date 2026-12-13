@@ -841,5 +841,8 @@
   "To Do": "Za kufanya",
   "Took": "Ilichukua",
   "labelled %@": "zenye lebo %@",
-  "under a second": "chini ya sekunde moja"
+  "under a second": "chini ya sekunde moja",
+  "Sent by": "Imetumwa na",
+  "Sending server": "Seva iliyotuma",
+  "Delivery time": "Muda wa kufika"
 }

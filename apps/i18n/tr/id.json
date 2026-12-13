@@ -840,5 +840,8 @@
   "To Do": "Tugas",
   "Took": "Butuh waktu",
   "labelled %@": "berlabel %@",
-  "under a second": "kurang dari satu detik"
+  "under a second": "kurang dari satu detik",
+  "Sent by": "Dikirim oleh",
+  "Sending server": "Server pengirim",
+  "Delivery time": "Waktu pengiriman"
 }

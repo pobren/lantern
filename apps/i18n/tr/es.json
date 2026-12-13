@@ -841,5 +841,8 @@
   "To Do": "Pendiente",
   "Took": "Tardó",
   "labelled %@": "con la etiqueta %@",
-  "under a second": "menos de un segundo"
+  "under a second": "menos de un segundo",
+  "Sent by": "Enviado por",
+  "Sending server": "Servidor de envío",
+  "Delivery time": "Tiempo de entrega"
 }
