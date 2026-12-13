@@ -840,5 +840,8 @@
   "To Do": "ToDo",
   "Took": "所要時間",
   "labelled %@": "ラベル「%@」付き",
-  "under a second": "1秒未満"
+  "under a second": "1秒未満",
+  "Sent by": "送信者",
+  "Sending server": "送信サーバ",
+  "Delivery time": "配信時間"
 }

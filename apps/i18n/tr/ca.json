@@ -841,5 +841,8 @@
   "To Do": "Per fer",
   "Took": "Ha trigat",
   "labelled %@": "amb l’etiqueta %@",
-  "under a second": "menys d’un segon"
+  "under a second": "menys d’un segon",
+  "Sent by": "Enviat per",
+  "Sending server": "Servidor d’enviament",
+  "Delivery time": "Temps de lliurament"
 }

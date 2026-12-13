@@ -841,5 +841,8 @@
   "To Do": "Gagawin",
   "Took": "Inabot",
   "labelled %@": "may label na %@",
-  "under a second": "wala pang isang segundo"
+  "under a second": "wala pang isang segundo",
+  "Sent by": "Ipinadala ni",
+  "Sending server": "Server na nagpadala",
+  "Delivery time": "Oras ng paghahatid"
 }

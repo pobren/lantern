@@ -985,5 +985,8 @@
   "To Do": "للقيام به",
   "Took": "استغرق",
   "labelled %@": "بالتسمية %@",
-  "under a second": "أقل من ثانية"
+  "under a second": "أقل من ثانية",
+  "Sent by": "أرسله",
+  "Sending server": "خادم الإرسال",
+  "Delivery time": "مدة التسليم"
 }

@@ -841,5 +841,8 @@
   "To Do": "Teendő",
   "Took": "Időtartam",
   "labelled %@": "%@ címkével",
-  "under a second": "kevesebb mint egy másodperc"
+  "under a second": "kevesebb mint egy másodperc",
+  "Sent by": "Küldő",
+  "Sending server": "Küldő szerver",
+  "Delivery time": "Kézbesítési idő"
 }

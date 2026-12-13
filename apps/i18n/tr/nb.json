@@ -853,5 +853,8 @@
   "To Do": "Å gjøre",
   "Took": "Tok",
   "labelled %@": "med etiketten %@",
-  "under a second": "under ett sekund"
+  "under a second": "under ett sekund",
+  "Sent by": "Sendt av",
+  "Sending server": "Avsenderserver",
+  "Delivery time": "Leveringstid"
 }

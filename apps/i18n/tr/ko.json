@@ -840,5 +840,8 @@
   "To Do": "할 일",
   "Took": "소요 시간",
   "labelled %@": "'%@' 레이블",
-  "under a second": "1초 미만"
+  "under a second": "1초 미만",
+  "Sent by": "보낸 사람",
+  "Sending server": "보낸 서버",
+  "Delivery time": "전달 시간"
 }

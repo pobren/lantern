@@ -841,5 +841,8 @@
   "To Do": "کرنے کے کام",
   "Took": "وقت لگا",
   "labelled %@": "لیبل %@ والی",
-  "under a second": "ایک سیکنڈ سے کم"
+  "under a second": "ایک سیکنڈ سے کم",
+  "Sent by": "بھیجنے والا",
+  "Sending server": "بھیجنے والا سرور",
+  "Delivery time": "ترسیل کا وقت"
 }

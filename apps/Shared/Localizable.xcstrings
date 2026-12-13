@@ -53807,6 +53807,251 @@
         }
       }
     },
+    "Delivery time": {
+      "extractionState": "manual",
+      "localizations": {
+        "af": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afleweringstyd"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مدة التسليم"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "পৌঁছানোর সময়"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Temps de lliurament"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Doba doručení"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leveringstid"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zustellzeit"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Χρόνος παράδοσης"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tiempo de entrega"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "زمان تحویل"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toimitusaika"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oras ng paghahatid"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Délai de livraison"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "זמן מסירה"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "डिलीवरी का समय"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vrijeme isporuke"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kézbesítési idő"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waktu pengiriman"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tempo di consegna"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "配信時間"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "전달 시간"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masa penghantaran"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leveringstid"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bezorgtijd"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Czas dostarczenia"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tempo de entrega"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Timp de livrare"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Время доставки"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Čas doručenia"
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Време испоруке"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leveranstid"
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Muda wa kufika"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "డెలివరీ సమయం"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เวลาส่ง"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Teslim süresi"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Час доставки"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ترسیل کا وقت"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thời gian gửi đến"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "投递用时"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "傳送時間"
+          }
+        }
+      }
+    },
     "Discard changes": {
       "extractionState": "manual",
       "localizations": {
@@ -146353,6 +146598,251 @@
         }
       }
     },
+    "Sending server": {
+      "extractionState": "manual",
+      "localizations": {
+        "af": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stuurbediener"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "خادم الإرسال"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "প্রেরক সার্ভার"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Servidor d’enviament"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odesílající server"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afsenderserver"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sendender Server"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Διακομιστής αποστολής"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Servidor de envío"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سرور فرستنده"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lähettävä palvelin"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Server na nagpadala"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Serveur d’envoi"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שרת שולח"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "भेजने वाला सर्वर"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Poslužitelj pošiljatelja"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Küldő szerver"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Server pengirim"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Server di invio"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "送信サーバ"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "보낸 서버"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pelayan penghantar"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avsenderserver"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verzendende server"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Serwer nadawcy"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Servidor de envio"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Server de trimitere"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сервер отправителя"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odosielajúci server"
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сервер пошиљаоца"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sändande server"
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seva iliyotuma"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "పంపే సర్వర్"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เซิร์ฟเวอร์ที่ส่ง"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gönderen sunucu"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сервер відправника"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بھیجنے والا سرور"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Máy chủ gửi"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "发件服务器"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "寄件伺服器"
+          }
+        }
+      }
+    },
     "Sending…": {
       "extractionState": "manual",
       "localizations": {
@@ -147088,43 +147578,43 @@
         }
       }
     },
-    "Sent from": {
+    "Sent by": {
       "extractionState": "manual",
       "localizations": {
         "af": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gestuur van"
+            "value": "Gestuur deur"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "أُرسل من"
+            "value": "أرسله"
           }
         },
         "bn": {
           "stringUnit": {
             "state": "translated",
-            "value": "যেখান থেকে পাঠানো"
+            "value": "প্রেরক"
           }
         },
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Enviat des de"
+            "value": "Enviat per"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Odesláno z"
+            "value": "Odesílatel"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sendt fra"
+            "value": "Sendt af"
           }
         },
         "de": {
@@ -147136,67 +147626,67 @@
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Στάλθηκε από"
+            "value": "Αποστολέας"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Enviado desde"
+            "value": "Enviado por"
           }
         },
         "fa": {
           "stringUnit": {
             "state": "translated",
-            "value": "ارسال از"
+            "value": "فرستنده"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lähetetty palvelimelta"
+            "value": "Lähettäjä"
           }
         },
         "fil": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ipinadala mula sa"
+            "value": "Ipinadala ni"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Envoyé depuis"
+            "value": "Envoyé par"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "נשלח מ"
+            "value": "נשלח על ידי"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "यहाँ से भेजा गया"
+            "value": "भेजने वाला"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Poslano s"
+            "value": "Pošiljatelj"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Küldő szerver"
+            "value": "Küldő"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dikirim dari"
+            "value": "Dikirim oleh"
           }
         },
         "it": {
@@ -147208,127 +147698,127 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "送信元サーバ"
+            "value": "送信者"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "보낸 서버"
+            "value": "보낸 사람"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dihantar dari"
+            "value": "Dihantar oleh"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sendt fra"
+            "value": "Sendt av"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Verstuurd vanaf"
+            "value": "Verstuurd door"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wysłano z"
+            "value": "Nadawca"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Enviado de"
+            "value": "Enviado por"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Trimis de pe"
+            "value": "Trimis de"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Отправлено с"
+            "value": "Отправитель"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Odoslané z"
+            "value": "Odosielateľ"
           }
         },
         "sr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Послато са"
+            "value": "Пошиљалац"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Skickat från"
+            "value": "Skickat av"
           }
         },
         "sw": {
           "stringUnit": {
             "state": "translated",
-            "value": "Imetumwa kutoka"
+            "value": "Imetumwa na"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "పంపిన సర్వర్"
+            "value": "పంపినవారు"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "ส่งจาก"
+            "value": "ผู้ส่ง"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gönderen sunucu"
+            "value": "Gönderen"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Надіслано з"
+            "value": "Відправник"
           }
         },
         "ur": {
           "stringUnit": {
             "state": "translated",
-            "value": "بھیجا گیا از"
+            "value": "بھیجنے والا"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gửi từ"
+            "value": "Người gửi"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "发送服务器"
+            "value": "发件人"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "寄件伺服器"
+            "value": "寄件人"
           }
         }
       }
@@ -178160,251 +178650,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "來不及還原:郵件已寄出。"
-          }
-        }
-      }
-    },
-    "Took": {
-      "extractionState": "manual",
-      "localizations": {
-        "af": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Het geduur"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "استغرق"
-          }
-        },
-        "bn": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "সময় লেগেছে"
-          }
-        },
-        "ca": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ha trigat"
-          }
-        },
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Trvalo"
-          }
-        },
-        "da": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tog"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dauer"
-          }
-        },
-        "el": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Χρειάστηκε"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tardó"
-          }
-        },
-        "fa": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "طول کشید"
-          }
-        },
-        "fi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kesti"
-          }
-        },
-        "fil": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Inabot"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Durée"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "נמשך"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "समय लगा"
-          }
-        },
-        "hr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Trajalo je"
-          }
-        },
-        "hu": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Időtartam"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Butuh waktu"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tempo impiegato"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "所要時間"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "소요 시간"
-          }
-        },
-        "ms": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mengambil masa"
-          }
-        },
-        "nb": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tok"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Duurde"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Trwało"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Levou"
-          }
-        },
-        "ro": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "A durat"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Заняло"
-          }
-        },
-        "sk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Trvalo"
-          }
-        },
-        "sr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Трајало је"
-          }
-        },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tog"
-          }
-        },
-        "sw": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ilichukua"
-          }
-        },
-        "te": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "పట్టిన సమయం"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ใช้เวลา"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sürdü"
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Тривало"
-          }
-        },
-        "ur": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "وقت لگا"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mất"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "用时"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "耗時"
           }
         }
       }

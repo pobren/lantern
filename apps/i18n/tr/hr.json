@@ -926,5 +926,8 @@
   "To Do": "Za napraviti",
   "Took": "Trajalo je",
   "labelled %@": "s oznakom %@",
-  "under a second": "manje od sekunde"
+  "under a second": "manje od sekunde",
+  "Sent by": "Pošiljatelj",
+  "Sending server": "Poslužitelj pošiljatelja",
+  "Delivery time": "Vrijeme isporuke"
 }

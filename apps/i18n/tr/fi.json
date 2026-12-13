@@ -853,5 +853,8 @@
   "To Do": "Tehtävä",
   "Took": "Kesti",
   "labelled %@": "tunnisteella %@",
-  "under a second": "alle sekunnin"
+  "under a second": "alle sekunnin",
+  "Sent by": "Lähettäjä",
+  "Sending server": "Lähettävä palvelin",
+  "Delivery time": "Toimitusaika"
 }

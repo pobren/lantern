@@ -948,5 +948,8 @@
   "To Do": "Úlohy",
   "Took": "Trvalo",
   "labelled %@": "so štítkom %@",
-  "under a second": "menej ako sekundu"
+  "under a second": "menej ako sekundu",
+  "Sent by": "Odosielateľ",
+  "Sending server": "Odosielajúci server",
+  "Delivery time": "Čas doručenia"
 }

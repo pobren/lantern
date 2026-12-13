@@ -840,5 +840,8 @@
   "To Do": "Việc cần làm",
   "Took": "Mất",
   "labelled %@": "có nhãn %@",
-  "under a second": "dưới một giây"
+  "under a second": "dưới một giây",
+  "Sent by": "Người gửi",
+  "Sending server": "Máy chủ gửi",
+  "Delivery time": "Thời gian gửi đến"
 }

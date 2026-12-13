@@ -840,5 +840,8 @@
   "To Do": "Tugasan",
   "Took": "Mengambil masa",
   "labelled %@": "berlabel %@",
-  "under a second": "kurang daripada sesaat"
+  "under a second": "kurang daripada sesaat",
+  "Sent by": "Dihantar oleh",
+  "Sending server": "Pelayan penghantar",
+  "Delivery time": "Masa penghantaran"
 }

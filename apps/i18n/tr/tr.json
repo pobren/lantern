@@ -841,5 +841,8 @@
   "To Do": "Yapılacak",
   "Took": "Sürdü",
   "labelled %@": "%@ etiketli",
-  "under a second": "bir saniyeden kısa"
+  "under a second": "bir saniyeden kısa",
+  "Sent by": "Gönderen",
+  "Sending server": "Gönderen sunucu",
+  "Delivery time": "Teslim süresi"
 }

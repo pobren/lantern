@@ -948,5 +948,8 @@
   "To Do": "Зробити",
   "Took": "Тривало",
   "labelled %@": "з міткою «%@»",
-  "under a second": "менше секунди"
+  "under a second": "менше секунди",
+  "Sent by": "Відправник",
+  "Sending server": "Сервер відправника",
+  "Delivery time": "Час доставки"
 }
