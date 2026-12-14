@@ -26,6 +26,23 @@ final class MacClickTest: XCTestCase {
         sleep(2)
     }
 
+    /// A different email from the first: on the Mac both the list cell and the row inside it can carry the
+    /// identifier, so the next match may be the same email again. The next email is the first one lower down.
+    private func secondRow() -> XCUIElement {
+        let first = rows.element(boundBy: 0).frame
+        for i in 1..<min(rows.count, 12) {
+            let r = rows.element(boundBy: i)
+            if r.frame.minY >= first.maxY - 2 { return r }
+        }
+        XCTFail("The sample inbox should have more than one email")
+        return rows.element(boundBy: 1)
+    }
+
+    /// Toolbar buttons on the Mac can report "not hittable" while they are plainly on screen: click their middle.
+    private func press(_ e: XCUIElement) {
+        e.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).click()
+    }
+
     private func titleText() -> String {
         (openTitle.value as? String).flatMap { $0.isEmpty ? nil : $0 } ?? openTitle.label
     }
@@ -40,8 +57,7 @@ final class MacClickTest: XCTestCase {
         XCTAssertTrue(openTitle.waitForExistence(timeout: 10), "Clicking the first email didn't open it")
         let first = titleText()
 
-        XCTAssertTrue(rows.count > 1, "The sample inbox should have more than one email")
-        rows.element(boundBy: 1).click()
+        secondRow().click()
         let changed = expectation(for: NSPredicate { _, _ in self.openTitle.exists && self.titleText() != first }, evaluatedWith: nil)
         wait(for: [changed], timeout: 10)
         XCTAssertTrue(app.buttons["Reply"].firstMatch.waitForExistence(timeout: 5), "The open email has no Reply button")
@@ -52,7 +68,7 @@ final class MacClickTest: XCTestCase {
         waitForInbox()
         let select = app.buttons["select-button"].firstMatch
         XCTAssertTrue(select.waitForExistence(timeout: 5), "No Select button")
-        select.click()
+        press(select)
         rows.element(boundBy: 0).click()
         XCTAssertTrue(app.images["Selected"].firstMatch.waitForExistence(timeout: 5), "Clicking while selecting didn't tick the email")
         sleep(1)
