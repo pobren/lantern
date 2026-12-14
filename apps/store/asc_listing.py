@@ -176,8 +176,28 @@ def availability():
 step("Available in every country", availability)
 
 
+def replace_waiting(platform, versions):
+    # Only when Paul has said so (REPLACE_WAITING=1, from "[listing N replace waiting]"): an older version still
+    # waiting for review (Mac 1.4, Dec 2026) is taken out of review so this version can go in its place.
+    # Apple then marks the old one Developer Rejected, and it is renamed below to this version.
+    waiting = [v for v in versions if v["attributes"]["appStoreState"] == "WAITING_FOR_REVIEW" and v["attributes"]["versionString"] != L["version"]]
+    if not waiting or os.environ.get("REPLACE_WAITING") != "1":
+        return versions
+    old = waiting[0]["attributes"]["versionString"]
+    for sub in call("GET", f"/v1/reviewSubmissions?filter[app]={APP}&filter[platform]={platform}&filter[state]=WAITING_FOR_REVIEW")["data"]:
+        call("PATCH", f"/v1/reviewSubmissions/{sub['id']}", {"data": {"type": "reviewSubmissions", "id": sub["id"], "attributes": {"canceled": True}}})
+        print(f"   {platform} {old} taken out of review")
+    for _ in range(30):   # Apple takes a little while to move it to Developer Rejected
+        time.sleep(10)
+        versions = call("GET", f"/v1/apps/{APP}/appStoreVersions?filter[platform]={platform}&limit=20")["data"]
+        if not any(v["attributes"]["appStoreState"] == "WAITING_FOR_REVIEW" for v in versions):
+            return versions
+    raise RuntimeError(f"{platform} {old} is still waiting for review after cancelling")
+
+
 def version_for(platform):
     versions = call("GET", f"/v1/apps/{APP}/appStoreVersions?filter[platform]={platform}&limit=20")["data"]
+    versions = replace_waiting(platform, versions)
     editable = [v for v in versions if v["attributes"]["appStoreState"] in ("PREPARE_FOR_SUBMISSION", "DEVELOPER_REJECTED", "REJECTED", "METADATA_REJECTED")]
     if editable:
         v = editable[0]

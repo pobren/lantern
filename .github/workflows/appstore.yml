@@ -27,6 +27,8 @@ jobs:
           BUILD: ${{ inputs.build }}
           MSG: ${{ github.event.head_commit.message }}
         run: |
-          if [ -z "$BUILD" ]; then BUILD=$(printf '%s' "$MSG" | grep -o '\[listing [0-9/]*\]' | grep -o '[0-9/][0-9/]*' | head -1); fi
+          if [ -z "$BUILD" ]; then BUILD=$(printf '%s' "$MSG" | grep -o '\[listing [0-9/]*' | grep -o '[0-9/][0-9/]*' | head -1); fi
           echo "Build to attach: ${BUILD:-none}"
-          BUILD="$BUILD" python3 apps/store/asc_listing.py
+          # "[listing N replace waiting]" also takes an older version still waiting for review out of review (Paul's say only)
+          case "$MSG" in *"replace waiting]"*) REPLACE_WAITING=1 ;; esac
+          BUILD="$BUILD" REPLACE_WAITING="${REPLACE_WAITING:-}" python3 apps/store/asc_listing.py
