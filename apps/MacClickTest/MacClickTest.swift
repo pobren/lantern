@@ -17,25 +17,15 @@ final class MacClickTest: XCTestCase {
         app.activate()
     }
 
-    private var rows: XCUIElementQuery { app.descendants(matching: .any).matching(identifier: "email-row") }
+    /// One per email: the list's cells that hold an email row. On the Mac the identifier lands on every text inside
+    /// the row, so the cells are what to count and click.
+    private var rows: XCUIElementQuery { app.cells.containing(NSPredicate(format: "identifier == 'email-row'")) }
     private var openTitle: XCUIElement { app.descendants(matching: .any).matching(identifier: "open-email-title").firstMatch }
 
     private func waitForInbox() {
         XCTAssertTrue(rows.firstMatch.waitForExistence(timeout: 30), "The inbox never showed any emails")
         // The window settles to its size first.
         sleep(2)
-    }
-
-    /// A different email from the first: on the Mac both the list cell and the row inside it can carry the
-    /// identifier, so the next match may be the same email again. The next email is the first one lower down.
-    private func secondRow() -> XCUIElement {
-        let first = rows.element(boundBy: 0).frame
-        for i in 1..<min(rows.count, 12) {
-            let r = rows.element(boundBy: i)
-            if r.frame.minY >= first.maxY - 2 { return r }
-        }
-        XCTFail("The sample inbox should have more than one email")
-        return rows.element(boundBy: 1)
     }
 
     /// Toolbar buttons on the Mac can report "not hittable" while they are plainly on screen: click their middle.
@@ -67,7 +57,7 @@ final class MacClickTest: XCTestCase {
         let first = titleText()
         dump("after first click")
 
-        secondRow().click()
+        rows.element(boundBy: 1).click()
         let changed = expectation(for: NSPredicate { _, _ in self.openTitle.exists && self.titleText() != first }, evaluatedWith: nil)
         if XCTWaiter.wait(for: [changed], timeout: 10) != .completed { dump("second click"); XCTFail("Clicking a second email didn't open it") }
         XCTAssertTrue(app.buttons["Reply"].firstMatch.waitForExistence(timeout: 5), "The open email has no Reply button")
