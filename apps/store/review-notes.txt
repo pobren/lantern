@@ -1,5 +1,5 @@
-WHAT'S NEW IN 1.4
-Choose which folders send new mail alerts (Settings > Notifications), a header that folds away as you scroll an email on iPhone, a tidier newsletter page, and Sign in with Thundermail, Mailbux and Faivelo on each provider's own sign in page (OAuth with PKCE). Everything except the provider sign in can be tried with sample mail.
+WHAT'S NEW IN 1.5
+Snooze, templates, follow up reminders (Waiting for reply), VIP senders and Pause inbox; labels stored as JMAP keywords; Show headers (SPF, DKIM, DMARC, full source); Kagi Mail sign in. On Mac a menu bar item keeps alerts coming with the window closed. Everything except the Kagi Mail sign in can be tried with sample mail.
 
 1. PURPOSE AND AUDIENCE
 JMAP Connect is a free email app for people who use Fastmail, a paid email service, or another email service that supports JMAP, the open email standard (RFC 8620 and RFC 8621). It's a fast, native app for iPhone, iPad, Mac and Apple Watch. It has no ads, no tracking and no in app purchases.
