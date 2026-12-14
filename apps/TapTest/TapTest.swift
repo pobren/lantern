@@ -4,6 +4,8 @@
 
 import XCTest
 
+#if os(iOS)
+
 final class TapTest: XCTestCase {
     private var app: XCUIApplication!
 
@@ -68,3 +70,4 @@ final class TapTest: XCTestCase {
         XCTAssertTrue(app.buttons["Decline"].firstMatch.exists, "The invitation card has no Decline")
     }
 }
+#endif

@@ -25,6 +25,10 @@ on:
         description: Put 1.2's tap bug back first, to check the test fails
         type: boolean
         default: false
+      without_mac_fix:
+        description: Take out the Mac click fix (14 Dec 2026) first, to check the Mac click test fails
+        type: boolean
+        default: false
 
 jobs:
   taptest:
@@ -84,5 +88,64 @@ jobs:
         with:
           name: tap-test-results
           path: /tmp/TapTest.xcresult
+          retention-days: 7
+          if-no-files-found: ignore
+
+  # The Mac click test (apps/MacClickTest): opens the sample mail in the Mac app and clicks emails like a person would.
+  # Added 14 Dec 2026: on Mac 1.3, clicking an email never opened it for a community member on macOS 26.7.
+  # A commit message with [taptest mac] runs it on its own; [taptest mac nofix] takes the fix out first (should FAIL).
+  macclick:
+    if: inputs.called == true || github.event_name != 'push' || contains(github.event.head_commit.message, '[taptest')
+    runs-on: macos-26
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: apps
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref || github.sha }}
+      - name: Use the newest Xcode
+        run: |
+          X=$(ls -d /Applications/Xcode_2[6-9]*.app 2>/dev/null | grep -v -i beta | sort -V | tail -1)
+          [ -n "$X" ] || { echo "No Xcode 26 or newer on this Mac"; exit 1; }
+          sudo xcode-select -s "$X"
+          xcodebuild -version
+          sw_vers
+      - name: Take the Mac click fix out (only when asked, to prove the test catches the bug)
+        if: ${{ inputs.without_mac_fix == true || (inputs.called != true && github.event_name == 'push' && contains(github.event.head_commit.message, '[taptest mac nofix]')) }}
+        run: |
+          python3 - <<'FIX'
+          import re
+          p = "Lantern/MailView.swift"
+          s = open(p).read()
+          start = s.index("                    #if os(macOS)\n                    // On the Mac, dragging a row")
+          end = s.index("#endif\n", start) + len("#endif\n")
+          s = s[:start] + s[end:]
+          open(p, "w").write(s)
+          print("The Mac click fix is out")
+          FIX
+      - name: Make the Xcode project
+        run: |
+          if curl -fsSL -o /tmp/xcodegen.zip https://github.com/yonaskolb/XcodeGen/releases/download/2.42.0/xcodegen.zip && unzip -q /tmp/xcodegen.zip -d /tmp/xg; then
+            /tmp/xg/xcodegen/bin/xcodegen generate
+          else
+            brew install xcodegen && xcodegen generate
+          fi
+      - name: Click emails in the Mac app
+        run: |
+          set -o pipefail
+          xcodebuild test -project Lantern.xcodeproj -scheme MacClickTest -configuration Debug \
+            -destination "platform=macOS" -derivedDataPath build/macclick \
+            -resultBundlePath /tmp/MacClickTest.xcresult \
+            CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM= ENABLE_HARDENED_RUNTIME=NO > /tmp/macclick.log 2>&1 \
+            && { grep -E "Test Case .* (passed|failed)" /tmp/macclick.log; echo "Mac click test passed"; } \
+            || { grep MACCLICK /tmp/macclick.log | grep -v "email-row" | head -150; grep -E "error:|Test Case .* (passed|failed)|XCTAssert|failed" /tmp/macclick.log | sort -u | head -60; tail -n 30 /tmp/macclick.log; echo "::error::Mac click test failed: clicking emails doesn't open them as it should, so nothing will be uploaded"; exit 1; }
+      - name: Keep the test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mac-click-test-results
+          path: /tmp/MacClickTest.xcresult
           retention-days: 7
           if-no-files-found: ignore
