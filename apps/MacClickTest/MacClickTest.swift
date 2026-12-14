@@ -43,6 +43,15 @@ final class MacClickTest: XCTestCase {
         e.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).click()
     }
 
+    /// Prints what the test can see, for the Actions log when something fails.
+    private func dump(_ why: String) {
+        print("MACCLICK \(why): rows \(rows.count), title '\(openTitle.exists ? titleText() : "-")'")
+        for i in 0..<min(rows.count, 6) { let r = rows.element(boundBy: i); print("MACCLICK row \(i) \(r.elementType.rawValue) \(r.frame) \(r.label.prefix(60))") }
+        for line in app.debugDescription.split(separator: "\n") where line.contains("email-row") || line.contains("Selected") || line.contains("select-button") || line.contains("open-email-title") || line.contains("Done") {
+            print("MACCLICK ui \(line.prefix(220))")
+        }
+    }
+
     private func titleText() -> String {
         (openTitle.value as? String).flatMap { $0.isEmpty ? nil : $0 } ?? openTitle.label
     }
@@ -56,10 +65,11 @@ final class MacClickTest: XCTestCase {
         rows.element(boundBy: 0).click()
         XCTAssertTrue(openTitle.waitForExistence(timeout: 10), "Clicking the first email didn't open it")
         let first = titleText()
+        dump("after first click")
 
         secondRow().click()
         let changed = expectation(for: NSPredicate { _, _ in self.openTitle.exists && self.titleText() != first }, evaluatedWith: nil)
-        wait(for: [changed], timeout: 10)
+        if XCTWaiter.wait(for: [changed], timeout: 10) != .completed { dump("second click"); XCTFail("Clicking a second email didn't open it") }
         XCTAssertTrue(app.buttons["Reply"].firstMatch.waitForExistence(timeout: 5), "The open email has no Reply button")
     }
 
@@ -69,7 +79,11 @@ final class MacClickTest: XCTestCase {
         let select = app.buttons["select-button"].firstMatch
         XCTAssertTrue(select.waitForExistence(timeout: 5), "No Select button")
         press(select)
+        sleep(1)
+        dump("after Select")
         rows.element(boundBy: 0).click()
+        sleep(1)
+        dump("after click while selecting")
         XCTAssertTrue(app.images["Selected"].firstMatch.waitForExistence(timeout: 5), "Clicking while selecting didn't tick the email")
         sleep(1)
         XCTAssertTrue(app.images["Selected"].firstMatch.exists, "The tick came off again straight away")
