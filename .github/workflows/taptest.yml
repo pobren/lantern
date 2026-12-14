@@ -119,9 +119,8 @@ jobs:
           import re
           p = "Lantern/MailView.swift"
           s = open(p).read()
-          start = s.index("                    .simultaneousGesture(TapGesture(count: 2)")
-          end = s.index(".simultaneousGesture(TapGesture().onEnded { choose(item.id) })\n", start)
-          end = s.index("\n", end) + 1
+          start = s.index("                    #if os(macOS)\n                    // On the Mac, dragging a row")
+          end = s.index("#endif\n", start) + len("#endif\n")
           s = s[:start] + s[end:]
           open(p, "w").write(s)
           print("The Mac click fix is out")
