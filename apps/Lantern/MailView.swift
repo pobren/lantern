@@ -103,7 +103,8 @@ struct RootView: View {
     private func showScreen() async {
         let screen = Demo.screen ?? "email"
         #if os(macOS)
-        let openEmail = true
+        // "inbox" starts with nothing open: the Mac click test (MacClickTest/MacClickTest.swift) clicks emails itself.
+        let openEmail = screen != "inbox"
         // The folder column is see-through glass that the screenshot picture can't draw, so Mac shots show two columns.
         columns = .doubleColumn
         if ProcessInfo.processInfo.arguments.contains("-JCDark") { NSApp.appearance = NSAppearance(named: .darkAqua) }
@@ -132,6 +133,7 @@ struct RootView: View {
         }
         #if os(macOS)
         // The screenshot workflow picks up the picture the app draws of its own window.
+        guard screen != "inbox" else { return }
         try? await Task.sleep(nanoseconds: 3_000_000_000)
         await Snapshot.save(screen)
         #endif
@@ -486,14 +488,23 @@ struct MessageList: View {
     private var rowTap: Binding<Item.ID?> {
         Binding(
             get: { store.selecting ? nil : store.selection },
-            set: { id in
-                if store.selecting {
-                    if let id, let item = store.list.first(where: { $0.id == id }) { store.togglePicked(item) }
-                } else {
-                    store.selection = id
-                }
-            }
+            set: { id in choose(id) }
         )
+    }
+
+    /// The last email ticked while selecting, and when: on the Mac a click can reach both the list and the row's own
+    /// click handler below, and the second must not untick what the first just ticked.
+    @State private var lastTick: (id: Item.ID, at: Date)?
+
+    private func choose(_ id: Item.ID?) {
+        if store.selecting {
+            guard let id, let item = store.list.first(where: { $0.id == id }) else { return }
+            if let last = lastTick, last.id == id, Date().timeIntervalSince(last.at) < 0.5 { return }
+            lastTick = (id, Date())
+            store.togglePicked(item)
+        } else {
+            store.selection = id
+        }
     }
 
     var body: some View {
@@ -514,6 +525,16 @@ struct MessageList: View {
                     .accessibilityIdentifier("email-row")
                     .tag(item.id)
                     .onDrag { NSItemProvider(object: item.id as NSString) }
+                    #if os(macOS)
+                    // On the Mac, dragging a row (to drop it on a folder) can stop a click from choosing it in the list,
+                    // so the email never opened and the reading pane kept saying "No conversation selected" (Matt,
+                    // community, 14 Dec 2026, Mac 1.3 on macOS 26.7). The row now opens on a click itself, and a double
+                    // click opens it in its own window. Both run alongside the list's own handling, never instead of it.
+                    .simultaneousGesture(TapGesture(count: 2).onEnded {
+                        openWindow(value: MessageRef(account: item.account.id, email: item.email.id))
+                    })
+                    .simultaneousGesture(TapGesture().onEnded { choose(item.id) })
+                    #endif
                     #if os(iOS)
                     .contextMenu { actions(item) }
                     #endif
