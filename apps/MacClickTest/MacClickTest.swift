@@ -10,9 +10,12 @@ final class MacClickTest: XCTestCase {
 
     override func setUp() {
         continueAfterFailure = false
+    }
+
+    /// Sample mail, starting on the inbox with nothing open.
+    private func launch(_ extra: [String] = []) {
         app = XCUIApplication()
-        // Sample mail, starting on the inbox with nothing open.
-        app.launchArguments = ["-JCDemo", "-JCScreen", "inbox", "-NSQuitAlwaysKeepsWindows", "NO"]
+        app.launchArguments = ["-JCDemo", "-JCScreen", "inbox", "-NSQuitAlwaysKeepsWindows", "NO"] + extra
         app.launch()
         app.activate()
     }
@@ -26,11 +29,6 @@ final class MacClickTest: XCTestCase {
         XCTAssertTrue(rows.firstMatch.waitForExistence(timeout: 30), "The inbox never showed any emails")
         // The window settles to its size first.
         sleep(2)
-    }
-
-    /// Toolbar buttons on the Mac can report "not hittable" while they are plainly on screen: click their middle.
-    private func press(_ e: XCUIElement) {
-        e.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).click()
     }
 
     /// Prints what the test can see, for the Actions log when something fails.
@@ -49,6 +47,7 @@ final class MacClickTest: XCTestCase {
 
     /// Clicking an email opens it in the reading pane, and clicking another opens that one instead.
     func testClickingAnEmailOpensIt() {
+        launch()
         waitForInbox()
         XCTAssertFalse(openTitle.exists, "An email was already open before anything was clicked")
         XCTAssertTrue(app.staticTexts["No conversation selected"].exists, "The reading pane should start empty")
@@ -66,12 +65,10 @@ final class MacClickTest: XCTestCase {
 
     /// While selecting, a click ticks the email (once, not ticked then unticked) and doesn't open it.
     func testSelectTicksOnce() {
+        // Starts already selecting: Mac toolbar buttons can't be clicked from a UI test.
+        launch(["-JCSelecting"])
         waitForInbox()
-        let select = app.buttons["select-button"].firstMatch
-        XCTAssertTrue(select.waitForExistence(timeout: 5), "No Select button")
-        press(select)
-        sleep(1)
-        dump("after Select")
+        XCTAssertTrue(app.images["Not selected"].firstMatch.waitForExistence(timeout: 5), "The app didn't start selecting")
         rows.element(boundBy: 0).click()
         sleep(1)
         dump("after click while selecting")

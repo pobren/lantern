@@ -105,6 +105,8 @@ struct RootView: View {
         #if os(macOS)
         // "inbox" starts with nothing open: the Mac click test (MacClickTest/MacClickTest.swift) clicks emails itself.
         let openEmail = screen != "inbox"
+        // The click test starts some runs already selecting (toolbar buttons can't be clicked by a Mac UI test).
+        if ProcessInfo.processInfo.arguments.contains("-JCSelecting") { store.selecting = true }
         // The folder column is see-through glass that the screenshot picture can't draw, so Mac shots show two columns.
         columns = .doubleColumn
         if ProcessInfo.processInfo.arguments.contains("-JCDark") { NSApp.appearance = NSAppearance(named: .darkAqua) }
