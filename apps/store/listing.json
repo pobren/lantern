@@ -1,5 +1,5 @@
 {
-  "version": "1.4",
+  "version": "1.5",
   "copyright": "2026 Paul O'Brien",
   "primaryCategory": "PRODUCTIVITY",
   "secondaryCategory": "BUSINESS",
@@ -30,5 +30,5 @@
   },
   "build": "345",
   "keepScreenshots": true,
-  "whatsNew": "Alerts your way, and a tidier iPhone.\n\n• Choose which folders alert you, in Settings > Notifications (thanks to Michael for the idea)\n• On iPhone the email header folds away as you scroll, so you see more of the email\n• Unsubscribe and Show pictures sit side by side above the email\n• Turning off sender pictures now hides them everywhere, including Newsletters\n• Newsletter buttons stay neat at larger text sizes\n• Sign in with Thundermail, Mailbux and Faivelo"
+  "whatsNew": "Snooze, templates, follow up reminders and a quieter inbox when you need it.\n\n• Snooze an email for later today, this evening, tomorrow, the weekend or a specific time\n• Templates and snippets: save text for repeated use\n• Notify: a reminder sent if someone doesn't reply to an email by a set time\n• Smart folder: Waiting for reply\n• VIP senders: mark contacts as VIP to be alerted when email is received from them\n• Pause inbox: similar to Focus\n• Keep a sender out of the inbox after unsubscribing, so their mail is archived as it arrives\n• On Mac, JMAP Connect sits in the menu bar and keeps alerts coming with its window closed, and can open at login\n• On iPhone, Templates and Hide keyboard buttons sit just above the keyboard\n• Labels: add, search and rename labels, stored the same way as Bulwark so they show up in both apps\n• Show headers: see SPF, DKIM and DMARC results, every header and the full source of any email\n• Sign in to Kagi Mail with your email and app password\n• The Undo notice after Delete or Archive now sits above the buttons, and you can swipe it away\n• Fixed: on iPad, the New message button at the bottom left had gone missing\n• Fixed: on Mac, clicking an email in the list sometimes didn't open it"
 }
