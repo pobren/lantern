@@ -35,9 +35,10 @@ final class MacClickTest: XCTestCase {
 
     /// Prints what the test can see, for the Actions log when something fails.
     private func dump(_ why: String) {
+        if why.contains("Select") { print("MACCLICK picked-dump begins") }
         print("MACCLICK \(why): rows \(rows.count), title '\(openTitle.exists ? titleText() : "-")'")
         for i in 0..<min(rows.count, 6) { let r = rows.element(boundBy: i); print("MACCLICK row \(i) \(r.elementType.rawValue) \(r.frame) \(r.label.prefix(60))") }
-        for line in app.debugDescription.split(separator: "\n") where line.contains("email-row") || line.contains("Selected") || line.contains("select-button") || line.contains("open-email-title") || line.contains("Done") {
+        for line in app.debugDescription.split(separator: "\n") where line.contains("email-row") || line.contains("Selected") || line.contains("select-button") || line.contains("open-email-title") || line.contains("Done") || line.contains("elected") || (why.contains("Select") && (line.contains("Button") || line.contains("MenuItem") || line.contains("PopUp"))) {
             print("MACCLICK ui \(line.prefix(220))")
         }
     }
