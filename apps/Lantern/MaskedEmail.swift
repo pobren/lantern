@@ -221,6 +221,7 @@ struct MaskedEmailView: View {
                     NewMaskedView(client: client) { made in
                         list.insert(made, at: 0)
                         copy(made.email)
+                        UserDefaults.standard.set(true, forKey: GetStarted.maskedKey)
                     }
                 }
             }

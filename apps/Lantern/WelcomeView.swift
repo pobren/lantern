@@ -376,6 +376,8 @@ struct OtherAccountView: View {
 struct SettingsView: View {
     @EnvironmentObject var store: Store
     @Environment(\.dismiss) private var dismiss
+    /// Opened from the Get started box on iPhone and iPad: shows just that page.
+    var start: SettingsStart? = nil
     @AppStorage(Store.labelsKey) private var showLabels = false
     @State private var adding: ServerKind?
     @State private var addingOther = false
@@ -409,6 +411,36 @@ struct SettingsView: View {
 
     var body: some View {
         #if os(iOS)
+        Group {
+            if let start {
+                NavigationStack {
+                    Group {
+                        switch start {
+                        case .notifications: page("Notifications") { notifications }
+                        case .accounts: page("Accounts") { Section { accounts } }
+                        }
+                    }
+                    .toolbar {
+                        ToolbarItem(placement: .confirmationAction) {
+                            Button { dismiss() } label: { Label("Done", systemImage: "checkmark") }
+                        }
+                    }
+                }
+            } else {
+                full
+            }
+        }
+        .sheet(item: $masking) { s in MaskedEmailView(state: s) }
+        .sheet(item: $away) { s in OutOfOfficeView(state: s) }
+        .sheet(item: $adding) { k in AddAccountView(kind: k).environmentObject(store) }
+        .sheet(isPresented: $addingOther) { OtherAccountView().environmentObject(store) }
+        #else
+        mac
+        #endif
+    }
+
+    #if os(iOS)
+    private var full: some View {
         NavigationStack {
             List {
                 Section {
@@ -439,11 +471,9 @@ struct SettingsView: View {
                 }
             }
         }
-        .sheet(item: $masking) { s in MaskedEmailView(state: s) }
-        .sheet(item: $away) { s in OutOfOfficeView(state: s) }
-        .sheet(item: $adding) { k in AddAccountView(kind: k).environmentObject(store) }
-        .sheet(isPresented: $addingOther) { OtherAccountView().environmentObject(store) }
-        #else
+    }
+    #else
+    private var mac: some View {
         // Like System Settings on the Mac: a sidebar of coloured icons, and each page opens with a large icon,
         // its name and a line on what it's for. (Paul: the old tabs looked plain and half done.)
         NavigationSplitView {
@@ -492,8 +522,16 @@ struct SettingsView: View {
         .sheet(item: $away) { s in OutOfOfficeView(state: s) }
         .sheet(item: $adding) { k in AddAccountView(kind: k).environmentObject(store) }
         .sheet(isPresented: $addingOther) { OtherAccountView().environmentObject(store) }
-        #endif
+        // The Get started box asks for a page.
+        .onReceive(NotificationCenter.default.publisher(for: .lanternSettingsPane)) { note in
+            switch note.object as? SettingsStart {
+            case .notifications: pane = .notifications
+            case .accounts: pane = .accounts
+            case nil: break
+            }
+        }
     }
+    #endif
 
     // MARK: Pages
 

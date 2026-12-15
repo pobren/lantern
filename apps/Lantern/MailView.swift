@@ -342,6 +342,14 @@ struct Sidebar: View {
                     }
                 }
             }
+            #if os(iOS)
+            // Get started: a short checklist for new people, under the folders (GetStarted.swift).
+            Section {
+                GetStartedCard()
+                    .listRowInsets(EdgeInsets(top: 4, leading: 12, bottom: 4, trailing: 12))
+                    .listRowBackground(Color.clear)
+            }
+            #endif
         }
         .alert(naming?.title ?? "", isPresented: Binding(get: { naming != nil }, set: { if !$0 { naming = nil } })) {
             TextField("Name", text: $folderName)
@@ -372,6 +380,9 @@ struct Sidebar: View {
         .navigationSplitViewColumnWidth(min: 190, ideal: 220, max: 300)
         .safeAreaInset(edge: .bottom, spacing: 0) {
             VStack(spacing: 0) {
+                // Get started: a short checklist for new people, above New message (GetStarted.swift).
+                GetStartedCard()
+                    .padding(.horizontal, 10).padding(.bottom, 8)
                 Divider()
                 HStack {
                     Button(action: compose) { Label("New message", systemImage: "square.and.pencil") }
