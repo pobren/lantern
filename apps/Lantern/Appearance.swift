@@ -13,7 +13,7 @@ struct AppearanceSettings: View {
     @AppStorage(Paper.key) private var paper = Paper.system
     @AppStorage(DarkEmails.key) private var darkEmails = true
     #if os(iOS)
-    @AppStorage(Self.iconKey) private var matchIcon = true
+    @AppStorage(AppearanceSettings.iconKey) private var matchIcon = true
     #endif
     static let iconKey = "themeIcon"
 
@@ -70,7 +70,7 @@ struct AppearanceSettings: View {
     #if os(iOS)
     /// Sets the Home Screen icon to the theme's, or back to the original when matching is off. iOS shows its own
     /// short note that the icon changed.
-    static func applyIcon() {
+    @MainActor static func applyIcon() {
         let match = UserDefaults.standard.object(forKey: iconKey) as? Bool ?? true
         let wanted = match ? Theme.current.iconName : nil
         guard UIApplication.shared.supportsAlternateIcons, UIApplication.shared.alternateIconName != wanted else { return }
