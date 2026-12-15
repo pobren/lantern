@@ -401,6 +401,7 @@ struct SettingsView: View {
     @AppStorage(ListStyle.key) private var listStyle = ListStyle.comfortable
     @AppStorage(TextSize.key) private var textSize = TextSize.standard
     @AppStorage(Theme.key) private var theme = Theme.blue
+    @AppStorage(Spotlight.key) private var spotlight = true
     @AppStorage(Trackers.key) private var blockTrackers = true
     @AppStorage(NewslettersModel.key) private var newsletterManager = true
     @AppStorage(Notifier.enabledKey) private var notify = true
@@ -708,6 +709,14 @@ struct SettingsView: View {
             Toggle(isOn: $blockTrackers) { Label("Block trackers", systemImage: "eye.trianglebadge.exclamationmark") }
         } footer: {
             Text("Takes out the hidden pictures that tell senders when and where you opened their email, and says how many were blocked. Done on this device.")
+        }
+        Section {
+            Toggle(isOn: $spotlight) { Label("Find mail in Spotlight", systemImage: "magnifyingglass") }
+                .onChange(of: spotlight) { _, on in
+                    if on { Task { for s in store.accounts { await store.remember(s) } } } else { Spotlight.forget() }
+                }
+        } footer: {
+            Text("Emails saved on this device show up when you search with Spotlight. The index stays on this device.")
         }
         Section {
             Toggle(isOn: $newsletterManager) { Label("Newsletter manager", systemImage: "newspaper") }

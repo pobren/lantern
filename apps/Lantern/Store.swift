@@ -344,6 +344,7 @@ final class Store: ObservableObject {
         syncs[state.id] = nil
         let gone = state.id
         Task { await cache.clear(account: gone, keepPending: false); await countOutbox() }
+        Spotlight.forget(account: gone)
         if let secret = Keychain.read(state.id), FastmailOAuth.isOAuth(secret) {
             // Instant alerts are stopped first, while the sign in still works; then Fastmail is told we're done.
             Task {

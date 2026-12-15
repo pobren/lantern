@@ -50,6 +50,12 @@ targets:
         BGTaskSchedulerPermittedIdentifiers: [dev.paulobrien.lantern.refresh]
         UIBackgroundModes: [fetch]
         CFBundleName: JMAP Connect    # the name in the Mac menu bar and Finder
+        # Mail links (mailto:) open a new email (1.6). On the Mac, choose JMAP Connect in Mail's Settings, General,
+        # Default email reader. On iPhone and iPad it also needs Apple's default email app entitlement.
+        CFBundleURLTypes:
+          - CFBundleURLName: dev.paulobrien.lantern.mailto
+            CFBundleTypeRole: Editor
+            CFBundleURLSchemes: [mailto]
         # Emails still link pictures over plain http; let the email viewer (only) load them like any mail app.
         NSAppTransportSecurity:
           NSAllowsArbitraryLoadsInWebContent: true

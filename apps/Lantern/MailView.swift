@@ -166,6 +166,31 @@ struct RootView: View {
         .sheet(item: $store.labelPicking) { LabelPicker(target: $0).environmentObject(store) }
         .labelEditing()
         .onReceive(NotificationCenter.default.publisher(for: .lanternCompose)) { _ in composing = ComposeDraft.new(store: store) }
+        // A new email from Siri, Shortcuts or a mail link, and a search from Shortcuts (MailIntents.swift).
+        .onReceive(MailLinks.shared.$compose) { draft in
+            guard let draft else { return }
+            MailLinks.shared.compose = nil
+            if store.hasAccounts { composing = draft }
+        }
+        .onReceive(MailLinks.shared.$search) { words in
+            guard let words, !words.isEmpty else { return }
+            MailLinks.shared.search = nil
+            contacts = false; newsletters = false; calendar = false
+            store.searchScope = .allMail
+            store.search = words
+            Task { await store.reloadList() }
+        }
+        .onOpenURL { url in _ = MailLinks.shared.open(url, store: store) }
+        #if os(macOS)
+        // Mail links open a new email in this window rather than a second main window.
+        .handlesExternalEvents(preferring: ["mailto"], allowing: ["*"])
+        #endif
+        // An email found in Spotlight opens in the list (Spotlight.swift).
+        .onContinueUserActivity(Spotlight.activity) { activity in
+            guard let ref = Spotlight.ref(activity) else { return }
+            contacts = false; newsletters = false; calendar = false
+            Task { await store.show(ref) }
+        }
         .onReceive(NotificationCenter.default.publisher(for: .lanternContacts)) { _ in if store.hasAccounts { showContacts() } }
         .onReceive(AlertRouter.shared.$pending) { ref in
             guard let ref else { return }
