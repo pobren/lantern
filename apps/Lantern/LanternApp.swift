@@ -16,6 +16,8 @@ struct LanternApp: App {
     @UIApplicationDelegateAdaptor(PushAppDelegate.self) private var push
     #endif
     @Environment(\.scenePhase) private var phase
+    /// The colour theme (Settings, Appearance): every window takes its tint from it, and changes at once.
+    @AppStorage(Theme.key) private var theme = Theme.blue
     static let refreshTask = "dev.paulobrien.lantern.refresh"
 
     init() {
@@ -50,7 +52,7 @@ struct LanternApp: App {
             if let ref {
                 MessageWindow(ref: ref)
                     .environmentObject(store)
-                    .tint(Look.accent)
+                    .tint(theme.colour)
                     .frame(minWidth: 520, minHeight: 420)
             }
         }
@@ -61,7 +63,7 @@ struct LanternApp: App {
         .defaultSize(width: 720, height: 640)
 
         Settings {
-            SettingsView().environmentObject(store)
+            SettingsView().environmentObject(store).tint(theme.colour)
         }
 
         // The envelope in the menu bar: alerts keep coming with every window closed (see MacBackground).
@@ -107,7 +109,7 @@ struct LanternApp: App {
             if let id {
                 ComposeWindow(id: id)
                     .environmentObject(store)
-                    .tint(Look.accent)
+                    .tint(theme.colour)
             }
         }
     }
@@ -115,7 +117,7 @@ struct LanternApp: App {
     private var window: some View {
         RootView()
             .environmentObject(store)
-            .tint(Look.accent)
+            .tint(theme.colour)
             .task { await Notifier.ask() }
     }
 }

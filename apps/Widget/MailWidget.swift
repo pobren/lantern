@@ -29,11 +29,14 @@ struct MailProvider: TimelineProvider {
     }
 }
 
-private let accent = Color(red: 0x2F / 255, green: 0x5B / 255, blue: 0xD3 / 255)
+private let blue = Color(red: 0x2F / 255, green: 0x5B / 255, blue: 0xD3 / 255)
 
 struct MailWidgetView: View {
     @Environment(\.widgetFamily) private var family
     let entry: MailEntry
+
+    /// The app's colour theme, handed over in the snapshot (Settings, Appearance).
+    private var accent: Color { entry.snapshot?.accent.flatMap { Theme.colour(hex: $0) } ?? blue }
 
     private var unread: Int { entry.snapshot?.unread ?? 0 }
     private var count: String { unread > 999 ? "999+" : String(unread) }

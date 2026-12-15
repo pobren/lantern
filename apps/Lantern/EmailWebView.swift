@@ -13,6 +13,8 @@ typealias PlatformViewRepresentable = UIViewRepresentable
 struct EmailWebView: PlatformViewRepresentable {
     let html: String
     let remoteImages: Bool
+    /// Dark mode for emails (Settings, Appearance): drawn dark, unless the person chose Show as sent.
+    var dark = false
     /// Told how far down the email has been scrolled (iPhone and iPad), so the header can fold away.
     var onScroll: ((CGFloat) -> Void)? = nil
 
@@ -41,7 +43,7 @@ struct EmailWebView: PlatformViewRepresentable {
     }
 
     private func show(_ view: WKWebView, _ context: Context) {
-        let page = Self.wrap(html, remoteImages: remoteImages)
+        let page = Self.wrap(html, remoteImages: remoteImages, dark: dark)
         guard context.coordinator.loaded != page else { return }
         context.coordinator.loaded = page
         view.loadHTMLString(page, baseURL: nil)
@@ -60,21 +62,21 @@ struct EmailWebView: PlatformViewRepresentable {
 
     /// Wraps the email in a page with a strict content policy: inline styles and data: pictures always,
     /// web pictures, styles and fonts only when allowed, and never scripts, frames, forms or plugins.
-    /// Emails are drawn on white, as their senders designed them, even in dark mode.
+    /// Emails are drawn on white, as their senders designed them, unless dark emails are on and the device is dark.
     /// Plain text as email HTML, for when only the text could be fetched.
     static func plain(_ text: String) -> String {
         let safe = text.replacingOccurrences(of: "&", with: "&amp;").replacingOccurrences(of: "<", with: "&lt;").replacingOccurrences(of: ">", with: "&gt;")
         return "<div class=\"lantern-text\" dir=\"auto\">" + safe + "</div>"
     }
 
-    static func wrap(_ html: String, remoteImages: Bool) -> String {
+    static func wrap(_ html: String, remoteImages: Bool, dark: Bool = false) -> String {
         let web = remoteImages ? " https: http:" : ""
         let policy = "default-src 'none'; img-src data:\(web); style-src 'unsafe-inline'\(web); font-src data:\(web); media-src data:\(web); form-action 'none'; frame-src 'none'; script-src 'none'"
         return """
         <!doctype html><html><head><meta charset="utf-8">
         <meta http-equiv="Content-Security-Policy" content="\(policy)">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <meta name="color-scheme" content="light only">
+        <meta name="color-scheme" content="\(dark ? "dark" : "light only")">
         <style>
           html { -webkit-text-size-adjust: 100%; background: #fff; }
           body { margin: 0 !important; padding: 18px 12px 48px !important; background: #fff; font: \(Int((CGFloat(Look.bodyPoints) * Look.textFactor).rounded()))px/1.55 -apple-system, BlinkMacSystemFont, sans-serif; color: #16191D; word-wrap: break-word; overflow-wrap: anywhere; }
@@ -87,9 +89,9 @@ struct EmailWebView: PlatformViewRepresentable {
              (.icon-margin-left in their own @media rule), so the buttons look off centre. Straighten them. */
           .button .icon-margin-left { margin-left: 0 !important; }
           .lantern-text { white-space: pre-wrap; }
-          a { color: #2F5BD3; }
+          a { color: #\(Theme.current.hex); }
           blockquote { margin: 0; margin-inline-start: 10px; padding-inline-start: 12px; border-inline-start: 3px solid #E3E6EB; color: #5B6570; }
-        </style></head><body>\(html)</body></html>
+        </style>\(dark ? DarkEmails.css : "")</head><body>\(html)</body></html>
         """
     }
 

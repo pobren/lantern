@@ -400,6 +400,7 @@ struct SettingsView: View {
     @AppStorage(Gravatar.key) private var gravatar = true
     @AppStorage(ListStyle.key) private var listStyle = ListStyle.comfortable
     @AppStorage(TextSize.key) private var textSize = TextSize.standard
+    @AppStorage(Theme.key) private var theme = Theme.blue
     @AppStorage(Trackers.key) private var blockTrackers = true
     @AppStorage(NewslettersModel.key) private var newsletterManager = true
     @AppStorage(Notifier.enabledKey) private var notify = true
@@ -447,6 +448,7 @@ struct SettingsView: View {
                     NavigationLink { page("Notifications") { notifications } } label: { Row(title: "Notifications", icon: "bell.badge.fill", tint: .red, detail: alertsDetail) }
                     NavigationLink { page("Sending and signatures") { sending; addresses } } label: { Row(title: "Sending and signatures", icon: "paperplane.fill", tint: Look.accent) }
                     NavigationLink { page("Reading") { reading } } label: { Row(title: "Reading", icon: "eye.fill", tint: .teal) }
+                    NavigationLink { page("Appearance") { AppearanceSettings() } } label: { Row(title: "Appearance", icon: "paintpalette.fill", tint: .purple, detail: theme.name.localised) }
                     NavigationLink { page("Offline") { OfflineSection() } } label: { Row(title: "Offline", icon: "arrow.down.circle.fill", tint: .green) }
                     if WatchLink.shared.watchReady {
                         NavigationLink { WatchSettingsPage().environmentObject(store) } label: { Row(title: "Apple Watch", icon: "applewatch", tint: .orange) }
@@ -543,6 +545,7 @@ struct SettingsView: View {
         case .notifications: notifications
         case .sending: sending; addresses
         case .reading: reading
+        case .appearance: AppearanceSettings()
         case .offline: OfflineSection()
         case .fastmail: fastmailTools
         case .accounts: Section("Accounts") { accounts }; Section { about }
@@ -939,7 +942,7 @@ func signInProblem(_ error: Error) -> String {
 #if os(macOS)
 /// The pages of Settings on the Mac, each with its own icon and colour.
 enum MacPane: String, CaseIterable, Identifiable, Hashable {
-    case notifications, sending, reading, offline, fastmail, accounts
+    case notifications, sending, reading, appearance, offline, fastmail, accounts
     var id: String { rawValue }
     /// The sidebar name: short enough never to be cut off.
     var short: String { self == .sending ? "Sending" : title }
@@ -949,6 +952,7 @@ enum MacPane: String, CaseIterable, Identifiable, Hashable {
         case .notifications: return "Notifications"
         case .sending: return "Sending and signatures"
         case .reading: return "Reading"
+        case .appearance: return "Appearance"
         case .offline: return "Offline"
         case .fastmail: return "Fastmail"
         case .accounts: return "Accounts"
@@ -959,6 +963,7 @@ enum MacPane: String, CaseIterable, Identifiable, Hashable {
         case .notifications: return "bell.badge.fill"
         case .sending: return "paperplane.fill"
         case .reading: return "eye.fill"
+        case .appearance: return "paintpalette.fill"
         case .offline: return "arrow.down.circle.fill"
         case .fastmail: return "theatermasks.fill"
         case .accounts: return "person.crop.circle.fill"
@@ -969,6 +974,7 @@ enum MacPane: String, CaseIterable, Identifiable, Hashable {
         case .notifications: return .red
         case .sending: return Look.accent
         case .reading: return .teal
+        case .appearance: return .purple
         case .offline: return .green
         case .fastmail: return .indigo
         case .accounts: return .gray
@@ -979,6 +985,7 @@ enum MacPane: String, CaseIterable, Identifiable, Hashable {
         case .notifications: return "How JMAP Connect tells you about new mail."
         case .sending: return "Who your emails come from, where replies go and your signatures."
         case .reading: return "Pictures and sender photos in the emails you open."
+        case .appearance: return "Your colour, background and how emails look in dark mode."
         case .offline: return "Mail kept on this Mac, so you can read and search without a connection."
         case .fastmail: return "Masked Email and Out of office, saved in your Fastmail account."
         case .accounts: return "The accounts on this Mac, and the app version."

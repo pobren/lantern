@@ -17,6 +17,8 @@ struct WidgetSnapshot: Codable {
     var unread: Int
     var latest: [Mail]
     var saved: Date
+    /// The colour theme's accent as RRGGBB (1.6), so the widgets match the app. Older snapshots have none: blue.
+    var accent: String? = nil
 }
 
 enum WidgetStore {

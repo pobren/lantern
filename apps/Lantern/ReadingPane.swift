@@ -10,6 +10,11 @@ struct ReadingPane: View {
     @AppStorage("remoteImages") private var remoteImages = true
     @AppStorage(Trackers.key) private var blockTrackers = true
     @AppStorage(PrivateAI.key) private var aiOn = false
+    @AppStorage(DarkEmails.key) private var darkEmails = true
+    @Environment(\.colorScheme) private var scheme
+    /// Show as sent: this email on white, as designed, even in dark mode (back to dark on the next email).
+    @State private var asSent = false
+    private var dark: Bool { scheme == .dark && darkEmails && !asSent }
     /// The email with its trackers taken out, worked out once each time the email or the setting changes.
     @State private var cleaned: (html: String, blocked: Int)?
     private var blocked: Int { cleaned?.blocked ?? 0 }
@@ -224,7 +229,7 @@ struct ReadingPane: View {
                 if let page {
                     // A white margin around every email, like Apple Mail, even when the email's own styles
                     // take its edges away.
-                    EmailWebView(html: cleaned?.html ?? page.html, remoteImages: remoteImages || showImagesOnce,
+                    EmailWebView(html: cleaned?.html ?? page.html, remoteImages: remoteImages || showImagesOnce, dark: dark,
                                  onScroll: { scrolled($0) })
                         #if os(macOS)
                         .padding(.horizontal, 24).padding(.top, 10)
@@ -247,7 +252,7 @@ struct ReadingPane: View {
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .background(Color.white)
+            .background(dark ? Color(red: 0x1C / 255, green: 0x1C / 255, blue: 0x1E / 255) : Color.white)
         }
         #if os(macOS)
         .onChange(of: page?.html, initial: true) { _, html in
@@ -359,6 +364,7 @@ struct ReadingPane: View {
         page = nil
         failed = false
         showImagesOnce = false
+        asSent = false
         unsub = nil
         unsubDone = nil
         waiting = nil
@@ -551,6 +557,12 @@ struct ReadingPane: View {
                 .keyboardShortcut("s", modifiers: [.command, .shift])
             Button { headersOf = shown } label: { Label("Show headers", systemImage: "list.bullet.rectangle") }
                 .help("See every header, the SPF, DKIM and DMARC results and the full source (⌥⌘U)")
+            if scheme == .dark && darkEmails {
+                Button { asSent.toggle() } label: {
+                    Label(asSent ? "Show in dark" : "Show as sent", systemImage: asSent ? "moon.fill" : "sun.max")
+                }
+                .help("See this email on white, the way its sender designed it")
+            }
         } label: { Label("More", systemImage: "ellipsis.circle") }
     }
 

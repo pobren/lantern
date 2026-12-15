@@ -47,7 +47,8 @@ final class WatchLink: NSObject, WCSessionDelegate {
             }
             return ["id": s.account.id, "label": s.account.label, "session": s.account.sessionURL, "token": token]
         }
-        return ["accounts": real, "sample": all.contains { $0.account.kind == Demo.kind }, "replies": QuickReplies.current, "v": 2]
+        return ["accounts": real, "sample": all.contains { $0.account.kind == Demo.kind }, "replies": QuickReplies.current,
+                "theme": Theme.current.rawValue, "v": 2]
     }
 
     /// Whether there's a paired Watch with JMAP Connect on it (Settings shows the Apple Watch page only then).

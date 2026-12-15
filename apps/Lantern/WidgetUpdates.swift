@@ -16,7 +16,7 @@ extension Store {
             .prefix(8)
             .map { s, e in WidgetSnapshot.Mail(id: e.id, account: s.account.label, sender: e.sender.display,
                                                subject: e.title, date: e.date, unread: e.isUnread) }
-        WidgetStore.save(WidgetSnapshot(unread: unread, latest: Array(latest), saved: Date()))
+        WidgetStore.save(WidgetSnapshot(unread: unread, latest: Array(latest), saved: Date(), accent: Theme.current.hex))
         WidgetCenter.shared.reloadAllTimelines()
         #endif
     }

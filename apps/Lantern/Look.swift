@@ -8,7 +8,8 @@ import UIKit
 #endif
 
 enum Look {
-    static let accent = Color(red: 0x2F / 255, green: 0x5B / 255, blue: 0xD3 / 255)
+    /// The accent of the person's colour theme (Settings, Appearance). Blue until they pick another.
+    static var accent: Color { Theme.current.colour }
     /// Delete on swipe: a softer red than the system's, easy on the eye in light and dark.
     static let softRed = Color(red: 0xE0 / 255, green: 0x5A / 255, blue: 0x55 / 255)
     static let fastmail = Color(red: 0x2F / 255, green: 0x5B / 255, blue: 0xD3 / 255)
@@ -45,14 +46,45 @@ enum Look {
         #endif
     }
 
+    // Paper and ground follow the Background setting (Settings, Appearance): Warm paper tints light mode cream,
+    // True black makes dark mode pure black. Each is worked out when drawn, so light and dark both stay right.
     #if os(macOS)
-    static let paper = Color(nsColor: .textBackgroundColor)
-    static let ground = Color(nsColor: .windowBackgroundColor)
+    static var paper: Color { themed(Color(nsColor: .textBackgroundColor), warm: 0xFBF7EF, black: 0x000000) }
+    static var ground: Color { themed(Color(nsColor: .windowBackgroundColor), warm: 0xF3EEE3, black: 0x0E0E10) }
     static let line = Color(nsColor: .separatorColor)
+
+    private static func themed(_ normal: Color, warm: UInt32, black: UInt32) -> Color {
+        let paper = Paper.current
+        if paper == .system { return normal }
+        let base = NSColor(normal)
+        return Color(nsColor: NSColor(name: nil) { look in
+            let dark = look.bestMatch(from: [.aqua, .darkAqua]) == .darkAqua
+            if paper == .warm && !dark { return rgb(warm) }
+            if paper == .black && dark { return rgb(black) }
+            return base
+        })
+    }
+    private static func rgb(_ v: UInt32) -> NSColor {
+        NSColor(srgbRed: CGFloat((v >> 16) & 0xFF) / 255, green: CGFloat((v >> 8) & 0xFF) / 255, blue: CGFloat(v & 0xFF) / 255, alpha: 1)
+    }
     #else
-    static let paper = Color(uiColor: .systemBackground)
-    static let ground = Color(uiColor: .secondarySystemBackground)
+    static var paper: Color { themed(.systemBackground, warm: 0xFBF7EF, black: 0x000000) }
+    static var ground: Color { themed(.secondarySystemBackground, warm: 0xF3EEE3, black: 0x0E0E10) }
     static let line = Color(uiColor: .separator)
+
+    private static func themed(_ normal: UIColor, warm: UInt32, black: UInt32) -> Color {
+        let paper = Paper.current
+        if paper == .system { return Color(uiColor: normal) }
+        return Color(uiColor: UIColor { traits in
+            let dark = traits.userInterfaceStyle == .dark
+            if paper == .warm && !dark { return rgb(warm) }
+            if paper == .black && dark { return rgb(black) }
+            return normal.resolvedColor(with: traits)
+        })
+    }
+    private static func rgb(_ v: UInt32) -> UIColor {
+        UIColor(red: CGFloat((v >> 16) & 0xFF) / 255, green: CGFloat((v >> 8) & 0xFF) / 255, blue: CGFloat(v & 0xFF) / 255, alpha: 1)
+    }
     #endif
 
     /// A soft tint per person, so the same person always gets the same colour.
