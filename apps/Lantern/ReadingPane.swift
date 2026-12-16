@@ -412,6 +412,8 @@ struct ReadingPane: View {
                     .help("Carry on writing this draft (⌘E)")
             }
         }
+        // Grouped because a toolbar builder takes at most ten items.
+        Group {
         ToolbarItem(id: "reply") {
             Button { reply(all: false) } label: { Label("Reply", systemImage: "arrowshape.turn.up.left") }.help("Reply (⌘R)")
         }
@@ -425,6 +427,8 @@ struct ReadingPane: View {
             Button { Task { await store.archive(item) } } label: { Label("Archive", systemImage: "archivebox") }
                 .help("Archive (⌃⌘A)")
         }
+        }
+        Group {
         ToolbarItem(id: "snooze") { SnoozeMenu(item: item).help("Snooze: back in your inbox later") }
         ToolbarItem(id: "delete") {
             Button { Task { await store.delete(item) } } label: { Label("Delete", systemImage: "trash") }
@@ -437,6 +441,7 @@ struct ReadingPane: View {
         }
         ToolbarItem(id: "spam") { spamButton }
         ToolbarItem(id: "more") { more }
+        }
     }
     #endif
 
