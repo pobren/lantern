@@ -919,5 +919,13 @@
   "Show in the sidebar": "Ipakita sa sidebar",
   "Use another app for your calendar or contacts? Turn them off here to keep the sidebar tidy.": "Gumagamit ka ba ng ibang app para sa kalendaryo o mga contact? I-off sila rito para malinis ang sidebar.",
   "Use the server's order and show everything": "Gamitin ang ayos ng server at ipakita lahat",
-  "Your colour, background, sidebar and how emails look in dark mode.": "Ang kulay mo, background, sidebar at kung ano ang itsura ng mga email sa dark mode."
+  "Your colour, background, sidebar and how emails look in dark mode.": "Ang kulay mo, background, sidebar at kung ano ang itsura ng mga email sa dark mode.",
+  "Back": "Bumalik",
+  "Change a shortcut": "Palitan ang shortcut",
+  "Find a folder": "Maghanap ng folder",
+  "Folder name": "Pangalan ng folder",
+  "Keyboard shortcuts": "Mga keyboard shortcut",
+  "Open Keyboard settings": "Buksan ang mga setting ng Keyboard",
+  "To change one, open System Settings, Keyboard, Keyboard Shortcuts, App Shortcuts. Press +, choose JMAP Connect, type the menu command's name exactly as it's shown in the menu, then press the keys you'd like.": "Para magpalit, buksan ang System Settings, Keyboard, Keyboard Shortcuts, App Shortcuts. Pindutin ang +, piliin ang JMAP Connect, i-type ang pangalan ng command nang eksakto gaya ng nasa menu, saka pindutin ang mga key na gusto mo.",
+  "Writing": "Pagsulat"
 }

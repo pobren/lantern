@@ -1004,5 +1004,13 @@
   "Show in the sidebar": "Arată în bara laterală",
   "Use another app for your calendar or contacts? Turn them off here to keep the sidebar tidy.": "Folosești altă aplicație pentru calendar sau contacte? Dezactivează-le aici ca bara laterală să fie ordonată.",
   "Use the server's order and show everything": "Folosește ordinea serverului și arată tot",
-  "Your colour, background, sidebar and how emails look in dark mode.": "Culoarea ta, fundalul, bara laterală și cum arată e-mailurile în modul întunecat."
+  "Your colour, background, sidebar and how emails look in dark mode.": "Culoarea ta, fundalul, bara laterală și cum arată e-mailurile în modul întunecat.",
+  "Back": "Înapoi",
+  "Change a shortcut": "Schimbă o scurtătură",
+  "Find a folder": "Găsește un dosar",
+  "Folder name": "Numele dosarului",
+  "Keyboard shortcuts": "Scurtături de tastatură",
+  "Open Keyboard settings": "Deschide configurările Tastatură",
+  "To change one, open System Settings, Keyboard, Keyboard Shortcuts, App Shortcuts. Press +, choose JMAP Connect, type the menu command's name exactly as it's shown in the menu, then press the keys you'd like.": "Pentru a schimba una, deschide Configurări sistem, Tastatură, Scurtături de tastatură, Scurtături aplicații. Apasă +, alege JMAP Connect, scrie numele comenzii exact cum apare în meniu, apoi apasă tastele dorite.",
+  "Writing": "Scriere"
 }

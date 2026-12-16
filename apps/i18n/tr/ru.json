@@ -1036,5 +1036,13 @@
   "Show in the sidebar": "Показывать в боковой панели",
   "Use another app for your calendar or contacts? Turn them off here to keep the sidebar tidy.": "Пользуетесь другим приложением для календаря или контактов? Выключите их здесь, чтобы не загромождать боковую панель.",
   "Use the server's order and show everything": "Порядок сервера и показать всё",
-  "Your colour, background, sidebar and how emails look in dark mode.": "Ваш цвет, фон, боковая панель и вид писем в тёмном режиме."
+  "Your colour, background, sidebar and how emails look in dark mode.": "Ваш цвет, фон, боковая панель и вид писем в тёмном режиме.",
+  "Back": "Назад",
+  "Change a shortcut": "Изменить сочетание",
+  "Find a folder": "Найти папку",
+  "Folder name": "Название папки",
+  "Keyboard shortcuts": "Сочетания клавиш",
+  "Open Keyboard settings": "Открыть настройки клавиатуры",
+  "To change one, open System Settings, Keyboard, Keyboard Shortcuts, App Shortcuts. Press +, choose JMAP Connect, type the menu command's name exactly as it's shown in the menu, then press the keys you'd like.": "Чтобы изменить, откройте Системные настройки, Клавиатура, Сочетания клавиш, Сочетания клавиш приложений. Нажмите +, выберите JMAP Connect, введите название команды точно как в меню и нажмите нужные клавиши.",
+  "Writing": "Написание"
 }

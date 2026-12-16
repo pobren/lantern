@@ -919,5 +919,13 @@
   "Show in the sidebar": "نمایش در نوار کناری",
   "Use another app for your calendar or contacts? Turn them off here to keep the sidebar tidy.": "برای تقویم یا مخاطبان از برنامهٔ دیگری استفاده می‌کنید؟ اینجا خاموششان کنید تا نوار کناری مرتب بماند.",
   "Use the server's order and show everything": "ترتیب سرور و نمایش همه",
-  "Your colour, background, sidebar and how emails look in dark mode.": "رنگ شما، پس‌زمینه، نوار کناری و ظاهر ایمیل‌ها در حالت تیره."
+  "Your colour, background, sidebar and how emails look in dark mode.": "رنگ شما، پس‌زمینه، نوار کناری و ظاهر ایمیل‌ها در حالت تیره.",
+  "Back": "بازگشت",
+  "Change a shortcut": "تغییر میان‌بر",
+  "Find a folder": "یافتن پوشه",
+  "Folder name": "نام پوشه",
+  "Keyboard shortcuts": "میان‌برهای صفحه‌کلید",
+  "Open Keyboard settings": "باز کردن تنظیمات صفحه‌کلید",
+  "To change one, open System Settings, Keyboard, Keyboard Shortcuts, App Shortcuts. Press +, choose JMAP Connect, type the menu command's name exactly as it's shown in the menu, then press the keys you'd like.": "برای تغییر، تنظیمات سیستم، صفحه‌کلید، میان‌برهای صفحه‌کلید، میان‌برهای برنامه را باز کنید. + را بزنید، JMAP Connect را انتخاب کنید، نام فرمان را دقیقاً همان‌طور که در منو آمده بنویسید و سپس کلیدهای دلخواه را بزنید.",
+  "Writing": "نوشتن"
 }

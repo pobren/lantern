@@ -918,5 +918,13 @@
   "Show in the sidebar": "在边栏中显示",
   "Use another app for your calendar or contacts? Turn them off here to keep the sidebar tidy.": "用其他应用管理日历或联系人？在这里关闭它们，让边栏更整洁。",
   "Use the server's order and show everything": "使用服务器的顺序并显示全部",
-  "Your colour, background, sidebar and how emails look in dark mode.": "你的颜色、背景、边栏以及深色模式下邮件的外观。"
+  "Your colour, background, sidebar and how emails look in dark mode.": "你的颜色、背景、边栏以及深色模式下邮件的外观。",
+  "Back": "返回",
+  "Change a shortcut": "更改快捷键",
+  "Find a folder": "查找文件夹",
+  "Folder name": "文件夹名称",
+  "Keyboard shortcuts": "键盘快捷键",
+  "Open Keyboard settings": "打开键盘设置",
+  "To change one, open System Settings, Keyboard, Keyboard Shortcuts, App Shortcuts. Press +, choose JMAP Connect, type the menu command's name exactly as it's shown in the menu, then press the keys you'd like.": "要更改，请打开“系统设置”>“键盘”>“键盘快捷键”>“App 快捷键”。点按 +，选择 JMAP Connect，按菜单中显示的样子输入命令名称，然后按下你想用的按键。",
+  "Writing": "写邮件"
 }

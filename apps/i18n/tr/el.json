@@ -949,5 +949,13 @@
   "Show in the sidebar": "Εμφάνιση στην πλαϊνή στήλη",
   "Use another app for your calendar or contacts? Turn them off here to keep the sidebar tidy.": "Χρησιμοποιείτε άλλη εφαρμογή για ημερολόγιο ή επαφές; Απενεργοποιήστε τα εδώ για πιο τακτοποιημένη πλαϊνή στήλη.",
   "Use the server's order and show everything": "Σειρά του διακομιστή και εμφάνιση όλων",
-  "Your colour, background, sidebar and how emails look in dark mode.": "Το χρώμα σας, το φόντο, η πλαϊνή στήλη και η εμφάνιση των email στη σκοτεινή λειτουργία."
+  "Your colour, background, sidebar and how emails look in dark mode.": "Το χρώμα σας, το φόντο, η πλαϊνή στήλη και η εμφάνιση των email στη σκοτεινή λειτουργία.",
+  "Back": "Πίσω",
+  "Change a shortcut": "Αλλαγή συντόμευσης",
+  "Find a folder": "Εύρεση φακέλου",
+  "Folder name": "Όνομα φακέλου",
+  "Keyboard shortcuts": "Συντομεύσεις πληκτρολογίου",
+  "Open Keyboard settings": "Άνοιγμα ρυθμίσεων Πληκτρολογίου",
+  "To change one, open System Settings, Keyboard, Keyboard Shortcuts, App Shortcuts. Press +, choose JMAP Connect, type the menu command's name exactly as it's shown in the menu, then press the keys you'd like.": "Για αλλαγή, ανοίξτε Ρυθμίσεις συστήματος, Πληκτρολόγιο, Συντομεύσεις πληκτρολογίου, Συντομεύσεις εφαρμογών. Πατήστε +, επιλέξτε JMAP Connect, γράψτε το όνομα της εντολής ακριβώς όπως στο μενού και πατήστε τα πλήκτρα που θέλετε.",
+  "Writing": "Σύνταξη"
 }

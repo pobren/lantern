@@ -919,5 +919,13 @@
   "Show in the sidebar": "సైడ్‌బార్‌లో చూపు",
   "Use another app for your calendar or contacts? Turn them off here to keep the sidebar tidy.": "క్యాలెండర్ లేదా కాంటాక్ట్‌ల కోసం వేరే యాప్ వాడుతున్నారా? సైడ్‌బార్ చక్కగా ఉండేలా వాటిని ఇక్కడ ఆపండి.",
   "Use the server's order and show everything": "సర్వర్ క్రమాన్ని వాడి అన్నీ చూపు",
-  "Your colour, background, sidebar and how emails look in dark mode.": "మీ రంగు, నేపథ్యం, సైడ్‌బార్ మరియు డార్క్ మోడ్‌లో ఈమెయిల్‌లు ఎలా కనిపిస్తాయి."
+  "Your colour, background, sidebar and how emails look in dark mode.": "మీ రంగు, నేపథ్యం, సైడ్‌బార్ మరియు డార్క్ మోడ్‌లో ఈమెయిల్‌లు ఎలా కనిపిస్తాయి.",
+  "Back": "వెనక్కి",
+  "Change a shortcut": "షార్ట్‌కట్ మార్చు",
+  "Find a folder": "ఫోల్డర్ కనుగొను",
+  "Folder name": "ఫోల్డర్ పేరు",
+  "Keyboard shortcuts": "కీబోర్డ్ షార్ట్‌కట్‌లు",
+  "Open Keyboard settings": "కీబోర్డ్ సెట్టింగ్‌లు తెరువు",
+  "To change one, open System Settings, Keyboard, Keyboard Shortcuts, App Shortcuts. Press +, choose JMAP Connect, type the menu command's name exactly as it's shown in the menu, then press the keys you'd like.": "మార్చడానికి సిస్టమ్ సెట్టింగ్‌లు, కీబోర్డ్, కీబోర్డ్ షార్ట్‌కట్‌లు, యాప్ షార్ట్‌కట్‌లు తెరవండి. + నొక్కి, JMAP Connect ఎంచుకుని, మెనూలో ఉన్నట్టే కమాండ్ పేరు టైప్ చేసి, మీకు కావలసిన కీలు నొక్కండి.",
+  "Writing": "రాయడం"
 }

@@ -919,5 +919,13 @@
   "Show in the sidebar": "Onyesha kwenye utepe wa kando",
   "Use another app for your calendar or contacts? Turn them off here to keep the sidebar tidy.": "Unatumia programu nyingine kwa kalenda au anwani? Zizime hapa ili utepe wa kando uwe nadhifu.",
   "Use the server's order and show everything": "Tumia mpangilio wa seva na uonyeshe vyote",
-  "Your colour, background, sidebar and how emails look in dark mode.": "Rangi yako, mandharinyuma, utepe wa kando na jinsi barua pepe zinavyoonekana katika hali ya giza."
+  "Your colour, background, sidebar and how emails look in dark mode.": "Rangi yako, mandharinyuma, utepe wa kando na jinsi barua pepe zinavyoonekana katika hali ya giza.",
+  "Back": "Rudi",
+  "Change a shortcut": "Badilisha njia ya mkato",
+  "Find a folder": "Tafuta folda",
+  "Folder name": "Jina la folda",
+  "Keyboard shortcuts": "Njia za mkato za kibodi",
+  "Open Keyboard settings": "Fungua mipangilio ya Kibodi",
+  "To change one, open System Settings, Keyboard, Keyboard Shortcuts, App Shortcuts. Press +, choose JMAP Connect, type the menu command's name exactly as it's shown in the menu, then press the keys you'd like.": "Ili kubadilisha, fungua Mipangilio ya Mfumo, Kibodi, Njia za Mkato za Kibodi, Njia za Mkato za Programu. Bonyeza +, chagua JMAP Connect, andika jina la amri kama linavyoonekana kwenye menyu, kisha bonyeza vitufe unavyotaka.",
+  "Writing": "Kuandika"
 }

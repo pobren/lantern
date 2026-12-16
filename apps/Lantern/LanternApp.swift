@@ -66,6 +66,12 @@ struct LanternApp: App {
             SettingsView().environmentObject(store).tint(theme.colour)
         }
 
+        // Help > Keyboard shortcuts (see KeyboardShortcuts.swift).
+        Window("Keyboard shortcuts", id: "shortcuts") {
+            KeyboardShortcutsView().tint(theme.colour)
+        }
+        .windowResizability(.contentSize)
+
         // The envelope in the menu bar: alerts keep coming with every window closed (see MacBackground).
         MenuBarExtra(isInserted: $menuBar) {
             MenuBarMenu().environmentObject(store)

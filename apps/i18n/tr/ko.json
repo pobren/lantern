@@ -918,5 +918,13 @@
   "Show in the sidebar": "사이드바에 표시",
   "Use another app for your calendar or contacts? Turn them off here to keep the sidebar tidy.": "캘린더나 연락처에 다른 앱을 쓰시나요? 여기서 끄면 사이드바가 깔끔해집니다.",
   "Use the server's order and show everything": "서버 순서로 되돌리고 모두 보기",
-  "Your colour, background, sidebar and how emails look in dark mode.": "색상, 배경, 사이드바, 다크 모드에서 이메일이 보이는 방식."
+  "Your colour, background, sidebar and how emails look in dark mode.": "색상, 배경, 사이드바, 다크 모드에서 이메일이 보이는 방식.",
+  "Back": "뒤로",
+  "Change a shortcut": "단축키 변경",
+  "Find a folder": "폴더 찾기",
+  "Folder name": "폴더 이름",
+  "Keyboard shortcuts": "키보드 단축키",
+  "Open Keyboard settings": "키보드 설정 열기",
+  "To change one, open System Settings, Keyboard, Keyboard Shortcuts, App Shortcuts. Press +, choose JMAP Connect, type the menu command's name exactly as it's shown in the menu, then press the keys you'd like.": "변경하려면 시스템 설정 > 키보드 > 키보드 단축키 > 앱 단축키를 여세요. +를 누르고 JMAP Connect를 선택한 뒤 메뉴에 보이는 그대로 명령 이름을 입력하고 원하는 키를 누르세요.",
+  "Writing": "작성"
 }

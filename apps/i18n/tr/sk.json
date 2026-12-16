@@ -1036,5 +1036,13 @@
   "Show in the sidebar": "Zobraziť v bočnom paneli",
   "Use another app for your calendar or contacts? Turn them off here to keep the sidebar tidy.": "Používate na kalendár alebo kontakty inú aplikáciu? Vypnite ich tu, aby bol bočný panel prehľadný.",
   "Use the server's order and show everything": "Použiť poradie servera a zobraziť všetko",
-  "Your colour, background, sidebar and how emails look in dark mode.": "Vaša farba, pozadie, bočný panel a vzhľad e-mailov v tmavom režime."
+  "Your colour, background, sidebar and how emails look in dark mode.": "Vaša farba, pozadie, bočný panel a vzhľad e-mailov v tmavom režime.",
+  "Back": "Späť",
+  "Change a shortcut": "Zmeniť skratku",
+  "Find a folder": "Nájsť priečinok",
+  "Folder name": "Názov priečinka",
+  "Keyboard shortcuts": "Klávesové skratky",
+  "Open Keyboard settings": "Otvoriť nastavenia Klávesnica",
+  "To change one, open System Settings, Keyboard, Keyboard Shortcuts, App Shortcuts. Press +, choose JMAP Connect, type the menu command's name exactly as it's shown in the menu, then press the keys you'd like.": "Skratku zmeníte v Nastaveniach systému, Klávesnica, Klávesové skratky, Skratky aplikácií. Kliknite na +, vyberte JMAP Connect, napíšte názov príkazu presne ako v menu a stlačte požadované klávesy.",
+  "Writing": "Písanie"
 }

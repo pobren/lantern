@@ -919,5 +919,13 @@
   "Show in the sidebar": "সাইডবারে দেখান",
   "Use another app for your calendar or contacts? Turn them off here to keep the sidebar tidy.": "ক্যালেন্ডার বা পরিচিতির জন্য অন্য অ্যাপ ব্যবহার করেন? সাইডবার গোছানো রাখতে এখানে সেগুলো বন্ধ করুন।",
   "Use the server's order and show everything": "সার্ভারের ক্রম ব্যবহার করুন ও সব দেখান",
-  "Your colour, background, sidebar and how emails look in dark mode.": "আপনার রং, পটভূমি, সাইডবার এবং ডার্ক মোডে ইমেল কেমন দেখায়।"
+  "Your colour, background, sidebar and how emails look in dark mode.": "আপনার রং, পটভূমি, সাইডবার এবং ডার্ক মোডে ইমেল কেমন দেখায়।",
+  "Back": "ফিরে যান",
+  "Change a shortcut": "শর্টকাট বদলান",
+  "Find a folder": "ফোল্ডার খুঁজুন",
+  "Folder name": "ফোল্ডারের নাম",
+  "Keyboard shortcuts": "কীবোর্ড শর্টকাট",
+  "Open Keyboard settings": "কীবোর্ড সেটিংস খুলুন",
+  "To change one, open System Settings, Keyboard, Keyboard Shortcuts, App Shortcuts. Press +, choose JMAP Connect, type the menu command's name exactly as it's shown in the menu, then press the keys you'd like.": "বদলাতে সিস্টেম সেটিংস, কীবোর্ড, কীবোর্ড শর্টকাট, অ্যাপ শর্টকাট খুলুন। + চাপুন, JMAP Connect বেছে নিন, মেনুতে যেমন দেখায় ঠিক তেমন কমান্ডের নাম লিখুন, তারপর পছন্দের কী চাপুন।",
+  "Writing": "লেখা"
 }

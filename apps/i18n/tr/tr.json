@@ -919,5 +919,13 @@
   "Show in the sidebar": "Kenar çubuğunda göster",
   "Use another app for your calendar or contacts? Turn them off here to keep the sidebar tidy.": "Takvim veya kişiler için başka bir uygulama mı kullanıyorsunuz? Kenar çubuğu sade kalsın diye onları buradan kapatın.",
   "Use the server's order and show everything": "Sunucunun sırasını kullan ve her şeyi göster",
-  "Your colour, background, sidebar and how emails look in dark mode.": "Renginiz, arka plan, kenar çubuğu ve e-postaların karanlık modda görünümü."
+  "Your colour, background, sidebar and how emails look in dark mode.": "Renginiz, arka plan, kenar çubuğu ve e-postaların karanlık modda görünümü.",
+  "Back": "Geri",
+  "Change a shortcut": "Kestirmeyi değiştir",
+  "Find a folder": "Klasör bul",
+  "Folder name": "Klasör adı",
+  "Keyboard shortcuts": "Klavye kestirmeleri",
+  "Open Keyboard settings": "Klavye ayarlarını aç",
+  "To change one, open System Settings, Keyboard, Keyboard Shortcuts, App Shortcuts. Press +, choose JMAP Connect, type the menu command's name exactly as it's shown in the menu, then press the keys you'd like.": "Değiştirmek için Sistem Ayarları, Klavye, Klavye Kestirmeleri, Uygulama Kestirmeleri'ni açın. + düğmesine basın, JMAP Connect'i seçin, komutun adını menüde göründüğü gibi yazın ve istediğiniz tuşlara basın.",
+  "Writing": "Yazma"
 }

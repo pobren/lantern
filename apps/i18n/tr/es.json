@@ -919,5 +919,13 @@
   "Show in the sidebar": "Mostrar en la barra lateral",
   "Use another app for your calendar or contacts? Turn them off here to keep the sidebar tidy.": "¿Usas otra app para el calendario o los contactos? Desactívalos aquí para tener la barra lateral ordenada.",
   "Use the server's order and show everything": "Usar el orden del servidor y mostrar todo",
-  "Your colour, background, sidebar and how emails look in dark mode.": "Tu color, el fondo, la barra lateral y cómo se ven los correos en modo oscuro."
+  "Your colour, background, sidebar and how emails look in dark mode.": "Tu color, el fondo, la barra lateral y cómo se ven los correos en modo oscuro.",
+  "Back": "Atrás",
+  "Change a shortcut": "Cambiar un atajo",
+  "Find a folder": "Buscar una carpeta",
+  "Folder name": "Nombre de la carpeta",
+  "Keyboard shortcuts": "Atajos de teclado",
+  "Open Keyboard settings": "Abrir los ajustes de Teclado",
+  "To change one, open System Settings, Keyboard, Keyboard Shortcuts, App Shortcuts. Press +, choose JMAP Connect, type the menu command's name exactly as it's shown in the menu, then press the keys you'd like.": "Para cambiar uno, abre Ajustes del Sistema, Teclado, Funciones rápidas de teclado, Funciones rápidas de apps. Pulsa +, elige JMAP Connect, escribe el nombre del comando tal como aparece en el menú y pulsa las teclas que quieras.",
+  "Writing": "Redactar"
 }

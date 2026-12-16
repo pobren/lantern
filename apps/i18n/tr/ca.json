@@ -919,5 +919,13 @@
   "Show in the sidebar": "Mostra a la barra lateral",
   "Use another app for your calendar or contacts? Turn them off here to keep the sidebar tidy.": "Fas servir una altra app per al calendari o els contactes? Desactiva'ls aquí per tenir la barra lateral endreçada.",
   "Use the server's order and show everything": "Fes servir l'ordre del servidor i mostra-ho tot",
-  "Your colour, background, sidebar and how emails look in dark mode.": "El teu color, el fons, la barra lateral i com es veuen els correus en mode fosc."
+  "Your colour, background, sidebar and how emails look in dark mode.": "El teu color, el fons, la barra lateral i com es veuen els correus en mode fosc.",
+  "Back": "Enrere",
+  "Change a shortcut": "Canvia una drecera",
+  "Find a folder": "Troba una carpeta",
+  "Folder name": "Nom de la carpeta",
+  "Keyboard shortcuts": "Dreceres de teclat",
+  "Open Keyboard settings": "Obre la configuració del teclat",
+  "To change one, open System Settings, Keyboard, Keyboard Shortcuts, App Shortcuts. Press +, choose JMAP Connect, type the menu command's name exactly as it's shown in the menu, then press the keys you'd like.": "Per canviar-ne una, obre Configuració del Sistema, Teclat, Dreceres de teclat, Dreceres d'apps. Prem +, tria JMAP Connect, escriu el nom de l'ordre exactament com surt al menú i prem les tecles que vulguis.",
+  "Writing": "Redacció"
 }

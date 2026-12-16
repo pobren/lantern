@@ -919,5 +919,13 @@
   "Show in the sidebar": "Wys in sybalk",
   "Use another app for your calendar or contacts? Turn them off here to keep the sidebar tidy.": "Gebruik jy 'n ander app vir jou kalender of kontakte? Skakel hulle hier af om die sybalk netjies te hou.",
   "Use the server's order and show everything": "Gebruik die bediener se volgorde en wys alles",
-  "Your colour, background, sidebar and how emails look in dark mode.": "Jou kleur, agtergrond, sybalk en hoe e-posse in donker modus lyk."
+  "Your colour, background, sidebar and how emails look in dark mode.": "Jou kleur, agtergrond, sybalk en hoe e-posse in donker modus lyk.",
+  "Back": "Terug",
+  "Change a shortcut": "Verander 'n kortpad",
+  "Find a folder": "Vind 'n vouer",
+  "Folder name": "Vouernaam",
+  "Keyboard shortcuts": "Sleutelbordkortpaaie",
+  "Open Keyboard settings": "Maak sleutelbordinstellings oop",
+  "To change one, open System Settings, Keyboard, Keyboard Shortcuts, App Shortcuts. Press +, choose JMAP Connect, type the menu command's name exactly as it's shown in the menu, then press the keys you'd like.": "Om een te verander, maak Stelselinstellings, Sleutelbord, Sleutelbordkortpaaie, App-kortpaaie oop. Druk +, kies JMAP Connect, tik die opdrag se naam presies soos in die kieslys, en druk dan die sleutels wat jy wil hê.",
+  "Writing": "Skryf"
 }

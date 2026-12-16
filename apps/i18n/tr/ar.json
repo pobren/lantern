@@ -1063,5 +1063,13 @@
   "Show in the sidebar": "إظهار في الشريط الجانبي",
   "Use another app for your calendar or contacts? Turn them off here to keep the sidebar tidy.": "هل تستخدم تطبيقًا آخر للتقويم أو جهات الاتصال؟ أوقفها هنا ليبقى الشريط الجانبي مرتبًا.",
   "Use the server's order and show everything": "استخدام ترتيب الخادم وإظهار كل شيء",
-  "Your colour, background, sidebar and how emails look in dark mode.": "لونك والخلفية والشريط الجانبي وشكل الرسائل في الوضع الداكن."
+  "Your colour, background, sidebar and how emails look in dark mode.": "لونك والخلفية والشريط الجانبي وشكل الرسائل في الوضع الداكن.",
+  "Back": "رجوع",
+  "Change a shortcut": "تغيير اختصار",
+  "Find a folder": "البحث عن مجلد",
+  "Folder name": "اسم المجلد",
+  "Keyboard shortcuts": "اختصارات لوحة المفاتيح",
+  "Open Keyboard settings": "فتح إعدادات لوحة المفاتيح",
+  "To change one, open System Settings, Keyboard, Keyboard Shortcuts, App Shortcuts. Press +, choose JMAP Connect, type the menu command's name exactly as it's shown in the menu, then press the keys you'd like.": "لتغيير اختصار، افتح إعدادات النظام، لوحة المفاتيح، اختصارات لوحة المفاتيح، اختصارات التطبيقات. اضغط +، واختر JMAP Connect، واكتب اسم الأمر تمامًا كما يظهر في القائمة، ثم اضغط المفاتيح التي تريدها.",
+  "Writing": "الكتابة"
 }

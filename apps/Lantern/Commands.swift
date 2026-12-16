@@ -89,12 +89,15 @@ struct MessageCommands: Commands {
 }
 
 struct HelpCommands: Commands {
+    @Environment(\.openWindow) private var openWindow
     private func openURL(_ url: URL) { NSWorkspace.shared.open(url) }
 
     var body: some Commands {
         CommandGroup(replacing: .help) {
             Button("JMAP Connect Help") { openURL(URL(string: "https://jmapconnect.app/help/")!) }
                 .keyboardShortcut("?", modifiers: .command)
+            Button("Keyboard shortcuts") { openWindow(id: "shortcuts") }
+                .keyboardShortcut("/", modifiers: .command)
             Button("Setting up with Fastmail") { openURL(URL(string: "https://jmapconnect.app/setup/")!) }
             Divider()
             Button("Report a problem") { openURL(Community.new(.bug)) }

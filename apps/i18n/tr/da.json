@@ -931,5 +931,13 @@
   "Show in the sidebar": "Vis i sidepanelet",
   "Use another app for your calendar or contacts? Turn them off here to keep the sidebar tidy.": "Bruger du en anden app til kalender eller kontakter? Slå dem fra her, så sidepanelet er ryddeligt.",
   "Use the server's order and show everything": "Brug serverens rækkefølge og vis alt",
-  "Your colour, background, sidebar and how emails look in dark mode.": "Din farve, baggrund, sidepanel og hvordan e-mails ser ud i mørk tilstand."
+  "Your colour, background, sidebar and how emails look in dark mode.": "Din farve, baggrund, sidepanel og hvordan e-mails ser ud i mørk tilstand.",
+  "Back": "Tilbage",
+  "Change a shortcut": "Skift en genvej",
+  "Find a folder": "Find en mappe",
+  "Folder name": "Mappenavn",
+  "Keyboard shortcuts": "Tastaturgenveje",
+  "Open Keyboard settings": "Åbn tastaturindstillinger",
+  "To change one, open System Settings, Keyboard, Keyboard Shortcuts, App Shortcuts. Press +, choose JMAP Connect, type the menu command's name exactly as it's shown in the menu, then press the keys you'd like.": "For at ændre en skal du åbne Systemindstillinger, Tastatur, Tastaturgenveje, Appgenveje. Klik på +, vælg JMAP Connect, skriv kommandoens navn præcis som i menuen, og tryk derefter på de taster, du vil bruge.",
+  "Writing": "Skrivning"
 }

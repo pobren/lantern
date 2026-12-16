@@ -850,14 +850,19 @@ struct Row: View {
     }
 }
 
-/// Every folder of the item's account, to move a conversation into.
+/// Every folder of the item's account, to move a conversation into. Find a folder at the top opens a search box
+/// that finds a folder by any word in its name (Chris W., 16 Dec 2026: typing "linkedin" in a menu jumped to the first
+/// folder starting with L, not to "Pro: LinkedIn").
 struct MoveMenu: View {
     @EnvironmentObject var store: Store
     let item: Item
+    @State private var finding = false
 
     var body: some View {
         Menu {
             if let s = store.state(for: item.account) {
+                Button { finding = true } label: { Label("Find a folder", systemImage: "magnifyingglass") }
+                Divider()
                 ForEach(s.tree) { entry in
                     Button(String(repeating: "  ", count: entry.depth) + entry.box.name) {
                         Task { await store.move(item, to: entry.box) }
@@ -865,6 +870,99 @@ struct MoveMenu: View {
                 }
             }
         } label: { Label("Move to", systemImage: "folder") }
+        .sheet(isPresented: $finding) {
+            if let s = store.state(for: item.account) {
+                FolderFinder(state: s) { box in Task { await store.move(item, to: box) } }
+            }
+        }
+    }
+}
+
+/// A search box over an account's folders: type any part of any word ("linkedin", "bank") and pick from the matches.
+/// Return moves to the top match.
+struct FolderFinder: View {
+    @Environment(\.dismiss) private var dismiss
+    let state: AccountState
+    let pick: (Mailbox) -> Void
+    @State private var typed = ""
+    @FocusState private var focused: Bool
+
+    /// Letters and digits only, without accents or case, so "linkedin" finds "Pro: LinkedIn" and "cafe" finds "Café".
+    static func plain(_ s: String) -> String {
+        s.folding(options: [.caseInsensitive, .diacriticInsensitive], locale: nil)
+            .unicodeScalars.filter { CharacterSet.alphanumerics.contains($0) || $0 == " " }
+            .map(String.init).joined()
+    }
+
+    /// The folder's full path, parents first, as shown under each match.
+    private func path(_ e: FolderEntry) -> String {
+        (e.ancestors.compactMap { state.box(id: $0)?.name } + [e.box.name]).joined(separator: " › ")
+    }
+
+    private var matches: [FolderEntry] {
+        let words = Self.plain(typed).split(separator: " ").map(String.init)
+        guard !words.isEmpty else { return state.tree }
+        let scored: [(FolderEntry, Int)] = state.tree.compactMap { e in
+            let name = Self.plain(e.box.name)
+            let full = Self.plain(path(e))
+            guard words.allSatisfy({ full.contains($0) || full.replacingOccurrences(of: " ", with: "").contains($0) }) else { return nil }
+            // Best first: the name starts with it, then a word in the name does, then anywhere in the path.
+            let nameWords = name.split(separator: " ")
+            let score = name.hasPrefix(words[0]) ? 0 : nameWords.contains { $0.hasPrefix(words[0]) } ? 1 : name.contains(words[0]) ? 2 : 3
+            return (e, score)
+        }
+        return scored.enumerated().sorted { ($0.element.1, $0.offset) < ($1.element.1, $1.offset) }.map(\.element.0)
+    }
+
+    var body: some View {
+        NavigationStack {
+            VStack(spacing: 0) {
+            HStack(spacing: 8) {
+                Image(systemName: "magnifyingglass").foregroundStyle(.secondary)
+                TextField("Folder name", text: $typed)
+                    .textFieldStyle(.plain)
+                    .focused($focused)
+                    .autocorrectionDisabled()
+                    .onSubmit { if let first = matches.first { pick(first.box); dismiss() } }
+            }
+            .padding(10)
+            .background(RoundedRectangle(cornerRadius: 10).fill(Color.secondary.opacity(0.12)))
+            .padding([.horizontal, .top], 12)
+            List {
+                ForEach(matches) { e in
+                    Button {
+                        pick(e.box); dismiss()
+                    } label: {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Label(e.box.name, systemImage: e.box.icon)
+                            if e.depth > 0 {
+                                Text(path(e)).font(.caption).foregroundStyle(.secondary).lineLimit(1)
+                            }
+                        }
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
+            .overlay {
+                if matches.isEmpty { ContentUnavailableView.search(text: typed) }
+            }
+            }
+            .navigationTitle("Move to")
+            #if os(iOS)
+            .navigationBarTitleDisplayMode(.inline)
+            #endif
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button { dismiss() } label: { Label("Cancel", systemImage: "xmark") }
+                }
+            }
+            .onAppear { focused = true }
+        }
+        #if os(macOS)
+        .frame(minWidth: 380, minHeight: 440)
+        #endif
     }
 }
 

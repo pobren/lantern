@@ -919,5 +919,13 @@
   "Show in the sidebar": "Megjelenítés az oldalsávban",
   "Use another app for your calendar or contacts? Turn them off here to keep the sidebar tidy.": "Másik appot használsz a naptárhoz vagy a névjegyekhez? Kapcsold ki őket itt, hogy rendezett legyen az oldalsáv.",
   "Use the server's order and show everything": "A szerver sorrendje és minden megjelenítése",
-  "Your colour, background, sidebar and how emails look in dark mode.": "A színed, a háttér, az oldalsáv és az e-mailek kinézete sötét módban."
+  "Your colour, background, sidebar and how emails look in dark mode.": "A színed, a háttér, az oldalsáv és az e-mailek kinézete sötét módban.",
+  "Back": "Vissza",
+  "Change a shortcut": "Billentyűparancs módosítása",
+  "Find a folder": "Mappa keresése",
+  "Folder name": "Mappa neve",
+  "Keyboard shortcuts": "Billentyűparancsok",
+  "Open Keyboard settings": "Billentyűzet-beállítások megnyitása",
+  "To change one, open System Settings, Keyboard, Keyboard Shortcuts, App Shortcuts. Press +, choose JMAP Connect, type the menu command's name exactly as it's shown in the menu, then press the keys you'd like.": "Módosításhoz nyisd meg a Rendszerbeállítások, Billentyűzet, Billentyűparancsok, Appok billentyűparancsai részt. Nyomd meg a +-t, válaszd a JMAP Connectet, írd be a parancs nevét pontosan úgy, ahogy a menüben szerepel, majd nyomd le a kívánt billentyűket.",
+  "Writing": "Írás"
 }

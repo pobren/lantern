@@ -931,5 +931,13 @@
   "Show in the sidebar": "Näytä sivupalkissa",
   "Use another app for your calendar or contacts? Turn them off here to keep the sidebar tidy.": "Käytätkö toista appia kalenteriin tai yhteystietoihin? Laita ne pois täältä, niin sivupalkki pysyy siistinä.",
   "Use the server's order and show everything": "Käytä palvelimen järjestystä ja näytä kaikki",
-  "Your colour, background, sidebar and how emails look in dark mode.": "Värisi, tausta, sivupalkki ja sähköpostien ulkoasu tummassa tilassa."
+  "Your colour, background, sidebar and how emails look in dark mode.": "Värisi, tausta, sivupalkki ja sähköpostien ulkoasu tummassa tilassa.",
+  "Back": "Takaisin",
+  "Change a shortcut": "Muuta oikotietä",
+  "Find a folder": "Etsi kansio",
+  "Folder name": "Kansion nimi",
+  "Keyboard shortcuts": "Näppäinoikotiet",
+  "Open Keyboard settings": "Avaa Näppäimistö-asetukset",
+  "To change one, open System Settings, Keyboard, Keyboard Shortcuts, App Shortcuts. Press +, choose JMAP Connect, type the menu command's name exactly as it's shown in the menu, then press the keys you'd like.": "Muuta avaamalla Järjestelmäasetukset, Näppäimistö, Näppäinoikotiet, Apin oikotiet. Paina +, valitse JMAP Connect, kirjoita komennon nimi täsmälleen kuten valikossa ja paina haluamiasi näppäimiä.",
+  "Writing": "Kirjoittaminen"
 }

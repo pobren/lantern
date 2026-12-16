@@ -918,5 +918,13 @@
   "Show in the sidebar": "Tunjukkan dalam bar sisi",
   "Use another app for your calendar or contacts? Turn them off here to keep the sidebar tidy.": "Guna apl lain untuk kalendar atau kenalan? Matikannya di sini supaya bar sisi kemas.",
   "Use the server's order and show everything": "Guna susunan pelayan dan tunjukkan semua",
-  "Your colour, background, sidebar and how emails look in dark mode.": "Warna anda, latar, bar sisi dan rupa e-mel dalam mod gelap."
+  "Your colour, background, sidebar and how emails look in dark mode.": "Warna anda, latar, bar sisi dan rupa e-mel dalam mod gelap.",
+  "Back": "Kembali",
+  "Change a shortcut": "Tukar pintasan",
+  "Find a folder": "Cari folder",
+  "Folder name": "Nama folder",
+  "Keyboard shortcuts": "Pintasan papan kekunci",
+  "Open Keyboard settings": "Buka seting Papan Kekunci",
+  "To change one, open System Settings, Keyboard, Keyboard Shortcuts, App Shortcuts. Press +, choose JMAP Connect, type the menu command's name exactly as it's shown in the menu, then press the keys you'd like.": "Untuk menukar, buka Seting Sistem, Papan Kekunci, Pintasan Papan Kekunci, Pintasan Apl. Tekan +, pilih JMAP Connect, taip nama arahan tepat seperti dalam menu, kemudian tekan kekunci yang anda mahu.",
+  "Writing": "Menulis"
 }

@@ -1036,5 +1036,13 @@
   "Show in the sidebar": "Показувати на бічній панелі",
   "Use another app for your calendar or contacts? Turn them off here to keep the sidebar tidy.": "Користуєтеся іншою програмою для календаря чи контактів? Вимкніть їх тут, щоб бічна панель була охайною.",
   "Use the server's order and show everything": "Порядок сервера й показати все",
-  "Your colour, background, sidebar and how emails look in dark mode.": "Ваш колір, тло, бічна панель і вигляд листів у темному режимі."
+  "Your colour, background, sidebar and how emails look in dark mode.": "Ваш колір, тло, бічна панель і вигляд листів у темному режимі.",
+  "Back": "Назад",
+  "Change a shortcut": "Змінити скорочення",
+  "Find a folder": "Знайти теку",
+  "Folder name": "Назва теки",
+  "Keyboard shortcuts": "Клавіатурні скорочення",
+  "Open Keyboard settings": "Відкрити параметри клавіатури",
+  "To change one, open System Settings, Keyboard, Keyboard Shortcuts, App Shortcuts. Press +, choose JMAP Connect, type the menu command's name exactly as it's shown in the menu, then press the keys you'd like.": "Щоб змінити, відкрийте Системні параметри, Клавіатура, Клавіатурні скорочення, Скорочення програм. Натисніть +, виберіть JMAP Connect, введіть назву команди точно як у меню, а тоді натисніть потрібні клавіші.",
+  "Writing": "Написання"
 }

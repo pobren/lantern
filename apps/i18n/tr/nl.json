@@ -919,5 +919,13 @@
   "Show in the sidebar": "Tonen in zijbalk",
   "Use another app for your calendar or contacts? Turn them off here to keep the sidebar tidy.": "Gebruik je een andere app voor je agenda of contacten? Zet ze hier uit voor een opgeruimde zijbalk.",
   "Use the server's order and show everything": "Volgorde van de server gebruiken en alles tonen",
-  "Your colour, background, sidebar and how emails look in dark mode.": "Je kleur, achtergrond, zijbalk en hoe e-mails eruitzien in donkere modus."
+  "Your colour, background, sidebar and how emails look in dark mode.": "Je kleur, achtergrond, zijbalk en hoe e-mails eruitzien in donkere modus.",
+  "Back": "Terug",
+  "Change a shortcut": "Sneltoets wijzigen",
+  "Find a folder": "Map zoeken",
+  "Folder name": "Mapnaam",
+  "Keyboard shortcuts": "Toetscombinaties",
+  "Open Keyboard settings": "Toetsenbordinstellingen openen",
+  "To change one, open System Settings, Keyboard, Keyboard Shortcuts, App Shortcuts. Press +, choose JMAP Connect, type the menu command's name exactly as it's shown in the menu, then press the keys you'd like.": "Om er een te wijzigen open je Systeeminstellingen, Toetsenbord, Toetscombinaties, Appcombinaties. Klik op +, kies JMAP Connect, typ de naam van de opdracht precies zoals in het menu en druk de gewenste toetsen in.",
+  "Writing": "Schrijven"
 }

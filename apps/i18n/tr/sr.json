@@ -1012,5 +1012,13 @@
   "Show in the sidebar": "Прикажи на бочној траци",
   "Use another app for your calendar or contacts? Turn them off here to keep the sidebar tidy.": "Користите другу апликацију за календар или контакте? Искључите их овде да бочна трака буде уредна.",
   "Use the server's order and show everything": "Користи редослед сервера и прикажи све",
-  "Your colour, background, sidebar and how emails look in dark mode.": "Ваша боја, позадина, бочна трака и изглед имејлова у тамном режиму."
+  "Your colour, background, sidebar and how emails look in dark mode.": "Ваша боја, позадина, бочна трака и изглед имејлова у тамном режиму.",
+  "Back": "Назад",
+  "Change a shortcut": "Промени пречицу",
+  "Find a folder": "Пронађи фасциклу",
+  "Folder name": "Назив фасцикле",
+  "Keyboard shortcuts": "Пречице на тастатури",
+  "Open Keyboard settings": "Отвори подешавања тастатуре",
+  "To change one, open System Settings, Keyboard, Keyboard Shortcuts, App Shortcuts. Press +, choose JMAP Connect, type the menu command's name exactly as it's shown in the menu, then press the keys you'd like.": "За промену отворите Подешавања система, Тастатура, Пречице на тастатури, Пречице апликација. Притисните +, изаберите JMAP Connect, укуцајте назив команде тачно као у менију, па притисните жељене тастере.",
+  "Writing": "Писање"
 }

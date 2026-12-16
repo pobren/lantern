@@ -1000,5 +1000,13 @@
   "Show in the sidebar": "הצגה בסרגל הצדדי",
   "Use another app for your calendar or contacts? Turn them off here to keep the sidebar tidy.": "משתמשים באפליקציה אחרת ללוח שנה או לאנשי קשר? כבו אותם כאן כדי שהסרגל הצדדי יהיה מסודר.",
   "Use the server's order and show everything": "שימוש בסדר של השרת והצגת הכול",
-  "Your colour, background, sidebar and how emails look in dark mode.": "הצבע שלך, הרקע, הסרגל הצדדי ואיך הודעות נראות במצב כהה."
+  "Your colour, background, sidebar and how emails look in dark mode.": "הצבע שלך, הרקע, הסרגל הצדדי ואיך הודעות נראות במצב כהה.",
+  "Back": "חזרה",
+  "Change a shortcut": "שינוי קיצור",
+  "Find a folder": "חיפוש תיקייה",
+  "Folder name": "שם התיקייה",
+  "Keyboard shortcuts": "קיצורי מקלדת",
+  "Open Keyboard settings": "פתיחת הגדרות מקלדת",
+  "To change one, open System Settings, Keyboard, Keyboard Shortcuts, App Shortcuts. Press +, choose JMAP Connect, type the menu command's name exactly as it's shown in the menu, then press the keys you'd like.": "כדי לשנות, פתחו הגדרות מערכת, מקלדת, קיצורי מקלדת, קיצורי אפליקציות. לחצו על +, בחרו JMAP Connect, הקלידו את שם הפקודה בדיוק כפי שהוא מופיע בתפריט ואז הקישו את המקשים הרצויים.",
+  "Writing": "כתיבה"
 }
