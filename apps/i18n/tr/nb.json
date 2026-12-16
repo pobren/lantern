@@ -918,6 +918,18 @@
   "What should I look for?": "Hva skal jeg søke etter?",
   "You have %lld unread emails.": "Du har %lld uleste e-poster.",
   "You have %lld unread emails. The newest are from %@.": "Du har %lld uleste e-poster. De nyeste er fra %@.",
-  "Your colour, background and how emails look in dark mode.": "Fargen din, bakgrunnen og hvordan e-poster ser ut i mørk modus.",
-  "Your inbox is all read.": "Innboksen er helt lest."
+  "Your inbox is all read.": "Innboksen er helt lest.",
+  "Folders follow the order you set in Fastmail or your provider, until you move them here. This only changes this device. Hidden folders still show in Move to and in search.": "Mapper følger rekkefølgen du har i Fastmail eller hos leverandøren din, til du flytter dem her. Det endrer bare denne enheten. Skjulte mapper vises fortsatt i Flytt til og i søk.",
+  "Folders in %@": "Mapper i %@",
+  "Hide %@": "Skjul %@",
+  "Hide from sidebar": "Skjul fra sidefeltet",
+  "Move %@ down": "Flytt %@ ned",
+  "Move %@ up": "Flytt %@ opp",
+  "Move down": "Flytt ned",
+  "Move up": "Flytt opp",
+  "Show %@": "Vis %@",
+  "Show in the sidebar": "Vis i sidefeltet",
+  "Use another app for your calendar or contacts? Turn them off here to keep the sidebar tidy.": "Bruker du en annen app for kalender eller kontakter? Slå dem av her så sidefeltet blir ryddig.",
+  "Use the server's order and show everything": "Bruk serverens rekkefølge og vis alt",
+  "Your colour, background, sidebar and how emails look in dark mode.": "Fargen din, bakgrunn, sidefelt og hvordan e-poster ser ut i mørk modus."
 }

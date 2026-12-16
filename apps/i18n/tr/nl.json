@@ -906,6 +906,18 @@
   "What should I look for?": "Waar moet ik naar zoeken?",
   "You have %lld unread emails.": "Je hebt %lld ongelezen e-mails.",
   "You have %lld unread emails. The newest are from %@.": "Je hebt %lld ongelezen e-mails. De nieuwste zijn van %@.",
-  "Your colour, background and how emails look in dark mode.": "Je kleur, de achtergrond en hoe e-mails eruitzien in donkere modus.",
-  "Your inbox is all read.": "Je inkomende post is helemaal gelezen."
+  "Your inbox is all read.": "Je inkomende post is helemaal gelezen.",
+  "Folders follow the order you set in Fastmail or your provider, until you move them here. This only changes this device. Hidden folders still show in Move to and in search.": "Mappen volgen de volgorde die je in Fastmail of bij je provider hebt ingesteld, tot je ze hier verplaatst. Dit verandert alleen dit apparaat. Verborgen mappen blijven zichtbaar bij Verplaats naar en in zoeken.",
+  "Folders in %@": "Mappen in %@",
+  "Hide %@": "%@ verbergen",
+  "Hide from sidebar": "Verbergen in zijbalk",
+  "Move %@ down": "%@ omlaag",
+  "Move %@ up": "%@ omhoog",
+  "Move down": "Omlaag",
+  "Move up": "Omhoog",
+  "Show %@": "%@ tonen",
+  "Show in the sidebar": "Tonen in zijbalk",
+  "Use another app for your calendar or contacts? Turn them off here to keep the sidebar tidy.": "Gebruik je een andere app voor je agenda of contacten? Zet ze hier uit voor een opgeruimde zijbalk.",
+  "Use the server's order and show everything": "Volgorde van de server gebruiken en alles tonen",
+  "Your colour, background, sidebar and how emails look in dark mode.": "Je kleur, achtergrond, zijbalk en hoe e-mails eruitzien in donkere modus."
 }

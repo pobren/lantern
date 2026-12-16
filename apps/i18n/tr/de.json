@@ -906,6 +906,18 @@
   "What should I look for?": "Wonach soll ich suchen?",
   "You have %lld unread emails.": "Du hast %lld ungelesene E-Mails.",
   "You have %lld unread emails. The newest are from %@.": "Du hast %lld ungelesene E-Mails. Die neuesten sind von %@.",
-  "Your colour, background and how emails look in dark mode.": "Deine Farbe, der Hintergrund und wie E-Mails im Dunkelmodus aussehen.",
-  "Your inbox is all read.": "Dein Posteingang ist komplett gelesen."
+  "Your inbox is all read.": "Dein Posteingang ist komplett gelesen.",
+  "Folders follow the order you set in Fastmail or your provider, until you move them here. This only changes this device. Hidden folders still show in Move to and in search.": "Ordner folgen der Reihenfolge aus Fastmail oder von deinem Anbieter, bis du sie hier verschiebst. Das ändert nur dieses Gerät. Ausgeblendete Ordner erscheinen weiter bei Bewegen nach und in der Suche.",
+  "Folders in %@": "Ordner in %@",
+  "Hide %@": "%@ ausblenden",
+  "Hide from sidebar": "In der Seitenleiste ausblenden",
+  "Move %@ down": "%@ nach unten",
+  "Move %@ up": "%@ nach oben",
+  "Move down": "Nach unten",
+  "Move up": "Nach oben",
+  "Show %@": "%@ einblenden",
+  "Show in the sidebar": "In der Seitenleiste zeigen",
+  "Use another app for your calendar or contacts? Turn them off here to keep the sidebar tidy.": "Nutzt du eine andere App für Kalender oder Kontakte? Schalte sie hier aus, damit die Seitenleiste aufgeräumt bleibt.",
+  "Use the server's order and show everything": "Reihenfolge des Servers nutzen und alles zeigen",
+  "Your colour, background, sidebar and how emails look in dark mode.": "Deine Farbe, der Hintergrund, die Seitenleiste und wie E-Mails im Dunkelmodus aussehen."
 }

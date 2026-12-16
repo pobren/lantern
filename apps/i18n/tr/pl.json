@@ -1023,6 +1023,18 @@
     "many": "Masz %lld nieprzeczytanych e-maili. Najnowsze od: %@.",
     "other": "Masz %lld nieprzeczytanego e-maila. Najnowsze od: %@."
   },
-  "Your colour, background and how emails look in dark mode.": "Twój kolor, tło i wygląd e-maili w trybie ciemnym.",
-  "Your inbox is all read.": "Wszystkie e-maile w skrzynce odbiorczej są przeczytane."
+  "Your inbox is all read.": "Wszystkie e-maile w skrzynce odbiorczej są przeczytane.",
+  "Folders follow the order you set in Fastmail or your provider, until you move them here. This only changes this device. Hidden folders still show in Move to and in search.": "Foldery mają kolejność ustawioną w Fastmail lub u dostawcy, dopóki nie przeniesiesz ich tutaj. Zmienia się tylko to urządzenie. Ukryte foldery nadal widać w Przenieś do i w wyszukiwaniu.",
+  "Folders in %@": "Foldery w %@",
+  "Hide %@": "Ukryj %@",
+  "Hide from sidebar": "Ukryj na pasku bocznym",
+  "Move %@ down": "Przenieś %@ w dół",
+  "Move %@ up": "Przenieś %@ w górę",
+  "Move down": "W dół",
+  "Move up": "W górę",
+  "Show %@": "Pokaż %@",
+  "Show in the sidebar": "Pokaż na pasku bocznym",
+  "Use another app for your calendar or contacts? Turn them off here to keep the sidebar tidy.": "Używasz innej aplikacji do kalendarza lub kontaktów? Wyłącz je tutaj, by pasek boczny był uporządkowany.",
+  "Use the server's order and show everything": "Użyj kolejności serwera i pokaż wszystko",
+  "Your colour, background, sidebar and how emails look in dark mode.": "Twój kolor, tło, pasek boczny i wygląd e-maili w trybie ciemnym."
 }

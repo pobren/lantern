@@ -906,6 +906,18 @@
   "What should I look for?": "Ne arayayım?",
   "You have %lld unread emails.": "%lld okunmamış e-postanız var.",
   "You have %lld unread emails. The newest are from %@.": "%lld okunmamış e-postanız var. En yeniler %@ kişisinden.",
-  "Your colour, background and how emails look in dark mode.": "Renginiz, arka plan ve e-postaların koyu modda nasıl göründüğü.",
-  "Your inbox is all read.": "Gelen kutunuzdaki her şey okundu."
+  "Your inbox is all read.": "Gelen kutunuzdaki her şey okundu.",
+  "Folders follow the order you set in Fastmail or your provider, until you move them here. This only changes this device. Hidden folders still show in Move to and in search.": "Klasörler, burada taşıyana kadar Fastmail'de veya sağlayıcınızda belirlediğiniz sırayı izler. Yalnızca bu cihaz değişir. Gizli klasörler Taşı ve aramada görünmeye devam eder.",
+  "Folders in %@": "%@ klasörleri",
+  "Hide %@": "%@ gizle",
+  "Hide from sidebar": "Kenar çubuğundan gizle",
+  "Move %@ down": "%@ aşağı taşı",
+  "Move %@ up": "%@ yukarı taşı",
+  "Move down": "Aşağı taşı",
+  "Move up": "Yukarı taşı",
+  "Show %@": "%@ göster",
+  "Show in the sidebar": "Kenar çubuğunda göster",
+  "Use another app for your calendar or contacts? Turn them off here to keep the sidebar tidy.": "Takvim veya kişiler için başka bir uygulama mı kullanıyorsunuz? Kenar çubuğu sade kalsın diye onları buradan kapatın.",
+  "Use the server's order and show everything": "Sunucunun sırasını kullan ve her şeyi göster",
+  "Your colour, background, sidebar and how emails look in dark mode.": "Renginiz, arka plan, kenar çubuğu ve e-postaların karanlık modda görünümü."
 }

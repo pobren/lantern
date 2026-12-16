@@ -918,6 +918,18 @@
   "What should I look for?": "Mitä haetaan?",
   "You have %lld unread emails.": "Sinulla on %lld lukematonta sähköpostia.",
   "You have %lld unread emails. The newest are from %@.": "Sinulla on %lld lukematonta sähköpostia. Uusimmat ovat lähettäjiltä %@.",
-  "Your colour, background and how emails look in dark mode.": "Värisi, tausta ja sähköpostien ulkoasu tummassa tilassa.",
-  "Your inbox is all read.": "Kaikki saapuneet on luettu."
+  "Your inbox is all read.": "Kaikki saapuneet on luettu.",
+  "Folders follow the order you set in Fastmail or your provider, until you move them here. This only changes this device. Hidden folders still show in Move to and in search.": "Kansiot ovat Fastmailissa tai palveluntarjoajallasi asettamassasi järjestyksessä, kunnes siirrät niitä täällä. Muutos koskee vain tätä laitetta. Piilotetut kansiot näkyvät yhä Siirrä kohteeseen -valikossa ja haussa.",
+  "Folders in %@": "Kansiot: %@",
+  "Hide %@": "Piilota %@",
+  "Hide from sidebar": "Piilota sivupalkista",
+  "Move %@ down": "Siirrä %@ alas",
+  "Move %@ up": "Siirrä %@ ylös",
+  "Move down": "Siirrä alas",
+  "Move up": "Siirrä ylös",
+  "Show %@": "Näytä %@",
+  "Show in the sidebar": "Näytä sivupalkissa",
+  "Use another app for your calendar or contacts? Turn them off here to keep the sidebar tidy.": "Käytätkö toista appia kalenteriin tai yhteystietoihin? Laita ne pois täältä, niin sivupalkki pysyy siistinä.",
+  "Use the server's order and show everything": "Käytä palvelimen järjestystä ja näytä kaikki",
+  "Your colour, background, sidebar and how emails look in dark mode.": "Värisi, tausta, sivupalkki ja sähköpostien ulkoasu tummassa tilassa."
 }

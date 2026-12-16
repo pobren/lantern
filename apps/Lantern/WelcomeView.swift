@@ -994,7 +994,7 @@ enum MacPane: String, CaseIterable, Identifiable, Hashable {
         case .notifications: return "How JMAP Connect tells you about new mail."
         case .sending: return "Who your emails come from, where replies go and your signatures."
         case .reading: return "Pictures and sender photos in the emails you open."
-        case .appearance: return "Your colour, background and how emails look in dark mode."
+        case .appearance: return "Your colour, background, sidebar and how emails look in dark mode."
         case .offline: return "Mail kept on this Mac, so you can read and search without a connection."
         case .fastmail: return "Masked Email and Out of office, saved in your Fastmail account."
         case .accounts: return "The accounts on this Mac, and the app version."

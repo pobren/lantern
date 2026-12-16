@@ -936,6 +936,18 @@
   "What should I look for?": "Τι να αναζητήσω;",
   "You have %lld unread emails.": "Έχετε %lld μη αναγνωσμένα email.",
   "You have %lld unread emails. The newest are from %@.": "Έχετε %lld μη αναγνωσμένα email. Τα πιο πρόσφατα είναι από %@.",
-  "Your colour, background and how emails look in dark mode.": "Το χρώμα σας, το φόντο και πώς φαίνονται τα email σε σκούρα λειτουργία.",
-  "Your inbox is all read.": "Όλα τα εισερχόμενα έχουν διαβαστεί."
+  "Your inbox is all read.": "Όλα τα εισερχόμενα έχουν διαβαστεί.",
+  "Folders follow the order you set in Fastmail or your provider, until you move them here. This only changes this device. Hidden folders still show in Move to and in search.": "Οι φάκελοι ακολουθούν τη σειρά που ορίσατε στο Fastmail ή στον πάροχό σας, μέχρι να τους μετακινήσετε εδώ. Αλλάζει μόνο αυτή η συσκευή. Οι κρυφοί φάκελοι εμφανίζονται ακόμη στη Μετακίνηση σε και στην αναζήτηση.",
+  "Folders in %@": "Φάκελοι στο %@",
+  "Hide %@": "Απόκρυψη %@",
+  "Hide from sidebar": "Απόκρυψη από την πλαϊνή στήλη",
+  "Move %@ down": "Μετακίνηση %@ κάτω",
+  "Move %@ up": "Μετακίνηση %@ πάνω",
+  "Move down": "Μετακίνηση κάτω",
+  "Move up": "Μετακίνηση πάνω",
+  "Show %@": "Εμφάνιση %@",
+  "Show in the sidebar": "Εμφάνιση στην πλαϊνή στήλη",
+  "Use another app for your calendar or contacts? Turn them off here to keep the sidebar tidy.": "Χρησιμοποιείτε άλλη εφαρμογή για ημερολόγιο ή επαφές; Απενεργοποιήστε τα εδώ για πιο τακτοποιημένη πλαϊνή στήλη.",
+  "Use the server's order and show everything": "Σειρά του διακομιστή και εμφάνιση όλων",
+  "Your colour, background, sidebar and how emails look in dark mode.": "Το χρώμα σας, το φόντο, η πλαϊνή στήλη και η εμφάνιση των email στη σκοτεινή λειτουργία."
 }

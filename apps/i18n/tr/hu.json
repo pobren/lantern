@@ -906,6 +906,18 @@
   "What should I look for?": "Mit keressek?",
   "You have %lld unread emails.": "%lld olvasatlan e-mailed van.",
   "You have %lld unread emails. The newest are from %@.": "%lld olvasatlan e-mailed van. A legújabbak feladója: %@.",
-  "Your colour, background and how emails look in dark mode.": "A színed, a háttér és az e-mailek megjelenése sötét módban.",
-  "Your inbox is all read.": "Minden bejövő levelet elolvastál."
+  "Your inbox is all read.": "Minden bejövő levelet elolvastál.",
+  "Folders follow the order you set in Fastmail or your provider, until you move them here. This only changes this device. Hidden folders still show in Move to and in search.": "A mappák a Fastmailben vagy a szolgáltatódnál beállított sorrendet követik, amíg itt át nem rendezed őket. Csak ezt az eszközt érinti. A rejtett mappák továbbra is látszanak az Áthelyezés és a keresés helyen.",
+  "Folders in %@": "Mappák: %@",
+  "Hide %@": "%@ elrejtése",
+  "Hide from sidebar": "Elrejtés az oldalsávból",
+  "Move %@ down": "%@ lejjebb",
+  "Move %@ up": "%@ feljebb",
+  "Move down": "Lejjebb",
+  "Move up": "Feljebb",
+  "Show %@": "%@ megjelenítése",
+  "Show in the sidebar": "Megjelenítés az oldalsávban",
+  "Use another app for your calendar or contacts? Turn them off here to keep the sidebar tidy.": "Másik appot használsz a naptárhoz vagy a névjegyekhez? Kapcsold ki őket itt, hogy rendezett legyen az oldalsáv.",
+  "Use the server's order and show everything": "A szerver sorrendje és minden megjelenítése",
+  "Your colour, background, sidebar and how emails look in dark mode.": "A színed, a háttér, az oldalsáv és az e-mailek kinézete sötét módban."
 }

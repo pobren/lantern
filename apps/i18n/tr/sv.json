@@ -921,6 +921,18 @@
   "What should I look for?": "Vad ska jag söka efter?",
   "You have %lld unread emails.": "Du har %lld olästa mejl.",
   "You have %lld unread emails. The newest are from %@.": "Du har %lld olästa mejl. De senaste är från %@.",
-  "Your colour, background and how emails look in dark mode.": "Din färg, bakgrunden och hur mejl ser ut i mörkt läge.",
-  "Your inbox is all read.": "Inkorgen är helt läst."
+  "Your inbox is all read.": "Inkorgen är helt läst.",
+  "Folders follow the order you set in Fastmail or your provider, until you move them here. This only changes this device. Hidden folders still show in Move to and in search.": "Mappar följer ordningen du har i Fastmail eller hos din leverantör, tills du flyttar dem här. Det ändrar bara den här enheten. Dolda mappar visas ändå i Flytta till och i sökningen.",
+  "Folders in %@": "Mappar i %@",
+  "Hide %@": "Dölj %@",
+  "Hide from sidebar": "Dölj i sidofältet",
+  "Move %@ down": "Flytta ner %@",
+  "Move %@ up": "Flytta upp %@",
+  "Move down": "Flytta ner",
+  "Move up": "Flytta upp",
+  "Show %@": "Visa %@",
+  "Show in the sidebar": "Visa i sidofältet",
+  "Use another app for your calendar or contacts? Turn them off here to keep the sidebar tidy.": "Använder du en annan app för kalender eller kontakter? Stäng av dem här så blir sidofältet luftigare.",
+  "Use the server's order and show everything": "Använd serverns ordning och visa allt",
+  "Your colour, background, sidebar and how emails look in dark mode.": "Din färg, bakgrund, sidofält och hur mejl ser ut i mörkt läge."
 }

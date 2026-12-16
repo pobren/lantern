@@ -1023,6 +1023,18 @@
     "many": "Máte %lld nepřečteného e-mailu. Nejnovější jsou od: %@.",
     "other": "Máte %lld nepřečtených e-mailů. Nejnovější jsou od: %@."
   },
-  "Your colour, background and how emails look in dark mode.": "Vaše barva, pozadí a vzhled e-mailů v tmavém režimu.",
-  "Your inbox is all read.": "Všechna doručená pošta je přečtená."
+  "Your inbox is all read.": "Všechna doručená pošta je přečtená.",
+  "Folders follow the order you set in Fastmail or your provider, until you move them here. This only changes this device. Hidden folders still show in Move to and in search.": "Složky mají pořadí nastavené ve Fastmailu nebo u poskytovatele, dokud je nepřesunete tady. Mění se jen toto zařízení. Skryté složky se dál zobrazují v Přesunout do a ve vyhledávání.",
+  "Folders in %@": "Složky v %@",
+  "Hide %@": "Skrýt %@",
+  "Hide from sidebar": "Skrýt z postranního panelu",
+  "Move %@ down": "Posunout %@ dolů",
+  "Move %@ up": "Posunout %@ nahoru",
+  "Move down": "Posunout dolů",
+  "Move up": "Posunout nahoru",
+  "Show %@": "Zobrazit %@",
+  "Show in the sidebar": "Zobrazit v postranním panelu",
+  "Use another app for your calendar or contacts? Turn them off here to keep the sidebar tidy.": "Používáte na kalendář nebo kontakty jinou aplikaci? Vypněte je tady, ať je postranní panel přehledný.",
+  "Use the server's order and show everything": "Použít pořadí serveru a zobrazit vše",
+  "Your colour, background, sidebar and how emails look in dark mode.": "Vaše barva, pozadí, postranní panel a vzhled e-mailů v tmavém režimu."
 }

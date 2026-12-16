@@ -906,6 +906,18 @@
   "What should I look for?": "دنبال چه بگردم؟",
   "You have %lld unread emails.": "%lld ایمیل خوانده‌نشده دارید.",
   "You have %lld unread emails. The newest are from %@.": "%lld ایمیل خوانده‌نشده دارید. جدیدترین‌ها از %@ است.",
-  "Your colour, background and how emails look in dark mode.": "رنگ شما، پس‌زمینه و ظاهر ایمیل‌ها در حالت تیره.",
-  "Your inbox is all read.": "همه ایمیل‌های صندوق ورودی خوانده شده‌اند."
+  "Your inbox is all read.": "همه ایمیل‌های صندوق ورودی خوانده شده‌اند.",
+  "Folders follow the order you set in Fastmail or your provider, until you move them here. This only changes this device. Hidden folders still show in Move to and in search.": "پوشه‌ها به ترتیبی هستند که در Fastmail یا نزد ارائه‌دهنده‌تان تنظیم کرده‌اید، تا وقتی که اینجا جابه‌جایشان کنید. فقط همین دستگاه تغییر می‌کند. پوشه‌های پنهان همچنان در انتقال به و جست‌وجو دیده می‌شوند.",
+  "Folders in %@": "پوشه‌های %@",
+  "Hide %@": "پنهان کردن %@",
+  "Hide from sidebar": "پنهان کردن از نوار کناری",
+  "Move %@ down": "انتقال %@ به پایین",
+  "Move %@ up": "انتقال %@ به بالا",
+  "Move down": "به پایین",
+  "Move up": "به بالا",
+  "Show %@": "نمایش %@",
+  "Show in the sidebar": "نمایش در نوار کناری",
+  "Use another app for your calendar or contacts? Turn them off here to keep the sidebar tidy.": "برای تقویم یا مخاطبان از برنامهٔ دیگری استفاده می‌کنید؟ اینجا خاموششان کنید تا نوار کناری مرتب بماند.",
+  "Use the server's order and show everything": "ترتیب سرور و نمایش همه",
+  "Your colour, background, sidebar and how emails look in dark mode.": "رنگ شما، پس‌زمینه، نوار کناری و ظاهر ایمیل‌ها در حالت تیره."
 }

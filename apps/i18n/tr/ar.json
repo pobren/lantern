@@ -1050,6 +1050,18 @@
   "What should I look for?": "عمّ أبحث؟",
   "You have %lld unread emails.": "لديك %lld من الرسائل غير المقروءة.",
   "You have %lld unread emails. The newest are from %@.": "لديك %lld من الرسائل غير المقروءة. أحدثها من %@.",
-  "Your colour, background and how emails look in dark mode.": "لونك والخلفية وشكل الرسائل في الوضع الداكن.",
-  "Your inbox is all read.": "تمت قراءة كل ما في صندوق الوارد."
+  "Your inbox is all read.": "تمت قراءة كل ما في صندوق الوارد.",
+  "Folders follow the order you set in Fastmail or your provider, until you move them here. This only changes this device. Hidden folders still show in Move to and in search.": "تتبع المجلدات الترتيب الذي حددته في Fastmail أو لدى مزودك، إلى أن تنقلها هنا. يتغير هذا الجهاز فقط. تظل المجلدات المخفية ظاهرة في النقل إلى وفي البحث.",
+  "Folders in %@": "المجلدات في %@",
+  "Hide %@": "إخفاء %@",
+  "Hide from sidebar": "إخفاء من الشريط الجانبي",
+  "Move %@ down": "نقل %@ للأسفل",
+  "Move %@ up": "نقل %@ للأعلى",
+  "Move down": "نقل للأسفل",
+  "Move up": "نقل للأعلى",
+  "Show %@": "إظهار %@",
+  "Show in the sidebar": "إظهار في الشريط الجانبي",
+  "Use another app for your calendar or contacts? Turn them off here to keep the sidebar tidy.": "هل تستخدم تطبيقًا آخر للتقويم أو جهات الاتصال؟ أوقفها هنا ليبقى الشريط الجانبي مرتبًا.",
+  "Use the server's order and show everything": "استخدام ترتيب الخادم وإظهار كل شيء",
+  "Your colour, background, sidebar and how emails look in dark mode.": "لونك والخلفية والشريط الجانبي وشكل الرسائل في الوضع الداكن."
 }

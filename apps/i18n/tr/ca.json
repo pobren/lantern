@@ -906,6 +906,18 @@
   "What should I look for?": "Què he de cercar?",
   "You have %lld unread emails.": "Tens %lld correus sense llegir.",
   "You have %lld unread emails. The newest are from %@.": "Tens %lld correus sense llegir. Els més recents són de %@.",
-  "Your colour, background and how emails look in dark mode.": "El teu color, el fons i com es veuen els correus en mode fosc.",
-  "Your inbox is all read.": "La safata d’entrada està tota llegida."
+  "Your inbox is all read.": "La safata d’entrada està tota llegida.",
+  "Folders follow the order you set in Fastmail or your provider, until you move them here. This only changes this device. Hidden folders still show in Move to and in search.": "Les carpetes segueixen l'ordre que tens a Fastmail o al teu proveïdor, fins que les moguis aquí. Només canvia aquest dispositiu. Les carpetes amagades continuen apareixent a Mou a i a la cerca.",
+  "Folders in %@": "Carpetes de %@",
+  "Hide %@": "Amaga %@",
+  "Hide from sidebar": "Amaga de la barra lateral",
+  "Move %@ down": "Baixa %@",
+  "Move %@ up": "Puja %@",
+  "Move down": "Baixa",
+  "Move up": "Puja",
+  "Show %@": "Mostra %@",
+  "Show in the sidebar": "Mostra a la barra lateral",
+  "Use another app for your calendar or contacts? Turn them off here to keep the sidebar tidy.": "Fas servir una altra app per al calendari o els contactes? Desactiva'ls aquí per tenir la barra lateral endreçada.",
+  "Use the server's order and show everything": "Fes servir l'ordre del servidor i mostra-ho tot",
+  "Your colour, background, sidebar and how emails look in dark mode.": "El teu color, el fons, la barra lateral i com es veuen els correus en mode fosc."
 }

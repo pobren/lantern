@@ -905,6 +905,18 @@
   "What should I look for?": "Apa yang perlu saya cari?",
   "You have %lld unread emails.": "Anda ada %lld e-mel belum dibaca.",
   "You have %lld unread emails. The newest are from %@.": "Anda ada %lld e-mel belum dibaca. Yang terbaharu daripada %@.",
-  "Your colour, background and how emails look in dark mode.": "Warna anda, latar belakang dan rupa e-mel dalam mod gelap.",
-  "Your inbox is all read.": "Semua e-mel dalam peti masuk sudah dibaca."
+  "Your inbox is all read.": "Semua e-mel dalam peti masuk sudah dibaca.",
+  "Folders follow the order you set in Fastmail or your provider, until you move them here. This only changes this device. Hidden folders still show in Move to and in search.": "Folder mengikut susunan yang anda tetapkan dalam Fastmail atau pembekal anda, sehingga anda mengalihkannya di sini. Hanya peranti ini berubah. Folder tersembunyi masih muncul dalam Alih ke dan carian.",
+  "Folders in %@": "Folder dalam %@",
+  "Hide %@": "Sembunyikan %@",
+  "Hide from sidebar": "Sembunyikan daripada bar sisi",
+  "Move %@ down": "Alih %@ ke bawah",
+  "Move %@ up": "Alih %@ ke atas",
+  "Move down": "Alih ke bawah",
+  "Move up": "Alih ke atas",
+  "Show %@": "Tunjukkan %@",
+  "Show in the sidebar": "Tunjukkan dalam bar sisi",
+  "Use another app for your calendar or contacts? Turn them off here to keep the sidebar tidy.": "Guna apl lain untuk kalendar atau kenalan? Matikannya di sini supaya bar sisi kemas.",
+  "Use the server's order and show everything": "Guna susunan pelayan dan tunjukkan semua",
+  "Your colour, background, sidebar and how emails look in dark mode.": "Warna anda, latar, bar sisi dan rupa e-mel dalam mod gelap."
 }

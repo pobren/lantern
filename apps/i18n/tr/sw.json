@@ -906,6 +906,18 @@
   "What should I look for?": "Nitafute nini?",
   "You have %lld unread emails.": "Una barua pepe %lld ambazo hazijasomwa.",
   "You have %lld unread emails. The newest are from %@.": "Una barua pepe %lld ambazo hazijasomwa. Mpya zaidi zimetoka kwa %@.",
-  "Your colour, background and how emails look in dark mode.": "Rangi yako, mandharinyuma na jinsi barua pepe zinavyoonekana katika hali nyeusi.",
-  "Your inbox is all read.": "Kikasha chote kimesomwa."
+  "Your inbox is all read.": "Kikasha chote kimesomwa.",
+  "Folders follow the order you set in Fastmail or your provider, until you move them here. This only changes this device. Hidden folders still show in Move to and in search.": "Folda hufuata mpangilio uliouweka kwenye Fastmail au kwa mtoa huduma wako, hadi uzisogeze hapa. Hubadilisha kifaa hiki tu. Folda zilizofichwa bado huonekana kwenye Hamishia na katika utafutaji.",
+  "Folders in %@": "Folda katika %@",
+  "Hide %@": "Ficha %@",
+  "Hide from sidebar": "Ficha kwenye utepe wa kando",
+  "Move %@ down": "Shusha %@",
+  "Move %@ up": "Pandisha %@",
+  "Move down": "Shusha",
+  "Move up": "Pandisha",
+  "Show %@": "Onyesha %@",
+  "Show in the sidebar": "Onyesha kwenye utepe wa kando",
+  "Use another app for your calendar or contacts? Turn them off here to keep the sidebar tidy.": "Unatumia programu nyingine kwa kalenda au anwani? Zizime hapa ili utepe wa kando uwe nadhifu.",
+  "Use the server's order and show everything": "Tumia mpangilio wa seva na uonyeshe vyote",
+  "Your colour, background, sidebar and how emails look in dark mode.": "Rangi yako, mandharinyuma, utepe wa kando na jinsi barua pepe zinavyoonekana katika hali ya giza."
 }

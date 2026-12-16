@@ -906,6 +906,18 @@
   "What should I look for?": "Ano ang hahanapin ko?",
   "You have %lld unread emails.": "May %lld email kang hindi pa nababasa.",
   "You have %lld unread emails. The newest are from %@.": "May %lld email kang hindi pa nababasa. Ang pinakabago ay mula kay %@.",
-  "Your colour, background and how emails look in dark mode.": "Ang iyong kulay, background at itsura ng email sa dark mode.",
-  "Your inbox is all read.": "Nabasa mo na ang lahat sa inbox."
+  "Your inbox is all read.": "Nabasa mo na ang lahat sa inbox.",
+  "Folders follow the order you set in Fastmail or your provider, until you move them here. This only changes this device. Hidden folders still show in Move to and in search.": "Sinusunod ng mga folder ang ayos na itinakda mo sa Fastmail o sa provider mo, hanggang ilipat mo sila rito. Ang device na ito lang ang nababago. Lumalabas pa rin ang mga nakatagong folder sa Ilipat sa at sa paghahanap.",
+  "Folders in %@": "Mga folder sa %@",
+  "Hide %@": "Itago ang %@",
+  "Hide from sidebar": "Itago sa sidebar",
+  "Move %@ down": "Ibaba ang %@",
+  "Move %@ up": "Itaas ang %@",
+  "Move down": "Ibaba",
+  "Move up": "Itaas",
+  "Show %@": "Ipakita ang %@",
+  "Show in the sidebar": "Ipakita sa sidebar",
+  "Use another app for your calendar or contacts? Turn them off here to keep the sidebar tidy.": "Gumagamit ka ba ng ibang app para sa kalendaryo o mga contact? I-off sila rito para malinis ang sidebar.",
+  "Use the server's order and show everything": "Gamitin ang ayos ng server at ipakita lahat",
+  "Your colour, background, sidebar and how emails look in dark mode.": "Ang kulay mo, background, sidebar at kung ano ang itsura ng mga email sa dark mode."
 }

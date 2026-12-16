@@ -905,6 +905,18 @@
   "What should I look for?": "何を検索しますか？",
   "You have %lld unread emails.": "未読メールが%lld件あります。",
   "You have %lld unread emails. The newest are from %@.": "未読メールが%lld件あります。最新の差出人は%@です。",
-  "Your colour, background and how emails look in dark mode.": "テーマカラー、背景、ダークモードでのメールの表示。",
-  "Your inbox is all read.": "受信ボックスのメールはすべて既読です。"
+  "Your inbox is all read.": "受信ボックスのメールはすべて既読です。",
+  "Folders follow the order you set in Fastmail or your provider, until you move them here. This only changes this device. Hidden folders still show in Move to and in search.": "フォルダは、ここで並べ替えるまで Fastmail やプロバイダで設定した順に並びます。変更はこのデバイスだけに適用されます。非表示のフォルダも「移動」と検索には表示されます。",
+  "Folders in %@": "%@ のフォルダ",
+  "Hide %@": "%@ を非表示",
+  "Hide from sidebar": "サイドバーから隠す",
+  "Move %@ down": "%@ を下へ移動",
+  "Move %@ up": "%@ を上へ移動",
+  "Move down": "下へ移動",
+  "Move up": "上へ移動",
+  "Show %@": "%@ を表示",
+  "Show in the sidebar": "サイドバーに表示",
+  "Use another app for your calendar or contacts? Turn them off here to keep the sidebar tidy.": "カレンダーや連絡先に別のアプリを使っていますか？ここでオフにするとサイドバーがすっきりします。",
+  "Use the server's order and show everything": "サーバの順序に戻してすべて表示",
+  "Your colour, background, sidebar and how emails look in dark mode.": "カラー、背景、サイドバー、ダークモードでのメールの表示。"
 }

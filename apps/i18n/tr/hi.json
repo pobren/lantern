@@ -906,6 +906,18 @@
   "What should I look for?": "क्या खोजूँ?",
   "You have %lld unread emails.": "आपके %lld ईमेल न पढ़े हैं।",
   "You have %lld unread emails. The newest are from %@.": "आपके %lld ईमेल न पढ़े हैं। सबसे नए %@ के हैं।",
-  "Your colour, background and how emails look in dark mode.": "आपका रंग, पृष्ठभूमि और डार्क मोड में ईमेल कैसे दिखते हैं।",
-  "Your inbox is all read.": "इनबॉक्स के सभी ईमेल पढ़ लिए गए हैं।"
+  "Your inbox is all read.": "इनबॉक्स के सभी ईमेल पढ़ लिए गए हैं।",
+  "Folders follow the order you set in Fastmail or your provider, until you move them here. This only changes this device. Hidden folders still show in Move to and in search.": "फ़ोल्डर उसी क्रम में रहते हैं जो आपने Fastmail या अपने प्रदाता में रखा है, जब तक आप उन्हें यहाँ न खिसकाएँ। यह केवल इस डिवाइस को बदलता है। छिपे फ़ोल्डर फिर भी यहाँ ले जाएँ और खोज में दिखते हैं।",
+  "Folders in %@": "%@ में फ़ोल्डर",
+  "Hide %@": "%@ छिपाएँ",
+  "Hide from sidebar": "साइडबार से छिपाएँ",
+  "Move %@ down": "%@ नीचे ले जाएँ",
+  "Move %@ up": "%@ ऊपर ले जाएँ",
+  "Move down": "नीचे ले जाएँ",
+  "Move up": "ऊपर ले जाएँ",
+  "Show %@": "%@ दिखाएँ",
+  "Show in the sidebar": "साइडबार में दिखाएँ",
+  "Use another app for your calendar or contacts? Turn them off here to keep the sidebar tidy.": "कैलेंडर या संपर्कों के लिए कोई और ऐप इस्तेमाल करते हैं? साइडबार साफ़ रखने के लिए उन्हें यहाँ बंद करें।",
+  "Use the server's order and show everything": "सर्वर का क्रम अपनाएँ और सब दिखाएँ",
+  "Your colour, background, sidebar and how emails look in dark mode.": "आपका रंग, पृष्ठभूमि, साइडबार और डार्क मोड में ईमेल कैसे दिखते हैं।"
 }

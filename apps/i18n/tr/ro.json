@@ -991,6 +991,18 @@
   "What should I look for?": "Ce să caut?",
   "You have %lld unread emails.": "Ai %lld e-mailuri necitite.",
   "You have %lld unread emails. The newest are from %@.": "Ai %lld e-mailuri necitite. Cele mai noi sunt de la %@.",
-  "Your colour, background and how emails look in dark mode.": "Culoarea ta, fundalul și cum arată e-mailurile în modul întunecat.",
-  "Your inbox is all read.": "Toate e-mailurile din Inbox sunt citite."
+  "Your inbox is all read.": "Toate e-mailurile din Inbox sunt citite.",
+  "Folders follow the order you set in Fastmail or your provider, until you move them here. This only changes this device. Hidden folders still show in Move to and in search.": "Dosarele urmează ordinea setată în Fastmail sau la furnizorul tău, până când le muți aici. Se schimbă doar acest dispozitiv. Dosarele ascunse apar în continuare în Mută în și în căutare.",
+  "Folders in %@": "Dosare din %@",
+  "Hide %@": "Ascunde %@",
+  "Hide from sidebar": "Ascunde din bara laterală",
+  "Move %@ down": "Mută %@ în jos",
+  "Move %@ up": "Mută %@ în sus",
+  "Move down": "Mută în jos",
+  "Move up": "Mută în sus",
+  "Show %@": "Arată %@",
+  "Show in the sidebar": "Arată în bara laterală",
+  "Use another app for your calendar or contacts? Turn them off here to keep the sidebar tidy.": "Folosești altă aplicație pentru calendar sau contacte? Dezactivează-le aici ca bara laterală să fie ordonată.",
+  "Use the server's order and show everything": "Folosește ordinea serverului și arată tot",
+  "Your colour, background, sidebar and how emails look in dark mode.": "Culoarea ta, fundalul, bara laterală și cum arată e-mailurile în modul întunecat."
 }

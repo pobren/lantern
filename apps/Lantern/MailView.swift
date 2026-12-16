@@ -261,6 +261,7 @@ struct Sidebar: View {
     /// Whether the calendar is showing; picking any folder goes back to mail.
     var showingCalendar: Binding<Bool>? = nil
     @AppStorage(NewslettersModel.key) private var newsletterManager = true
+    @ObservedObject private var layout = SidebarLayout.shared
     /// On iPhone, which screen is showing. The split view sets it to .sidebar when you go back to the folders;
     /// tapping a folder sets it to .content, even when that folder was already open.
     var column: Binding<NavigationSplitViewColumn>? = nil
@@ -303,7 +304,7 @@ struct Sidebar: View {
                     .tag(Folder.allInboxes)
                 // Contacts sits with the Inbox as a place to go, like Fastmail's own sidebar (Paul: an icon by
                 // Settings looked like a profile button).
-                if store.accounts.contains(where: { $0.client.canContacts }) {
+                if layout.shows("contacts"), store.accounts.contains(where: { $0.client.canContacts }) {
                     let on = showingContacts?.wrappedValue == true
                     Button(action: contacts) {
                         Label("Contacts", systemImage: "person.2")
@@ -314,7 +315,7 @@ struct Sidebar: View {
                     // Highlighted like a chosen folder while Contacts is open.
                     .listRowBackground(on ? RoundedRectangle(cornerRadius: 6).fill(Look.accent.opacity(0.22)).padding(.horizontal, 10) : nil)
                 }
-                if store.accounts.contains(where: CalendarModel.supports) {
+                if layout.shows("calendar"), store.accounts.contains(where: CalendarModel.supports) {
                     let on = showingCalendar?.wrappedValue == true
                     Button(action: calendar) {
                         Label("Calendar", systemImage: "calendar")
@@ -352,7 +353,8 @@ struct Sidebar: View {
             ForEach(store.shownAccounts) { s in
                 Section {
                     ForEach(s.tree) { entry in
-                        if !(store.accounts.count == 1 && entry.box.role == "inbox") && !store.isHidden(entry, in: s) {
+                        if !(store.accounts.count == 1 && entry.box.role == "inbox") && !store.isHidden(entry, in: s)
+                            && !layout.isHidden(entry.box, account: s.id) && !entry.ancestors.contains(where: { a in layout.hiddenFolders.contains(s.id + "/" + a) }) {
                             FolderRow(entry: entry, state: s, naming: $naming)
                                 .tag(Folder.mailbox(account: s.id, id: entry.box.id))
                         }
@@ -484,6 +486,15 @@ struct FolderRow: View {
             Button { naming = Naming(state: state, box: box, renaming: false) } label: { Label("New folder inside", systemImage: "folder.badge.plus") }
             if box.role == nil {
                 Button { naming = Naming(state: state, box: box, renaming: true) } label: { Label("Rename", systemImage: "pencil") }
+            }
+            if SidebarLayout.shared.canMove(box, by: -1, in: state) {
+                Button { SidebarLayout.shared.move(box, by: -1, in: state) } label: { Label("Move up", systemImage: "arrow.up") }
+            }
+            if SidebarLayout.shared.canMove(box, by: 1, in: state) {
+                Button { SidebarLayout.shared.move(box, by: 1, in: state) } label: { Label("Move down", systemImage: "arrow.down") }
+            }
+            if box.role != "inbox" {
+                Button { SidebarLayout.shared.setHidden(box, account: state.id, true) } label: { Label("Hide from sidebar", systemImage: "eye.slash") }
             }
             if entry.hasChildren {
                 Button { store.toggleCollapsed(box, in: state) } label: {

@@ -322,6 +322,7 @@ struct LabelEditChoices: View {
                 }
             }
         } label: { Label("Colour", systemImage: "paintpalette") }
+        Button { SidebarLayout.shared.setLabelHidden(keyword, true) } label: { Label("Hide from sidebar", systemImage: "eye.slash") }
         Button(role: .destructive) { LabelEditor.shared.deleting = keyword } label: { Label("Delete label", systemImage: "trash") }
     }
 }
@@ -495,12 +496,14 @@ struct LabelPicker: View {
 struct LabelRows: View {
     @EnvironmentObject var store: Store
     @ObservedObject private var book = LabelBook.shared
+    @ObservedObject private var layout = SidebarLayout.shared
     let opened: () -> Void
 
     var body: some View {
-        if !book.all.isEmpty {
+        let shown = layout.arrangeLabels(book.all).filter { !layout.hiddenLabels.contains($0) }
+        if !shown.isEmpty {
             Section("Labels") {
-                ForEach(book.all, id: \.self) { k in
+                ForEach(shown, id: \.self) { k in
                     let on = store.smartFolder?.id == "label:" + k
                     Button {
                         opened()

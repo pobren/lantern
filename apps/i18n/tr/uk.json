@@ -1023,6 +1023,18 @@
     "many": "У вас %lld непрочитаних листів. Найновіші від: %@.",
     "other": "У вас %lld непрочитаного листа. Найновіші від: %@."
   },
-  "Your colour, background and how emails look in dark mode.": "Ваш колір, тло і вигляд листів у темному режимі.",
-  "Your inbox is all read.": "Усі листи у вхідних прочитано."
+  "Your inbox is all read.": "Усі листи у вхідних прочитано.",
+  "Folders follow the order you set in Fastmail or your provider, until you move them here. This only changes this device. Hidden folders still show in Move to and in search.": "Теки йдуть у порядку, заданому у Fastmail чи у вашого провайдера, доки ви не переставите їх тут. Змінюється лише цей пристрій. Приховані теки й далі видно в «Перемістити до» та в пошуку.",
+  "Folders in %@": "Теки в %@",
+  "Hide %@": "Сховати %@",
+  "Hide from sidebar": "Сховати з бічної панелі",
+  "Move %@ down": "Перемістити %@ вниз",
+  "Move %@ up": "Перемістити %@ вгору",
+  "Move down": "Вниз",
+  "Move up": "Вгору",
+  "Show %@": "Показати %@",
+  "Show in the sidebar": "Показувати на бічній панелі",
+  "Use another app for your calendar or contacts? Turn them off here to keep the sidebar tidy.": "Користуєтеся іншою програмою для календаря чи контактів? Вимкніть їх тут, щоб бічна панель була охайною.",
+  "Use the server's order and show everything": "Порядок сервера й показати все",
+  "Your colour, background, sidebar and how emails look in dark mode.": "Ваш колір, тло, бічна панель і вигляд листів у темному режимі."
 }

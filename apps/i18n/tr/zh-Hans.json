@@ -905,6 +905,18 @@
   "What should I look for?": "要搜索什么？",
   "You have %lld unread emails.": "你有 %lld 封未读邮件。",
   "You have %lld unread emails. The newest are from %@.": "你有 %lld 封未读邮件。最新的来自 %@。",
-  "Your colour, background and how emails look in dark mode.": "你的颜色、背景，以及深色模式下邮件的外观。",
-  "Your inbox is all read.": "收件箱中的邮件都已读。"
+  "Your inbox is all read.": "收件箱中的邮件都已读。",
+  "Folders follow the order you set in Fastmail or your provider, until you move them here. This only changes this device. Hidden folders still show in Move to and in search.": "在这里移动之前，文件夹按你在 Fastmail 或服务商中设置的顺序排列。只会更改这台设备。隐藏的文件夹仍会出现在“移动到”和搜索中。",
+  "Folders in %@": "%@ 中的文件夹",
+  "Hide %@": "隐藏 %@",
+  "Hide from sidebar": "从边栏隐藏",
+  "Move %@ down": "下移 %@",
+  "Move %@ up": "上移 %@",
+  "Move down": "下移",
+  "Move up": "上移",
+  "Show %@": "显示 %@",
+  "Show in the sidebar": "在边栏中显示",
+  "Use another app for your calendar or contacts? Turn them off here to keep the sidebar tidy.": "用其他应用管理日历或联系人？在这里关闭它们，让边栏更整洁。",
+  "Use the server's order and show everything": "使用服务器的顺序并显示全部",
+  "Your colour, background, sidebar and how emails look in dark mode.": "你的颜色、背景、边栏以及深色模式下邮件的外观。"
 }

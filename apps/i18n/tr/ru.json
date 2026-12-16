@@ -1023,6 +1023,18 @@
     "many": "У вас %lld непрочитанных писем. Самые новые от: %@.",
     "other": "У вас %lld непрочитанного письма. Самые новые от: %@."
   },
-  "Your colour, background and how emails look in dark mode.": "Ваш цвет, фон и вид писем в тёмном режиме.",
-  "Your inbox is all read.": "Все письма во входящих прочитаны."
+  "Your inbox is all read.": "Все письма во входящих прочитаны.",
+  "Folders follow the order you set in Fastmail or your provider, until you move them here. This only changes this device. Hidden folders still show in Move to and in search.": "Папки идут в том порядке, что задан в Fastmail или у вашего провайдера, пока вы не переставите их здесь. Меняется только это устройство. Скрытые папки по-прежнему видны в «Переместить в» и в поиске.",
+  "Folders in %@": "Папки в %@",
+  "Hide %@": "Скрыть %@",
+  "Hide from sidebar": "Скрыть из боковой панели",
+  "Move %@ down": "Переместить %@ вниз",
+  "Move %@ up": "Переместить %@ вверх",
+  "Move down": "Вниз",
+  "Move up": "Вверх",
+  "Show %@": "Показать %@",
+  "Show in the sidebar": "Показывать в боковой панели",
+  "Use another app for your calendar or contacts? Turn them off here to keep the sidebar tidy.": "Пользуетесь другим приложением для календаря или контактов? Выключите их здесь, чтобы не загромождать боковую панель.",
+  "Use the server's order and show everything": "Порядок сервера и показать всё",
+  "Your colour, background, sidebar and how emails look in dark mode.": "Ваш цвет, фон, боковая панель и вид писем в тёмном режиме."
 }

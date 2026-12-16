@@ -987,6 +987,18 @@
   "What should I look for?": "מה לחפש?",
   "You have %lld unread emails.": "יש לך %lld הודעות שלא נקראו.",
   "You have %lld unread emails. The newest are from %@.": "יש לך %lld הודעות שלא נקראו. החדשות ביותר מ-%@.",
-  "Your colour, background and how emails look in dark mode.": "הצבע שלך, הרקע ואיך הודעות נראות במצב כהה.",
-  "Your inbox is all read.": "כל הדואר הנכנס נקרא."
+  "Your inbox is all read.": "כל הדואר הנכנס נקרא.",
+  "Folders follow the order you set in Fastmail or your provider, until you move them here. This only changes this device. Hidden folders still show in Move to and in search.": "התיקיות מסודרות לפי הסדר שקבעת ב-Fastmail או אצל הספק שלך, עד שתזיז אותן כאן. רק המכשיר הזה משתנה. תיקיות מוסתרות עדיין מופיעות בהעברה אל ובחיפוש.",
+  "Folders in %@": "תיקיות ב-%@",
+  "Hide %@": "הסתרת %@",
+  "Hide from sidebar": "הסתרה מהסרגל הצדדי",
+  "Move %@ down": "הזזת %@ למטה",
+  "Move %@ up": "הזזת %@ למעלה",
+  "Move down": "הזזה למטה",
+  "Move up": "הזזה למעלה",
+  "Show %@": "הצגת %@",
+  "Show in the sidebar": "הצגה בסרגל הצדדי",
+  "Use another app for your calendar or contacts? Turn them off here to keep the sidebar tidy.": "משתמשים באפליקציה אחרת ללוח שנה או לאנשי קשר? כבו אותם כאן כדי שהסרגל הצדדי יהיה מסודר.",
+  "Use the server's order and show everything": "שימוש בסדר של השרת והצגת הכול",
+  "Your colour, background, sidebar and how emails look in dark mode.": "הצבע שלך, הרקע, הסרגל הצדדי ואיך הודעות נראות במצב כהה."
 }

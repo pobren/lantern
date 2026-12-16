@@ -70479,6 +70479,496 @@
         }
       }
     },
+    "Folders follow the order you set in Fastmail or your provider, until you move them here. This only changes this device. Hidden folders still show in Move to and in search.": {
+      "extractionState": "manual",
+      "localizations": {
+        "af": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vouers volg die volgorde wat jy in Fastmail of by jou verskaffer gestel het, totdat jy hulle hier skuif. Dit verander net hierdie toestel. Versteekte vouers wys steeds in Skuif na en in soektogte."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تتبع المجلدات الترتيب الذي حددته في Fastmail أو لدى مزودك، إلى أن تنقلها هنا. يتغير هذا الجهاز فقط. تظل المجلدات المخفية ظاهرة في النقل إلى وفي البحث."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "এখানে সরানো পর্যন্ত ফোল্ডারগুলো Fastmail বা আপনার প্রদানকারীতে রাখা ক্রম মেনে চলে। শুধু এই ডিভাইস বদলায়। লুকানো ফোল্ডার এখনও সরান এবং অনুসন্ধানে দেখা যায়।"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les carpetes segueixen l'ordre que tens a Fastmail o al teu proveïdor, fins que les moguis aquí. Només canvia aquest dispositiu. Les carpetes amagades continuen apareixent a Mou a i a la cerca."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Složky mají pořadí nastavené ve Fastmailu nebo u poskytovatele, dokud je nepřesunete tady. Mění se jen toto zařízení. Skryté složky se dál zobrazují v Přesunout do a ve vyhledávání."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mapper følger den rækkefølge, du har i Fastmail eller hos din udbyder, indtil du flytter dem her. Det ændrer kun denne enhed. Skjulte mapper vises stadig i Flyt til og i søgning."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ordner folgen der Reihenfolge aus Fastmail oder von deinem Anbieter, bis du sie hier verschiebst. Das ändert nur dieses Gerät. Ausgeblendete Ordner erscheinen weiter bei Bewegen nach und in der Suche."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Οι φάκελοι ακολουθούν τη σειρά που ορίσατε στο Fastmail ή στον πάροχό σας, μέχρι να τους μετακινήσετε εδώ. Αλλάζει μόνο αυτή η συσκευή. Οι κρυφοί φάκελοι εμφανίζονται ακόμη στη Μετακίνηση σε και στην αναζήτηση."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las carpetas siguen el orden que fijaste en Fastmail o en tu proveedor, hasta que las muevas aquí. Solo cambia este dispositivo. Las carpetas ocultas siguen apareciendo en Mover a y en la búsqueda."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "پوشه‌ها به ترتیبی هستند که در Fastmail یا نزد ارائه‌دهنده‌تان تنظیم کرده‌اید، تا وقتی که اینجا جابه‌جایشان کنید. فقط همین دستگاه تغییر می‌کند. پوشه‌های پنهان همچنان در انتقال به و جست‌وجو دیده می‌شوند."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kansiot ovat Fastmailissa tai palveluntarjoajallasi asettamassasi järjestyksessä, kunnes siirrät niitä täällä. Muutos koskee vain tätä laitetta. Piilotetut kansiot näkyvät yhä Siirrä kohteeseen -valikossa ja haussa."
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sinusunod ng mga folder ang ayos na itinakda mo sa Fastmail o sa provider mo, hanggang ilipat mo sila rito. Ang device na ito lang ang nababago. Lumalabas pa rin ang mga nakatagong folder sa Ilipat sa at sa paghahanap."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les dossiers suivent l'ordre défini dans Fastmail ou chez votre fournisseur, jusqu'à ce que vous les déplaciez ici. Cela ne change que cet appareil. Les dossiers masqués restent visibles dans Déplacer vers et dans la recherche."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "התיקיות מסודרות לפי הסדר שקבעת ב-Fastmail או אצל הספק שלך, עד שתזיז אותן כאן. רק המכשיר הזה משתנה. תיקיות מוסתרות עדיין מופיעות בהעברה אל ובחיפוש."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "फ़ोल्डर उसी क्रम में रहते हैं जो आपने Fastmail या अपने प्रदाता में रखा है, जब तक आप उन्हें यहाँ न खिसकाएँ। यह केवल इस डिवाइस को बदलता है। छिपे फ़ोल्डर फिर भी यहाँ ले जाएँ और खोज में दिखते हैं।"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mape slijede redoslijed postavljen u Fastmailu ili kod pružatelja, dok ih ne premjestite ovdje. Mijenja se samo ovaj uređaj. Skrivene mape i dalje se vide u Premjesti u i u pretraživanju."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A mappák a Fastmailben vagy a szolgáltatódnál beállított sorrendet követik, amíg itt át nem rendezed őket. Csak ezt az eszközt érinti. A rejtett mappák továbbra is látszanak az Áthelyezés és a keresés helyen."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Folder mengikuti urutan yang Anda atur di Fastmail atau penyedia Anda, sampai Anda memindahkannya di sini. Hanya mengubah perangkat ini. Folder tersembunyi tetap muncul di Pindahkan ke dan pencarian."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le cartelle seguono l'ordine impostato in Fastmail o dal tuo provider, finché non le sposti qui. Cambia solo questo dispositivo. Le cartelle nascoste restano visibili in Sposta in e nella ricerca."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "フォルダは、ここで並べ替えるまで Fastmail やプロバイダで設定した順に並びます。変更はこのデバイスだけに適用されます。非表示のフォルダも「移動」と検索には表示されます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "여기서 옮기기 전까지 폴더는 Fastmail이나 제공업체에서 정한 순서를 따릅니다. 이 기기에만 적용됩니다. 숨긴 폴더도 이동 및 검색에는 계속 표시됩니다."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Folder mengikut susunan yang anda tetapkan dalam Fastmail atau pembekal anda, sehingga anda mengalihkannya di sini. Hanya peranti ini berubah. Folder tersembunyi masih muncul dalam Alih ke dan carian."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mapper følger rekkefølgen du har i Fastmail eller hos leverandøren din, til du flytter dem her. Det endrer bare denne enheten. Skjulte mapper vises fortsatt i Flytt til og i søk."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mappen volgen de volgorde die je in Fastmail of bij je provider hebt ingesteld, tot je ze hier verplaatst. Dit verandert alleen dit apparaat. Verborgen mappen blijven zichtbaar bij Verplaats naar en in zoeken."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foldery mają kolejność ustawioną w Fastmail lub u dostawcy, dopóki nie przeniesiesz ich tutaj. Zmienia się tylko to urządzenie. Ukryte foldery nadal widać w Przenieś do i w wyszukiwaniu."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "As pastas seguem a ordem definida no Fastmail ou no seu provedor, até você movê-las aqui. Isso só muda este dispositivo. Pastas ocultas continuam aparecendo em Mover para e na busca."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dosarele urmează ordinea setată în Fastmail sau la furnizorul tău, până când le muți aici. Se schimbă doar acest dispozitiv. Dosarele ascunse apar în continuare în Mută în și în căutare."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Папки идут в том порядке, что задан в Fastmail или у вашего провайдера, пока вы не переставите их здесь. Меняется только это устройство. Скрытые папки по-прежнему видны в «Переместить в» и в поиске."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Priečinky majú poradie nastavené vo Fastmaile alebo u poskytovateľa, kým ich nepresuniete tu. Mení sa len toto zariadenie. Skryté priečinky sa stále zobrazujú v Presunúť do a vo vyhľadávaní."
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Фасцикле прате редослед постављен у Fastmail-у или код провајдера, док их не померите овде. Мења се само овај уређај. Скривене фасцикле се и даље виде у Премести у и у претрази."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mappar följer ordningen du har i Fastmail eller hos din leverantör, tills du flyttar dem här. Det ändrar bara den här enheten. Dolda mappar visas ändå i Flytta till och i sökningen."
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Folda hufuata mpangilio uliouweka kwenye Fastmail au kwa mtoa huduma wako, hadi uzisogeze hapa. Hubadilisha kifaa hiki tu. Folda zilizofichwa bado huonekana kwenye Hamishia na katika utafutaji."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "మీరు ఇక్కడ కదిలించే వరకు ఫోల్డర్‌లు Fastmail లేదా మీ ప్రొవైడర్‌లో పెట్టిన క్రమాన్ని పాటిస్తాయి. ఇది ఈ పరికరాన్ని మాత్రమే మారుస్తుంది. దాచిన ఫోల్డర్‌లు తరలించు మరియు శోధనలో ఇంకా కనిపిస్తాయి."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "โฟลเดอร์จะเรียงตามที่คุณตั้งไว้ใน Fastmail หรือผู้ให้บริการ จนกว่าคุณจะย้ายที่นี่ เปลี่ยนเฉพาะอุปกรณ์นี้ โฟลเดอร์ที่ซ่อนยังแสดงใน ย้ายไปที่ และการค้นหา"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klasörler, burada taşıyana kadar Fastmail'de veya sağlayıcınızda belirlediğiniz sırayı izler. Yalnızca bu cihaz değişir. Gizli klasörler Taşı ve aramada görünmeye devam eder."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Теки йдуть у порядку, заданому у Fastmail чи у вашого провайдера, доки ви не переставите їх тут. Змінюється лише цей пристрій. Приховані теки й далі видно в «Перемістити до» та в пошуку."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "فولڈرز وہی ترتیب رکھتے ہیں جو آپ نے Fastmail یا اپنے فراہم کنندہ میں رکھی ہے، جب تک آپ انہیں یہاں نہ ہٹائیں۔ صرف یہ ڈیوائس بدلتی ہے۔ چھپے فولڈرز اب بھی منتقل کریں اور تلاش میں دکھتے ہیں۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thư mục theo thứ tự bạn đặt trong Fastmail hoặc nhà cung cấp, cho đến khi bạn di chuyển chúng ở đây. Chỉ thay đổi thiết bị này. Thư mục ẩn vẫn hiện trong Chuyển đến và tìm kiếm."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在这里移动之前，文件夹按你在 Fastmail 或服务商中设置的顺序排列。只会更改这台设备。隐藏的文件夹仍会出现在“移动到”和搜索中。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在這裡移動之前，檔案夾會依你在 Fastmail 或服務商設定的順序排列。只會更改這部裝置。隱藏的檔案夾仍會出現在「移到」和搜尋中。"
+          }
+        }
+      }
+    },
+    "Folders in %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "af": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vouers in %@"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المجلدات في %@"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ এর ফোল্ডার"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carpetes de %@"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Složky v %@"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mapper i %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ordner in %@"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Φάκελοι στο %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carpetas de %@"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "پوشه‌های %@"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kansiot: %@"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mga folder sa %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dossiers de %@"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תיקיות ב-%@"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ में फ़ोल्डर"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mape u %@"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mappák: %@"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Folder di %@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cartelle di %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ のフォルダ"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@의 폴더"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Folder dalam %@"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mapper i %@"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mappen in %@"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foldery w %@"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pastas em %@"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dosare din %@"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Папки в %@"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Priečinky v %@"
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Фасцикле у %@"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mappar i %@"
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Folda katika %@"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ లోని ఫోల్డర్‌లు"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "โฟลเดอร์ใน %@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ klasörleri"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Теки в %@"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ میں فولڈرز"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thư mục trong %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 中的文件夹"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 中的檔案夾"
+          }
+        }
+      }
+    },
     "Folds the list away": {
       "extractionState": "manual",
       "localizations": {
@@ -75624,6 +76114,251 @@
         }
       }
     },
+    "Hide %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "af": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Versteek %@"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إخفاء %@"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ লুকান"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Amaga %@"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skrýt %@"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skjul %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ausblenden"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Απόκρυψη %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ocultar %@"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "پنهان کردن %@"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Piilota %@"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Itago ang %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masquer %@"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הסתרת %@"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ छिपाएँ"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sakrij %@"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ elrejtése"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sembunyikan %@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nascondi %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ を非表示"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 숨기기"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sembunyikan %@"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skjul %@"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ verbergen"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ukryj %@"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ocultar %@"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ascunde %@"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скрыть %@"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skryť %@"
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сакриј %@"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dölj %@"
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ficha %@"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ దాచు"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ซ่อน %@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ gizle"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сховати %@"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ چھپائیں"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ẩn %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "隐藏 %@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "隱藏 %@"
+          }
+        }
+      }
+    },
     "Hide folders inside": {
       "extractionState": "manual",
       "localizations": {
@@ -76355,6 +77090,251 @@
           "stringUnit": {
             "state": "translated",
             "value": "永久隱藏"
+          }
+        }
+      }
+    },
+    "Hide from sidebar": {
+      "extractionState": "manual",
+      "localizations": {
+        "af": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Versteek uit sybalk"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إخفاء من الشريط الجانبي"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "সাইডবার থেকে লুকান"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Amaga de la barra lateral"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skrýt z postranního panelu"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skjul i sidepanelet"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In der Seitenleiste ausblenden"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Απόκρυψη από την πλαϊνή στήλη"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ocultar de la barra lateral"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "پنهان کردن از نوار کناری"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Piilota sivupalkista"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Itago sa sidebar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masquer de la barre latérale"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הסתרה מהסרגל הצדדי"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "साइडबार से छिपाएँ"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sakrij s bočne trake"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elrejtés az oldalsávból"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sembunyikan dari bilah samping"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nascondi dalla barra laterale"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "サイドバーから隠す"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "사이드바에서 숨기기"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sembunyikan daripada bar sisi"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skjul fra sidefeltet"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verbergen in zijbalk"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ukryj na pasku bocznym"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ocultar da barra lateral"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ascunde din bara laterală"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скрыть из боковой панели"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skryť z bočného panela"
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сакриј са бочне траке"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dölj i sidofältet"
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ficha kwenye utepe wa kando"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "సైడ్‌బార్ నుండి దాచు"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ซ่อนจากแถบด้านข้าง"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kenar çubuğundan gizle"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сховати з бічної панелі"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سائیڈ بار سے چھپائیں"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ẩn khỏi thanh bên"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "从边栏隐藏"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "從側邊欄隱藏"
           }
         }
       }
@@ -102557,6 +103537,496 @@
         }
       }
     },
+    "Move %@ down": {
+      "extractionState": "manual",
+      "localizations": {
+        "af": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skuif %@ af"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نقل %@ للأسفل"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ নিচে সরান"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Baixa %@"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Posunout %@ dolů"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Flyt %@ ned"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ nach unten"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Μετακίνηση %@ κάτω"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bajar %@"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "انتقال %@ به پایین"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Siirrä %@ alas"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ibaba ang %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Descendre %@"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הזזת %@ למטה"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ नीचे ले जाएँ"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pomakni %@ dolje"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ lejjebb"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pindahkan %@ ke bawah"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sposta giù %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ を下へ移動"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 아래로 이동"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alih %@ ke bawah"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Flytt %@ ned"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ omlaag"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przenieś %@ w dół"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mover %@ para baixo"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mută %@ în jos"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Переместить %@ вниз"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Posunúť %@ nadol"
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Помери %@ доле"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Flytta ner %@"
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shusha %@"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ను కిందికి జరుపు"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ย้าย %@ ลง"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ aşağı taşı"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Перемістити %@ вниз"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ نیچے کریں"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chuyển %@ xuống"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "下移 %@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "下移 %@"
+          }
+        }
+      }
+    },
+    "Move %@ up": {
+      "extractionState": "manual",
+      "localizations": {
+        "af": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skuif %@ op"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نقل %@ للأعلى"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ উপরে সরান"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Puja %@"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Posunout %@ nahoru"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Flyt %@ op"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ nach oben"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Μετακίνηση %@ πάνω"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Subir %@"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "انتقال %@ به بالا"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Siirrä %@ ylös"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Itaas ang %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Monter %@"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הזזת %@ למעלה"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ऊपर ले जाएँ"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pomakni %@ gore"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ feljebb"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pindahkan %@ ke atas"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sposta su %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ を上へ移動"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 위로 이동"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alih %@ ke atas"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Flytt %@ opp"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ omhoog"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przenieś %@ w górę"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mover %@ para cima"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mută %@ în sus"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Переместить %@ вверх"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Posunúť %@ nahor"
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Помери %@ горе"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Flytta upp %@"
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pandisha %@"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ను పైకి జరుపు"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ย้าย %@ ขึ้น"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ yukarı taşı"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Перемістити %@ вгору"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ اوپر کریں"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chuyển %@ lên"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上移 %@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上移 %@"
+          }
+        }
+      }
+    },
     "Move again": {
       "extractionState": "manual",
       "localizations": {
@@ -103292,6 +104762,251 @@
         }
       }
     },
+    "Move down": {
+      "extractionState": "manual",
+      "localizations": {
+        "af": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skuif af"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نقل للأسفل"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "নিচে সরান"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Baixa"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Posunout dolů"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Flyt ned"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nach unten"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Μετακίνηση κάτω"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bajar"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "به پایین"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Siirrä alas"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ibaba"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Descendre"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הזזה למטה"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "नीचे ले जाएँ"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pomakni dolje"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lejjebb"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pindahkan ke bawah"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sposta giù"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "下へ移動"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "아래로 이동"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alih ke bawah"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Flytt ned"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Omlaag"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "W dół"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mover para baixo"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mută în jos"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вниз"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Posunúť nadol"
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Помери доле"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Flytta ner"
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shusha"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "కిందికి జరుపు"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ย้ายลง"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aşağı taşı"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вниз"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نیچے کریں"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chuyển xuống"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "下移"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "下移"
+          }
+        }
+      }
+    },
     "Move to": {
       "extractionState": "manual",
       "localizations": {
@@ -103778,6 +105493,251 @@
           "stringUnit": {
             "state": "translated",
             "value": "搬移到資料夾"
+          }
+        }
+      }
+    },
+    "Move up": {
+      "extractionState": "manual",
+      "localizations": {
+        "af": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skuif op"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نقل للأعلى"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "উপরে সরান"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Puja"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Posunout nahoru"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Flyt op"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nach oben"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Μετακίνηση πάνω"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Subir"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "به بالا"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Siirrä ylös"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Itaas"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Monter"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הזזה למעלה"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ऊपर ले जाएँ"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pomakni gore"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Feljebb"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pindahkan ke atas"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sposta su"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上へ移動"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "위로 이동"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alih ke atas"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Flytt opp"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Omhoog"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "W górę"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mover para cima"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mută în sus"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вверх"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Posunúť nahor"
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Помери горе"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Flytta upp"
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pandisha"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "పైకి జరుపు"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ย้ายขึ้น"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yukarı taşı"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вгору"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اوپر کریں"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chuyển lên"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上移"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上移"
           }
         }
       }
@@ -160832,6 +162792,251 @@
         }
       }
     },
+    "Show %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "af": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wys %@"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إظهار %@"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ দেখান"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostra %@"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zobrazit %@"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vis %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ einblenden"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Εμφάνιση %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar %@"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نمایش %@"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Näytä %@"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ipakita ang %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afficher %@"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הצגת %@"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ दिखाएँ"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prikaži %@"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ megjelenítése"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tampilkan %@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostra %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ を表示"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 보기"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tunjukkan %@"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vis %@"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ tonen"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pokaż %@"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar %@"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arată %@"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Показать %@"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zobraziť %@"
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Прикажи %@"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Visa %@"
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Onyesha %@"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ చూపు"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "แสดง %@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ göster"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Показати %@"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ دکھائیں"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hiện %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "显示 %@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "顯示 %@"
+          }
+        }
+      }
+    },
     "Show accounts": {
       "extractionState": "manual",
       "localizations": {
@@ -162788,6 +164993,251 @@
           "stringUnit": {
             "state": "translated",
             "value": "在選單列中顯示"
+          }
+        }
+      }
+    },
+    "Show in the sidebar": {
+      "extractionState": "manual",
+      "localizations": {
+        "af": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wys in sybalk"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إظهار في الشريط الجانبي"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "সাইডবারে দেখান"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostra a la barra lateral"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zobrazit v postranním panelu"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vis i sidepanelet"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In der Seitenleiste zeigen"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Εμφάνιση στην πλαϊνή στήλη"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar en la barra lateral"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نمایش در نوار کناری"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Näytä sivupalkissa"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ipakita sa sidebar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afficher dans la barre latérale"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הצגה בסרגל הצדדי"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "साइडबार में दिखाएँ"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prikaži na bočnoj traci"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Megjelenítés az oldalsávban"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tampilkan di bilah samping"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostra nella barra laterale"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "サイドバーに表示"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "사이드바에 표시"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tunjukkan dalam bar sisi"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vis i sidefeltet"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tonen in zijbalk"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pokaż na pasku bocznym"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar na barra lateral"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arată în bara laterală"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Показывать в боковой панели"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zobraziť v bočnom paneli"
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Прикажи на бочној траци"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Visa i sidofältet"
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Onyesha kwenye utepe wa kando"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "సైడ్‌బార్‌లో చూపు"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "แสดงในแถบด้านข้าง"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kenar çubuğunda göster"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Показувати на бічній панелі"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سائیڈ بار میں دکھائیں"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hiện trong thanh bên"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在边栏中显示"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在側邊欄中顯示"
           }
         }
       }
@@ -199993,6 +202443,251 @@
         }
       }
     },
+    "Use another app for your calendar or contacts? Turn them off here to keep the sidebar tidy.": {
+      "extractionState": "manual",
+      "localizations": {
+        "af": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gebruik jy 'n ander app vir jou kalender of kontakte? Skakel hulle hier af om die sybalk netjies te hou."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هل تستخدم تطبيقًا آخر للتقويم أو جهات الاتصال؟ أوقفها هنا ليبقى الشريط الجانبي مرتبًا."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ক্যালেন্ডার বা পরিচিতির জন্য অন্য অ্যাপ ব্যবহার করেন? সাইডবার গোছানো রাখতে এখানে সেগুলো বন্ধ করুন।"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fas servir una altra app per al calendari o els contactes? Desactiva'ls aquí per tenir la barra lateral endreçada."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Používáte na kalendář nebo kontakty jinou aplikaci? Vypněte je tady, ať je postranní panel přehledný."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bruger du en anden app til kalender eller kontakter? Slå dem fra her, så sidepanelet er ryddeligt."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nutzt du eine andere App für Kalender oder Kontakte? Schalte sie hier aus, damit die Seitenleiste aufgeräumt bleibt."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Χρησιμοποιείτε άλλη εφαρμογή για ημερολόγιο ή επαφές; Απενεργοποιήστε τα εδώ για πιο τακτοποιημένη πλαϊνή στήλη."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Usas otra app para el calendario o los contactos? Desactívalos aquí para tener la barra lateral ordenada."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "برای تقویم یا مخاطبان از برنامهٔ دیگری استفاده می‌کنید؟ اینجا خاموششان کنید تا نوار کناری مرتب بماند."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Käytätkö toista appia kalenteriin tai yhteystietoihin? Laita ne pois täältä, niin sivupalkki pysyy siistinä."
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gumagamit ka ba ng ibang app para sa kalendaryo o mga contact? I-off sila rito para malinis ang sidebar."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vous utilisez une autre app pour votre calendrier ou vos contacts ? Désactivez-les ici pour alléger la barre latérale."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "משתמשים באפליקציה אחרת ללוח שנה או לאנשי קשר? כבו אותם כאן כדי שהסרגל הצדדי יהיה מסודר."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कैलेंडर या संपर्कों के लिए कोई और ऐप इस्तेमाल करते हैं? साइडबार साफ़ रखने के लिए उन्हें यहाँ बंद करें।"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Koristite drugu aplikaciju za kalendar ili kontakte? Isključite ih ovdje da bočna traka bude uredna."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Másik appot használsz a naptárhoz vagy a névjegyekhez? Kapcsold ki őket itt, hogy rendezett legyen az oldalsáv."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pakai aplikasi lain untuk kalender atau kontak? Matikan di sini agar bilah samping rapi."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usi un'altra app per calendario o contatti? Disattivali qui per tenere in ordine la barra laterale."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "カレンダーや連絡先に別のアプリを使っていますか？ここでオフにするとサイドバーがすっきりします。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "캘린더나 연락처에 다른 앱을 쓰시나요? 여기서 끄면 사이드바가 깔끔해집니다."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guna apl lain untuk kalendar atau kenalan? Matikannya di sini supaya bar sisi kemas."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bruker du en annen app for kalender eller kontakter? Slå dem av her så sidefeltet blir ryddig."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gebruik je een andere app voor je agenda of contacten? Zet ze hier uit voor een opgeruimde zijbalk."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Używasz innej aplikacji do kalendarza lub kontaktów? Wyłącz je tutaj, by pasek boczny był uporządkowany."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usa outro app para calendário ou contatos? Desative-os aqui para deixar a barra lateral mais limpa."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Folosești altă aplicație pentru calendar sau contacte? Dezactivează-le aici ca bara laterală să fie ordonată."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пользуетесь другим приложением для календаря или контактов? Выключите их здесь, чтобы не загромождать боковую панель."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Používate na kalendár alebo kontakty inú aplikáciu? Vypnite ich tu, aby bol bočný panel prehľadný."
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Користите другу апликацију за календар или контакте? Искључите их овде да бочна трака буде уредна."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Använder du en annan app för kalender eller kontakter? Stäng av dem här så blir sidofältet luftigare."
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unatumia programu nyingine kwa kalenda au anwani? Zizime hapa ili utepe wa kando uwe nadhifu."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "క్యాలెండర్ లేదా కాంటాక్ట్‌ల కోసం వేరే యాప్ వాడుతున్నారా? సైడ్‌బార్ చక్కగా ఉండేలా వాటిని ఇక్కడ ఆపండి."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ใช้แอปอื่นสำหรับปฏิทินหรือรายชื่อหรือไม่ ปิดที่นี่เพื่อให้แถบด้านข้างเรียบร้อย"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Takvim veya kişiler için başka bir uygulama mı kullanıyorsunuz? Kenar çubuğu sade kalsın diye onları buradan kapatın."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Користуєтеся іншою програмою для календаря чи контактів? Вимкніть їх тут, щоб бічна панель була охайною."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "کیلنڈر یا رابطوں کے لیے کوئی اور ایپ استعمال کرتے ہیں؟ سائیڈ بار صاف رکھنے کے لیے انہیں یہاں بند کریں۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bạn dùng ứng dụng khác cho lịch hoặc danh bạ? Tắt chúng ở đây để thanh bên gọn gàng."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用其他应用管理日历或联系人？在这里关闭它们，让边栏更整洁。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用其他 App 管理行事曆或聯絡人？在這裡關閉它們，讓側邊欄更整齊。"
+          }
+        }
+      }
+    },
     "Use the email address and password (or app password) from whoever runs your Cyrus server, and its address.": {
       "extractionState": "manual",
       "localizations": {
@@ -200234,6 +202929,251 @@
           "stringUnit": {
             "state": "translated",
             "value": "使用 Cyrus 伺服器管理者提供的電子郵件地址和密碼(或 App 專用密碼),以及伺服器位址。"
+          }
+        }
+      }
+    },
+    "Use the server's order and show everything": {
+      "extractionState": "manual",
+      "localizations": {
+        "af": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gebruik die bediener se volgorde en wys alles"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "استخدام ترتيب الخادم وإظهار كل شيء"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "সার্ভারের ক্রম ব্যবহার করুন ও সব দেখান"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fes servir l'ordre del servidor i mostra-ho tot"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Použít pořadí serveru a zobrazit vše"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brug serverens rækkefølge og vis alt"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reihenfolge des Servers nutzen und alles zeigen"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Σειρά του διακομιστή και εμφάνιση όλων"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usar el orden del servidor y mostrar todo"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ترتیب سرور و نمایش همه"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Käytä palvelimen järjestystä ja näytä kaikki"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gamitin ang ayos ng server at ipakita lahat"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reprendre l'ordre du serveur et tout afficher"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שימוש בסדר של השרת והצגת הכול"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सर्वर का क्रम अपनाएँ और सब दिखाएँ"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Koristi redoslijed poslužitelja i prikaži sve"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A szerver sorrendje és minden megjelenítése"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pakai urutan server dan tampilkan semua"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usa l'ordine del server e mostra tutto"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "サーバの順序に戻してすべて表示"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "서버 순서로 되돌리고 모두 보기"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guna susunan pelayan dan tunjukkan semua"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bruk serverens rekkefølge og vis alt"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volgorde van de server gebruiken en alles tonen"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Użyj kolejności serwera i pokaż wszystko"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usar a ordem do servidor e mostrar tudo"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Folosește ordinea serverului și arată tot"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Порядок сервера и показать всё"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Použiť poradie servera a zobraziť všetko"
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Користи редослед сервера и прикажи све"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Använd serverns ordning och visa allt"
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tumia mpangilio wa seva na uonyeshe vyote"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "సర్వర్ క్రమాన్ని వాడి అన్నీ చూపు"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ใช้ลำดับของเซิร์ฟเวอร์และแสดงทั้งหมด"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sunucunun sırasını kullan ve her şeyi göster"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Порядок сервера й показати все"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سرور کی ترتیب استعمال کریں اور سب دکھائیں"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dùng thứ tự của máy chủ và hiện tất cả"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用服务器的顺序并显示全部"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用伺服器的順序並顯示全部"
           }
         }
       }
@@ -212069,247 +215009,247 @@
         }
       }
     },
-    "Your colour, background and how emails look in dark mode.": {
+    "Your colour, background, sidebar and how emails look in dark mode.": {
       "extractionState": "manual",
       "localizations": {
         "af": {
           "stringUnit": {
             "state": "translated",
-            "value": "Jou kleur, die agtergrond en hoe e-posse in donkermodus lyk."
+            "value": "Jou kleur, agtergrond, sybalk en hoe e-posse in donker modus lyk."
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "لونك والخلفية وشكل الرسائل في الوضع الداكن."
+            "value": "لونك والخلفية والشريط الجانبي وشكل الرسائل في الوضع الداكن."
           }
         },
         "bn": {
           "stringUnit": {
             "state": "translated",
-            "value": "আপনার রঙ, পটভূমি এবং ডার্ক মোডে ইমেল কেমন দেখায়।"
+            "value": "আপনার রং, পটভূমি, সাইডবার এবং ডার্ক মোডে ইমেল কেমন দেখায়।"
           }
         },
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "El teu color, el fons i com es veuen els correus en mode fosc."
+            "value": "El teu color, el fons, la barra lateral i com es veuen els correus en mode fosc."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Vaše barva, pozadí a vzhled e-mailů v tmavém režimu."
+            "value": "Vaše barva, pozadí, postranní panel a vzhled e-mailů v tmavém režimu."
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Din farve, baggrunden og hvordan e-mails ser ud i mørk tilstand."
+            "value": "Din farve, baggrund, sidepanel og hvordan e-mails ser ud i mørk tilstand."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Deine Farbe, der Hintergrund und wie E-Mails im Dunkelmodus aussehen."
+            "value": "Deine Farbe, der Hintergrund, die Seitenleiste und wie E-Mails im Dunkelmodus aussehen."
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Το χρώμα σας, το φόντο και πώς φαίνονται τα email σε σκούρα λειτουργία."
+            "value": "Το χρώμα σας, το φόντο, η πλαϊνή στήλη και η εμφάνιση των email στη σκοτεινή λειτουργία."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tu color, el fondo y cómo se ven los correos en modo oscuro."
+            "value": "Tu color, el fondo, la barra lateral y cómo se ven los correos en modo oscuro."
           }
         },
         "fa": {
           "stringUnit": {
             "state": "translated",
-            "value": "رنگ شما، پس‌زمینه و ظاهر ایمیل‌ها در حالت تیره."
+            "value": "رنگ شما، پس‌زمینه، نوار کناری و ظاهر ایمیل‌ها در حالت تیره."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Värisi, tausta ja sähköpostien ulkoasu tummassa tilassa."
+            "value": "Värisi, tausta, sivupalkki ja sähköpostien ulkoasu tummassa tilassa."
           }
         },
         "fil": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ang iyong kulay, background at itsura ng email sa dark mode."
+            "value": "Ang kulay mo, background, sidebar at kung ano ang itsura ng mga email sa dark mode."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Votre couleur, l’arrière-plan et l’apparence des e-mails en mode sombre."
+            "value": "Votre couleur, le fond, la barre latérale et l'aspect des e-mails en mode sombre."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "הצבע שלך, הרקע ואיך הודעות נראות במצב כהה."
+            "value": "הצבע שלך, הרקע, הסרגל הצדדי ואיך הודעות נראות במצב כהה."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "आपका रंग, पृष्ठभूमि और डार्क मोड में ईमेल कैसे दिखते हैं।"
+            "value": "आपका रंग, पृष्ठभूमि, साइडबार और डार्क मोड में ईमेल कैसे दिखते हैं।"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Vaša boja, pozadina i izgled e-poruka u tamnom načinu."
+            "value": "Vaša boja, pozadina, bočna traka i izgled e-pošte u tamnom načinu."
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "A színed, a háttér és az e-mailek megjelenése sötét módban."
+            "value": "A színed, a háttér, az oldalsáv és az e-mailek kinézete sötét módban."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Warna Anda, latar belakang, dan tampilan email dalam mode gelap."
+            "value": "Warna Anda, latar, bilah samping dan tampilan email dalam mode gelap."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Il tuo colore, lo sfondo e l’aspetto delle email in modalità scura."
+            "value": "Il tuo colore, lo sfondo, la barra laterale e l'aspetto delle email in modalità scura."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "テーマカラー、背景、ダークモードでのメールの表示。"
+            "value": "カラー、背景、サイドバー、ダークモードでのメールの表示。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "색상, 배경, 다크 모드에서 이메일이 보이는 방식."
+            "value": "색상, 배경, 사이드바, 다크 모드에서 이메일이 보이는 방식."
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Warna anda, latar belakang dan rupa e-mel dalam mod gelap."
+            "value": "Warna anda, latar, bar sisi dan rupa e-mel dalam mod gelap."
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fargen din, bakgrunnen og hvordan e-poster ser ut i mørk modus."
+            "value": "Fargen din, bakgrunn, sidefelt og hvordan e-poster ser ut i mørk modus."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Je kleur, de achtergrond en hoe e-mails eruitzien in donkere modus."
+            "value": "Je kleur, achtergrond, zijbalk en hoe e-mails eruitzien in donkere modus."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Twój kolor, tło i wygląd e-maili w trybie ciemnym."
+            "value": "Twój kolor, tło, pasek boczny i wygląd e-maili w trybie ciemnym."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sua cor, o fundo e a aparência dos e-mails no modo escuro."
+            "value": "Sua cor, o fundo, a barra lateral e a aparência dos e-mails no modo escuro."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Culoarea ta, fundalul și cum arată e-mailurile în modul întunecat."
+            "value": "Culoarea ta, fundalul, bara laterală și cum arată e-mailurile în modul întunecat."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ваш цвет, фон и вид писем в тёмном режиме."
+            "value": "Ваш цвет, фон, боковая панель и вид писем в тёмном режиме."
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Vaša farba, pozadie a vzhľad e-mailov v tmavom režime."
+            "value": "Vaša farba, pozadie, bočný panel a vzhľad e-mailov v tmavom režime."
           }
         },
         "sr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ваша боја, позадина и изглед имејлова у тамном режиму."
+            "value": "Ваша боја, позадина, бочна трака и изглед имејлова у тамном режиму."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Din färg, bakgrunden och hur mejl ser ut i mörkt läge."
+            "value": "Din färg, bakgrund, sidofält och hur mejl ser ut i mörkt läge."
           }
         },
         "sw": {
           "stringUnit": {
             "state": "translated",
-            "value": "Rangi yako, mandharinyuma na jinsi barua pepe zinavyoonekana katika hali nyeusi."
+            "value": "Rangi yako, mandharinyuma, utepe wa kando na jinsi barua pepe zinavyoonekana katika hali ya giza."
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "మీ రంగు, నేపథ్యం మరియు డార్క్ మోడ్‌లో ఈమెయిల్‌లు ఎలా కనిపిస్తాయి."
+            "value": "మీ రంగు, నేపథ్యం, సైడ్‌బార్ మరియు డార్క్ మోడ్‌లో ఈమెయిల్‌లు ఎలా కనిపిస్తాయి."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "สี พื้นหลัง และลักษณะของอีเมลในโหมดมืด"
+            "value": "สีของคุณ พื้นหลัง แถบด้านข้าง และลักษณะอีเมลในโหมดมืด"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Renginiz, arka plan ve e-postaların koyu modda nasıl göründüğü."
+            "value": "Renginiz, arka plan, kenar çubuğu ve e-postaların karanlık modda görünümü."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ваш колір, тло і вигляд листів у темному режимі."
+            "value": "Ваш колір, тло, бічна панель і вигляд листів у темному режимі."
           }
         },
         "ur": {
           "stringUnit": {
             "state": "translated",
-            "value": "آپ کا رنگ، پس منظر اور ڈارک موڈ میں ای میلز کی شکل۔"
+            "value": "آپ کا رنگ، پس منظر، سائیڈ بار اور ڈارک موڈ میں ای میلز کیسی دکھتی ہیں۔"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Màu của bạn, nền và cách email hiển thị trong chế độ tối."
+            "value": "Màu của bạn, nền, thanh bên và cách email hiển thị ở chế độ tối."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "你的颜色、背景，以及深色模式下邮件的外观。"
+            "value": "你的颜色、背景、边栏以及深色模式下邮件的外观。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "你的顏色、背景，以及深色模式下郵件的外觀。"
+            "value": "你的顏色、背景、側邊欄以及深色模式下郵件的外觀。"
           }
         }
       }

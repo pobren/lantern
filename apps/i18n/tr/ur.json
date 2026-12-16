@@ -906,6 +906,18 @@
   "What should I look for?": "کیا تلاش کروں؟",
   "You have %lld unread emails.": "آپ کی %lld ای میلز ان پڑھی ہیں۔",
   "You have %lld unread emails. The newest are from %@.": "آپ کی %lld ای میلز ان پڑھی ہیں۔ سب سے نئی %@ کی طرف سے ہیں۔",
-  "Your colour, background and how emails look in dark mode.": "آپ کا رنگ، پس منظر اور ڈارک موڈ میں ای میلز کی شکل۔",
-  "Your inbox is all read.": "ان باکس کی سب ای میلز پڑھی جا چکی ہیں۔"
+  "Your inbox is all read.": "ان باکس کی سب ای میلز پڑھی جا چکی ہیں۔",
+  "Folders follow the order you set in Fastmail or your provider, until you move them here. This only changes this device. Hidden folders still show in Move to and in search.": "فولڈرز وہی ترتیب رکھتے ہیں جو آپ نے Fastmail یا اپنے فراہم کنندہ میں رکھی ہے، جب تک آپ انہیں یہاں نہ ہٹائیں۔ صرف یہ ڈیوائس بدلتی ہے۔ چھپے فولڈرز اب بھی منتقل کریں اور تلاش میں دکھتے ہیں۔",
+  "Folders in %@": "%@ میں فولڈرز",
+  "Hide %@": "%@ چھپائیں",
+  "Hide from sidebar": "سائیڈ بار سے چھپائیں",
+  "Move %@ down": "%@ نیچے کریں",
+  "Move %@ up": "%@ اوپر کریں",
+  "Move down": "نیچے کریں",
+  "Move up": "اوپر کریں",
+  "Show %@": "%@ دکھائیں",
+  "Show in the sidebar": "سائیڈ بار میں دکھائیں",
+  "Use another app for your calendar or contacts? Turn them off here to keep the sidebar tidy.": "کیلنڈر یا رابطوں کے لیے کوئی اور ایپ استعمال کرتے ہیں؟ سائیڈ بار صاف رکھنے کے لیے انہیں یہاں بند کریں۔",
+  "Use the server's order and show everything": "سرور کی ترتیب استعمال کریں اور سب دکھائیں",
+  "Your colour, background, sidebar and how emails look in dark mode.": "آپ کا رنگ، پس منظر، سائیڈ بار اور ڈارک موڈ میں ای میلز کیسی دکھتی ہیں۔"
 }

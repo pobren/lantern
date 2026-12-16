@@ -906,6 +906,18 @@
   "What should I look for?": "Que dois-je rechercher ?",
   "You have %lld unread emails.": "Vous avez %lld e-mails non lus.",
   "You have %lld unread emails. The newest are from %@.": "Vous avez %lld e-mails non lus. Les plus récents viennent de %@.",
-  "Your colour, background and how emails look in dark mode.": "Votre couleur, l’arrière-plan et l’apparence des e-mails en mode sombre.",
-  "Your inbox is all read.": "Votre boîte de réception est entièrement lue."
+  "Your inbox is all read.": "Votre boîte de réception est entièrement lue.",
+  "Folders follow the order you set in Fastmail or your provider, until you move them here. This only changes this device. Hidden folders still show in Move to and in search.": "Les dossiers suivent l'ordre défini dans Fastmail ou chez votre fournisseur, jusqu'à ce que vous les déplaciez ici. Cela ne change que cet appareil. Les dossiers masqués restent visibles dans Déplacer vers et dans la recherche.",
+  "Folders in %@": "Dossiers de %@",
+  "Hide %@": "Masquer %@",
+  "Hide from sidebar": "Masquer de la barre latérale",
+  "Move %@ down": "Descendre %@",
+  "Move %@ up": "Monter %@",
+  "Move down": "Descendre",
+  "Move up": "Monter",
+  "Show %@": "Afficher %@",
+  "Show in the sidebar": "Afficher dans la barre latérale",
+  "Use another app for your calendar or contacts? Turn them off here to keep the sidebar tidy.": "Vous utilisez une autre app pour votre calendrier ou vos contacts ? Désactivez-les ici pour alléger la barre latérale.",
+  "Use the server's order and show everything": "Reprendre l'ordre du serveur et tout afficher",
+  "Your colour, background, sidebar and how emails look in dark mode.": "Votre couleur, le fond, la barre latérale et l'aspect des e-mails en mode sombre."
 }

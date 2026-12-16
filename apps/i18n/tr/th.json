@@ -905,6 +905,18 @@
   "What should I look for?": "จะให้ค้นหาอะไร",
   "You have %lld unread emails.": "คุณมีอีเมลที่ยังไม่ได้อ่าน %lld ฉบับ",
   "You have %lld unread emails. The newest are from %@.": "คุณมีอีเมลที่ยังไม่ได้อ่าน %lld ฉบับ ล่าสุดมาจาก %@",
-  "Your colour, background and how emails look in dark mode.": "สี พื้นหลัง และลักษณะของอีเมลในโหมดมืด",
-  "Your inbox is all read.": "อ่านอีเมลในกล่องจดหมายเข้าครบแล้ว"
+  "Your inbox is all read.": "อ่านอีเมลในกล่องจดหมายเข้าครบแล้ว",
+  "Folders follow the order you set in Fastmail or your provider, until you move them here. This only changes this device. Hidden folders still show in Move to and in search.": "โฟลเดอร์จะเรียงตามที่คุณตั้งไว้ใน Fastmail หรือผู้ให้บริการ จนกว่าคุณจะย้ายที่นี่ เปลี่ยนเฉพาะอุปกรณ์นี้ โฟลเดอร์ที่ซ่อนยังแสดงใน ย้ายไปที่ และการค้นหา",
+  "Folders in %@": "โฟลเดอร์ใน %@",
+  "Hide %@": "ซ่อน %@",
+  "Hide from sidebar": "ซ่อนจากแถบด้านข้าง",
+  "Move %@ down": "ย้าย %@ ลง",
+  "Move %@ up": "ย้าย %@ ขึ้น",
+  "Move down": "ย้ายลง",
+  "Move up": "ย้ายขึ้น",
+  "Show %@": "แสดง %@",
+  "Show in the sidebar": "แสดงในแถบด้านข้าง",
+  "Use another app for your calendar or contacts? Turn them off here to keep the sidebar tidy.": "ใช้แอปอื่นสำหรับปฏิทินหรือรายชื่อหรือไม่ ปิดที่นี่เพื่อให้แถบด้านข้างเรียบร้อย",
+  "Use the server's order and show everything": "ใช้ลำดับของเซิร์ฟเวอร์และแสดงทั้งหมด",
+  "Your colour, background, sidebar and how emails look in dark mode.": "สีของคุณ พื้นหลัง แถบด้านข้าง และลักษณะอีเมลในโหมดมืด"
 }

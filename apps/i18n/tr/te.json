@@ -906,6 +906,18 @@
   "What should I look for?": "దేని కోసం వెతకాలి?",
   "You have %lld unread emails.": "మీకు %lld చదవని ఈమెయిల్‌లు ఉన్నాయి.",
   "You have %lld unread emails. The newest are from %@.": "మీకు %lld చదవని ఈమెయిల్‌లు ఉన్నాయి. కొత్తవి %@ నుంచి.",
-  "Your colour, background and how emails look in dark mode.": "మీ రంగు, నేపథ్యం మరియు డార్క్ మోడ్‌లో ఈమెయిల్‌లు ఎలా కనిపిస్తాయి.",
-  "Your inbox is all read.": "ఇన్‌బాక్స్‌లోని అన్నీ చదివారు."
+  "Your inbox is all read.": "ఇన్‌బాక్స్‌లోని అన్నీ చదివారు.",
+  "Folders follow the order you set in Fastmail or your provider, until you move them here. This only changes this device. Hidden folders still show in Move to and in search.": "మీరు ఇక్కడ కదిలించే వరకు ఫోల్డర్‌లు Fastmail లేదా మీ ప్రొవైడర్‌లో పెట్టిన క్రమాన్ని పాటిస్తాయి. ఇది ఈ పరికరాన్ని మాత్రమే మారుస్తుంది. దాచిన ఫోల్డర్‌లు తరలించు మరియు శోధనలో ఇంకా కనిపిస్తాయి.",
+  "Folders in %@": "%@ లోని ఫోల్డర్‌లు",
+  "Hide %@": "%@ దాచు",
+  "Hide from sidebar": "సైడ్‌బార్ నుండి దాచు",
+  "Move %@ down": "%@ ను కిందికి జరుపు",
+  "Move %@ up": "%@ ను పైకి జరుపు",
+  "Move down": "కిందికి జరుపు",
+  "Move up": "పైకి జరుపు",
+  "Show %@": "%@ చూపు",
+  "Show in the sidebar": "సైడ్‌బార్‌లో చూపు",
+  "Use another app for your calendar or contacts? Turn them off here to keep the sidebar tidy.": "క్యాలెండర్ లేదా కాంటాక్ట్‌ల కోసం వేరే యాప్ వాడుతున్నారా? సైడ్‌బార్ చక్కగా ఉండేలా వాటిని ఇక్కడ ఆపండి.",
+  "Use the server's order and show everything": "సర్వర్ క్రమాన్ని వాడి అన్నీ చూపు",
+  "Your colour, background, sidebar and how emails look in dark mode.": "మీ రంగు, నేపథ్యం, సైడ్‌బార్ మరియు డార్క్ మోడ్‌లో ఈమెయిల్‌లు ఎలా కనిపిస్తాయి."
 }

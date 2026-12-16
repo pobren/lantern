@@ -905,6 +905,18 @@
   "What should I look for?": "Tôi nên tìm gì?",
   "You have %lld unread emails.": "Bạn có %lld email chưa đọc.",
   "You have %lld unread emails. The newest are from %@.": "Bạn có %lld email chưa đọc. Mới nhất từ %@.",
-  "Your colour, background and how emails look in dark mode.": "Màu của bạn, nền và cách email hiển thị trong chế độ tối.",
-  "Your inbox is all read.": "Hộp thư đến đã đọc hết."
+  "Your inbox is all read.": "Hộp thư đến đã đọc hết.",
+  "Folders follow the order you set in Fastmail or your provider, until you move them here. This only changes this device. Hidden folders still show in Move to and in search.": "Thư mục theo thứ tự bạn đặt trong Fastmail hoặc nhà cung cấp, cho đến khi bạn di chuyển chúng ở đây. Chỉ thay đổi thiết bị này. Thư mục ẩn vẫn hiện trong Chuyển đến và tìm kiếm.",
+  "Folders in %@": "Thư mục trong %@",
+  "Hide %@": "Ẩn %@",
+  "Hide from sidebar": "Ẩn khỏi thanh bên",
+  "Move %@ down": "Chuyển %@ xuống",
+  "Move %@ up": "Chuyển %@ lên",
+  "Move down": "Chuyển xuống",
+  "Move up": "Chuyển lên",
+  "Show %@": "Hiện %@",
+  "Show in the sidebar": "Hiện trong thanh bên",
+  "Use another app for your calendar or contacts? Turn them off here to keep the sidebar tidy.": "Bạn dùng ứng dụng khác cho lịch hoặc danh bạ? Tắt chúng ở đây để thanh bên gọn gàng.",
+  "Use the server's order and show everything": "Dùng thứ tự của máy chủ và hiện tất cả",
+  "Your colour, background, sidebar and how emails look in dark mode.": "Màu của bạn, nền, thanh bên và cách email hiển thị ở chế độ tối."
 }

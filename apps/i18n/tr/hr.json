@@ -999,6 +999,18 @@
     "few": "Imate %lld nepročitane e-poruke. Najnovije su od: %@.",
     "other": "Imate %lld nepročitanih e-poruka. Najnovije su od: %@."
   },
-  "Your colour, background and how emails look in dark mode.": "Vaša boja, pozadina i izgled e-poruka u tamnom načinu.",
-  "Your inbox is all read.": "Sva ulazna pošta je pročitana."
+  "Your inbox is all read.": "Sva ulazna pošta je pročitana.",
+  "Folders follow the order you set in Fastmail or your provider, until you move them here. This only changes this device. Hidden folders still show in Move to and in search.": "Mape slijede redoslijed postavljen u Fastmailu ili kod pružatelja, dok ih ne premjestite ovdje. Mijenja se samo ovaj uređaj. Skrivene mape i dalje se vide u Premjesti u i u pretraživanju.",
+  "Folders in %@": "Mape u %@",
+  "Hide %@": "Sakrij %@",
+  "Hide from sidebar": "Sakrij s bočne trake",
+  "Move %@ down": "Pomakni %@ dolje",
+  "Move %@ up": "Pomakni %@ gore",
+  "Move down": "Pomakni dolje",
+  "Move up": "Pomakni gore",
+  "Show %@": "Prikaži %@",
+  "Show in the sidebar": "Prikaži na bočnoj traci",
+  "Use another app for your calendar or contacts? Turn them off here to keep the sidebar tidy.": "Koristite drugu aplikaciju za kalendar ili kontakte? Isključite ih ovdje da bočna traka bude uredna.",
+  "Use the server's order and show everything": "Koristi redoslijed poslužitelja i prikaži sve",
+  "Your colour, background, sidebar and how emails look in dark mode.": "Vaša boja, pozadina, bočna traka i izgled e-pošte u tamnom načinu."
 }

@@ -906,6 +906,18 @@
   "What should I look for?": "কী খুঁজব?",
   "You have %lld unread emails.": "আপনার %lld টি না-পড়া ইমেল আছে।",
   "You have %lld unread emails. The newest are from %@.": "আপনার %lld টি না-পড়া ইমেল আছে। সবচেয়ে নতুনগুলো %@ এর কাছ থেকে।",
-  "Your colour, background and how emails look in dark mode.": "আপনার রঙ, পটভূমি এবং ডার্ক মোডে ইমেল কেমন দেখায়।",
-  "Your inbox is all read.": "ইনবক্সের সব ইমেল পড়া হয়েছে।"
+  "Your inbox is all read.": "ইনবক্সের সব ইমেল পড়া হয়েছে।",
+  "Folders follow the order you set in Fastmail or your provider, until you move them here. This only changes this device. Hidden folders still show in Move to and in search.": "এখানে সরানো পর্যন্ত ফোল্ডারগুলো Fastmail বা আপনার প্রদানকারীতে রাখা ক্রম মেনে চলে। শুধু এই ডিভাইস বদলায়। লুকানো ফোল্ডার এখনও সরান এবং অনুসন্ধানে দেখা যায়।",
+  "Folders in %@": "%@ এর ফোল্ডার",
+  "Hide %@": "%@ লুকান",
+  "Hide from sidebar": "সাইডবার থেকে লুকান",
+  "Move %@ down": "%@ নিচে সরান",
+  "Move %@ up": "%@ উপরে সরান",
+  "Move down": "নিচে সরান",
+  "Move up": "উপরে সরান",
+  "Show %@": "%@ দেখান",
+  "Show in the sidebar": "সাইডবারে দেখান",
+  "Use another app for your calendar or contacts? Turn them off here to keep the sidebar tidy.": "ক্যালেন্ডার বা পরিচিতির জন্য অন্য অ্যাপ ব্যবহার করেন? সাইডবার গোছানো রাখতে এখানে সেগুলো বন্ধ করুন।",
+  "Use the server's order and show everything": "সার্ভারের ক্রম ব্যবহার করুন ও সব দেখান",
+  "Your colour, background, sidebar and how emails look in dark mode.": "আপনার রং, পটভূমি, সাইডবার এবং ডার্ক মোডে ইমেল কেমন দেখায়।"
 }
