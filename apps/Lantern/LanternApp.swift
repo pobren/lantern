@@ -33,6 +33,10 @@ struct LanternApp: App {
         WindowGroup(id: MacBackground.mainWindow) {
             window.frame(minWidth: 900, minHeight: 580)
         }
+        // The window can't be made smaller than its contents. Without this, a smaller window cut the contents off at
+        // the top and bottom: the first emails and folders sat under the toolbar and the lists wouldn't scroll to
+        // them (Paul, 17 Dec 2026).
+        .windowResizability(.contentMinSize)
         .commands {
             CommandGroup(replacing: .newItem) {
                 Button("New message") { NotificationCenter.default.post(name: .lanternCompose, object: nil) }
