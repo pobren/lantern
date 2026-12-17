@@ -267,14 +267,9 @@ struct ReadingPane: View {
                       document: saving, contentType: .emailMessage, defaultFilename: EmailFile.name(for: shown)) { _ in saving = nil }
         .sheet(item: $headersOf) { e in HeadersSheet(email: e, account: item.account).environmentObject(store) }
         .sheet(isPresented: $pickingLabels) { LabelPicker(target: .one(item)).environmentObject(store) }
-        #if os(macOS)
-        // Customisable on the Mac (Chris W., 16 Dec 2026): View > Customise Toolbar, or right click the toolbar, to
-        // reorder the buttons and hide the ones you don't use. macOS remembers the layout. (Taken out for build 375 by
-        // mistake: the cut off lists were the Get started box, not this.)
-        .toolbar(id: "reading") { macTools }
-        #else
+        // A customisable toolbar (.toolbar(id:)) was tried for Chris W. in builds 373 and 383; with it, clicking an email
+        // closed the Mac app (Paul, 17 Dec 2026), so the toolbar is fixed again until it can be tested on a Mac.
         .toolbar { tools }
-        #endif
         #if os(macOS)
         .touchBar { touchBarButtons }
         #endif
@@ -403,48 +398,6 @@ struct ReadingPane: View {
     }
 
     // MARK: Actions
-
-    #if os(macOS)
-    /// The Mac's reading toolbar, one item per button so each can be moved or hidden.
-    @ToolbarContentBuilder private var macTools: some CustomizableToolbarContent {
-        if store.isEditableDraft(item, shown) {
-            ToolbarItem(id: "editDraft") {
-                Button { editDraft() } label: { Label("Edit draft", systemImage: "pencil") }
-                    .help("Carry on writing this draft (⌘E)").foregroundStyle(Look.accent)
-            }
-        }
-        // Grouped because a toolbar builder takes at most ten items.
-        Group {
-        ToolbarItem(id: "reply") {
-            Button { reply(all: false) } label: { Label("Reply", systemImage: "arrowshape.turn.up.left") }.help("Reply (⌘R)").foregroundStyle(Look.accent)
-        }
-        ToolbarItem(id: "replyAll") {
-            Button { reply(all: true) } label: { Label("Reply all", systemImage: "arrowshape.turn.up.left.2") }.help("Reply all (⇧⌘R)").foregroundStyle(Look.accent)
-        }
-        ToolbarItem(id: "forward") {
-            Button { forward() } label: { Label("Forward", systemImage: "arrowshape.turn.up.right") }.help("Forward (⇧⌘F)").foregroundStyle(Look.accent)
-        }
-        ToolbarItem(id: "archive") {
-            Button { Task { await store.archive(item) } } label: { Label("Archive", systemImage: "archivebox") }
-                .help("Archive (⌃⌘A)").foregroundStyle(Look.accent)
-        }
-        }
-        Group {
-        ToolbarItem(id: "snooze") { SnoozeMenu(item: item).help("Snooze: back in your inbox later").foregroundStyle(Look.accent) }
-        ToolbarItem(id: "delete") {
-            Button { Task { await store.delete(item) } } label: { Label("Delete", systemImage: "trash") }
-                .help("Delete (⌘⌫)").foregroundStyle(Look.accent)
-        }
-        ToolbarItem(id: "move") { MoveMenu(item: item).help("Move to a folder").foregroundStyle(Look.accent) }
-        ToolbarItem(id: "labels") {
-            Button { pickingLabels = true } label: { Label("Labels", systemImage: "tag") }
-                .help("Add or take off labels (⇧⌘T)").foregroundStyle(Look.accent)
-        }
-        ToolbarItem(id: "spam") { spamButton.foregroundStyle(Look.accent) }
-        ToolbarItem(id: "more") { more.foregroundStyle(Look.accent) }
-        }
-    }
-    #endif
 
     @ToolbarContentBuilder private var tools: some ToolbarContent {
         #if os(macOS)
