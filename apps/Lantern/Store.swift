@@ -509,7 +509,9 @@ final class Store: ObservableObject {
             guard let c = only.condition else { return f }
             return ["operator": "AND", "conditions": [f, c]]
         }
-        if list.isEmpty || offline {
+        // Saved mail can't answer label:, from: and the like (it would match the words as plain text and flash the
+        // wrong emails before the server's answer, Paul 17 Dec 2026), so those wait for the server unless offline.
+        if (list.isEmpty && !SearchQuery(words).narrowed) || offline {
             let saved = await savedItems(words: words, folder: wanted, scope: scope, limit: listLimit).filter { only.matches($0.email) }
             if current() && (!saved.isEmpty || offline) {
                 list = saved
