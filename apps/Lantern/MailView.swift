@@ -401,6 +401,10 @@ struct Sidebar: View {
         .onChange(of: showingCalendar?.wrappedValue) { _, on in if on == true { chosen = nil } }
         .onChange(of: naming?.id) { _, _ in folderName = naming?.renaming == true ? (naming?.box?.name ?? "") : "" }
         .listStyle(.sidebar)
+        #if os(macOS)
+        // The folder icons take the colour theme; on the Mac they would otherwise follow the system accent colour.
+        .listItemTint(Look.accent)
+        #endif
         .modifier(SolidForScreenshots())
         .navigationTitle("Mail")
         #if os(macOS)

@@ -18,6 +18,7 @@ struct LanternApp: App {
     @Environment(\.scenePhase) private var phase
     /// The colour theme (Settings, Appearance): every window takes its tint from it, and changes at once.
     @AppStorage(Theme.key) private var theme = Theme.blue
+    @AppStorage(Paper.key) private var paper = Paper.system
     static let refreshTask = "dev.paulobrien.lantern.refresh"
 
     init() {
@@ -124,6 +125,10 @@ struct LanternApp: App {
         RootView()
             .environmentObject(store)
             .tint(theme.colour)
+            // Look.accent, Look.paper and Look.ground are read when drawn, so redraw every view that watches the store
+            // when the colour or background changes (Paul, 17 Dec 2026: picking a colour on the Mac changed nothing).
+            .onChange(of: theme) { _, _ in store.objectWillChange.send() }
+            .onChange(of: paper) { _, _ in store.objectWillChange.send() }
             .task { await Notifier.ask() }
     }
 }
