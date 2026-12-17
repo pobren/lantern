@@ -404,6 +404,10 @@ struct Sidebar: View {
         #if os(macOS)
         // The folder icons take the colour theme; on the Mac they would otherwise follow the system accent colour.
         .listItemTint(Look.accent)
+        // A soft wash of the theme colour behind the folders, so the theme shows (Paul, 17 Dec 2026: "the colour
+        // change is very small").
+        .scrollContentBackground(.hidden)
+        .background(Look.accent.opacity(0.10))
         #endif
         .modifier(SolidForScreenshots())
         .navigationTitle("Mail")

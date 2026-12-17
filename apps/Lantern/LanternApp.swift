@@ -129,6 +129,10 @@ struct LanternApp: App {
         RootView()
             .environmentObject(store)
             .tint(theme.colour)
+            #if os(macOS)
+            // The highlight on the chosen folder and email takes the theme too (the older accentColor still reaches it).
+            .accentColor(theme.colour)
+            #endif
             // Look.accent, Look.paper and Look.ground are read when drawn, so redraw every view that watches the store
             // when the colour or background changes (Paul, 17 Dec 2026: picking a colour on the Mac changed nothing).
             .onChange(of: theme) { _, _ in store.objectWillChange.send() }
