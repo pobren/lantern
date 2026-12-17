@@ -579,6 +579,13 @@ struct MessageList: View {
                     .accessibilityIdentifier("email-row")
                     .tag(item.id)
                     .onDrag { NSItemProvider(object: item.id as NSString) }
+                    // A label dragged from the sidebar onto an email adds that label to it (Paul, 17 Dec 2026).
+                    .dropDestination(for: String.self) { values, _ in
+                        let keys = values.compactMap { $0.hasPrefix(MailLabels.dragPrefix) ? String($0.dropFirst(MailLabels.dragPrefix.count)) : nil }
+                        guard !keys.isEmpty else { return false }
+                        Task { for k in keys { await store.setMailLabel(item, k, on: true) } }
+                        return true
+                    }
                     #if os(macOS)
                     // On the Mac, dragging a row (to drop it on a folder) can stop a click from choosing it in the list,
                     // so the email never opened and the reading pane kept saying "No conversation selected" (Matt,
