@@ -402,6 +402,7 @@ struct ReadingPane: View {
     @ToolbarContentBuilder private var tools: some ToolbarContent {
         #if os(macOS)
         ToolbarItemGroup {
+            Group {
             replyButtons
             Divider()
             Button { Task { await store.archive(item) } } label: { Label("Archive", systemImage: "archivebox") }
@@ -414,6 +415,9 @@ struct ReadingPane: View {
                 .help("Add or take off labels (⇧⌘T)")
             spamButton
             more
+            }
+            // The buttons take the theme colour, so the theme shows on the Mac (Paul, 17 Dec 2026).
+            .foregroundStyle(Look.accent)
         }
         #else
         ToolbarItemGroup(placement: .bottomBar) {
