@@ -16,6 +16,9 @@ struct LanternApp: App {
     @UIApplicationDelegateAdaptor(PushAppDelegate.self) private var push
     #endif
     @Environment(\.scenePhase) private var phase
+    /// The colour theme (Settings, Appearance): every window takes its tint from it, and changes at once.
+    @AppStorage(Theme.key) private var theme = Theme.blue
+    @AppStorage(Paper.key) private var paper = Paper.system
     static let refreshTask = "dev.paulobrien.lantern.refresh"
 
     init() {
@@ -30,6 +33,10 @@ struct LanternApp: App {
         WindowGroup(id: MacBackground.mainWindow) {
             window.frame(minWidth: 900, minHeight: 580)
         }
+        // The window can't be made smaller than its contents. Without this, a smaller window cut the contents off at
+        // the top and bottom: the first emails and folders sat under the toolbar and the lists wouldn't scroll to
+        // them (Paul, 17 Dec 2026).
+        .windowResizability(.contentMinSize)
         .commands {
             CommandGroup(replacing: .newItem) {
                 Button("New message") { NotificationCenter.default.post(name: .lanternCompose, object: nil) }
@@ -50,7 +57,7 @@ struct LanternApp: App {
             if let ref {
                 MessageWindow(ref: ref)
                     .environmentObject(store)
-                    .tint(Look.accent)
+                    .tint(theme.colour)
                     .frame(minWidth: 520, minHeight: 420)
             }
         }
@@ -61,8 +68,14 @@ struct LanternApp: App {
         .defaultSize(width: 720, height: 640)
 
         Settings {
-            SettingsView().environmentObject(store)
+            SettingsView().environmentObject(store).tint(theme.colour)
         }
+
+        // Help > Keyboard shortcuts (see KeyboardShortcuts.swift).
+        Window("Keyboard shortcuts", id: "shortcuts") {
+            KeyboardShortcutsView().tint(theme.colour)
+        }
+        .windowResizability(.contentSize)
 
         // The envelope in the menu bar: alerts keep coming with every window closed (see MacBackground).
         MenuBarExtra(isInserted: $menuBar) {
@@ -107,7 +120,7 @@ struct LanternApp: App {
             if let id {
                 ComposeWindow(id: id)
                     .environmentObject(store)
-                    .tint(Look.accent)
+                    .tint(theme.colour)
             }
         }
     }
@@ -115,7 +128,15 @@ struct LanternApp: App {
     private var window: some View {
         RootView()
             .environmentObject(store)
-            .tint(Look.accent)
+            .tint(theme.colour)
+            #if os(macOS)
+            // The highlight on the chosen folder and email takes the theme too (the older accentColor still reaches it).
+            .accentColor(theme.colour)
+            #endif
+            // Look.accent, Look.paper and Look.ground are read when drawn, so redraw every view that watches the store
+            // when the colour or background changes (Paul, 17 Dec 2026: picking a colour on the Mac changed nothing).
+            .onChange(of: theme) { _, _ in store.objectWillChange.send() }
+            .onChange(of: paper) { _, _ in store.objectWillChange.send() }
             .task { await Notifier.ask() }
     }
 }

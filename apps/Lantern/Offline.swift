@@ -110,18 +110,21 @@ extension Store {
         await cache.saveValue(s.mailboxes, as: "mailboxes", account: s.id)
         await cache.saveValue(s.identities, as: "identities", account: s.id)
         await cache.save(s.inbox, account: s.id)
+        Spotlight.index(s.inbox, account: s.account)
     }
 
     func remember(_ items: [Item]) async {
         for (id, group) in Dictionary(grouping: items, by: { $0.account.id }) {
             guard let s = state(id: id), !isSample(s) else { continue }
             await cache.save(group.map(\.email), account: id)
+            Spotlight.index(group.map(\.email), account: s.account)
         }
     }
 
     func remember(_ emails: [Email], in s: AccountState) async {
         guard !isSample(s) else { return }
         await cache.save(emails, account: s.id)
+        Spotlight.index(emails, account: s.account)
     }
 
     // MARK: Changes made offline

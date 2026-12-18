@@ -12,7 +12,7 @@ struct JMAPConnectWatch: App {
 
     var body: some Scene {
         WindowGroup {
-            InboxView().environmentObject(mail)
+            InboxView().environmentObject(mail).tint(mail.theme.colour)
         }
     }
 }
@@ -25,6 +25,8 @@ final class WatchStore: NSObject, ObservableObject, WCSessionDelegate {
     @Published var problem: String?
     @Published var accounts: [WatchAccount] = WatchAccounts.all
     @Published var sample = WatchAccounts.sample
+    /// The colour theme from the iPhone (Settings, Appearance).
+    @Published var theme = Theme.current
     private var clients: [String: WatchJMAP] = [:]
 
     override init() {
@@ -155,6 +157,7 @@ final class WatchStore: NSObject, ObservableObject, WCSessionDelegate {
         accounts = WatchAccounts.all
         sample = WatchAccounts.sample
         replies = WatchAccounts.replies
+        theme = Theme.current
         if accounts.isEmpty {
             emails = []
             UserDefaults.standard.removeObject(forKey: Self.cacheKey)

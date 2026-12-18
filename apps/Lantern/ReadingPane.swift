@@ -10,6 +10,11 @@ struct ReadingPane: View {
     @AppStorage("remoteImages") private var remoteImages = true
     @AppStorage(Trackers.key) private var blockTrackers = true
     @AppStorage(PrivateAI.key) private var aiOn = false
+    @AppStorage(DarkEmails.key) private var darkEmails = true
+    @Environment(\.colorScheme) private var scheme
+    /// Show as sent: this email on white, as designed, even in dark mode (back to dark on the next email).
+    @State private var asSent = false
+    private var dark: Bool { scheme == .dark && darkEmails && !asSent }
     /// The email with its trackers taken out, worked out once each time the email or the setting changes.
     @State private var cleaned: (html: String, blocked: Int)?
     private var blocked: Int { cleaned?.blocked ?? 0 }
@@ -224,7 +229,7 @@ struct ReadingPane: View {
                 if let page {
                     // A white margin around every email, like Apple Mail, even when the email's own styles
                     // take its edges away.
-                    EmailWebView(html: cleaned?.html ?? page.html, remoteImages: remoteImages || showImagesOnce,
+                    EmailWebView(html: cleaned?.html ?? page.html, remoteImages: remoteImages || showImagesOnce, dark: dark,
                                  onScroll: { scrolled($0) })
                         #if os(macOS)
                         .padding(.horizontal, 24).padding(.top, 10)
@@ -247,7 +252,7 @@ struct ReadingPane: View {
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .background(Color.white)
+            .background(dark ? Color(red: 0x1C / 255, green: 0x1C / 255, blue: 0x1E / 255) : Color.white)
         }
         #if os(macOS)
         .onChange(of: page?.html, initial: true) { _, html in
@@ -262,6 +267,8 @@ struct ReadingPane: View {
                       document: saving, contentType: .emailMessage, defaultFilename: EmailFile.name(for: shown)) { _ in saving = nil }
         .sheet(item: $headersOf) { e in HeadersSheet(email: e, account: item.account).environmentObject(store) }
         .sheet(isPresented: $pickingLabels) { LabelPicker(target: .one(item)).environmentObject(store) }
+        // A customisable toolbar (.toolbar(id:)) was tried for Chris W. in builds 373 and 383; with it, clicking an email
+        // closed the Mac app (Paul, 17 Dec 2026), so the toolbar is fixed again until it can be tested on a Mac.
         .toolbar { tools }
         #if os(macOS)
         .touchBar { touchBarButtons }
@@ -359,6 +366,7 @@ struct ReadingPane: View {
         page = nil
         failed = false
         showImagesOnce = false
+        asSent = false
         unsub = nil
         unsubDone = nil
         waiting = nil
@@ -394,6 +402,7 @@ struct ReadingPane: View {
     @ToolbarContentBuilder private var tools: some ToolbarContent {
         #if os(macOS)
         ToolbarItemGroup {
+            Group {
             replyButtons
             Divider()
             Button { Task { await store.archive(item) } } label: { Label("Archive", systemImage: "archivebox") }
@@ -406,6 +415,9 @@ struct ReadingPane: View {
                 .help("Add or take off labels (⇧⌘T)")
             spamButton
             more
+            }
+            // The buttons take the theme colour, so the theme shows on the Mac (Paul, 17 Dec 2026).
+            .foregroundStyle(Look.accent)
         }
         #else
         ToolbarItemGroup(placement: .bottomBar) {
@@ -551,6 +563,12 @@ struct ReadingPane: View {
                 .keyboardShortcut("s", modifiers: [.command, .shift])
             Button { headersOf = shown } label: { Label("Show headers", systemImage: "list.bullet.rectangle") }
                 .help("See every header, the SPF, DKIM and DMARC results and the full source (⌥⌘U)")
+            if scheme == .dark && darkEmails {
+                Button { asSent.toggle() } label: {
+                    Label(asSent ? "Show in dark" : "Show as sent", systemImage: asSent ? "moon.fill" : "sun.max")
+                }
+                .help("See this email on white, the way its sender designed it")
+            }
         } label: { Label("More", systemImage: "ellipsis.circle") }
     }
 

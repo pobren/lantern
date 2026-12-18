@@ -16,6 +16,8 @@
 import SwiftUI
 
 enum MailLabels {
+    /// Marks a label being dragged from the sidebar, so an email row can tell it from a dragged email.
+    static let dragPrefix = "jclabel:"
     static let prefix = "$label:"
     static let legacyPrefix = "$color:"
     /// Stalwart keeps keywords up to 128 bytes; Bulwark keeps ids well under that.
@@ -322,6 +324,7 @@ struct LabelEditChoices: View {
                 }
             }
         } label: { Label("Colour", systemImage: "paintpalette") }
+        Button { SidebarLayout.shared.setLabelHidden(keyword, true) } label: { Label("Hide from sidebar", systemImage: "eye.slash") }
         Button(role: .destructive) { LabelEditor.shared.deleting = keyword } label: { Label("Delete label", systemImage: "trash") }
     }
 }
@@ -393,6 +396,7 @@ struct LabelPicker: View {
     @AppStorage(Store.labelsKey) private var fastmailLabels = false
     let target: LabelTarget
     @State private var find = ""
+    @FocusState private var searching: Bool
 
     private var items: [Item] {
         switch target {
@@ -414,48 +418,73 @@ struct LabelPicker: View {
         return k
     }
 
+    // Laid out like Gmail's "Label as" (Paul, 17 Dec 2026): a heading, a search box at the top, a tick box per label
+    // with its colour, "Create" for a new name, and Done at the bottom.
     var body: some View {
-        NavigationStack {
-            List {
-                if let k = newKeyword {
-                    Button {
-                        book.add(k, name: find.trimmingCharacters(in: .whitespaces))
-                        toggle(k)
-                        find = ""
-                    } label: { Label("New label \"\(find.trimmingCharacters(in: .whitespaces))\"", systemImage: "plus.circle") }
+        VStack(spacing: 0) {
+            HStack {
+                Text("Labels").font(.headline)
+                Spacer()
+                Button { dismiss() } label: { Label("Done", systemImage: "checkmark") }
+                    .buttonStyle(.borderedProminent)
+                    .keyboardShortcut(.defaultAction)
+            }
+            .padding(.horizontal, 16).padding(.top, 14).padding(.bottom, 10)
+            HStack(spacing: 8) {
+                Image(systemName: "magnifyingglass").foregroundStyle(.secondary)
+                TextField("Find or make a label", text: $find)
+                    .textFieldStyle(.plain)
+                    .focused($searching)
+                    .onSubmit {
+                        if let k = newKeyword { create(k) } else if let k = shown.first { toggle(k) }
+                    }
+                if !find.isEmpty {
+                    Button { find = "" } label: { Image(systemName: "xmark.circle.fill").foregroundStyle(.secondary) }
+                        .buttonStyle(.plain).accessibilityLabel("Clear search")
                 }
-                if book.all.isEmpty && newKeyword == nil {
-                    Text("No labels yet. Type a name above to make one.").foregroundStyle(.secondary)
-                }
-                Section {
+            }
+            .padding(.horizontal, 10).padding(.vertical, 7)
+            .background(RoundedRectangle(cornerRadius: 8).fill(Color.secondary.opacity(0.12)))
+            .padding(.horizontal, 16).padding(.bottom, 8)
+            Divider()
+            ScrollView {
+                VStack(alignment: .leading, spacing: 0) {
+                    if book.all.isEmpty && newKeyword == nil {
+                        Text("No labels yet. Type a name above to make one.")
+                            .foregroundStyle(.secondary).padding(16)
+                    }
                     ForEach(shown, id: \.self) { k in
                         Button { toggle(k) } label: {
                             HStack(spacing: 10) {
-                                Circle().fill(book.colour(k)).frame(width: 10, height: 10)
-                                Text(find.isEmpty ? book.name(k) : book.fullName(k))
+                                Image(systemName: has(k) ? "checkmark.square.fill" : "square")
+                                    .font(.title3)
+                                    .foregroundStyle(has(k) ? Look.accent : Color.secondary)
+                                Image(systemName: "tag.fill").foregroundStyle(book.colour(k))
+                                Text(find.isEmpty ? book.name(k) : book.fullName(k)).lineLimit(1)
                                     .padding(.leading, find.isEmpty ? CGFloat(MailLabels.depth(k)) * 16 : 0)
                                 Spacer()
-                                if has(k) { Image(systemName: "checkmark").foregroundStyle(Look.accent) }
                             }
+                            .padding(.horizontal, 16).padding(.vertical, 8)
                             .contentShape(Rectangle())
                         }
                         .buttonStyle(.plain)
                         .accessibilityAddTraits(has(k) ? .isSelected : [])
                         .contextMenu { LabelEditChoices(keyword: k) }
-                        .swipeActions { Button { LabelEditor.shared.rename(k) } label: { Label("Rename", systemImage: "pencil") } }
                     }
-                }
-                if fastmailLabels, case .one(let item) = target {
-                    Section("Fastmail labels") {
+                    if fastmailLabels, case .one(let item) = target {
+                        Text("Fastmail labels").font(.caption).foregroundStyle(.secondary)
+                            .padding(.horizontal, 16).padding(.top, 12).padding(.bottom, 4)
                         ForEach(store.labels(for: item)) { entry in
                             let on = item.email.mailboxIds[entry.box.id] == true
                             Button { Task { await store.setLabel(item, entry.box, on: !on) } } label: {
-                                HStack {
+                                HStack(spacing: 10) {
+                                    Image(systemName: on ? "checkmark.square.fill" : "square")
+                                        .font(.title3).foregroundStyle(on ? Look.accent : Color.secondary)
                                     Image(systemName: "folder").foregroundStyle(.secondary)
                                     Text(entry.box.name).padding(.leading, CGFloat(entry.depth) * 16)
                                     Spacer()
-                                    if on { Image(systemName: "checkmark").foregroundStyle(Look.accent) }
                                 }
+                                .padding(.horizontal, 16).padding(.vertical, 8)
                                 .contentShape(Rectangle())
                             }
                             .buttonStyle(.plain)
@@ -463,23 +492,30 @@ struct LabelPicker: View {
                     }
                 }
             }
-            .searchable(text: $find, prompt: "Find or make a label")
-            .labelEditing(inPicker: true)
-            .onAppear { LabelEditor.shared.pickersOpen += 1 }
-            .onDisappear { LabelEditor.shared.pickersOpen = max(0, LabelEditor.shared.pickersOpen - 1) }
-            .navigationTitle("Labels")
-            #if os(iOS)
-            .navigationBarTitleDisplayMode(.inline)
-            #endif
-            .toolbar {
-                ToolbarItem(placement: .confirmationAction) {
-                    Button { dismiss() } label: { Label("Done", systemImage: "checkmark") }
+            if let k = newKeyword {
+                Divider()
+                Button { create(k) } label: {
+                    Label("New label \"\(find.trimmingCharacters(in: .whitespaces))\"", systemImage: "plus")
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .contentShape(Rectangle())
                 }
+                .buttonStyle(.plain)
+                .foregroundStyle(Look.accent)
+                .padding(.horizontal, 16).padding(.vertical, 12)
             }
         }
+        .labelEditing(inPicker: true)
+        .onAppear { LabelEditor.shared.pickersOpen += 1; searching = true }
+        .onDisappear { LabelEditor.shared.pickersOpen = max(0, LabelEditor.shared.pickersOpen - 1) }
         #if os(macOS)
-        .frame(minWidth: 360, idealWidth: 400, minHeight: 380, idealHeight: 480)
+        .frame(width: 320, height: 420)
         #endif
+    }
+
+    private func create(_ k: String) {
+        book.add(k, name: find.trimmingCharacters(in: .whitespaces))
+        toggle(k)
+        find = ""
     }
 
     private func toggle(_ keyword: String) {
@@ -495,12 +531,14 @@ struct LabelPicker: View {
 struct LabelRows: View {
     @EnvironmentObject var store: Store
     @ObservedObject private var book = LabelBook.shared
+    @ObservedObject private var layout = SidebarLayout.shared
     let opened: () -> Void
 
     var body: some View {
-        if !book.all.isEmpty {
+        let shown = layout.arrangeLabels(book.all).filter { !layout.hiddenLabels.contains($0) }
+        if !shown.isEmpty {
             Section("Labels") {
-                ForEach(book.all, id: \.self) { k in
+                ForEach(shown, id: \.self) { k in
                     let on = store.smartFolder?.id == "label:" + k
                     Button {
                         opened()
@@ -519,6 +557,8 @@ struct LabelRows: View {
                     .listRowBackground(on ? RoundedRectangle(cornerRadius: 6).fill(Look.accent.opacity(0.22)).padding(.horizontal, 10) : nil)
                     .contextMenu { LabelEditChoices(keyword: k) }
                     .swipeActions { Button { LabelEditor.shared.rename(k) } label: { Label("Rename", systemImage: "pencil") } }
+                    // Drag a label onto an email in the list to add it.
+                    .onDrag { NSItemProvider(object: (MailLabels.dragPrefix + k) as NSString) }
                 }
             }
         }

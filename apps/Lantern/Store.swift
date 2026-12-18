@@ -84,8 +84,18 @@ final class AccountState: ObservableObject, Identifiable {
         var out: [FolderEntry] = []
         var trail: [String] = []
         func add(_ parent: String?, _ depth: Int) {
-            let children = mailboxes.filter { $0.parentId == parent }
-                .sorted { ($0.rank, $0.sortOrder ?? 0, $0.name.lowercased()) < ($1.rank, $1.sortOrder ?? 0, $1.name.lowercased()) }
+            // The server's order, as Fastmail's own sidebar shows it (Chris W., 16 Dec 2026: emoji folders came out in
+            // a different place). Inbox always first; then the server's sortOrder; the usual folders before your own
+            // when sortOrder ties; then names compared the way Finder and Fastmail do, so emoji and numbers sort as
+            // people expect rather than by character code. Then your own order from Sidebar settings, if you've set one.
+            let sorted = mailboxes.filter { $0.parentId == parent }.sorted { a, b in
+                let ai = a.role == "inbox" ? 0 : 1, bi = b.role == "inbox" ? 0 : 1
+                if ai != bi { return ai < bi }
+                if (a.sortOrder ?? 0) != (b.sortOrder ?? 0) { return (a.sortOrder ?? 0) < (b.sortOrder ?? 0) }
+                if a.rank != b.rank { return a.rank < b.rank }
+                return a.name.localizedStandardCompare(b.name) == .orderedAscending
+            }
+            let children = SidebarLayout.shared.arrange(sorted, account: account.id, parent: parent)
             for c in children {
                 out.append(FolderEntry(box: c, depth: depth, ancestors: trail,
                                        hasChildren: mailboxes.contains { $0.parentId == c.id }))
@@ -344,6 +354,7 @@ final class Store: ObservableObject {
         syncs[state.id] = nil
         let gone = state.id
         Task { await cache.clear(account: gone, keepPending: false); await countOutbox() }
+        Spotlight.forget(account: gone)
         if let secret = Keychain.read(state.id), FastmailOAuth.isOAuth(secret) {
             // Instant alerts are stopped first, while the sign in still works; then Fastmail is told we're done.
             Task {
@@ -498,7 +509,9 @@ final class Store: ObservableObject {
             guard let c = only.condition else { return f }
             return ["operator": "AND", "conditions": [f, c]]
         }
-        if list.isEmpty || offline {
+        // Saved mail can't answer label:, from: and the like (it would match the words as plain text and flash the
+        // wrong emails before the server's answer, Paul 17 Dec 2026), so those wait for the server unless offline.
+        if (list.isEmpty && !SearchQuery(words).narrowed) || offline {
             let saved = await savedItems(words: words, folder: wanted, scope: scope, limit: listLimit).filter { only.matches($0.email) }
             if current() && (!saved.isEmpty || offline) {
                 list = saved

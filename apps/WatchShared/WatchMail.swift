@@ -81,6 +81,8 @@ enum WatchAccounts {
         if let replies = context["replies"] as? [String], let data = try? JSONEncoder().encode(replies) { write("replies", data) }
         if let data = try? JSONEncoder().encode(list) { write("list", data) }
         if context["sample"] as? Bool == true { write("sample", Data("1".utf8)) } else { delete("sample") }
+        // The colour theme chosen on the iPhone (1.6), so the Watch matches.
+        if let theme = context["theme"] as? String { UserDefaults.standard.set(theme, forKey: Theme.key) }
     }
 
     /// The short replies to offer under Reply, as set on the iPhone (Settings, Apple Watch).

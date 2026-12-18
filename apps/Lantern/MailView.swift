@@ -166,6 +166,31 @@ struct RootView: View {
         .sheet(item: $store.labelPicking) { LabelPicker(target: $0).environmentObject(store) }
         .labelEditing()
         .onReceive(NotificationCenter.default.publisher(for: .lanternCompose)) { _ in composing = ComposeDraft.new(store: store) }
+        // A new email from Siri, Shortcuts or a mail link, and a search from Shortcuts (MailIntents.swift).
+        .onReceive(MailLinks.shared.$compose) { draft in
+            guard let draft else { return }
+            MailLinks.shared.compose = nil
+            if store.hasAccounts { composing = draft }
+        }
+        .onReceive(MailLinks.shared.$search) { words in
+            guard let words, !words.isEmpty else { return }
+            MailLinks.shared.search = nil
+            contacts = false; newsletters = false; calendar = false
+            store.searchScope = .allMail
+            store.search = words
+            Task { await store.reloadList() }
+        }
+        .onOpenURL { url in _ = MailLinks.shared.open(url, store: store) }
+        #if os(macOS)
+        // Mail links open a new email in this window rather than a second main window.
+        .handlesExternalEvents(preferring: ["mailto"], allowing: ["*"])
+        #endif
+        // An email found in Spotlight opens in the list (Spotlight.swift).
+        .onContinueUserActivity(Spotlight.activity) { activity in
+            guard let ref = Spotlight.ref(activity) else { return }
+            contacts = false; newsletters = false; calendar = false
+            Task { await store.show(ref) }
+        }
         .onReceive(NotificationCenter.default.publisher(for: .lanternContacts)) { _ in if store.hasAccounts { showContacts() } }
         .onReceive(AlertRouter.shared.$pending) { ref in
             guard let ref else { return }
@@ -236,6 +261,7 @@ struct Sidebar: View {
     /// Whether the calendar is showing; picking any folder goes back to mail.
     var showingCalendar: Binding<Bool>? = nil
     @AppStorage(NewslettersModel.key) private var newsletterManager = true
+    @ObservedObject private var layout = SidebarLayout.shared
     /// On iPhone, which screen is showing. The split view sets it to .sidebar when you go back to the folders;
     /// tapping a folder sets it to .content, even when that folder was already open.
     var column: Binding<NavigationSplitViewColumn>? = nil
@@ -278,7 +304,7 @@ struct Sidebar: View {
                     .tag(Folder.allInboxes)
                 // Contacts sits with the Inbox as a place to go, like Fastmail's own sidebar (Paul: an icon by
                 // Settings looked like a profile button).
-                if store.accounts.contains(where: { $0.client.canContacts }) {
+                if layout.shows("contacts"), store.accounts.contains(where: { $0.client.canContacts }) {
                     let on = showingContacts?.wrappedValue == true
                     Button(action: contacts) {
                         Label("Contacts", systemImage: "person.2")
@@ -289,7 +315,7 @@ struct Sidebar: View {
                     // Highlighted like a chosen folder while Contacts is open.
                     .listRowBackground(on ? RoundedRectangle(cornerRadius: 6).fill(Look.accent.opacity(0.22)).padding(.horizontal, 10) : nil)
                 }
-                if store.accounts.contains(where: CalendarModel.supports) {
+                if layout.shows("calendar"), store.accounts.contains(where: CalendarModel.supports) {
                     let on = showingCalendar?.wrappedValue == true
                     Button(action: calendar) {
                         Label("Calendar", systemImage: "calendar")
@@ -327,7 +353,8 @@ struct Sidebar: View {
             ForEach(store.shownAccounts) { s in
                 Section {
                     ForEach(s.tree) { entry in
-                        if !(store.accounts.count == 1 && entry.box.role == "inbox") && !store.isHidden(entry, in: s) {
+                        if !(store.accounts.count == 1 && entry.box.role == "inbox") && !store.isHidden(entry, in: s)
+                            && !layout.isHidden(entry.box, account: s.id) && !entry.ancestors.contains(where: { a in layout.hiddenFolders.contains(s.id + "/" + a) }) {
                             FolderRow(entry: entry, state: s, naming: $naming)
                                 .tag(Folder.mailbox(account: s.id, id: entry.box.id))
                         }
@@ -342,14 +369,14 @@ struct Sidebar: View {
                     }
                 }
             }
-            #if os(iOS)
-            // Get started: a short checklist for new people, under the folders (GetStarted.swift).
+            // Get started: a short checklist for new people, under the folders (GetStarted.swift). Inside the list on
+            // the Mac too, so it scrolls with the folders: pinned under the list it made the sidebar taller than the
+            // window, which pushed the whole window up under the toolbar and stopped the lists scrolling (Paul, 17 Dec 2026).
             Section {
                 GetStartedCard()
                     .listRowInsets(EdgeInsets(top: 4, leading: 12, bottom: 4, trailing: 12))
                     .listRowBackground(Color.clear)
             }
-            #endif
         }
         .alert(naming?.title ?? "", isPresented: Binding(get: { naming != nil }, set: { if !$0 { naming = nil } })) {
             TextField("Name", text: $folderName)
@@ -374,15 +401,20 @@ struct Sidebar: View {
         .onChange(of: showingCalendar?.wrappedValue) { _, on in if on == true { chosen = nil } }
         .onChange(of: naming?.id) { _, _ in folderName = naming?.renaming == true ? (naming?.box?.name ?? "") : "" }
         .listStyle(.sidebar)
+        #if os(macOS)
+        // The folder icons take the colour theme; on the Mac they would otherwise follow the system accent colour.
+        .listItemTint(Look.accent)
+        // A soft wash of the theme colour behind the folders, so the theme shows (Paul, 17 Dec 2026: "the colour
+        // change is very small").
+        .scrollContentBackground(.hidden)
+        .background(Look.accent.opacity(0.10))
+        #endif
         .modifier(SolidForScreenshots())
         .navigationTitle("Mail")
         #if os(macOS)
         .navigationSplitViewColumnWidth(min: 190, ideal: 220, max: 300)
         .safeAreaInset(edge: .bottom, spacing: 0) {
             VStack(spacing: 0) {
-                // Get started: a short checklist for new people, above New message (GetStarted.swift).
-                GetStartedCard()
-                    .padding(.horizontal, 10).padding(.bottom, 8)
                 Divider()
                 HStack {
                     Button(action: compose) { Label("New message", systemImage: "square.and.pencil") }
@@ -459,6 +491,15 @@ struct FolderRow: View {
             Button { naming = Naming(state: state, box: box, renaming: false) } label: { Label("New folder inside", systemImage: "folder.badge.plus") }
             if box.role == nil {
                 Button { naming = Naming(state: state, box: box, renaming: true) } label: { Label("Rename", systemImage: "pencil") }
+            }
+            if SidebarLayout.shared.canMove(box, by: -1, in: state) {
+                Button { SidebarLayout.shared.move(box, by: -1, in: state) } label: { Label("Move up", systemImage: "arrow.up") }
+            }
+            if SidebarLayout.shared.canMove(box, by: 1, in: state) {
+                Button { SidebarLayout.shared.move(box, by: 1, in: state) } label: { Label("Move down", systemImage: "arrow.down") }
+            }
+            if box.role != "inbox" {
+                Button { SidebarLayout.shared.setHidden(box, account: state.id, true) } label: { Label("Hide from sidebar", systemImage: "eye.slash") }
             }
             if entry.hasChildren {
                 Button { store.toggleCollapsed(box, in: state) } label: {
@@ -538,6 +579,13 @@ struct MessageList: View {
                     .accessibilityIdentifier("email-row")
                     .tag(item.id)
                     .onDrag { NSItemProvider(object: item.id as NSString) }
+                    // A label dragged from the sidebar onto an email adds that label to it (Paul, 17 Dec 2026).
+                    .dropDestination(for: String.self) { values, _ in
+                        let keys = values.compactMap { $0.hasPrefix(MailLabels.dragPrefix) ? String($0.dropFirst(MailLabels.dragPrefix.count)) : nil }
+                        guard !keys.isEmpty else { return false }
+                        Task { for k in keys { await store.setMailLabel(item, k, on: true) } }
+                        return true
+                    }
                     #if os(macOS)
                     // On the Mac, dragging a row (to drop it on a folder) can stop a click from choosing it in the list,
                     // so the email never opened and the reading pane kept saying "No conversation selected" (Matt,
@@ -814,14 +862,19 @@ struct Row: View {
     }
 }
 
-/// Every folder of the item's account, to move a conversation into.
+/// Every folder of the item's account, to move a conversation into. Find a folder at the top opens a search box
+/// that finds a folder by any word in its name (Chris W., 16 Dec 2026: typing "linkedin" in a menu jumped to the first
+/// folder starting with L, not to "Pro: LinkedIn").
 struct MoveMenu: View {
     @EnvironmentObject var store: Store
     let item: Item
+    @State private var finding = false
 
     var body: some View {
         Menu {
             if let s = store.state(for: item.account) {
+                Button { finding = true } label: { Label("Find a folder", systemImage: "magnifyingglass") }
+                Divider()
                 ForEach(s.tree) { entry in
                     Button(String(repeating: "  ", count: entry.depth) + entry.box.name) {
                         Task { await store.move(item, to: entry.box) }
@@ -829,6 +882,99 @@ struct MoveMenu: View {
                 }
             }
         } label: { Label("Move to", systemImage: "folder") }
+        .sheet(isPresented: $finding) {
+            if let s = store.state(for: item.account) {
+                FolderFinder(state: s) { box in Task { await store.move(item, to: box) } }
+            }
+        }
+    }
+}
+
+/// A search box over an account's folders: type any part of any word ("linkedin", "bank") and pick from the matches.
+/// Return moves to the top match.
+struct FolderFinder: View {
+    @Environment(\.dismiss) private var dismiss
+    let state: AccountState
+    let pick: (Mailbox) -> Void
+    @State private var typed = ""
+    @FocusState private var focused: Bool
+
+    /// Letters and digits only, without accents or case, so "linkedin" finds "Pro: LinkedIn" and "cafe" finds "Café".
+    static func plain(_ s: String) -> String {
+        s.folding(options: [.caseInsensitive, .diacriticInsensitive], locale: nil)
+            .unicodeScalars.filter { CharacterSet.alphanumerics.contains($0) || $0 == " " }
+            .map(String.init).joined()
+    }
+
+    /// The folder's full path, parents first, as shown under each match.
+    private func path(_ e: FolderEntry) -> String {
+        (e.ancestors.compactMap { state.box(id: $0)?.name } + [e.box.name]).joined(separator: " › ")
+    }
+
+    private var matches: [FolderEntry] {
+        let words = Self.plain(typed).split(separator: " ").map(String.init)
+        guard !words.isEmpty else { return state.tree }
+        let scored: [(FolderEntry, Int)] = state.tree.compactMap { e in
+            let name = Self.plain(e.box.name)
+            let full = Self.plain(path(e))
+            guard words.allSatisfy({ full.contains($0) || full.replacingOccurrences(of: " ", with: "").contains($0) }) else { return nil }
+            // Best first: the name starts with it, then a word in the name does, then anywhere in the path.
+            let nameWords = name.split(separator: " ")
+            let score = name.hasPrefix(words[0]) ? 0 : nameWords.contains { $0.hasPrefix(words[0]) } ? 1 : name.contains(words[0]) ? 2 : 3
+            return (e, score)
+        }
+        return scored.enumerated().sorted { ($0.element.1, $0.offset) < ($1.element.1, $1.offset) }.map(\.element.0)
+    }
+
+    var body: some View {
+        NavigationStack {
+            VStack(spacing: 0) {
+            HStack(spacing: 8) {
+                Image(systemName: "magnifyingglass").foregroundStyle(.secondary)
+                TextField("Folder name", text: $typed)
+                    .textFieldStyle(.plain)
+                    .focused($focused)
+                    .autocorrectionDisabled()
+                    .onSubmit { if let first = matches.first { pick(first.box); dismiss() } }
+            }
+            .padding(10)
+            .background(RoundedRectangle(cornerRadius: 10).fill(Color.secondary.opacity(0.12)))
+            .padding([.horizontal, .top], 12)
+            List {
+                ForEach(matches) { e in
+                    Button {
+                        pick(e.box); dismiss()
+                    } label: {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Label(e.box.name, systemImage: e.box.icon)
+                            if e.depth > 0 {
+                                Text(path(e)).font(.caption).foregroundStyle(.secondary).lineLimit(1)
+                            }
+                        }
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
+            .overlay {
+                if matches.isEmpty { ContentUnavailableView.search(text: typed) }
+            }
+            }
+            .navigationTitle("Move to")
+            #if os(iOS)
+            .navigationBarTitleDisplayMode(.inline)
+            #endif
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button { dismiss() } label: { Label("Cancel", systemImage: "xmark") }
+                }
+            }
+            .onAppear { focused = true }
+        }
+        #if os(macOS)
+        .frame(minWidth: 380, minHeight: 440)
+        #endif
     }
 }
 

@@ -1,5 +1,5 @@
 {
-  "version": "1.5",
+  "version": "1.6",
   "copyright": "2026 Paul O'Brien",
   "primaryCategory": "PRODUCTIVITY",
   "secondaryCategory": "BUSINESS",
@@ -28,7 +28,7 @@
       "APP_DESKTOP": "mac-"
     }
   },
-  "build": "345",
+  "build": "384",
   "keepScreenshots": true,
-  "whatsNew": "Snooze, templates, follow up reminders and a quieter inbox when you need it.\n\n• Snooze an email for later today, this evening, tomorrow, the weekend or a specific time\n• Templates and snippets: save text for repeated use\n• Notify: a reminder sent if someone doesn't reply to an email by a set time\n• Smart folder: Waiting for reply\n• VIP senders: mark contacts as VIP to be alerted when email is received from them\n• Pause inbox: similar to Focus\n• Keep a sender out of the inbox after unsubscribing, so their mail is archived as it arrives\n• On Mac, JMAP Connect sits in the menu bar and keeps alerts coming with its window closed, and can open at login\n• On iPhone, Templates and Hide keyboard buttons sit just above the keyboard\n• Labels: add, search and rename labels, stored the same way as Bulwark so they show up in both apps\n• Show headers: see SPF, DKIM and DMARC results, every header and the full source of any email\n• Sign in to Kagi Mail with your email and app password\n• The Undo notice after Delete or Archive now sits above the buttons, and you can swipe it away\n• Fixed: on iPad, the New message button at the bottom left had gone missing\n• Fixed: on Mac, clicking an email in the list sometimes didn't open it"
+  "whatsNew": "Colour themes, dark emails, Siri and Spotlight.\n\n• Colour themes: pick from eight colours in Settings, Appearance, and your Apple Watch and widgets match\n• On iPhone and iPad, the app icon can change to match your colour\n• Background: Warm paper for a soft cream look in light mode, or True black for dark mode on OLED iPhones\n• Emails now go dark in dark mode, with Show as sent in the More menu for newsletters designed for white\n• Siri and Shortcuts: \"Check my inbox in JMAP Connect\", \"Search mail in JMAP Connect\" and \"New email in JMAP Connect\"\n• Find your mail with Spotlight, from anywhere on your Mac, iPhone or iPad\n• On Mac, choose JMAP Connect as your default email app, so mail links open a new email in it\n• Folders now follow the order you set in Fastmail or your provider\n• Tidy the sidebar: hide Contacts, Calendar, folders or labels, and move folders and labels up or down, in Settings, Appearance\n• Move to has Find a folder: type any part of a folder's name to find it\n• A cleaner label picker with tick boxes, and drag a label from the sidebar onto an email to add it\n• On Mac, Help, Keyboard shortcuts lists every shortcut"
 }
