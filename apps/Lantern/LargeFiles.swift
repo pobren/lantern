@@ -355,7 +355,7 @@ struct LargeFilesSection: View {
                 TextField("Public link address", text: $s.publicBase, prompt: Text(verbatim: "https://files.example.com"))
                     .addressField()
                 Picker("Send as a link from", selection: $s.thresholdMB) {
-                    ForEach([1, 5, 10, 20], id: \.self) { mb in Text("\(mb) MB").tag(mb) }
+                    ForEach([1, 5, 10, 20], id: \.self) { mb in Text(verbatim: "\(mb) MB").tag(mb) }
                 }
                 Picker("Delete links after", selection: $s.keepDays) {
                     Text("Never").tag(0)
