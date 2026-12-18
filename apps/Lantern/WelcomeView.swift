@@ -447,7 +447,7 @@ struct SettingsView: View {
             List {
                 Section {
                     NavigationLink { page("Notifications") { notifications } } label: { Row(title: "Notifications", icon: "bell.badge.fill", tint: .red, detail: alertsDetail) }
-                    NavigationLink { page("Sending and signatures") { sending; addresses } } label: { Row(title: "Sending and signatures", icon: "paperplane.fill", tint: Look.accent) }
+                    NavigationLink { page("Sending and signatures") { sending; addresses; LargeFilesSection() } } label: { Row(title: "Sending and signatures", icon: "paperplane.fill", tint: Look.accent) }
                     NavigationLink { page("Reading") { reading } } label: { Row(title: "Reading", icon: "eye.fill", tint: .teal) }
                     NavigationLink { page("Appearance") { AppearanceSettings() } } label: { Row(title: "Appearance", icon: "paintpalette.fill", tint: .purple, detail: theme.name.localised) }
                     NavigationLink { page("Offline") { OfflineSection() } } label: { Row(title: "Offline", icon: "arrow.down.circle.fill", tint: .green) }
@@ -544,7 +544,7 @@ struct SettingsView: View {
     @ViewBuilder private func macPage(_ p: MacPane) -> some View {
         switch p {
         case .notifications: notifications
-        case .sending: sending; addresses
+        case .sending: sending; addresses; LargeFilesSection()
         case .reading: reading
         case .appearance: AppearanceSettings()
         case .offline: OfflineSection()
@@ -992,7 +992,7 @@ enum MacPane: String, CaseIterable, Identifiable, Hashable {
     var blurb: String {
         switch self {
         case .notifications: return "How JMAP Connect tells you about new mail."
-        case .sending: return "Who your emails come from, where replies go and your signatures."
+        case .sending: return "Who your emails come from, where replies go, your signatures and large files."
         case .reading: return "Pictures and sender photos in the emails you open."
         case .appearance: return "Your colour, background, sidebar and how emails look in dark mode."
         case .offline: return "Mail kept on this Mac, so you can read and search without a connection."
