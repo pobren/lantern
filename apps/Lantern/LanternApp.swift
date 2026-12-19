@@ -138,6 +138,8 @@ struct LanternApp: App {
             .onChange(of: theme) { _, _ in store.objectWillChange.send() }
             .onChange(of: paper) { _, _ in store.objectWillChange.send() }
             .task { await Notifier.ask() }
+            // Large file links past the date you chose are deleted from your storage (LargeFiles.swift).
+            .task { LargeFiles.watchNetwork(); await LargeFiles.removeExpired() }
     }
 }
 

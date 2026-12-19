@@ -146,6 +146,11 @@ struct ComposeView: View {
     @State private var files: [Outgoing] = []
     @State private var uploading = 0
     @State private var picking = false
+    /// A large file going to your own storage, to be sent as a link (LargeFiles.swift), and how far it has got.
+    @State private var linkName: String?
+    @State private var linkProgress = 0.0
+    /// A big file waiting for an OK to upload on mobile data.
+    @State private var waitingFile: (url: URL, name: String, type: String, size: Int64)?
     /// What the email looked like when it opened, to tell whether closing it would lose anything.
     @State private var start = ""
     @State private var askingToClose = false
@@ -768,6 +773,16 @@ struct ComposeView: View {
             Task { for url in urls { await addFile(url) } }
             return true
         }
+        .confirmationDialog(waitingFile.map { String(localized: "Upload \(ByteCountFormatter.string(fromByteCount: $0.size, countStyle: .file)) on mobile data?") } ?? "",
+                            isPresented: Binding(get: { waitingFile != nil }, set: { if !$0 { waitingFile = nil } }),
+                            titleVisibility: .visible) {
+            Button {
+                if let w = waitingFile { waitingFile = nil; Task { await sendAsLink(w.url, name: w.name, type: w.type, size: w.size, mobileOK: true) } }
+            } label: { Label("Upload", systemImage: "icloud.and.arrow.up") }
+            Button("Cancel", role: .cancel) { waitingFile = nil }
+        } message: {
+            Text("\(waitingFile?.name ?? "") goes to your storage as a link.")
+        }
     }
 
     /// The files added so far, each with a button to take it off again.
@@ -786,7 +801,14 @@ struct ComposeView: View {
                     .padding(.horizontal, 10).frame(height: 30)
                     .background(RoundedRectangle(cornerRadius: 8).fill(Look.ground))
                 }
-                if uploading > 0 {
+                if let linkName {
+                    HStack(spacing: 6) {
+                        Image(systemName: "link.icloud")
+                        Text("Uploading \(linkName)").lineLimit(1)
+                        ProgressView(value: linkProgress).frame(width: 80)
+                    }
+                    .font(Look.size(12.5)).foregroundStyle(.secondary)
+                } else if uploading > 0 {
                     HStack(spacing: 6) { ProgressView().controlSize(.small); Text("Adding…") }
                         .font(Look.size(12.5)).foregroundStyle(.secondary)
                 }
@@ -798,9 +820,44 @@ struct ComposeView: View {
     private func addFile(_ url: URL) async {
         let open = url.startAccessingSecurityScopedResource()
         defer { if open { url.stopAccessingSecurityScopedResource() } }
-        guard let data = try? Data(contentsOf: url) else { problem = String(localized: "Couldn't read \(url.lastPathComponent)."); return }
         let type = UTType(filenameExtension: url.pathExtension)?.preferredMIMEType ?? "application/octet-stream"
+        let size = Int64((try? url.resourceValues(forKeys: [.fileSizeKey]).fileSize) ?? 0)
+        // Big files go to your own storage and the email gets a link (Settings, Sending, Large files).
+        if LargeFiles.shouldLink(size) {
+            await sendAsLink(url, name: url.lastPathComponent, type: type, size: size)
+            return
+        }
+        guard let data = try? Data(contentsOf: url) else { problem = String(localized: "Couldn't read \(url.lastPathComponent)."); return }
         await upload(data, name: url.lastPathComponent, type: type)
+    }
+
+    /// Uploads a file to your storage and puts its link in the email, where the cursor is.
+    private func sendAsLink(_ url: URL, name: String, type: String, size: Int64, mobileOK: Bool = false) async {
+        #if os(iOS)
+        // Over 50 MB on mobile data asks first. The file is copied, as access to it ends when this returns.
+        if !mobileOK, size > 50_000_000, LargeFiles.onMobileData {
+            let copy = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+            do {
+                try FileManager.default.createDirectory(at: copy, withIntermediateDirectories: true)
+                let file = copy.appendingPathComponent(name)
+                try FileManager.default.copyItem(at: url, to: file)
+                waitingFile = (file, name, type, size)
+            } catch { problem = String(localized: "Couldn't read \(name).") }
+            return
+        }
+        #endif
+        uploading += 1
+        linkName = name
+        linkProgress = 0
+        defer { uploading -= 1; linkName = nil }
+        do {
+            let lines = try await LargeFiles.upload(url, name: name, type: type, size: size) { done in
+                Task { @MainActor in linkProgress = done }
+            }
+            insertText = lines + "\n"
+        } catch {
+            problem = String(localized: "Couldn't send \(name) as a link: \(error.localizedDescription)")
+        }
     }
 
     #if os(iOS)
@@ -808,7 +865,20 @@ struct ComposeView: View {
         guard let data = try? await item.loadTransferable(type: Data.self) else { problem = "Couldn't read that photo."; return }
         let kind = item.supportedContentTypes.first ?? .jpeg
         let ext = kind.preferredFilenameExtension ?? "jpg"
-        await upload(data, name: "Photo \(files.count + 1).\(ext)", type: kind.preferredMIMEType ?? "image/jpeg")
+        let name = "Photo \(files.count + 1).\(ext)"
+        let type = kind.preferredMIMEType ?? "image/jpeg"
+        if LargeFiles.shouldLink(Int64(data.count)) {
+            // Videos are often big: they go as a link from a copy on this device.
+            let folder = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+            let file = folder.appendingPathComponent(name)
+            do {
+                try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+                try data.write(to: file)
+                await sendAsLink(file, name: name, type: type, size: Int64(data.count))
+            } catch { problem = "Couldn't read that photo." }
+            return
+        }
+        await upload(data, name: name, type: type)
     }
     #endif
 

@@ -14,7 +14,8 @@ SKIP_DIRS = {"i18n", "screenshots", "store", "TapTest", "MacClickTest"}
 SKIP_TEXT = re.compile(r"^(SELECT|INSERT|DELETE|UPDATE|CREATE|PRAGMA|DROP)\b|https?://|urn:|^Bearer|^Basic|Content-|^[a-z]+:[a-z]|"
                        r"UK English|^You (summarise|give|draft)|^Here are my|^Draft a reply to this|^Summarise this email|"
                        r"^From: |^Date: |^Subject: |^To: |^Re: |^Fwd: |^JCDEBUG|^\$\(|@jmapconnect|^EEE|^yyyy|^HH:|DTSTART|DTEND|SUMMARY:|UID:|default-src|^Write in |^<|^JMAP Connect: "
-                       r"|^[A-Z][A-Z-]+[:;]|^ATTENDEE|^ORGANIZER|^MMMM|^EEEE|^d MMM")
+                       r"|^[A-Z][A-Z-]+[:;]|^ATTENDEE|^ORGANIZER|^MMMM|^EEEE|^d MMM"
+                       r"|^AWS4|^ABCDEFGHIJ|^JMAP Connect large file links test$|^Large file link$|^Code$")
 SAMPLE = re.compile(r"Maya|Tom Okafor|Kestrel|Hillside|Sam Patel|The Times|Sketches for|Saturday|monthly summary|Lunch on|"
                     r"three directions|climb|statement for November|books left us|order is on its way|November statement")
 INT_HINT = re.compile(r"(\.count\b|^count$|^n$|unread|total|number|perMonth|^Int\(|days|hours|minutes|seconds|^limit$|"

@@ -194,4 +194,7 @@ enum When {
 
     /// "Wed 18 Nov 2026 at 10:47", in the reading pane and in quoted replies.
     static func long(_ d: Date) -> String { full.string(from: d) }
+
+    /// "17 Jan 2027", for when a large file link stops working.
+    static func dayYear(_ d: Date) -> String { dateYear.string(from: d) }
 }
