@@ -968,5 +968,8 @@
   "Upload %@ on mobile data?": "I-upload ang %@ gamit ang mobile data?",
   "Uploading %@": "Ina-upload ang %@",
   "Who your emails come from, where replies go, your signatures and large files.": "Kung kanino galing ang mga email mo, saan pupunta ang mga sagot, mga lagda at malalaking file.",
-  "Download": "I-download"
+  "Download": "I-download",
+  "Toolbar": "Toolbar",
+  "Show every button in the usual order": "Ipakita ang lahat ng button sa karaniwang ayos",
+  "Choose the buttons above an email and their order. Everything else is still in the More menu and the Message menu.": "Piliin ang mga button sa itaas ng email at ang ayos nila. Nasa menu na Higit pa at menu na Mensahe pa rin ang lahat ng iba."
 }

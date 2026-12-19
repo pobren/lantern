@@ -983,5 +983,8 @@
   "Upload %@ on mobile data?": "Ladda upp %@ via mobildata?",
   "Uploading %@": "Laddar upp %@",
   "Who your emails come from, where replies go, your signatures and large files.": "Vem dina mejl kommer från, vart svar går, dina signaturer och stora filer.",
-  "Download": "Hämta"
+  "Download": "Hämta",
+  "Toolbar": "Verktygsfält",
+  "Show every button in the usual order": "Visa alla knappar i vanlig ordning",
+  "Choose the buttons above an email and their order. Everything else is still in the More menu and the Message menu.": "Välj knapparna ovanför ett mejl och deras ordning. Allt annat finns kvar i menyn Mer och menyn Meddelande."
 }

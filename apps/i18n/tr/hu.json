@@ -968,5 +968,8 @@
   "Upload %@ on mobile data?": "Feltöltöd a(z) %@ fájlt mobiladaton?",
   "Uploading %@": "%@ feltöltése",
   "Who your emails come from, where replies go, your signatures and large files.": "Kitől jönnek az e‑mailjeid, hová mennek a válaszok, az aláírásaid és a nagy fájlok.",
-  "Download": "Letöltés"
+  "Download": "Letöltés",
+  "Toolbar": "Eszközsor",
+  "Show every button in the usual order": "Minden gomb megjelenítése a szokásos sorrendben",
+  "Choose the buttons above an email and their order. Everything else is still in the More menu and the Message menu.": "Válaszd ki az e-mail fölötti gombokat és a sorrendjüket. Minden más továbbra is a Továbbiak és az Üzenet menüben van."
 }

@@ -968,5 +968,8 @@
   "Upload %@ on mobile data?": "মোবাইল ডেটায় %@ আপলোড করবেন?",
   "Uploading %@": "%@ আপলোড হচ্ছে",
   "Who your emails come from, where replies go, your signatures and large files.": "আপনার ইমেল কার কাছ থেকে যায়, উত্তর কোথায় যায়, স্বাক্ষর এবং বড় ফাইল।",
-  "Download": "ডাউনলোড"
+  "Download": "ডাউনলোড",
+  "Toolbar": "টুলবার",
+  "Show every button in the usual order": "সব বোতাম সাধারণ ক্রমে দেখান",
+  "Choose the buttons above an email and their order. Everything else is still in the More menu and the Message menu.": "ইমেলের উপরের বোতামগুলো এবং তাদের ক্রম বেছে নিন। বাকি সবকিছু এখনও ‘আরও’ মেনু ও ‘বার্তা’ মেনুতে আছে।"
 }

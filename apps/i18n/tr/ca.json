@@ -968,5 +968,8 @@
   "Upload %@ on mobile data?": "Vols pujar %@ amb dades mòbils?",
   "Uploading %@": "Pujant %@",
   "Who your emails come from, where replies go, your signatures and large files.": "Des de quina adreça envies, on van les respostes, les signatures i els fitxers grans.",
-  "Download": "Baixa"
+  "Download": "Baixa",
+  "Toolbar": "Barra d’eines",
+  "Show every button in the usual order": "Mostra tots els botons en l’ordre habitual",
+  "Choose the buttons above an email and their order. Everything else is still in the More menu and the Message menu.": "Tria els botons de sobre un correu i el seu ordre. Tota la resta continua al menú Més i al menú Missatge."
 }

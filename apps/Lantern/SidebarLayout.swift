@@ -146,7 +146,7 @@ struct SidebarSettings: View {
 }
 
 /// One folder or label in Sidebar settings: an eye to show or hide it, and arrows to move it.
-private struct ArrangeRow: View {
+struct ArrangeRow: View {
     let name: String
     let icon: String
     let depth: Int

@@ -968,5 +968,8 @@
   "Upload %@ on mobile data?": "Caricare %@ con i dati cellulare?",
   "Uploading %@": "Caricamento di %@",
   "Who your emails come from, where replies go, your signatures and large files.": "Da chi arrivano le tue email, dove vanno le risposte, le firme e i file grandi.",
-  "Download": "Scarica"
+  "Download": "Scarica",
+  "Toolbar": "Barra strumenti",
+  "Show every button in the usual order": "Mostra tutti i pulsanti nell’ordine abituale",
+  "Choose the buttons above an email and their order. Everything else is still in the More menu and the Message menu.": "Scegli i pulsanti sopra un’email e il loro ordine. Tutto il resto è sempre nel menu Altro e nel menu Messaggio."
 }

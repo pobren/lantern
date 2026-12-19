@@ -968,5 +968,8 @@
   "Upload %@ on mobile data?": "%@ hücresel veriyle yüklensin mi?",
   "Uploading %@": "%@ yükleniyor",
   "Who your emails come from, where replies go, your signatures and large files.": "E‑postalarının kimden geldiği, yanıtların nereye gittiği, imzaların ve büyük dosyalar.",
-  "Download": "İndir"
+  "Download": "İndir",
+  "Toolbar": "Araç çubuğu",
+  "Show every button in the usual order": "Tüm düğmeleri her zamanki sırayla göster",
+  "Choose the buttons above an email and their order. Everything else is still in the More menu and the Message menu.": "Bir e-postanın üstündeki düğmeleri ve sıralarını seçin. Diğer her şey yine Diğer menüsünde ve Mesaj menüsünde."
 }

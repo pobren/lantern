@@ -967,5 +967,8 @@
   "Upload %@ on mobile data?": "Tải %@ lên bằng dữ liệu di động?",
   "Uploading %@": "Đang tải lên %@",
   "Who your emails come from, where replies go, your signatures and large files.": "Email của bạn gửi từ ai, thư trả lời đi đâu, chữ ký và tệp lớn.",
-  "Download": "Tải về"
+  "Download": "Tải về",
+  "Toolbar": "Thanh công cụ",
+  "Show every button in the usual order": "Hiện tất cả nút theo thứ tự thông thường",
+  "Choose the buttons above an email and their order. Everything else is still in the More menu and the Message menu.": "Chọn các nút phía trên email và thứ tự của chúng. Mọi thứ khác vẫn có trong menu Thêm và menu Thư."
 }

@@ -1112,5 +1112,8 @@
   "Upload %@ on mobile data?": "هل تريد رفع %@ عبر البيانات الخلوية؟",
   "Uploading %@": "جارٍ رفع %@",
   "Who your emails come from, where replies go, your signatures and large files.": "ممن تأتي رسائلك، وإلى أين تذهب الردود، وتوقيعاتك والملفات الكبيرة.",
-  "Download": "تنزيل"
+  "Download": "تنزيل",
+  "Toolbar": "شريط الأدوات",
+  "Show every button in the usual order": "إظهار كل الأزرار بالترتيب المعتاد",
+  "Choose the buttons above an email and their order. Everything else is still in the More menu and the Message menu.": "اختر الأزرار التي تظهر فوق الرسالة وترتيبها. كل ما عدا ذلك يبقى في قائمة المزيد وقائمة الرسالة."
 }

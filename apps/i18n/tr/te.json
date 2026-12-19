@@ -968,5 +968,8 @@
   "Upload %@ on mobile data?": "మొబైల్ డేటాపై %@ అప్‌లోడ్ చేయాలా?",
   "Uploading %@": "%@ అప్‌లోడ్ అవుతోంది",
   "Who your emails come from, where replies go, your signatures and large files.": "మీ ఇమెయిల్‌లు ఎవరి నుండి, ప్రత్యుత్తరాలు ఎక్కడికి, మీ సంతకాలు మరియు పెద్ద ఫైల్‌లు.",
-  "Download": "డౌన్‌లోడ్"
+  "Download": "డౌన్‌లోడ్",
+  "Toolbar": "టూల్‌బార్",
+  "Show every button in the usual order": "అన్ని బటన్‌లను సాధారణ క్రమంలో చూపించు",
+  "Choose the buttons above an email and their order. Everything else is still in the More menu and the Message menu.": "ఈమెయిల్ పైన కనిపించే బటన్‌లను, వాటి క్రమాన్ని ఎంచుకోండి. మిగతావన్నీ ఇప్పటికీ ‘మరిన్ని’ మెనూ, ‘సందేశం’ మెనూలో ఉన్నాయి."
 }

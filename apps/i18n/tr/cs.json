@@ -1085,5 +1085,8 @@
   "Upload %@ on mobile data?": "Nahrát %@ přes mobilní data?",
   "Uploading %@": "Nahrává se %@",
   "Who your emails come from, where replies go, your signatures and large files.": "Od koho chodí vaše e‑maily, kam jdou odpovědi, podpisy a velké soubory.",
-  "Download": "Stáhnout"
+  "Download": "Stáhnout",
+  "Toolbar": "Panel nástrojů",
+  "Show every button in the usual order": "Zobrazit všechna tlačítka v obvyklém pořadí",
+  "Choose the buttons above an email and their order. Everything else is still in the More menu and the Message menu.": "Vyberte tlačítka nad e‑mailem a jejich pořadí. Vše ostatní najdete dál v nabídce Další a v nabídce Zpráva."
 }

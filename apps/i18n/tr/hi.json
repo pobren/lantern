@@ -968,5 +968,8 @@
   "Upload %@ on mobile data?": "%@ मोबाइल डेटा पर अपलोड करें?",
   "Uploading %@": "%@ अपलोड हो रही है",
   "Who your emails come from, where replies go, your signatures and large files.": "आपके ईमेल किसकी ओर से जाते हैं, जवाब कहाँ जाते हैं, आपके सिग्नेचर और बड़ी फ़ाइलें।",
-  "Download": "डाउनलोड करें"
+  "Download": "डाउनलोड करें",
+  "Toolbar": "टूलबार",
+  "Show every button in the usual order": "सभी बटन सामान्य क्रम में दिखाएँ",
+  "Choose the buttons above an email and their order. Everything else is still in the More menu and the Message menu.": "ईमेल के ऊपर दिखने वाले बटन और उनका क्रम चुनें। बाकी सब कुछ अब भी ‘और’ मेनू और ‘संदेश’ मेनू में है।"
 }

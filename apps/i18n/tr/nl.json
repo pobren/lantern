@@ -968,5 +968,8 @@
   "Upload %@ on mobile data?": "%@ uploaden via mobiele data?",
   "Uploading %@": "%@ uploaden",
   "Who your emails come from, where replies go, your signatures and large files.": "Van wie je e-mails komen, waar antwoorden heen gaan, je handtekeningen en grote bestanden.",
-  "Download": "Download"
+  "Download": "Download",
+  "Toolbar": "Knoppenbalk",
+  "Show every button in the usual order": "Toon alle knoppen in de gebruikelijke volgorde",
+  "Choose the buttons above an email and their order. Everything else is still in the More menu and the Message menu.": "Kies de knoppen boven een e-mail en hun volgorde. Al het andere staat nog in het menu Meer en het menu Bericht."
 }

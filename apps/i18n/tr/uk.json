@@ -1085,5 +1085,8 @@
   "Upload %@ on mobile data?": "Завантажити %@ через мобільні дані?",
   "Uploading %@": "Завантаження %@",
   "Who your emails come from, where replies go, your signatures and large files.": "Від кого приходять ваші листи, куди йдуть відповіді, підписи та великі файли.",
-  "Download": "Завантажити"
+  "Download": "Завантажити",
+  "Toolbar": "Панель інструментів",
+  "Show every button in the usual order": "Показати всі кнопки у звичному порядку",
+  "Choose the buttons above an email and their order. Everything else is still in the More menu and the Message menu.": "Виберіть кнопки над листом і їхній порядок. Усе інше й надалі в меню «Більше» та меню «Лист»."
 }

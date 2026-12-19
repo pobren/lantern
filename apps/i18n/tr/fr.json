@@ -968,5 +968,8 @@
   "Upload %@ on mobile data?": "Envoyer %@ avec les données cellulaires ?",
   "Uploading %@": "Envoi de %@",
   "Who your emails come from, where replies go, your signatures and large files.": "L’expéditeur de vos e-mails, l’adresse de réponse, vos signatures et les gros fichiers.",
-  "Download": "Télécharger"
+  "Download": "Télécharger",
+  "Toolbar": "Barre d’outils",
+  "Show every button in the usual order": "Afficher tous les boutons dans l’ordre habituel",
+  "Choose the buttons above an email and their order. Everything else is still in the More menu and the Message menu.": "Choisissez les boutons au-dessus d’un e-mail et leur ordre. Tout le reste se trouve toujours dans le menu Plus et le menu Message."
 }

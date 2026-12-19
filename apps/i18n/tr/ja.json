@@ -967,5 +967,8 @@
   "Upload %@ on mobile data?": "モバイルデータ通信で%@をアップロードしますか？",
   "Uploading %@": "%@ をアップロード中",
   "Who your emails come from, where replies go, your signatures and large files.": "メールの差出人、返信先、署名、大きなファイル。",
-  "Download": "ダウンロード"
+  "Download": "ダウンロード",
+  "Toolbar": "ツールバー",
+  "Show every button in the usual order": "すべてのボタンを標準の順序で表示",
+  "Choose the buttons above an email and their order. Everything else is still in the More menu and the Message menu.": "メールの上に表示するボタンとその順序を選びます。ほかの操作は引き続き「その他」メニューと「メッセージ」メニューにあります。"
 }

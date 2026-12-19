@@ -1049,5 +1049,8 @@
   "Upload %@ on mobile data?": "להעלות את %@ דרך נתונים סלולריים?",
   "Uploading %@": "מעלה את %@",
   "Who your emails come from, where replies go, your signatures and large files.": "ממי ההודעות שלך נשלחות, לאן הולכות התשובות, החתימות שלך וקבצים גדולים.",
-  "Download": "הורדה"
+  "Download": "הורדה",
+  "Toolbar": "סרגל כלים",
+  "Show every button in the usual order": "הצגת כל הכפתורים בסדר הרגיל",
+  "Choose the buttons above an email and their order. Everything else is still in the More menu and the Message menu.": "בחרו את הכפתורים שמעל הודעה ואת הסדר שלהם. כל השאר עדיין בתפריט ׳עוד׳ ובתפריט ׳הודעה׳."
 }

@@ -968,5 +968,8 @@
   "Upload %@ on mobile data?": "%@ über mobile Daten laden?",
   "Uploading %@": "%@ wird geladen",
   "Who your emails come from, where replies go, your signatures and large files.": "Von wem deine E-Mails kommen, wohin Antworten gehen, deine Signaturen und große Dateien.",
-  "Download": "Laden"
+  "Download": "Laden",
+  "Toolbar": "Symbolleiste",
+  "Show every button in the usual order": "Alle Tasten in der üblichen Reihenfolge zeigen",
+  "Choose the buttons above an email and their order. Everything else is still in the More menu and the Message menu.": "Wähle die Tasten über einer E-Mail und ihre Reihenfolge. Alles andere findest du weiterhin im Menü „Mehr“ und im Menü „E-Mail“."
 }

@@ -967,5 +967,8 @@
   "Upload %@ on mobile data?": "อัปโหลด %@ ผ่านข้อมูลมือถือไหม",
   "Uploading %@": "กำลังอัปโหลด %@",
   "Who your emails come from, where replies go, your signatures and large files.": "อีเมลของคุณส่งจากใคร คำตอบไปที่ไหน ลายเซ็น และไฟล์ขนาดใหญ่",
-  "Download": "ดาวน์โหลด"
+  "Download": "ดาวน์โหลด",
+  "Toolbar": "แถบเครื่องมือ",
+  "Show every button in the usual order": "แสดงปุ่มทั้งหมดตามลำดับปกติ",
+  "Choose the buttons above an email and their order. Everything else is still in the More menu and the Message menu.": "เลือกปุ่มที่อยู่เหนืออีเมลและลำดับของปุ่ม ส่วนอื่นๆ ยังอยู่ในเมนูเพิ่มเติมและเมนูข้อความ"
 }

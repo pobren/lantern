@@ -968,5 +968,8 @@
   "Upload %@ on mobile data?": "%@ با دادهٔ تلفن همراه بارگذاری شود؟",
   "Uploading %@": "در حال بارگذاری %@",
   "Who your emails come from, where replies go, your signatures and large files.": "ایمیل‌هایتان از طرف چه کسی است، پاسخ‌ها کجا می‌روند، امضاها و فایل‌های بزرگ.",
-  "Download": "دانلود"
+  "Download": "دانلود",
+  "Toolbar": "نوار ابزار",
+  "Show every button in the usual order": "نمایش همه دکمه‌ها به ترتیب معمول",
+  "Choose the buttons above an email and their order. Everything else is still in the More menu and the Message menu.": "دکمه‌های بالای ایمیل و ترتیب آن‌ها را انتخاب کنید. بقیه موارد همچنان در منوی بیشتر و منوی پیام هستند."
 }

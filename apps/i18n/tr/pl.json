@@ -1085,5 +1085,8 @@
   "Upload %@ on mobile data?": "Wysłać %@ przez sieć komórkową?",
   "Uploading %@": "Wysyłanie %@",
   "Who your emails come from, where replies go, your signatures and large files.": "Od kogo przychodzą Twoje e-maile, dokąd trafiają odpowiedzi, podpisy i duże pliki.",
-  "Download": "Pobierz"
+  "Download": "Pobierz",
+  "Toolbar": "Pasek narzędzi",
+  "Show every button in the usual order": "Pokaż wszystkie przyciski w zwykłej kolejności",
+  "Choose the buttons above an email and their order. Everything else is still in the More menu and the Message menu.": "Wybierz przyciski nad wiadomością i ich kolejność. Wszystko inne nadal jest w menu Więcej i w menu Wiadomość."
 }

@@ -1061,5 +1061,8 @@
   "Upload %@ on mobile data?": "Prenijeti %@ preko mobilnih podataka?",
   "Uploading %@": "Prijenos %@",
   "Who your emails come from, where replies go, your signatures and large files.": "Od koga dolaze tvoji e‑mailovi, kamo idu odgovori, potpisi i velike datoteke.",
-  "Download": "Preuzmi"
+  "Download": "Preuzmi",
+  "Toolbar": "Alatna traka",
+  "Show every button in the usual order": "Prikaži sve tipke uobičajenim redoslijedom",
+  "Choose the buttons above an email and their order. Everything else is still in the More menu and the Message menu.": "Odaberite tipke iznad e-pošte i njihov redoslijed. Sve ostalo i dalje je u izborniku Više i izborniku Poruka."
 }

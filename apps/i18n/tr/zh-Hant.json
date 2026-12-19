@@ -967,5 +967,8 @@
   "Upload %@ on mobile data?": "要使用行動數據上傳 %@ 嗎？",
   "Uploading %@": "正在上傳 %@",
   "Who your emails come from, where replies go, your signatures and large files.": "郵件寄件人、回覆位址、簽名和大型檔案。",
-  "Download": "下載"
+  "Download": "下載",
+  "Toolbar": "工具列",
+  "Show every button in the usual order": "以預設順序顯示所有按鈕",
+  "Choose the buttons above an email and their order. Everything else is still in the More menu and the Message menu.": "選擇郵件上方顯示的按鈕及其順序。其他操作仍在「更多」選單和「郵件」選單中。"
 }

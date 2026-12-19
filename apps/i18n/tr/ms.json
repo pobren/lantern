@@ -967,5 +967,8 @@
   "Upload %@ on mobile data?": "Muat naik %@ menggunakan data selular?",
   "Uploading %@": "Memuat naik %@",
   "Who your emails come from, where replies go, your signatures and large files.": "Daripada siapa e‑mel anda, ke mana balasan pergi, tandatangan dan fail besar.",
-  "Download": "Muat turun"
+  "Download": "Muat turun",
+  "Toolbar": "Bar alat",
+  "Show every button in the usual order": "Tunjukkan semua butang mengikut susunan biasa",
+  "Choose the buttons above an email and their order. Everything else is still in the More menu and the Message menu.": "Pilih butang di atas e-mel dan susunannya. Semua yang lain masih ada dalam menu Lagi dan menu Mesej."
 }

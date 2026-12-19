@@ -1053,5 +1053,8 @@
   "Upload %@ on mobile data?": "Încarci %@ prin date mobile?",
   "Uploading %@": "Se încarcă %@",
   "Who your emails come from, where replies go, your signatures and large files.": "De la cine vin emailurile tale, unde merg răspunsurile, semnăturile și fișierele mari.",
-  "Download": "Descarcă"
+  "Download": "Descarcă",
+  "Toolbar": "Bară de instrumente",
+  "Show every button in the usual order": "Afișează toate butoanele în ordinea obișnuită",
+  "Choose the buttons above an email and their order. Everything else is still in the More menu and the Message menu.": "Alege butoanele de deasupra unui e-mail și ordinea lor. Restul se află în continuare în meniul Mai multe și în meniul Mesaj."
 }

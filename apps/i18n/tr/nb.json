@@ -980,5 +980,8 @@
   "Upload %@ on mobile data?": "Laste opp %@ via mobildata?",
   "Uploading %@": "Laster opp %@",
   "Who your emails come from, where replies go, your signatures and large files.": "Hvem e-postene dine kommer fra, hvor svar går, signaturene dine og store filer.",
-  "Download": "Last ned"
+  "Download": "Last ned",
+  "Toolbar": "Verktøylinje",
+  "Show every button in the usual order": "Vis alle knapper i vanlig rekkefølge",
+  "Choose the buttons above an email and their order. Everything else is still in the More menu and the Message menu.": "Velg knappene over en e-post og rekkefølgen deres. Alt annet finnes fortsatt i Mer-menyen og Melding-menyen."
 }

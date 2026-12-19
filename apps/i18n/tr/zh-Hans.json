@@ -967,5 +967,8 @@
   "Upload %@ on mobile data?": "要使用蜂窝数据上传 %@ 吗？",
   "Uploading %@": "正在上传 %@",
   "Who your emails come from, where replies go, your signatures and large files.": "邮件发件人、回复地址、签名和大文件。",
-  "Download": "下载"
+  "Download": "下载",
+  "Toolbar": "工具栏",
+  "Show every button in the usual order": "按默认顺序显示所有按钮",
+  "Choose the buttons above an email and their order. Everything else is still in the More menu and the Message menu.": "选择邮件上方显示的按钮及其顺序。其他操作仍在“更多”菜单和“邮件”菜单中。"
 }

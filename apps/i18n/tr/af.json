@@ -968,5 +968,8 @@
   "Upload %@ on mobile data?": "Laai %@ oor mobiele data op?",
   "Uploading %@": "Laai %@ op",
   "Who your emails come from, where replies go, your signatures and large files.": "Van wie jou e‑posse kom, waarheen antwoorde gaan, jou handtekeninge en groot lêers.",
-  "Download": "Laai af"
+  "Download": "Laai af",
+  "Toolbar": "Nutsbalk",
+  "Show every button in the usual order": "Wys alle knoppies in die gewone volgorde",
+  "Choose the buttons above an email and their order. Everything else is still in the More menu and the Message menu.": "Kies die knoppies bo ’n e-pos en hul volgorde. Alles anders is steeds in die Meer-kieslys en die Boodskap-kieslys."
 }

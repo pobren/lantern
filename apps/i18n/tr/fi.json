@@ -980,5 +980,8 @@
   "Upload %@ on mobile data?": "Lähetetäänkö %@ mobiilidatalla?",
   "Uploading %@": "Lähetetään %@",
   "Who your emails come from, where replies go, your signatures and large files.": "Keneltä sähköpostisi tulevat, minne vastaukset menevät, allekirjoitukset ja suuret tiedostot.",
-  "Download": "Lataa"
+  "Download": "Lataa",
+  "Toolbar": "Työkalupalkki",
+  "Show every button in the usual order": "Näytä kaikki painikkeet tavallisessa järjestyksessä",
+  "Choose the buttons above an email and their order. Everything else is still in the More menu and the Message menu.": "Valitse sähköpostin yläpuolella näkyvät painikkeet ja niiden järjestys. Kaikki muu löytyy edelleen Lisää-valikosta ja Viesti-valikosta."
 }

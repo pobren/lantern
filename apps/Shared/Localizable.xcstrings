@@ -44024,6 +44024,251 @@
         }
       }
     },
+    "Choose the buttons above an email and their order. Everything else is still in the More menu and the Message menu.": {
+      "extractionState": "manual",
+      "localizations": {
+        "af": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kies die knoppies bo ’n e-pos en hul volgorde. Alles anders is steeds in die Meer-kieslys en die Boodskap-kieslys."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اختر الأزرار التي تظهر فوق الرسالة وترتيبها. كل ما عدا ذلك يبقى في قائمة المزيد وقائمة الرسالة."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ইমেলের উপরের বোতামগুলো এবং তাদের ক্রম বেছে নিন। বাকি সবকিছু এখনও ‘আরও’ মেনু ও ‘বার্তা’ মেনুতে আছে।"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tria els botons de sobre un correu i el seu ordre. Tota la resta continua al menú Més i al menú Missatge."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vyberte tlačítka nad e‑mailem a jejich pořadí. Vše ostatní najdete dál v nabídce Další a v nabídce Zpráva."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vælg knapperne over en e-mail og deres rækkefølge. Alt andet findes stadig i menuen Mere og menuen Besked."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wähle die Tasten über einer E-Mail und ihre Reihenfolge. Alles andere findest du weiterhin im Menü „Mehr“ und im Menü „E-Mail“."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Επιλέξτε τα κουμπιά πάνω από ένα email και τη σειρά τους. Όλα τα υπόλοιπα βρίσκονται ακόμα στο μενού Περισσότερα και στο μενού Μήνυμα."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elige los botones que aparecen sobre un correo y su orden. Todo lo demás sigue en el menú Más y en el menú Mensaje."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "دکمه‌های بالای ایمیل و ترتیب آن‌ها را انتخاب کنید. بقیه موارد همچنان در منوی بیشتر و منوی پیام هستند."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valitse sähköpostin yläpuolella näkyvät painikkeet ja niiden järjestys. Kaikki muu löytyy edelleen Lisää-valikosta ja Viesti-valikosta."
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Piliin ang mga button sa itaas ng email at ang ayos nila. Nasa menu na Higit pa at menu na Mensahe pa rin ang lahat ng iba."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisissez les boutons au-dessus d’un e-mail et leur ordre. Tout le reste se trouve toujours dans le menu Plus et le menu Message."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "בחרו את הכפתורים שמעל הודעה ואת הסדר שלהם. כל השאר עדיין בתפריט ׳עוד׳ ובתפריט ׳הודעה׳."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ईमेल के ऊपर दिखने वाले बटन और उनका क्रम चुनें। बाकी सब कुछ अब भी ‘और’ मेनू और ‘संदेश’ मेनू में है।"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odaberite tipke iznad e-pošte i njihov redoslijed. Sve ostalo i dalje je u izborniku Više i izborniku Poruka."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Válaszd ki az e-mail fölötti gombokat és a sorrendjüket. Minden más továbbra is a Továbbiak és az Üzenet menüben van."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pilih tombol di atas email dan urutannya. Semua yang lain tetap ada di menu Lainnya dan menu Pesan."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scegli i pulsanti sopra un’email e il loro ordine. Tutto il resto è sempre nel menu Altro e nel menu Messaggio."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "メールの上に表示するボタンとその順序を選びます。ほかの操作は引き続き「その他」メニューと「メッセージ」メニューにあります。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이메일 위에 표시할 버튼과 순서를 선택하세요. 나머지 기능은 계속 더 보기 메뉴와 메시지 메뉴에 있습니다."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pilih butang di atas e-mel dan susunannya. Semua yang lain masih ada dalam menu Lagi dan menu Mesej."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Velg knappene over en e-post og rekkefølgen deres. Alt annet finnes fortsatt i Mer-menyen og Melding-menyen."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kies de knoppen boven een e-mail en hun volgorde. Al het andere staat nog in het menu Meer en het menu Bericht."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wybierz przyciski nad wiadomością i ich kolejność. Wszystko inne nadal jest w menu Więcej i w menu Wiadomość."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escolha os botões acima de um e-mail e a ordem deles. Todo o resto continua no menu Mais e no menu Mensagem."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alege butoanele de deasupra unui e-mail și ordinea lor. Restul se află în continuare în meniul Mai multe și în meniul Mesaj."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выберите кнопки над письмом и их порядок. Всё остальное по-прежнему в меню «Ещё» и меню «Письмо»."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vyberte tlačidlá nad e‑mailom a ich poradie. Všetko ostatné nájdete naďalej v ponuke Viac a v ponuke Správa."
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Изаберите тастере изнад имејла и њихов редослед. Све остало је и даље у менију Још и менију Порука."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Välj knapparna ovanför ett mejl och deras ordning. Allt annat finns kvar i menyn Mer och menyn Meddelande."
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chagua vitufe vilivyo juu ya barua pepe na mpangilio wake. Kila kitu kingine bado kiko kwenye menyu ya Zaidi na menyu ya Ujumbe."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ఈమెయిల్ పైన కనిపించే బటన్‌లను, వాటి క్రమాన్ని ఎంచుకోండి. మిగతావన్నీ ఇప్పటికీ ‘మరిన్ని’ మెనూ, ‘సందేశం’ మెనూలో ఉన్నాయి."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เลือกปุ่มที่อยู่เหนืออีเมลและลำดับของปุ่ม ส่วนอื่นๆ ยังอยู่ในเมนูเพิ่มเติมและเมนูข้อความ"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir e-postanın üstündeki düğmeleri ve sıralarını seçin. Diğer her şey yine Diğer menüsünde ve Mesaj menüsünde."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Виберіть кнопки над листом і їхній порядок. Усе інше й надалі в меню «Більше» та меню «Лист»."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ای میل کے اوپر والے بٹن اور ان کی ترتیب چنیں۔ باقی سب کچھ اب بھی ’مزید‘ مینو اور ’پیغام‘ مینو میں ہے۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chọn các nút phía trên email và thứ tự của chúng. Mọi thứ khác vẫn có trong menu Thêm và menu Thư."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "选择邮件上方显示的按钮及其顺序。其他操作仍在“更多”菜单和“邮件”菜单中。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "選擇郵件上方顯示的按鈕及其順序。其他操作仍在「更多」選單和「郵件」選單中。"
+          }
+        }
+      }
+    },
     "Choose which calendars show": {
       "extractionState": "manual",
       "localizations": {
@@ -171371,6 +171616,251 @@
         }
       }
     },
+    "Show every button in the usual order": {
+      "extractionState": "manual",
+      "localizations": {
+        "af": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wys alle knoppies in die gewone volgorde"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إظهار كل الأزرار بالترتيب المعتاد"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "সব বোতাম সাধারণ ক্রমে দেখান"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostra tots els botons en l’ordre habitual"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zobrazit všechna tlačítka v obvyklém pořadí"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vis alle knapper i den sædvanlige rækkefølge"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle Tasten in der üblichen Reihenfolge zeigen"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Εμφάνιση όλων των κουμπιών με τη συνήθη σειρά"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar todos los botones en el orden habitual"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نمایش همه دکمه‌ها به ترتیب معمول"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Näytä kaikki painikkeet tavallisessa järjestyksessä"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ipakita ang lahat ng button sa karaniwang ayos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afficher tous les boutons dans l’ordre habituel"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הצגת כל הכפתורים בסדר הרגיל"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सभी बटन सामान्य क्रम में दिखाएँ"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prikaži sve tipke uobičajenim redoslijedom"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Minden gomb megjelenítése a szokásos sorrendben"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tampilkan semua tombol dalam urutan biasa"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostra tutti i pulsanti nell’ordine abituale"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "すべてのボタンを標準の順序で表示"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "모든 버튼을 기본 순서로 보기"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tunjukkan semua butang mengikut susunan biasa"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vis alle knapper i vanlig rekkefølge"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toon alle knoppen in de gebruikelijke volgorde"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pokaż wszystkie przyciski w zwykłej kolejności"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar todos os botões na ordem padrão"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afișează toate butoanele în ordinea obișnuită"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Показать все кнопки в обычном порядке"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zobraziť všetky tlačidlá v obvyklom poradí"
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Прикажи све тастере уобичајеним редоследом"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Visa alla knappar i vanlig ordning"
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Onyesha vitufe vyote kwa mpangilio wa kawaida"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "అన్ని బటన్‌లను సాధారణ క్రమంలో చూపించు"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "แสดงปุ่มทั้งหมดตามลำดับปกติ"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tüm düğmeleri her zamanki sırayla göster"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Показати всі кнопки у звичному порядку"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تمام بٹن معمول کی ترتیب میں دکھائیں"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hiện tất cả nút theo thứ tự thông thường"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "按默认顺序显示所有按钮"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "以預設順序顯示所有按鈕"
+          }
+        }
+      }
+    },
     "Show folders": {
       "extractionState": "manual",
       "localizations": {
@@ -204158,6 +204648,251 @@
           "stringUnit": {
             "state": "translated",
             "value": "來不及還原:郵件已寄出。"
+          }
+        }
+      }
+    },
+    "Toolbar": {
+      "extractionState": "manual",
+      "localizations": {
+        "af": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nutsbalk"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "شريط الأدوات"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "টুলবার"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Barra d’eines"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Panel nástrojů"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Værktøjslinje"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Symbolleiste"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Γραμμή εργαλείων"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Barra de herramientas"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نوار ابزار"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Työkalupalkki"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toolbar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Barre d’outils"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "סרגל כלים"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "टूलबार"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alatna traka"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eszközsor"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bar alat"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Barra strumenti"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ツールバー"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "도구 막대"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bar alat"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verktøylinje"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Knoppenbalk"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pasek narzędzi"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Barra de ferramentas"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bară de instrumente"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Панель инструментов"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Panel s nástrojmi"
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Трака са алаткама"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verktygsfält"
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Upau wa zana"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "టూల్‌బార్"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "แถบเครื่องมือ"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Araç çubuğu"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Панель інструментів"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ٹول بار"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thanh công cụ"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "工具栏"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "工具列"
           }
         }
       }
