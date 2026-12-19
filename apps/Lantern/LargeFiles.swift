@@ -400,6 +400,7 @@ private struct SharedLinkRow: View {
     let changed: () -> Void
     @State private var deleting = false
     @State private var asking = false
+    @State private var copied = false
     @State private var problem: String?
 
     var body: some View {
@@ -418,8 +419,16 @@ private struct SharedLinkRow: View {
                 if let problem { Text(problem).font(.caption).foregroundStyle(.red) }
             }
             Spacer()
-            Button { copy(link.url) } label: { Label("Copy link", systemImage: "doc.on.doc") }
-                .labelStyle(.iconOnly).buttonStyle(.borderless)
+            Button {
+                copy(link.url)
+                // A tick and "Copied" for two seconds, so you can see it worked. (Paul, 19 Dec.)
+                withAnimation { copied = true }
+                Task { try? await Task.sleep(for: .seconds(2)); withAnimation { copied = false } }
+            } label: {
+                if copied { Label("Copied", systemImage: "checkmark").labelStyle(.titleAndIcon).foregroundStyle(.green) }
+                else { Label("Copy link", systemImage: "doc.on.doc").labelStyle(.iconOnly) }
+            }
+                .buttonStyle(.borderless)
             Button(role: .destructive) { asking = true } label: { Label("Delete", systemImage: "trash") }
                 .labelStyle(.iconOnly).buttonStyle(.borderless).disabled(deleting)
         }
