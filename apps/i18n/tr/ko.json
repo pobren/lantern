@@ -966,5 +966,6 @@
   "Upload": "업로드",
   "Upload %@ on mobile data?": "셀룰러 데이터로 %@을(를) 업로드하겠습니까?",
   "Uploading %@": "%@ 업로드 중",
-  "Who your emails come from, where replies go, your signatures and large files.": "이메일 발신자, 답장 주소, 서명 및 큰 파일."
+  "Who your emails come from, where replies go, your signatures and large files.": "이메일 발신자, 답장 주소, 서명 및 큰 파일.",
+  "Download": "다운로드"
 }

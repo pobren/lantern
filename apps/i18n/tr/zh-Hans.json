@@ -966,5 +966,6 @@
   "Upload": "上传",
   "Upload %@ on mobile data?": "要使用蜂窝数据上传 %@ 吗？",
   "Uploading %@": "正在上传 %@",
-  "Who your emails come from, where replies go, your signatures and large files.": "邮件发件人、回复地址、签名和大文件。"
+  "Who your emails come from, where replies go, your signatures and large files.": "邮件发件人、回复地址、签名和大文件。",
+  "Download": "下载"
 }

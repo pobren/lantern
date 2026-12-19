@@ -47454,251 +47454,6 @@
         }
       }
     },
-    "ContactCard/get": {
-      "extractionState": "manual",
-      "localizations": {
-        "af": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ContactCard/get"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ContactCard/get"
-          }
-        },
-        "bn": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ContactCard/get"
-          }
-        },
-        "ca": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ContactCard/get"
-          }
-        },
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ContactCard/get"
-          }
-        },
-        "da": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ContactCard/get"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ContactCard/get"
-          }
-        },
-        "el": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ContactCard/get"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ContactCard/get"
-          }
-        },
-        "fa": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ContactCard/get"
-          }
-        },
-        "fi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ContactCard/get"
-          }
-        },
-        "fil": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ContactCard/get"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ContactCard/get"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ContactCard/get"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ContactCard/get"
-          }
-        },
-        "hr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ContactCard/get"
-          }
-        },
-        "hu": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ContactCard/get"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ContactCard/get"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ContactCard/get"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ContactCard/get"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ContactCard/get"
-          }
-        },
-        "ms": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ContactCard/get"
-          }
-        },
-        "nb": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ContactCard/get"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ContactCard/get"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ContactCard/get"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ContactCard/get"
-          }
-        },
-        "ro": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ContactCard/get"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ContactCard/get"
-          }
-        },
-        "sk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ContactCard/get"
-          }
-        },
-        "sr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ContactCard/get"
-          }
-        },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ContactCard/get"
-          }
-        },
-        "sw": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ContactCard/get"
-          }
-        },
-        "te": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ContactCard/get"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ContactCard/get"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ContactCard/get"
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ContactCard/get"
-          }
-        },
-        "ur": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ContactCard/get"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ContactCard/get"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ContactCard/get"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ContactCard/get"
-          }
-        }
-      }
-    },
     "ContactCard/set": {
       "extractionState": "manual",
       "localizations": {
@@ -62639,6 +62394,251 @@
           "stringUnit": {
             "state": "translated",
             "value": "完成"
+          }
+        }
+      }
+    },
+    "Download": {
+      "extractionState": "manual",
+      "localizations": {
+        "af": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Laai af"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تنزيل"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ডাউনলোড"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Baixa"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stáhnout"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hent"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Laden"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Λήψη"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Descargar"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "دانلود"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lataa"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I-download"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Télécharger"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הורדה"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "डाउनलोड करें"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preuzmi"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Letöltés"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unduh"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scarica"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ダウンロード"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "다운로드"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Muat turun"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last ned"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Download"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pobierz"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Baixar"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Descarcă"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скачать"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stiahnuť"
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Преузми"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hämta"
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pakua"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "డౌన్‌లోడ్"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ดาวน์โหลด"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İndir"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Завантажити"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ڈاؤن لوڈ"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tải về"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "下载"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "下載"
           }
         }
       }
@@ -219352,251 +219352,6 @@
         }
       }
     },
-    "Who your emails come from, where replies go and your signatures.": {
-      "extractionState": "manual",
-      "localizations": {
-        "af": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Van wie jou e-posse kom, waarheen antwoorde gaan en jou handtekeninge."
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "من أين تأتي رسائلك، وإلى أين تذهب الردود، وتوقيعاتك."
-          }
-        },
-        "bn": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "আপনার ইমেল কার নামে যায়, উত্তর কোথায় যায় আর আপনার স্বাক্ষর।"
-          }
-        },
-        "ca": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "De qui venen els teus correus, on van les respostes i les teves signatures."
-          }
-        },
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Od koho vaše zprávy chodí, kam jdou odpovědi a vaše podpisy."
-          }
-        },
-        "da": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Hvem dine e-mails kommer fra, hvor svar sendes hen, og dine signaturer."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Von wem deine E-Mails kommen, wohin Antworten gehen und deine Signaturen."
-          }
-        },
-        "el": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Από ποιον έρχονται τα email σας, πού πάνε οι απαντήσεις και οι υπογραφές σας."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "De quién vienen tus correos, adónde van las respuestas y tus firmas."
-          }
-        },
-        "fa": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ایمیل‌هایتان از طرف چه کسی است، پاسخ‌ها کجا می‌روند و امضاهایتان."
-          }
-        },
-        "fi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Keneltä viestisi lähtevät, minne vastaukset menevät ja allekirjoituksesi."
-          }
-        },
-        "fil": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kanino galing ang mga email mo, saan napupunta ang mga reply at ang mga signature mo."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "De qui viennent vos e-mails, où vont les réponses, et vos signatures."
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ממי ההודעות שלך מגיעות, לאן הולכות התשובות והחתימות שלך."
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "आपके ईमेल किसकी ओर से जाते हैं, जवाब कहाँ जाते हैं और आपके सिग्नेचर।"
-          }
-        },
-        "hr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Od koga stižu vaše e-poruke, kamo idu odgovori i vaši potpisi."
-          }
-        },
-        "hu": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kitől jönnek az e-mailjei, hová mennek a válaszok, és az aláírásai."
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dari siapa email Anda dikirim, ke mana balasan dikirim, dan tanda tangan Anda."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Da chi arrivano le tue email, dove vanno le risposte e le tue firme."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "メールの差出人、返信先、署名。"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "보내는 주소, 회신 주소 및 서명."
-          }
-        },
-        "ms": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Daripada siapa e-mel anda datang, ke mana balasan pergi dan tandatangan anda."
-          }
-        },
-        "nb": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Hvem e-postene dine kommer fra, hvor svar går, og signaturene dine."
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Van wie je e-mails komen, waar antwoorden heen gaan en je handtekeningen."
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Od kogo są Twoje wiadomości, dokąd idą odpowiedzi i Twoje podpisy."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "De qual endereço seus e-mails saem, para onde vão as respostas e suas assinaturas."
-          }
-        },
-        "ro": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "De la cine pleacă e-mailurile, unde ajung răspunsurile și semnăturile tale."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "От кого ваши письма, куда идут ответы и ваши подписи."
-          }
-        },
-        "sk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Od koho vaše správy chodia, kam idú odpovede a vaše podpisy."
-          }
-        },
-        "sr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Од кога стижу ваши имејлови, куда иду одговори и ваши потписи."
-          }
-        },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Vem dina mejl kommer från, vart svar går och dina signaturer."
-          }
-        },
-        "sw": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Barua pepe zako zinatoka kwa nani, majibu yanaenda wapi na sahihi zako."
-          }
-        },
-        "te": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "మీ ఈమెయిల్‌లు ఎవరి నుండి వెళ్తాయి, రిప్లైలు ఎక్కడికి వెళ్తాయి, మీ సిగ్నేచర్‌లు."
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "อีเมลของคุณส่งจากใคร การตอบกลับไปที่ใด และลายเซ็นของคุณ"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "E-postalarınızın kimden geldiği, yanıtların nereye gittiği ve imzalarınız."
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Від кого ваші листи, куди йдуть відповіді та ваші підписи."
-          }
-        },
-        "ur": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "آپ کی ای میلز کس کی طرف سے آتی ہیں، جوابات کہاں جاتے ہیں اور آپ کے دستخط۔"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Email của bạn được gửi từ ai, thư trả lời đi đâu và chữ ký của bạn."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "你的邮件以谁的身份发出、回复发往何处以及你的签名。"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "你的郵件以誰的身分寄出、回覆寄往何處,以及你的簽名。"
-          }
-        }
-      }
-    },
     "Who your emails come from, where replies go, your signatures and large files.": {
       "extractionState": "manual",
       "localizations": {
@@ -234592,496 +234347,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "event: state"
-          }
-        }
-      }
-    },
-    "font-family: -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; color: #333; border-bottom: 1px solid #ccc; padding-bottom: 8px; margin-bottom: 12px;": {
-      "extractionState": "manual",
-      "localizations": {
-        "af": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "font-family: -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; color: #333; border-bottom: 1px solid #ccc; padding-bottom: 8px; margin-bottom: 12px;"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "font-family: -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; color: #333; border-bottom: 1px solid #ccc; padding-bottom: 8px; margin-bottom: 12px;"
-          }
-        },
-        "bn": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "font-family: -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; color: #333; border-bottom: 1px solid #ccc; padding-bottom: 8px; margin-bottom: 12px;"
-          }
-        },
-        "ca": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "font-family: -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; color: #333; border-bottom: 1px solid #ccc; padding-bottom: 8px; margin-bottom: 12px;"
-          }
-        },
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "font-family: -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; color: #333; border-bottom: 1px solid #ccc; padding-bottom: 8px; margin-bottom: 12px;"
-          }
-        },
-        "da": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "font-family: -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; color: #333; border-bottom: 1px solid #ccc; padding-bottom: 8px; margin-bottom: 12px;"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "font-family: -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; color: #333; border-bottom: 1px solid #ccc; padding-bottom: 8px; margin-bottom: 12px;"
-          }
-        },
-        "el": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "font-family: -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; color: #333; border-bottom: 1px solid #ccc; padding-bottom: 8px; margin-bottom: 12px;"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "font-family: -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; color: #333; border-bottom: 1px solid #ccc; padding-bottom: 8px; margin-bottom: 12px;"
-          }
-        },
-        "fa": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "font-family: -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; color: #333; border-bottom: 1px solid #ccc; padding-bottom: 8px; margin-bottom: 12px;"
-          }
-        },
-        "fi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "font-family: -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; color: #333; border-bottom: 1px solid #ccc; padding-bottom: 8px; margin-bottom: 12px;"
-          }
-        },
-        "fil": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "font-family: -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; color: #333; border-bottom: 1px solid #ccc; padding-bottom: 8px; margin-bottom: 12px;"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "font-family: -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; color: #333; border-bottom: 1px solid #ccc; padding-bottom: 8px; margin-bottom: 12px;"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "font-family: -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; color: #333; border-bottom: 1px solid #ccc; padding-bottom: 8px; margin-bottom: 12px;"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "font-family: -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; color: #333; border-bottom: 1px solid #ccc; padding-bottom: 8px; margin-bottom: 12px;"
-          }
-        },
-        "hr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "font-family: -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; color: #333; border-bottom: 1px solid #ccc; padding-bottom: 8px; margin-bottom: 12px;"
-          }
-        },
-        "hu": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "font-family: -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; color: #333; border-bottom: 1px solid #ccc; padding-bottom: 8px; margin-bottom: 12px;"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "font-family: -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; color: #333; border-bottom: 1px solid #ccc; padding-bottom: 8px; margin-bottom: 12px;"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "font-family: -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; color: #333; border-bottom: 1px solid #ccc; padding-bottom: 8px; margin-bottom: 12px;"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "font-family: -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; color: #333; border-bottom: 1px solid #ccc; padding-bottom: 8px; margin-bottom: 12px;"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "font-family: -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; color: #333; border-bottom: 1px solid #ccc; padding-bottom: 8px; margin-bottom: 12px;"
-          }
-        },
-        "ms": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "font-family: -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; color: #333; border-bottom: 1px solid #ccc; padding-bottom: 8px; margin-bottom: 12px;"
-          }
-        },
-        "nb": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "font-family: -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; color: #333; border-bottom: 1px solid #ccc; padding-bottom: 8px; margin-bottom: 12px;"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "font-family: -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; color: #333; border-bottom: 1px solid #ccc; padding-bottom: 8px; margin-bottom: 12px;"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "font-family: -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; color: #333; border-bottom: 1px solid #ccc; padding-bottom: 8px; margin-bottom: 12px;"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "font-family: -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; color: #333; border-bottom: 1px solid #ccc; padding-bottom: 8px; margin-bottom: 12px;"
-          }
-        },
-        "ro": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "font-family: -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; color: #333; border-bottom: 1px solid #ccc; padding-bottom: 8px; margin-bottom: 12px;"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "font-family: -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; color: #333; border-bottom: 1px solid #ccc; padding-bottom: 8px; margin-bottom: 12px;"
-          }
-        },
-        "sk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "font-family: -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; color: #333; border-bottom: 1px solid #ccc; padding-bottom: 8px; margin-bottom: 12px;"
-          }
-        },
-        "sr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "font-family: -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; color: #333; border-bottom: 1px solid #ccc; padding-bottom: 8px; margin-bottom: 12px;"
-          }
-        },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "font-family: -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; color: #333; border-bottom: 1px solid #ccc; padding-bottom: 8px; margin-bottom: 12px;"
-          }
-        },
-        "sw": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "font-family: -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; color: #333; border-bottom: 1px solid #ccc; padding-bottom: 8px; margin-bottom: 12px;"
-          }
-        },
-        "te": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "font-family: -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; color: #333; border-bottom: 1px solid #ccc; padding-bottom: 8px; margin-bottom: 12px;"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "font-family: -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; color: #333; border-bottom: 1px solid #ccc; padding-bottom: 8px; margin-bottom: 12px;"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "font-family: -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; color: #333; border-bottom: 1px solid #ccc; padding-bottom: 8px; margin-bottom: 12px;"
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "font-family: -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; color: #333; border-bottom: 1px solid #ccc; padding-bottom: 8px; margin-bottom: 12px;"
-          }
-        },
-        "ur": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "font-family: -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; color: #333; border-bottom: 1px solid #ccc; padding-bottom: 8px; margin-bottom: 12px;"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "font-family: -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; color: #333; border-bottom: 1px solid #ccc; padding-bottom: 8px; margin-bottom: 12px;"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "font-family: -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; color: #333; border-bottom: 1px solid #ccc; padding-bottom: 8px; margin-bottom: 12px;"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "font-family: -apple-system, Helvetica, Arial, sans-serif; font-size: 12px; color: #333; border-bottom: 1px solid #ccc; padding-bottom: 8px; margin-bottom: 12px;"
-          }
-        }
-      }
-    },
-    "font-size: 16px; font-weight: 600; margin-bottom: 6px;": {
-      "extractionState": "manual",
-      "localizations": {
-        "af": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "font-size: 16px; font-weight: 600; margin-bottom: 6px;"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "font-size: 16px; font-weight: 600; margin-bottom: 6px;"
-          }
-        },
-        "bn": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "font-size: 16px; font-weight: 600; margin-bottom: 6px;"
-          }
-        },
-        "ca": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "font-size: 16px; font-weight: 600; margin-bottom: 6px;"
-          }
-        },
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "font-size: 16px; font-weight: 600; margin-bottom: 6px;"
-          }
-        },
-        "da": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "font-size: 16px; font-weight: 600; margin-bottom: 6px;"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "font-size: 16px; font-weight: 600; margin-bottom: 6px;"
-          }
-        },
-        "el": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "font-size: 16px; font-weight: 600; margin-bottom: 6px;"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "font-size: 16px; font-weight: 600; margin-bottom: 6px;"
-          }
-        },
-        "fa": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "font-size: 16px; font-weight: 600; margin-bottom: 6px;"
-          }
-        },
-        "fi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "font-size: 16px; font-weight: 600; margin-bottom: 6px;"
-          }
-        },
-        "fil": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "font-size: 16px; font-weight: 600; margin-bottom: 6px;"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "font-size: 16px; font-weight: 600; margin-bottom: 6px;"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "font-size: 16px; font-weight: 600; margin-bottom: 6px;"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "font-size: 16px; font-weight: 600; margin-bottom: 6px;"
-          }
-        },
-        "hr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "font-size: 16px; font-weight: 600; margin-bottom: 6px;"
-          }
-        },
-        "hu": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "font-size: 16px; font-weight: 600; margin-bottom: 6px;"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "font-size: 16px; font-weight: 600; margin-bottom: 6px;"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "font-size: 16px; font-weight: 600; margin-bottom: 6px;"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "font-size: 16px; font-weight: 600; margin-bottom: 6px;"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "font-size: 16px; font-weight: 600; margin-bottom: 6px;"
-          }
-        },
-        "ms": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "font-size: 16px; font-weight: 600; margin-bottom: 6px;"
-          }
-        },
-        "nb": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "font-size: 16px; font-weight: 600; margin-bottom: 6px;"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "font-size: 16px; font-weight: 600; margin-bottom: 6px;"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "font-size: 16px; font-weight: 600; margin-bottom: 6px;"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "font-size: 16px; font-weight: 600; margin-bottom: 6px;"
-          }
-        },
-        "ro": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "font-size: 16px; font-weight: 600; margin-bottom: 6px;"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "font-size: 16px; font-weight: 600; margin-bottom: 6px;"
-          }
-        },
-        "sk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "font-size: 16px; font-weight: 600; margin-bottom: 6px;"
-          }
-        },
-        "sr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "font-size: 16px; font-weight: 600; margin-bottom: 6px;"
-          }
-        },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "font-size: 16px; font-weight: 600; margin-bottom: 6px;"
-          }
-        },
-        "sw": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "font-size: 16px; font-weight: 600; margin-bottom: 6px;"
-          }
-        },
-        "te": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "font-size: 16px; font-weight: 600; margin-bottom: 6px;"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "font-size: 16px; font-weight: 600; margin-bottom: 6px;"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "font-size: 16px; font-weight: 600; margin-bottom: 6px;"
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "font-size: 16px; font-weight: 600; margin-bottom: 6px;"
-          }
-        },
-        "ur": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "font-size: 16px; font-weight: 600; margin-bottom: 6px;"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "font-size: 16px; font-weight: 600; margin-bottom: 6px;"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "font-size: 16px; font-weight: 600; margin-bottom: 6px;"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "font-size: 16px; font-weight: 600; margin-bottom: 6px;"
           }
         }
       }

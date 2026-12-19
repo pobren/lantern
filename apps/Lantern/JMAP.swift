@@ -652,8 +652,8 @@ final class JMAPClient: @unchecked Sendable {
             "bodyValues": ["body": ["value": body]],
             "textBody": [["partId": "body", "type": "text/plain"]]
         ]
-        // Bold, lists and links: sent as HTML with a plain text copy (drafts keep the marks so they can be edited).
-        if formatted && Formatting.used(in: body) {
+        // Bold, lists, links and large file link cards: sent as HTML with a plain text copy (drafts keep the marks so they can be edited).
+        if formatted && (Formatting.used(in: body) || LinkCard.used(in: body)) {
             draft["bodyValues"] = ["body": ["value": Formatting.plain(body)], "html": ["value": Formatting.html(body)]]
             draft["htmlBody"] = [["partId": "html", "type": "text/html"]]
         }

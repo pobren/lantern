@@ -11,7 +11,7 @@ import json, os, re, sys
 SKIP_FILES = {"DemoServer.swift", "Cache.swift", "PushCrypto.swift", "CalDAV.swift", "ICal.swift"}
 SKIP_DIRS = {"i18n", "screenshots", "store", "TapTest", "MacClickTest"}
 # Literal text that is never shown: prompts, sample mail, wire formats.
-SKIP_TEXT = re.compile(r"^(SELECT|INSERT|DELETE|UPDATE|CREATE|PRAGMA|DROP)\b|https?://|urn:|^Bearer|^Basic|Content-|^[a-z]+:[a-z]|"
+SKIP_TEXT = re.compile(r"px;|^[a-z-]+: [^;]+;|^(SELECT|INSERT|DELETE|UPDATE|CREATE|PRAGMA|DROP)\b|https?://|urn:|^Bearer|^Basic|Content-|^[a-z]+:[a-z]|"
                        r"UK English|^You (summarise|give|draft)|^Here are my|^Draft a reply to this|^Summarise this email|"
                        r"^From: |^Date: |^Subject: |^To: |^Re: |^Fwd: |^JCDEBUG|^\$\(|@jmapconnect|^EEE|^yyyy|^HH:|DTSTART|DTEND|SUMMARY:|UID:|default-src|^Write in |^<|^JMAP Connect: "
                        r"|^[A-Z][A-Z-]+[:;]|^ATTENDEE|^ORGANIZER|^MMMM|^EEEE|^d MMM"

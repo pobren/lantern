@@ -966,5 +966,6 @@
   "Upload": "アップロード",
   "Upload %@ on mobile data?": "モバイルデータ通信で%@をアップロードしますか？",
   "Uploading %@": "%@ をアップロード中",
-  "Who your emails come from, where replies go, your signatures and large files.": "メールの差出人、返信先、署名、大きなファイル。"
+  "Who your emails come from, where replies go, your signatures and large files.": "メールの差出人、返信先、署名、大きなファイル。",
+  "Download": "ダウンロード"
 }

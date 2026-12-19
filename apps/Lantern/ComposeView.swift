@@ -854,7 +854,7 @@ struct ComposeView: View {
             let lines = try await LargeFiles.upload(url, name: name, type: type, size: size) { done in
                 Task { @MainActor in linkProgress = done }
             }
-            insertText = lines + "\n"
+            draft.text = LinkCard.place(lines, in: draft.text)
         } catch {
             problem = String(localized: "Couldn't send \(name) as a link: \(error.localizedDescription)")
         }

@@ -19,9 +19,17 @@ enum Formatting {
         var out: [String] = []
         var list: String?   // "ul" or "ol" while inside a list
         func close() { if let l = list { out.append("</\(l)>"); list = nil } }
-        for raw in text.replacingOccurrences(of: "\r\n", with: "\n").components(separatedBy: "\n") {
+        let lines = text.replacingOccurrences(of: "\r\n", with: "\n").components(separatedBy: "\n")
+        var i = 0
+        while i < lines.count {
+            let raw = lines[i]
             let line = raw.trimmingCharacters(in: .whitespaces)
-            if let item = strip(line, #"^[-•] "#) {
+            i += 1
+            if let c = LinkCard.card(lines, at: i - 1) {
+                close()
+                out.append(LinkCard.html(title: c.title, url: c.url, until: c.until))
+                i += c.count - 1
+            } else if let item = strip(line, #"^[-•] "#) {
                 if list != "ul" { close(); out.append("<ul>"); list = "ul" }
                 out.append("<li>\(inline(item))</li>")
             } else if let item = strip(line, #"^\d+[.)] "#) {

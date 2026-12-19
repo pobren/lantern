@@ -457,3 +457,70 @@ private extension View {
         #endif
     }
 }
+
+/// The link block ("📎 name, size", the address, maybe "Download until …") shown in sent emails as a neat file
+/// card with a Download button, and kept on its own lines above the signature. (Paul, 19 Dec: the plain link
+/// "doesn't look the best".)
+enum LinkCard {
+    /// Whether the text has a link block, so the email goes out with an HTML part.
+    static func used(in text: String) -> Bool {
+        let lines = text.components(separatedBy: "\n")
+        return lines.indices.contains { card(lines, at: $0) != nil }
+    }
+
+    /// The block starting at line i: its name and size line, address and expiry line, and how many lines it takes.
+    static func card(_ lines: [String], at i: Int) -> (title: String, url: String, until: String?, count: Int)? {
+        guard i + 1 < lines.count else { return nil }
+        let title = lines[i].trimmingCharacters(in: .whitespaces)
+        let url = lines[i + 1].trimmingCharacters(in: .whitespaces)
+        guard title.hasPrefix("📎 "), url.hasPrefix("https://"), !url.contains(" ") else { return nil }
+        if i + 2 < lines.count, isUntil(lines[i + 2]) { return (title, url, lines[i + 2].trimmingCharacters(in: .whitespaces), 3) }
+        return (title, url, nil, 2)
+    }
+
+    /// "Download until 18 Jan 2027" in the app's language, found by its words either side of the date.
+    private static func isUntil(_ line: String) -> Bool {
+        let parts = String(localized: "Download until \("\u{1}")").components(separatedBy: "\u{1}")
+        guard parts.count == 2 else { return false }
+        let l = line.trimmingCharacters(in: .whitespaces)
+        return !l.isEmpty && l.hasPrefix(parts[0]) && l.hasSuffix(parts[1]) && l.count > parts[0].count + parts[1].count
+    }
+
+    /// The card as email-safe HTML (a table with inline styles, which every mail app shows the same way).
+    static func html(title: String, url: String, until: String?) -> String {
+        let e = JMAPClient.escape
+        var name = String(title.dropFirst(2))
+        var size = ""
+        if let comma = name.range(of: ", ", options: .backwards) {
+            size = String(name[comma.upperBound...])
+            name = String(name[..<comma.lowerBound])
+        }
+        let detail = [size, until ?? ""].filter { !$0.isEmpty }.map { e($0) }.joined(separator: " · ")
+        let button = e(String(localized: "Download"))
+        return """
+        <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse: separate; border: 1px solid #d5dae1; border-radius: 10px; margin: 10px 0; max-width: 480px; width: 100%;"><tr>\
+        <td style="padding: 12px 0 12px 14px; width: 40px; vertical-align: middle; font-size: 26px; line-height: 1;">📄</td>\
+        <td style="padding: 12px 10px; vertical-align: middle; font-family: -apple-system, Helvetica, Arial, sans-serif;">\
+        <div style="font-size: 14px; font-weight: 600; color: #1f2937; word-break: break-all;">\(e(name))</div>\
+        <div style="font-size: 12px; color: #6b7280; margin-top: 2px;">\(detail)</div></td>\
+        <td style="padding: 12px 14px 12px 0; vertical-align: middle; text-align: right; white-space: nowrap;">\
+        <a href="\(e(url))" style="display: inline-block; background: #2563eb; color: #ffffff; text-decoration: none; font-family: -apple-system, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 600; padding: 8px 14px; border-radius: 8px;">⬇ \(button)</a></td>\
+        </tr></table>
+        """
+    }
+
+    /// The text with the block put on its own lines above the signature ("-- "), or after what's written
+    /// when there's no signature, with a blank line either side. Further files go below the ones already there.
+    static func place(_ block: String, in text: String) -> String {
+        var head = text, tail = ""
+        if text.hasPrefix("-- \n") { head = ""; tail = text }
+        else if let sig = text.range(of: "\n-- \n") { head = String(text[..<sig.lowerBound]); tail = String(text[text.index(after: sig.lowerBound)...]) }
+        else if let quote = text.range(of: #"\n\n([^\n]*\n>|-{3,}[^\n]*\n)"#, options: .regularExpression) {
+            // A reply or forward with no signature: above the quoted or forwarded email.
+            head = String(text[..<quote.lowerBound]); tail = String(text[text.index(quote.lowerBound, offsetBy: 2)...])
+        }
+        while let last = head.last, last.isWhitespace { head.removeLast() }
+        let top = head.isEmpty ? "\n\n" : head + "\n\n"
+        return top + block + (tail.isEmpty ? "\n" : "\n\n" + tail)
+    }
+}
