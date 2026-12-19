@@ -74,8 +74,8 @@ extension JMAPClient {
     func cards(account: String) async throws -> [ContactCardData] {
         if session == nil { try await connect() }
         guard let acc = contactsAccount else { return [] }
-        let r = try await call([["ContactCard/get", ["accountId": acc], "c"]], using: [Self.core, Self.contacts])
-        return ((r["c"]?["list"] as? [[String: Any]]) ?? []).compactMap { Self.card($0, account: account) }
+        return try await getAll("ContactCard", accountId: acc, using: [Self.core, Self.contacts])
+            .compactMap { Self.card($0, account: account) }
     }
 
     static func card(_ c: [String: Any], account: String) -> ContactCardData? {

@@ -287,6 +287,46 @@ final class JMAPClient: @unchecked Sendable {
         return out
     }
 
+    /// The most records the server hands back from one /get (RFC 8620 maxObjectsInGet). Stalwart's default is 500.
+    var maxObjectsInGet: Int {
+        max(1, ((capabilities[Self.core] as? [String: Any])?["maxObjectsInGet"] as? NSNumber)?.intValue ?? 500)
+    }
+
+    /// Every record of a type (such as ContactCard). One plain /get first, which is all Fastmail needs; if the
+    /// server says that's too many at once (Stalwart stops at 500: John's 500 contacts, 19 Dec 2026), fetch them in
+    /// pages it will take, each page a /query for the next ids plus a /get of those ids in the same request.
+    func getAll(_ type: String, accountId acc: String, properties: [String]? = nil, using: [String]) async throws -> [[String: Any]] {
+        var get: [String: Any] = ["accountId": acc]
+        if let properties { get["properties"] = properties }
+        do {
+            let r = try await call([["\(type)/get", get, "g"]], using: using)
+            return (r["g"]?["list"] as? [[String: Any]]) ?? []
+        } catch JMAPError.method(let kind, _) where kind == "requestTooLarge" {
+            // Too many for one go: carry on below, a page at a time.
+        }
+        let page = maxObjectsInGet
+        var out: [[String: Any]] = []
+        var seen = Set<String>()
+        var position = 0
+        for _ in 0..<1000 {
+            var pageGet = get
+            pageGet["#ids"] = ["resultOf": "q", "name": "\(type)/query", "path": "/ids"]
+            let r = try await call([
+                ["\(type)/query", ["accountId": acc, "position": position, "limit": page, "calculateTotal": true], "q"],
+                ["\(type)/get", pageGet, "g"],
+            ], using: using)
+            let ids = (r["q"]?["ids"] as? [String]) ?? []
+            for item in (r["g"]?["list"] as? [[String: Any]]) ?? [] {
+                if let id = item["id"] as? String, !seen.insert(id).inserted { continue }
+                out.append(item)
+            }
+            position += ids.count
+            let total = (r["q"]?["total"] as? NSNumber)?.intValue
+            if ids.isEmpty || position >= (total ?? Int.max) || (total == nil && ids.count < page) { break }
+        }
+        return out
+    }
+
     static func decode<T: Decodable>(_ type: T.Type, from value: Any?) throws -> T {
         guard let value else { throw JMAPError.missing("data") }
         let data = try JSONSerialization.data(withJSONObject: value, options: [.withoutEscapingSlashes])

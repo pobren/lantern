@@ -160,9 +160,9 @@ extension JMAPClient {
     func contactList() async throws -> [Contact] {
         if session == nil { try await connect() }
         guard let acc = session?.primaryAccounts[Self.contacts] else { return [] }
-        let r = try await call([["ContactCard/get", ["accountId": acc, "properties": ["name", "emails"]], "c"]], using: [Self.core, Self.contacts])
+        let cards = try await getAll("ContactCard", accountId: acc, properties: ["name", "emails"], using: [Self.core, Self.contacts])
         var out: [Contact] = []
-        for card in (r["c"]?["list"] as? [[String: Any]]) ?? [] {
+        for card in cards {
             let n = card["name"] as? [String: Any]
             var name = n?["full"] as? String ?? ""
             if name.isEmpty, let parts = n?["components"] as? [[String: Any]] {

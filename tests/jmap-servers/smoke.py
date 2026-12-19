@@ -249,6 +249,47 @@ def _():
     return "offered"
 
 
+@step("big address book (more contacts than one ContactCard/get allows, fetched in pages)", core=False)
+def _():
+    """Same as JMAPClient.getAll: John's 500 contacts on Stalwart failed with requestTooLarge (19 Dec 2026)."""
+    CON = "urn:ietf:params:jmap:contacts"
+    assert CON in caps, "not offered"
+    cacc = session["primaryAccounts"][CON]
+    page = caps[CORE].get("maxObjectsInGet", 500)
+    if page > 1000:
+        return f"skipped (server allows {page} at once)"
+    use = (CORE, CON)
+    books = call([["AddressBook/get", {"accountId": cacc}, "b"]], using=use)["b"]["list"]
+    book = next((b["id"] for b in books if b.get("isDefault")), books[0]["id"])
+    made = []
+    try:
+        while len(made) < page + 20:
+            batch = {f"t{len(made) + i}": {"@type": "Card", "version": "1.0", "addressBookIds": {book: True}, "name": {"full": f"Paging test {len(made) + i}"},
+                     "emails": {"e1": {"address": f"paging{len(made) + i}@example.org"}}}
+                     for i in range(min(100, page + 20 - len(made)))}
+            made += [c["id"] for c in call([["ContactCard/set", {"accountId": cacc, "create": batch}, "s"]], using=use)["s"]["created"].values()]
+        try:
+            call([["ContactCard/get", {"accountId": cacc, "properties": ["name"]}, "g"]], using=use)
+            plain = "one /get took them all"
+        except RuntimeError as e:
+            assert "requestTooLarge" in str(e), e
+            plain = "one /get refused (requestTooLarge)"
+        got, pos = set(), 0
+        while True:
+            r = call([["ContactCard/query", {"accountId": cacc, "position": pos, "limit": page, "calculateTotal": True}, "q"],
+                      ["ContactCard/get", {"accountId": cacc, "#ids": {"resultOf": "q", "name": "ContactCard/query", "path": "/ids"},
+                                           "properties": ["name", "emails"]}, "g"]], using=use)
+            got |= {c["id"] for c in r["g"]["list"]}
+            pos += len(r["q"]["ids"])
+            if not r["q"]["ids"] or pos >= r["q"].get("total", 1 << 30):
+                break
+        assert set(made) <= got, f"pages gave {len(got)} of {len(made)}"
+        return f"{plain}; pages of {page} gave all {len(got)}"
+    finally:
+        for i in range(0, len(made), page):
+            call([["ContactCard/set", {"accountId": cacc, "destroy": made[i:i + page]}, "d"]], using=use)
+
+
 @step("send later (FUTURERELEASE)", core=False)
 def _():
     ext = session["accounts"][acc]["accountCapabilities"].get(SUB, {}).get("submissionExtensions", {})
