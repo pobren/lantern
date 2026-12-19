@@ -159,7 +159,7 @@ struct ComposeView: View {
     @State private var photos: [PhotosPickerItem] = []
     #endif
 
-    private enum Field { case to, cc, bcc, body }
+    private enum Field { case to, cc, bcc, from, subject, body }
     /// When to send, for Send later. Nil sends now.
     @State private var sendAt: Date?
     /// Remind me if nobody replies in this many days (follow up reminders). Nil for no reminder.
@@ -736,6 +736,7 @@ struct ComposeView: View {
                 row("As") {
                     TextField("you@\(id.domain)", text: $draft.fromEmail)
                         .textFieldStyle(.plain)
+                        .focused($focus, equals: .from)
                         #if os(iOS)
                         .keyboardType(.emailAddress)
                         .textInputAutocapitalization(.never)
@@ -757,7 +758,7 @@ struct ComposeView: View {
                 .padding(.horizontal, 20).frame(minHeight: 38)
                 Divider().padding(.leading, 20)
             }
-            row("Subject") { TextField("", text: $draft.subject).textFieldStyle(.plain) }
+            row("Subject") { TextField("", text: $draft.subject).textFieldStyle(.plain).focused($focus, equals: .subject) }
             if !files.isEmpty || uploading > 0 { attachments }
             BodyEditor(text: $draft.text, focused: focus == .body, insert: $insertText, account: draft.account?.id)
                 .font(Look.size(15)).lineSpacing(3)
