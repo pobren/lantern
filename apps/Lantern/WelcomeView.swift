@@ -84,6 +84,17 @@ struct AddAccountView: View {
     @State private var opened = false
 
     var body: some View {
+        #if os(macOS)
+        form
+        #else
+        // Scrolls on iPhone so nothing is cut off at the half height sheet (Paul, 19 Dec).
+        ScrollView { form }
+            .scrollDismissesKeyboard(.interactively)
+            .presentationDetents([.medium, .large])
+        #endif
+    }
+
+    private var form: some View {
         VStack(alignment: .leading, spacing: 16) {
             Text("Add \(kind.name)").font(Look.size(20, weight: .semibold))
             if kind.id == ServerKind.fastmail.id {
@@ -123,9 +134,6 @@ struct AddAccountView: View {
         }
         #if os(macOS)
         .frame(width: 480)
-        #else
-        .frame(maxHeight: .infinity, alignment: .top)
-        .presentationDetents([.medium, .large])
         #endif
     }
 
@@ -246,6 +254,17 @@ struct OtherAccountView: View {
     @State private var problem: String?
 
     var body: some View {
+        #if os(macOS)
+        form
+        #else
+        // Scrolls on iPhone so the top (Sign back in buttons) is never cut off at the half height sheet (Paul, 19 Dec).
+        ScrollView { form }
+            .scrollDismissesKeyboard(.interactively)
+            .presentationDetents([.medium, .large])
+        #endif
+    }
+
+    private var form: some View {
         VStack(alignment: .leading, spacing: 16) {
             Text("Add Mail App or another JMAP provider").font(Look.size(20, weight: .semibold))
             let saved = store.savedKeys(kinds: ServerKind.providers)
@@ -339,9 +358,6 @@ struct OtherAccountView: View {
         .padding(24)
         #if os(macOS)
         .frame(width: 480)
-        #else
-        .frame(maxHeight: .infinity, alignment: .top)
-        .presentationDetents([.medium, .large])
         #endif
     }
 
