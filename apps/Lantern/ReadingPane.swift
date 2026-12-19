@@ -459,6 +459,7 @@ struct ReadingPane: View {
             EmptyView()
         }
     }
+    #endif
 
     #if os(macOS)
     /// The Touch Bar on MacBook Pros that have one: the everyday actions for the open email.
