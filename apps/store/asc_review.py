@@ -2,7 +2,7 @@
 #   notes   puts apps/store/review-notes.txt in the App Review notes of the iPhone/iPad and Mac versions
 #   attach  adds a file (the screen recording, path in ATTACH) as an App Review attachment on the iPhone/iPad version
 #   status  just prints where each version stands
-#   submit  sends the version for App Review, only when Paul has said go (commit tag [review submit]; 1.3 sent 7 Dec 2026, 1.4 sent 9 Dec 2026, 1.6 sent 17 Dec 2026)
+#   submit  sends the version for App Review, only when Paul has said go (commit tag [review submit]; 1.3 sent 7 Dec 2026, 1.4 sent 9 Dec 2026, 1.6 sent 17 Dec 2026, 1.7 sent 19 Dec 2026)
 # Other modes never submit. Run by .github/workflows/review.yml. Env: ASC_KEY, ASC_KEY_ID, ASC_ISSUER_ID, MODE, ATTACH.
 
 import hashlib, json, os, sys, time
