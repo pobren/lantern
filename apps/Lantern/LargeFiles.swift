@@ -518,6 +518,38 @@ enum LinkCard {
         """
     }
 
+    /// The name and size from a block's first line ("📎 name, size"), for the chip in compose.
+    static func title(of block: String) -> (name: String, size: String) {
+        var name = String((block.components(separatedBy: "\n").first ?? "").trimmingCharacters(in: .whitespaces).dropFirst(2))
+        var size = ""
+        if let comma = name.range(of: ", ", options: .backwards) {
+            size = String(name[comma.upperBound...])
+            name = String(name[..<comma.lowerBound])
+        }
+        return (name, size)
+    }
+
+    /// Takes the link blocks out of a saved text, for compose to show them as chips: the text without them
+    /// (blank lines they leave tidied up) and the blocks in order.
+    static func split(_ text: String) -> (text: String, blocks: [String]) {
+        let lines = text.components(separatedBy: "\n")
+        var kept: [String] = [], blocks: [String] = []
+        var i = 0
+        while i < lines.count {
+            if let c = card(lines, at: i) {
+                blocks.append(lines[i..<(i + c.count)].map { $0.trimmingCharacters(in: .whitespaces) }.joined(separator: "\n"))
+                i += c.count
+                // Drop the blank line that separated it, so no gap is left behind.
+                if i < lines.count, lines[i].trimmingCharacters(in: .whitespaces).isEmpty,
+                   let last = kept.last, last.trimmingCharacters(in: .whitespaces).isEmpty { i += 1 }
+            } else {
+                kept.append(lines[i]); i += 1
+            }
+        }
+        guard !blocks.isEmpty else { return (text, []) }
+        return (kept.joined(separator: "\n"), blocks)
+    }
+
     /// The text with the block put on its own lines above the signature ("-- "), or after what's written
     /// when there's no signature, with a blank line either side. Further files go below the ones already there.
     static func place(_ block: String, in text: String) -> String {

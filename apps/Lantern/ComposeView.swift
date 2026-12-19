@@ -149,6 +149,9 @@ struct ComposeView: View {
     /// A large file going to your own storage, to be sent as a link (LargeFiles.swift), and how far it has got.
     @State private var linkName: String?
     @State private var linkProgress = 0.0
+    /// Files already sent to your storage: shown as chips like attachments and only put into the email (as a
+    /// file card above the signature) when it's sent or saved, so the body can't be broken by editing round them (Paul, 19 Dec).
+    @State private var links: [String] = []
     /// A big file waiting for an OK to upload on mobile data.
     @State private var waitingFile: (url: URL, name: String, type: String, size: Int64)?
     /// What the email looked like when it opened, to tell whether closing it would lose anything.
@@ -188,20 +191,37 @@ struct ComposeView: View {
     init(draft: ComposeDraft, inWindow: Bool = false) {
         self.inWindow = inWindow
         original = draft
-        _keeper = State(initialValue: DraftKeeper(draftId: draft.draftId, snapshot: Self.snapshot(draft, draft.attachments)))
-        _draft = State(initialValue: draft)
+        // A saved draft (or one called back with Undo send) carries its link blocks in the text: take them out into chips.
+        let split = LinkCard.split(draft.text)
+        var shown = draft
+        shown.text = split.text
+        let whole = Self.withLinks(shown, split.blocks)
+        _links = State(initialValue: split.blocks)
+        _keeper = State(initialValue: DraftKeeper(draftId: draft.draftId, snapshot: Self.snapshot(whole, draft.attachments)))
+        _draft = State(initialValue: shown)
         _more = State(initialValue: !draft.cc.isEmpty || !draft.bcc.isEmpty)
         _files = State(initialValue: draft.attachments)
         _sendAt = State(initialValue: draft.sendAt.flatMap { $0 > Date() ? $0 : nil })
-        _start = State(initialValue: Self.snapshot(draft, draft.attachments))
+        _start = State(initialValue: Self.snapshot(whole, draft.attachments))
     }
+
+    /// The draft with its link blocks put back into the text, above the signature: what is saved and sent.
+    private static func withLinks(_ d: ComposeDraft, _ links: [String]) -> ComposeDraft {
+        guard !links.isEmpty else { return d }
+        var out = d
+        out.text = LinkCard.place(links.joined(separator: "\n\n"), in: d.text)
+        return out
+    }
+
+    /// What's written now, link blocks included.
+    private var full: ComposeDraft { Self.withLinks(draft, links) }
 
     private static func snapshot(_ d: ComposeDraft, _ files: [Outgoing]) -> String {
         [d.to, d.cc, d.bcc, d.subject, d.text, files.map(\.blobId).joined(separator: ",")].joined(separator: "\u{1}")
     }
 
     /// Something has been written or changed since the email opened.
-    private var changed: Bool { Self.snapshot(draft, files) != start }
+    private var changed: Bool { Self.snapshot(full, files) != start }
 
     /// Closing asks first when there's something to lose: keep it in Drafts, throw it away, or carry on writing.
     private func close() {
@@ -217,9 +237,9 @@ struct ComposeView: View {
         do {
             let address = identity.isWildcard && !draft.fromEmail.isEmpty ? draft.fromEmail.trimmingCharacters(in: .whitespaces) : nil
             let id = try await store.saveDraft(account: account, identity: identity, as: address, to: EmailAddress.parse(draft.to),
-                                      cc: EmailAddress.parse(draft.cc), bcc: EmailAddress.parse(draft.bcc), subject: draft.subject, text: draft.text,
+                                      cc: EmailAddress.parse(draft.cc), bcc: EmailAddress.parse(draft.bcc), subject: draft.subject, text: full.text,
                                       threading: draft.threading, attachments: files, replacing: keeper.draftId)
-            keeper.saved(id, Self.snapshot(draft, files))
+            keeper.saved(id, Self.snapshot(full, files))
             finished = true
             dismiss()
         } catch {
@@ -244,11 +264,11 @@ struct ComposeView: View {
 
     /// Saves what's written now, if it changed since it opened and since the last save.
     private func keep() {
-        let now = Self.snapshot(draft, files)
+        let now = Self.snapshot(full, files)
         guard !finished, !sending, uploading == 0, now != start, now != keeper.snapshot,
               let account = draft.account, let s = store.state(for: account),
               let identity = s.identities.first(where: { $0.id == draft.identityId }) else { return }
-        let d = draft, f = files, store = store
+        let d = full, f = files, store = store
         let address = identity.isWildcard && !d.fromEmail.isEmpty ? d.fromEmail.trimmingCharacters(in: .whitespaces) : nil
         keeper.save(now) { replacing in
             try await store.saveDraft(account: account, identity: identity, as: address, to: EmailAddress.parse(d.to),
@@ -759,7 +779,7 @@ struct ComposeView: View {
                 Divider().padding(.leading, 20)
             }
             row("Subject") { TextField("", text: $draft.subject).textFieldStyle(.plain).focused($focus, equals: .subject) }
-            if !files.isEmpty || uploading > 0 { attachments }
+            if !files.isEmpty || !links.isEmpty || uploading > 0 { attachments }
             BodyEditor(text: $draft.text, focused: focus == .body, insert: $insertText, account: draft.account?.id)
                 .font(Look.size(15)).lineSpacing(3)
                 .scrollContentBackground(.hidden)
@@ -802,6 +822,19 @@ struct ComposeView: View {
                     .padding(.horizontal, 10).frame(height: 30)
                     .background(RoundedRectangle(cornerRadius: 8).fill(Look.ground))
                 }
+                ForEach(links, id: \.self) { block in
+                    let title = LinkCard.title(of: block)
+                    HStack(spacing: 6) {
+                        Image(systemName: "link.icloud")
+                        Text(title.name).lineLimit(1)
+                        if !title.size.isEmpty { Text(title.size).foregroundStyle(.secondary) }
+                        Button { links.removeAll { $0 == block }; typed() } label: { Image(systemName: "xmark.circle.fill") }
+                            .buttonStyle(.plain).foregroundStyle(.secondary).accessibilityLabel("Remove \(title.name)")
+                    }
+                    .font(Look.size(12.5))
+                    .padding(.horizontal, 10).frame(height: 30)
+                    .background(RoundedRectangle(cornerRadius: 8).fill(Look.ground))
+                }
                 if let linkName {
                     HStack(spacing: 6) {
                         Image(systemName: "link.icloud")
@@ -832,7 +865,7 @@ struct ComposeView: View {
         await upload(data, name: url.lastPathComponent, type: type)
     }
 
-    /// Uploads a file to your storage and puts its link in the email, where the cursor is.
+    /// Uploads a file to your storage; its link goes in the email as a file card when it is sent.
     private func sendAsLink(_ url: URL, name: String, type: String, size: Int64, mobileOK: Bool = false) async {
         #if os(iOS)
         // Over 50 MB on mobile data asks first. The file is copied, as access to it ends when this returns.
@@ -855,7 +888,8 @@ struct ComposeView: View {
             let lines = try await LargeFiles.upload(url, name: name, type: type, size: size) { done in
                 Task { @MainActor in linkProgress = done }
             }
-            draft.text = LinkCard.place(lines, in: draft.text)
+            links.append(lines)
+            typed()
         } catch {
             problem = String(localized: "Couldn't send \(name) as a link: \(error.localizedDescription)")
         }
@@ -906,7 +940,7 @@ struct ComposeView: View {
 
     /// What's written now, to open again if the email is called back with Undo send.
     private var written: ComposeDraft {
-        var d = draft
+        var d = full
         d.attachments = files
         d.sendAt = nil
         return d
@@ -922,7 +956,7 @@ struct ComposeView: View {
         do {
             let address = identity.isWildcard ? draft.fromEmail.trimmingCharacters(in: .whitespaces) : nil
             try await store.send(account: account, identity: identity, as: address, to: EmailAddress.parse(draft.to),
-                                 cc: EmailAddress.parse(draft.cc), bcc: EmailAddress.parse(draft.bcc), subject: draft.subject, text: draft.text,
+                                 cc: EmailAddress.parse(draft.cc), bcc: EmailAddress.parse(draft.bcc), subject: draft.subject, text: full.text,
                                  threading: draft.threading, attachments: files, replacing: keeper.draftId, sendAt: sendAt,
                                  undoDraft: written)
             finished = true
