@@ -28,6 +28,12 @@ struct ReadingPane: View {
     @State private var thread: [Email] = []
     @State private var open: String?
     @State private var page: (html: String, attachments: [Attachment])?
+    /// A one time code in the email, for the Copy code button.
+    @State private var signInCode: String?
+    /// The email's words and, when it's in a language you don't read, which one (for Translate).
+    @State private var plainText = ""
+    @State private var foreignLanguage: Locale.Language?
+    @State private var translating = false
     @State private var loading = true
     @State private var showImagesOnce = false
     @State private var preview: URL?
@@ -197,8 +203,18 @@ struct ReadingPane: View {
                 } message: { unsubMessage }
             }
 
+            if let language = foreignLanguage, EmailLanguage.available {
+                TranslateBar(text: plainText, language: language)
+                    .padding(.horizontal, 22).padding(.bottom, 8)
+            }
+
+            if let code = signInCode {
+                SignInCodeBar(code: code)
+                    .padding(.horizontal, 22).padding(.bottom, 8)
+            }
+
             if aiOn && PrivateAI.available {
-                AIEmailTools(email: shown, account: item.account, compose: compose)
+                AIEmailTools(email: shown, account: item.account, thread: thread, compose: compose)
                     .padding(.horizontal, 22).padding(.bottom, 8)
             }
 
@@ -263,6 +279,11 @@ struct ReadingPane: View {
         }
         #endif
         .onChange(of: page?.html, initial: true) { _, html in cleaned = html.map(Trackers.clean) }
+        .onChange(of: page?.html, initial: true) { _, html in
+            plainText = html.map(EmailText.plain) ?? shown.preview ?? ""
+            signInCode = SignInCode.find(subject: shown.subject ?? "", text: plainText)
+            foreignLanguage = EmailLanguage.foreign(plainText)
+        }
         .onChange(of: blockTrackers) { _, _ in cleaned = page.map { Trackers.clean($0.html) } }
         .background(Look.paper)
         .quickLookPreview($preview)
@@ -600,6 +621,9 @@ struct ReadingPane: View {
             ShareLink(item: EmailText.forSharing(shown, html: page?.html), subject: Text(shown.title)) {
                 Label("Share…", systemImage: "square.and.arrow.up")
             }
+            if EmailLanguage.available && !plainText.isEmpty {
+                Button { translating = true } label: { Label("Translate", systemImage: "character.bubble") }
+            }
             Button { printEmail() } label: { Label("Print…", systemImage: "printer") }
             Button { save() } label: { Label("Save as…", systemImage: "square.and.arrow.down") }
                 .keyboardShortcut("s", modifiers: [.command, .shift])
@@ -612,6 +636,7 @@ struct ReadingPane: View {
                 .help("See this email on white, the way its sender designed it")
             }
         } label: { Label("More", systemImage: "ellipsis.circle") }
+        .modifier(TranslateSheet(text: plainText, showing: $translating))
     }
 
     private func printEmail() {

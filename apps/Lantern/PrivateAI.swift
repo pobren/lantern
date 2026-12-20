@@ -59,6 +59,31 @@ enum PrivateAI {
             "Summarise this email in at most three short sentences. Then, if it asks the reader to do something or mentions a date or deadline, add one line starting 'To do: '.\n\nFrom: \(e.sender.display)\nSubject: \(e.title)\n\n" + String(text.prefix(6000)))
     }
 
+    /// The whole conversation in a few lines: who said what, where it stands and what's still open (1.8, community #62).
+    static func summariseConversation(_ emails: [(email: Email, text: String)]) async throws -> String {
+        let recent = emails.suffix(10)
+        let each = max(600, 7000 / max(recent.count, 1))
+        let body = recent.map { e, text in
+            "From: \(e.email.sender.display), \(When.short(e.email.date))\n" + String(withoutQuotes(text).prefix(each))
+        }.joined(separator: "\n\n---\n\n")
+        return try await ask(
+            "You summarise email conversations for someone who is part of them. " + house,
+            "Summarise this conversation of \(emails.count) emails, oldest first, in at most five short sentences: what it's about, what each person wants and where it stands now. Then, if anything is still waiting on someone, add one line starting 'Still open: '.\n\nSubject: \(emails.last?.email.title ?? "")\n\n" + body)
+    }
+
+    /// An email's own words, without the earlier emails quoted under it (they're in the conversation already).
+    static func withoutQuotes(_ text: String) -> String {
+        var kept: [Substring] = []
+        for line in text.split(separator: "\n", omittingEmptySubsequences: false) {
+            let t = line.trimmingCharacters(in: .whitespaces)
+            if t.hasPrefix(">") { continue }
+            if t.hasPrefix("On ") && t.hasSuffix("wrote:") { break }
+            if t.hasPrefix("-----Original Message") || t.hasPrefix("From:") && !kept.isEmpty { break }
+            kept.append(line)
+        }
+        return kept.joined(separator: "\n").trimmingCharacters(in: .whitespacesAndNewlines)
+    }
+
     static func catchUp(_ emails: [Email]) async throws -> String {
         let lines = emails.prefix(25).map { e in "• \(e.sender.display): \(e.title). \(String((e.preview ?? "").prefix(160)))" }
         return try await ask(
@@ -78,6 +103,8 @@ struct AIEmailTools: View {
     @EnvironmentObject var store: Store
     let email: Email
     let account: Account
+    /// The whole conversation, oldest first, when it holds more than this email.
+    var thread: [Email] = []
     let compose: (ComposeDraft) -> Void
     @State private var summary: String?
     @State private var working: String?
@@ -87,6 +114,11 @@ struct AIEmailTools: View {
         VStack(alignment: .leading, spacing: 8) {
             HStack(spacing: 8) {
                 Button { Task { await summarise() } } label: { Label("Summarise", systemImage: "sparkles") }
+                if thread.count > 1 {
+                    Button { Task { await summariseConversation() } } label: {
+                        Label("Summarise conversation", systemImage: "bubble.left.and.text.bubble.right")
+                    }
+                }
                 Button { Task { await draft() } } label: { Label("Draft a reply", systemImage: "pencil.and.sparkles") }
                 if let working {
                     ProgressView().controlSize(.small)
@@ -117,6 +149,15 @@ struct AIEmailTools: View {
         defer { working = nil }
         let text = await store.text(email, account: account)
         do { summary = try await PrivateAI.summarise(email, text: text) }
+        catch { problem = "Couldn't summarise: \(error.localizedDescription)" }
+    }
+
+    private func summariseConversation() async {
+        working = "Reading the conversation on this device…"; problem = nil
+        defer { working = nil }
+        var all: [(email: Email, text: String)] = []
+        for e in thread.suffix(10) { all.append((e, await store.text(e, account: account))) }
+        do { summary = try await PrivateAI.summariseConversation(all) }
         catch { problem = "Couldn't summarise: \(error.localizedDescription)" }
     }
 
