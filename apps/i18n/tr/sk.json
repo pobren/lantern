@@ -103,7 +103,6 @@
   "Add": "Pridať",
   "Add %@": "Pridať %@",
   "Add %@ to Calendar": "Pridať „%@“ do Kalendára",
-  "Add Mail App or another JMAP provider": "Pridať Mail App alebo iného poskytovateľa JMAP",
   "Add a Fastmail account": "Pridať účet Fastmail",
   "Add a guest by name or email": "Pridať hosťa podľa mena alebo e-mailu",
   "Add a link": "Pridať odkaz",
@@ -691,7 +690,6 @@
   "Unsubscribed": "Odber odhlásený",
   "Unsubscribed. It can take the sender a few days to stop.": "Odber odhlásený. Odosielateľovi môže trvať pár dní, kým prestane.",
   "Until": "Do",
-  "Use Mail App or another JMAP provider": "Použiť Mail App alebo iného poskytovateľa JMAP",
   "Use Move to first, then Move again repeats it.": "Najprv použite Presunúť do, potom to Presunúť znova zopakuje.",
   "Use an API token instead": "Použiť radšej token API",
   "Use the email address and password (or app password) from whoever runs your Cyrus server, and its address.": "Použite e-mailovú adresu a heslo (alebo heslo pre apku) od správcu vášho servera Cyrus a jeho adresu.",
@@ -1114,5 +1112,7 @@
   "Sign in code": "Prihlasovací kód",
   "Summarise conversation": "Zhrnúť konverzáciu",
   "This email is in %@.": "Tento e-mail je v jazyku %@.",
-  "Translate": "Preložiť"
+  "Translate": "Preložiť",
+  "Use another JMAP provider": "Použiť iného poskytovateľa JMAP",
+  "Add another JMAP provider": "Pridať iného poskytovateľa JMAP"
 }

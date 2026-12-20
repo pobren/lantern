@@ -99,8 +99,9 @@ struct ServerKind: Identifiable, Hashable {
         return noBrowserSignIn.contains { host == $0 || host.hasSuffix("." + $0) }
     }
 
-    /// The smaller choices under Fastmail. Mail App comes first, so it's the one already picked (Chris, 20 Nov).
-    static let providers: [ServerKind] = [mailApp, stalwart, thundermail, mailbux, kagi, cyrus, other]
+    /// The smaller choices under Fastmail. Mail App left the list in 1.8 (Paul, 20 Dec 2026): it is wound down, and
+    /// existing Mail App accounts keep working (typing a Mail App address under Another JMAP server still finds it).
+    static let providers: [ServerKind] = [stalwart, thundermail, mailbux, kagi, cyrus, other]
     static let all: [ServerKind] = [fastmail] + providers
     static func named(_ id: String) -> ServerKind? { all.first { $0.id == id } }
 }

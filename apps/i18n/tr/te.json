@@ -53,7 +53,6 @@
   "Add": "జోడించు",
   "Add %@": "%@ జోడించు",
   "Add %@ to Calendar": "%@ను క్యాలెండర్‌కు జోడించు",
-  "Add Mail App or another JMAP provider": "Mail App లేదా మరో JMAP ప్రొవైడర్‌ను జోడించండి",
   "Add a Fastmail account": "Fastmail ఖాతాను జోడించండి",
   "Add a guest by name or email": "పేరు లేదా ఇమెయిల్‌తో అతిథిని జోడించండి",
   "Add a link": "లింక్ జోడించు",
@@ -591,7 +590,6 @@
   "Unsubscribed": "అన్‌సబ్‌స్క్రైబ్ చేయబడింది",
   "Unsubscribed. It can take the sender a few days to stop.": "అన్‌సబ్‌స్క్రైబ్ చేయబడింది. పంపినవారు ఆపడానికి కొన్ని రోజులు పట్టవచ్చు.",
   "Until": "వరకు",
-  "Use Mail App or another JMAP provider": "Mail App లేదా మరో JMAP ప్రొవైడర్‌ను ఉపయోగించండి",
   "Use Move to first, then Move again repeats it.": "ముందుగా ఇక్కడికి తరలించు ఉపయోగించండి, ఆ తర్వాత మళ్లీ తరలించు దాన్ని పునరావృతం చేస్తుంది.",
   "Use an API token instead": "బదులుగా API టోకెన్ ఉపయోగించండి",
   "Use the email address and password (or app password) from whoever runs your Cyrus server, and its address.": "మీ Cyrus సర్వర్ నడిపేవారు ఇచ్చిన ఈమెయిల్ అడ్రస్, పాస్‌వర్డ్ (లేదా యాప్ పాస్‌వర్డ్), మరియు దాని అడ్రస్ ఉపయోగించండి.",
@@ -995,5 +993,7 @@
   "Sign in code": "సైన్ ఇన్ కోడ్",
   "Summarise conversation": "సంభాషణ సారాంశం",
   "This email is in %@.": "ఈ ఇమెయిల్ %@లో ఉంది.",
-  "Translate": "అనువదించండి"
+  "Translate": "అనువదించండి",
+  "Use another JMAP provider": "మరో JMAP ప్రొవైడర్‌ను ఉపయోగించండి",
+  "Add another JMAP provider": "మరో JMAP ప్రొవైడర్‌ను జోడించండి"
 }

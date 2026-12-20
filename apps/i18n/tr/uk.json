@@ -103,7 +103,6 @@
   "Add": "Додати",
   "Add %@": "Додати %@",
   "Add %@ to Calendar": "Додати «%@» до Календаря",
-  "Add Mail App or another JMAP provider": "Додати Mail App або іншого провайдера JMAP",
   "Add a Fastmail account": "Додати обліковий запис Fastmail",
   "Add a guest by name or email": "Додати гостя за іменем або email",
   "Add a link": "Додати посилання",
@@ -691,7 +690,6 @@
   "Unsubscribed": "Ви відписалися",
   "Unsubscribed. It can take the sender a few days to stop.": "Ви відписалися. Відправнику може знадобитися кілька днів, щоб припинити.",
   "Until": "До",
-  "Use Mail App or another JMAP provider": "Використати Mail App або іншого провайдера JMAP",
   "Use Move to first, then Move again repeats it.": "Спершу скористайтеся «Перемістити в», тоді «Перемістити знову» повторить дію.",
   "Use an API token instead": "Використати токен API",
   "Use the email address and password (or app password) from whoever runs your Cyrus server, and its address.": "Використовуйте адресу e-mail і пароль (або пароль програми) від адміністратора вашого сервера Cyrus, а також його адресу.",
@@ -1114,5 +1112,7 @@
   "Sign in code": "Код входу",
   "Summarise conversation": "Підсумувати розмову",
   "This email is in %@.": "Цей лист мовою: %@.",
-  "Translate": "Перекласти"
+  "Translate": "Перекласти",
+  "Use another JMAP provider": "Використати іншого провайдера JMAP",
+  "Add another JMAP provider": "Додати іншого провайдера JMAP"
 }

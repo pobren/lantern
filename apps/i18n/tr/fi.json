@@ -65,7 +65,6 @@
   "Add": "Lisää",
   "Add %@": "Lisää %@",
   "Add %@ to Calendar": "Lisää %@ Kalenteriin",
-  "Add Mail App or another JMAP provider": "Lisää Mail App tai muu JMAP-palveluntarjoaja",
   "Add a Fastmail account": "Lisää Fastmail-tili",
   "Add a guest by name or email": "Lisää vieras nimellä tai sähköpostilla",
   "Add a link": "Lisää linkki",
@@ -603,7 +602,6 @@
   "Unsubscribed": "Tilaus peruttu",
   "Unsubscribed. It can take the sender a few days to stop.": "Tilaus peruttu. Voi kestää muutaman päivän, ennen kuin lähettäjä lopettaa.",
   "Until": "Päättyy",
-  "Use Mail App or another JMAP provider": "Käytä Mail Appia tai muuta JMAP-palveluntarjoajaa",
   "Use Move to first, then Move again repeats it.": "Käytä ensin Siirrä-toimintoa, sitten Siirrä uudelleen toistaa sen.",
   "Use an API token instead": "Käytä API-tunnusta",
   "Use the email address and password (or app password) from whoever runs your Cyrus server, and its address.": "Käytä Cyrus-palvelimesi ylläpitäjältä saamaasi sähköpostiosoitetta ja salasanaa (tai sovelluksen salasanaa) sekä palvelimen osoitetta.",
@@ -1007,5 +1005,7 @@
   "Sign in code": "Kirjautumiskoodi",
   "Summarise conversation": "Tiivistä keskustelu",
   "This email is in %@.": "Tämä sähköposti on kielellä %@.",
-  "Translate": "Käännä"
+  "Translate": "Käännä",
+  "Use another JMAP provider": "Käytä muuta JMAP-palveluntarjoajaa",
+  "Add another JMAP provider": "Lisää muu JMAP-palveluntarjoaja"
 }

@@ -53,7 +53,6 @@
   "Add": "추가",
   "Add %@": "%@ 추가",
   "Add %@ to Calendar": "%@을(를) 캘린더에 추가",
-  "Add Mail App or another JMAP provider": "Mail App 또는 다른 JMAP 제공업체 추가",
   "Add a Fastmail account": "Fastmail 계정 추가",
   "Add a guest by name or email": "이름이나 이메일로 참석자 추가",
   "Add a link": "링크 추가",
@@ -591,7 +590,6 @@
   "Unsubscribed": "구독 취소됨",
   "Unsubscribed. It can take the sender a few days to stop.": "구독이 취소되었습니다. 발신자가 발송을 중단하는 데 며칠이 걸릴 수 있습니다.",
   "Until": "종료",
-  "Use Mail App or another JMAP provider": "Mail App 또는 다른 JMAP 제공업체 사용",
   "Use Move to first, then Move again repeats it.": "먼저 이동을 사용하면 다시 이동으로 반복할 수 있습니다.",
   "Use an API token instead": "대신 API 토큰 사용",
   "Use the email address and password (or app password) from whoever runs your Cyrus server, and its address.": "Cyrus 서버 관리자에게 받은 이메일 주소와 암호(또는 앱 암호), 서버 주소를 사용하십시오.",
@@ -991,5 +989,7 @@
   "Sign in code": "로그인 코드",
   "Summarise conversation": "대화 요약",
   "This email is in %@.": "이 이메일은 %@로 작성되었습니다.",
-  "Translate": "번역"
+  "Translate": "번역",
+  "Use another JMAP provider": "다른 JMAP 제공업체 사용",
+  "Add another JMAP provider": "다른 JMAP 제공업체 추가"
 }

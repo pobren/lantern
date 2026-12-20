@@ -116,7 +116,6 @@
   "Add": "إضافة",
   "Add %@": "إضافة %@",
   "Add %@ to Calendar": "إضافة %@ إلى التقويم",
-  "Add Mail App or another JMAP provider": "إضافة Mail App أو مزود JMAP آخر",
   "Add a Fastmail account": "إضافة حساب Fastmail",
   "Add a guest by name or email": "إضافة ضيف بالاسم أو البريد الإلكتروني",
   "Add a link": "إضافة رابط",
@@ -724,7 +723,6 @@
   "Unsubscribed": "تم إلغاء الاشتراك",
   "Unsubscribed. It can take the sender a few days to stop.": "تم إلغاء الاشتراك. قد يستغرق توقف المرسل بضعة أيام.",
   "Until": "حتى",
-  "Use Mail App or another JMAP provider": "استخدام Mail App أو مزود JMAP آخر",
   "Use Move to first, then Move again repeats it.": "استخدم نقل إلى أولًا، ثم يكرره النقل مجددًا.",
   "Use an API token instead": "استخدام رمز API بدلًا من ذلك",
   "Use the email address and password (or app password) from whoever runs your Cyrus server, and its address.": "استخدم عنوان البريد وكلمة السر (أو كلمة سر التطبيق) من مسؤول خادم Cyrus، وعنوان الخادم.",
@@ -1143,5 +1141,7 @@
   "Sign in code": "رمز تسجيل الدخول",
   "Summarise conversation": "تلخيص المحادثة",
   "This email is in %@.": "هذه الرسالة باللغة %@.",
-  "Translate": "ترجمة"
+  "Translate": "ترجمة",
+  "Use another JMAP provider": "استخدام مزود JMAP آخر",
+  "Add another JMAP provider": "إضافة مزود JMAP آخر"
 }

@@ -53,7 +53,6 @@
   "Add": "افزودن",
   "Add %@": "افزودن %@",
   "Add %@ to Calendar": "افزودن %@ به تقویم",
-  "Add Mail App or another JMAP provider": "افزودن Mail App یا ارائه‌دهنده JMAP دیگر",
   "Add a Fastmail account": "افزودن حساب Fastmail",
   "Add a guest by name or email": "افزودن مهمان با نام یا ایمیل",
   "Add a link": "افزودن پیوند",
@@ -591,7 +590,6 @@
   "Unsubscribed": "اشتراک لغو شد",
   "Unsubscribed. It can take the sender a few days to stop.": "اشتراک لغو شد. ممکن است چند روز طول بکشد تا فرستنده متوقف شود.",
   "Until": "تا",
-  "Use Mail App or another JMAP provider": "استفاده از Mail App یا ارائه‌دهنده JMAP دیگر",
   "Use Move to first, then Move again repeats it.": "اول از انتقال به استفاده کنید، سپس انتقال دوباره آن را تکرار می‌کند.",
   "Use an API token instead": "به‌جای آن از توکن API استفاده کنید",
   "Use the email address and password (or app password) from whoever runs your Cyrus server, and its address.": "از نشانی ایمیل و رمز (یا رمز برنامه) که گرداننده سرور Cyrus به شما داده، و نشانی آن استفاده کنید.",
@@ -992,5 +990,7 @@
   "Sign in code": "کد ورود",
   "Summarise conversation": "خلاصه گفتگو",
   "This email is in %@.": "این ایمیل به زبان %@ است.",
-  "Translate": "ترجمه"
+  "Translate": "ترجمه",
+  "Use another JMAP provider": "استفاده از ارائه‌دهنده JMAP دیگر",
+  "Add another JMAP provider": "افزودن ارائه‌دهنده JMAP دیگر"
 }

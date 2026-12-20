@@ -53,7 +53,6 @@
   "Add": "Ekle",
   "Add %@": "%@ ekle",
   "Add %@ to Calendar": "%@ öğesini Takvim'e ekle",
-  "Add Mail App or another JMAP provider": "Mail App veya başka bir JMAP sağlayıcısı ekle",
   "Add a Fastmail account": "Fastmail hesabı ekle",
   "Add a guest by name or email": "Ad veya e-posta ile davetli ekle",
   "Add a link": "Bağlantı ekle",
@@ -591,7 +590,6 @@
   "Unsubscribed": "Abonelikten çıkıldı",
   "Unsubscribed. It can take the sender a few days to stop.": "Abonelikten çıkıldı. Göndericinin durması birkaç gün sürebilir.",
   "Until": "Bitiş",
-  "Use Mail App or another JMAP provider": "Mail App veya başka bir JMAP sağlayıcısı kullan",
   "Use Move to first, then Move again repeats it.": "Önce Taşı'yı kullanın, ardından Yeniden taşı bunu tekrarlar.",
   "Use an API token instead": "Bunun yerine API token'ı kullan",
   "Use the email address and password (or app password) from whoever runs your Cyrus server, and its address.": "Cyrus sunucunuzu yöneten kişiden aldığınız e-posta adresini ve parolayı (veya uygulama parolasını) ve sunucunun adresini kullanın.",
@@ -995,5 +993,7 @@
   "Sign in code": "Giriş kodu",
   "Summarise conversation": "Yazışmayı özetle",
   "This email is in %@.": "Bu e-posta %@ dilinde.",
-  "Translate": "Çevir"
+  "Translate": "Çevir",
+  "Use another JMAP provider": "Başka bir JMAP sağlayıcısı kullan",
+  "Add another JMAP provider": "Başka bir JMAP sağlayıcısı ekle"
 }

@@ -53,7 +53,6 @@
   "Add": "Voeg by",
   "Add %@": "Voeg %@ by",
   "Add %@ to Calendar": "Voeg %@ by Kalender",
-  "Add Mail App or another JMAP provider": "Voeg Mail App of 'n ander JMAP-verskaffer by",
   "Add a Fastmail account": "Voeg 'n Fastmail-rekening by",
   "Add a guest by name or email": "Voeg 'n gas by met naam of e-pos",
   "Add a link": "Voeg 'n skakel by",
@@ -591,7 +590,6 @@
   "Unsubscribed": "Intekening gekanselleer",
   "Unsubscribed. It can take the sender a few days to stop.": "Intekening gekanselleer. Dit kan die sender 'n paar dae neem om op te hou.",
   "Until": "Tot",
-  "Use Mail App or another JMAP provider": "Gebruik Mail App of 'n ander JMAP-verskaffer",
   "Use Move to first, then Move again repeats it.": "Gebruik eers Skuif na, dan herhaal Skuif weer dit.",
   "Use an API token instead": "Gebruik eerder 'n API-token",
   "Use the email address and password (or app password) from whoever runs your Cyrus server, and its address.": "Gebruik die e-posadres en wagwoord (of app-wagwoord) van wie ook al jou Cyrus-bediener bestuur, en sy adres.",
@@ -995,5 +993,7 @@
   "Sign in code": "Aanmeldkode",
   "Summarise conversation": "Som gesprek op",
   "This email is in %@.": "Hierdie e-pos is in %@.",
-  "Translate": "Vertaal"
+  "Translate": "Vertaal",
+  "Use another JMAP provider": "Gebruik 'n ander JMAP-verskaffer",
+  "Add another JMAP provider": "Voeg 'n ander JMAP-verskaffer by"
 }

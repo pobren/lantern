@@ -68,7 +68,6 @@
   "Add": "Adicionar",
   "Add %@": "Adicionar %@",
   "Add %@ to Calendar": "Adicionar %@ ao Calendário",
-  "Add Mail App or another JMAP provider": "Adicionar Mail App ou outro provedor JMAP",
   "Add a Fastmail account": "Adicionar uma conta Fastmail",
   "Add a guest by name or email": "Adicionar convidado por nome ou e-mail",
   "Add a link": "Adicionar um link",
@@ -606,7 +605,6 @@
   "Unsubscribed": "Assinatura cancelada",
   "Unsubscribed. It can take the sender a few days to stop.": "Assinatura cancelada. Pode levar alguns dias para o remetente parar.",
   "Until": "Até",
-  "Use Mail App or another JMAP provider": "Usar Mail App ou outro provedor JMAP",
   "Use Move to first, then Move again repeats it.": "Use Mover para primeiro; depois, Mover de novo repete a ação.",
   "Use an API token instead": "Usar um token de API",
   "Use the email address and password (or app password) from whoever runs your Cyrus server, and its address.": "Use o endereço de e-mail e a senha (ou senha de app) de quem administra seu servidor Cyrus, e o endereço dele.",
@@ -1010,5 +1008,7 @@
   "Sign in code": "Código de acesso",
   "Summarise conversation": "Resumir conversa",
   "This email is in %@.": "Este e-mail está em %@.",
-  "Translate": "Traduzir"
+  "Translate": "Traduzir",
+  "Use another JMAP provider": "Usar outro provedor JMAP",
+  "Add another JMAP provider": "Adicionar outro provedor JMAP"
 }

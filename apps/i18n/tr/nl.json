@@ -53,7 +53,6 @@
   "Add": "Voeg toe",
   "Add %@": "Voeg %@ toe",
   "Add %@ to Calendar": "Voeg %@ toe aan Agenda",
-  "Add Mail App or another JMAP provider": "Voeg Mail App of een andere JMAP-aanbieder toe",
   "Add a Fastmail account": "Voeg een Fastmail-account toe",
   "Add a guest by name or email": "Voeg een gast toe op naam of e-mail",
   "Add a link": "Voeg een link toe",
@@ -591,7 +590,6 @@
   "Unsubscribed": "Afgemeld",
   "Unsubscribed. It can take the sender a few days to stop.": "Afgemeld. Het kan een paar dagen duren voordat de afzender stopt.",
   "Until": "Tot",
-  "Use Mail App or another JMAP provider": "Gebruik Mail App of een andere JMAP-aanbieder",
   "Use Move to first, then Move again repeats it.": "Gebruik eerst Verplaats naar, daarna herhaalt Verplaats opnieuw het.",
   "Use an API token instead": "Gebruik in plaats daarvan een API-token",
   "Use the email address and password (or app password) from whoever runs your Cyrus server, and its address.": "Gebruik het e-mailadres en wachtwoord (of app-wachtwoord) van de beheerder van je Cyrus-server, en het adres ervan.",
@@ -995,5 +993,7 @@
   "Sign in code": "Inlogcode",
   "Summarise conversation": "Vat gesprek samen",
   "This email is in %@.": "Deze e-mail is in het %@.",
-  "Translate": "Vertaal"
+  "Translate": "Vertaal",
+  "Use another JMAP provider": "Gebruik een andere JMAP-aanbieder",
+  "Add another JMAP provider": "Voeg een andere JMAP-aanbieder toe"
 }

@@ -53,7 +53,6 @@
   "Add": "Hozzáadás",
   "Add %@": "%@ hozzáadása",
   "Add %@ to Calendar": "%@ hozzáadása a Naptárhoz",
-  "Add Mail App or another JMAP provider": "Mail App vagy más JMAP-szolgáltató hozzáadása",
   "Add a Fastmail account": "Fastmail-fiók hozzáadása",
   "Add a guest by name or email": "Vendég hozzáadása név vagy e-mail alapján",
   "Add a link": "Hivatkozás hozzáadása",
@@ -591,7 +590,6 @@
   "Unsubscribed": "Leiratkozva",
   "Unsubscribed. It can take the sender a few days to stop.": "Leiratkozva. Eltarthat néhány napig, mire a feladó leáll.",
   "Until": "Eddig",
-  "Use Mail App or another JMAP provider": "Mail App vagy más JMAP-szolgáltató használata",
   "Use Move to first, then Move again repeats it.": "Először használja az Áthelyezés ide parancsot, majd az Áthelyezés újra megismétli.",
   "Use an API token instead": "API-token használata inkább",
   "Use the email address and password (or app password) from whoever runs your Cyrus server, and its address.": "Használja a Cyrus-szerver üzemeltetőjétől kapott e-mail-címet és jelszót (vagy alkalmazásjelszót), valamint a szerver címét.",
@@ -995,5 +993,7 @@
   "Sign in code": "Bejelentkezési kód",
   "Summarise conversation": "Beszélgetés összefoglalása",
   "This email is in %@.": "Ez az e-mail nyelve: %@.",
-  "Translate": "Fordítás"
+  "Translate": "Fordítás",
+  "Use another JMAP provider": "Más JMAP-szolgáltató használata",
+  "Add another JMAP provider": "Más JMAP-szolgáltató hozzáadása"
 }

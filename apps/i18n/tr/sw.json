@@ -53,7 +53,6 @@
   "Add": "Ongeza",
   "Add %@": "Ongeza %@",
   "Add %@ to Calendar": "Ongeza %@ kwenye Kalenda",
-  "Add Mail App or another JMAP provider": "Ongeza Mail App au mtoa huduma mwingine wa JMAP",
   "Add a Fastmail account": "Ongeza akaunti ya Fastmail",
   "Add a guest by name or email": "Ongeza mgeni kwa jina au barua pepe",
   "Add a link": "Ongeza kiungo",
@@ -591,7 +590,6 @@
   "Unsubscribed": "Umejiondoa",
   "Unsubscribed. It can take the sender a few days to stop.": "Umejiondoa. Huenda mtumaji akachukua siku chache kuacha.",
   "Until": "Hadi",
-  "Use Mail App or another JMAP provider": "Tumia Mail App au mtoa huduma mwingine wa JMAP",
   "Use Move to first, then Move again repeats it.": "Tumia Hamisha hadi kwanza, kisha Hamisha tena huirudia.",
   "Use an API token instead": "Tumia tokeni ya API badala yake",
   "Use the email address and password (or app password) from whoever runs your Cyrus server, and its address.": "Tumia anwani ya barua pepe na nenosiri (au nenosiri la programu) kutoka kwa anayesimamia seva yako ya Cyrus, pamoja na anwani yake.",
@@ -995,5 +993,7 @@
   "Sign in code": "Msimbo wa kuingia",
   "Summarise conversation": "Fupisha mazungumzo",
   "This email is in %@.": "Barua pepe hii iko kwa %@.",
-  "Translate": "Tafsiri"
+  "Translate": "Tafsiri",
+  "Use another JMAP provider": "Tumia mtoa huduma mwingine wa JMAP",
+  "Add another JMAP provider": "Ongeza mtoa huduma mwingine wa JMAP"
 }

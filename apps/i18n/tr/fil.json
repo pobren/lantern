@@ -53,7 +53,6 @@
   "Add": "Idagdag",
   "Add %@": "Idagdag ang %@",
   "Add %@ to Calendar": "Idagdag ang %@ sa Calendar",
-  "Add Mail App or another JMAP provider": "Magdagdag ng Mail App o ibang JMAP provider",
   "Add a Fastmail account": "Magdagdag ng Fastmail account",
   "Add a guest by name or email": "Magdagdag ng bisita ayon sa pangalan o email",
   "Add a link": "Magdagdag ng link",
@@ -591,7 +590,6 @@
   "Unsubscribed": "Naka-unsubscribe",
   "Unsubscribed. It can take the sender a few days to stop.": "Naka-unsubscribe na. Puwedeng ilang araw bago tumigil ang sender.",
   "Until": "Hanggang",
-  "Use Mail App or another JMAP provider": "Gumamit ng Mail App o ibang JMAP provider",
   "Use Move to first, then Move again repeats it.": "Gamitin muna ang Ilipat sa, tapos uulitin ito ng Ilipat ulit.",
   "Use an API token instead": "Gumamit na lang ng API token",
   "Use the email address and password (or app password) from whoever runs your Cyrus server, and its address.": "Gamitin ang email address at password (o app password) mula sa namamahala ng Cyrus server mo, at ang address nito.",
@@ -995,5 +993,7 @@
   "Sign in code": "Sign in code",
   "Summarise conversation": "Ibuod ang usapan",
   "This email is in %@.": "Nasa %@ ang email na ito.",
-  "Translate": "Isalin"
+  "Translate": "Isalin",
+  "Use another JMAP provider": "Gumamit ng ibang JMAP provider",
+  "Add another JMAP provider": "Magdagdag ng ibang JMAP provider"
 }

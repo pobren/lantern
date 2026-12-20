@@ -93,7 +93,6 @@
   "Add": "Adaugă",
   "Add %@": "Adaugă %@",
   "Add %@ to Calendar": "Adaugă %@ în Calendar",
-  "Add Mail App or another JMAP provider": "Adaugă Mail App sau alt furnizor JMAP",
   "Add a Fastmail account": "Adaugă un cont Fastmail",
   "Add a guest by name or email": "Adaugă un invitat după nume sau e-mail",
   "Add a link": "Adaugă un link",
@@ -671,7 +670,6 @@
   "Unsubscribed": "Dezabonat",
   "Unsubscribed. It can take the sender a few days to stop.": "Dezabonat. Expeditorului îi poate lua câteva zile să se oprească.",
   "Until": "Până la",
-  "Use Mail App or another JMAP provider": "Folosește Mail App sau alt furnizor JMAP",
   "Use Move to first, then Move again repeats it.": "Folosește mai întâi Mută în, apoi Mută din nou repetă acțiunea.",
   "Use an API token instead": "Folosește un token API",
   "Use the email address and password (or app password) from whoever runs your Cyrus server, and its address.": "Folosește adresa de e-mail și parola (sau parola de aplicație) de la cine administrează serverul Cyrus, plus adresa acestuia.",
@@ -1081,5 +1079,7 @@
   "Sign in code": "Cod de conectare",
   "Summarise conversation": "Rezumă conversația",
   "This email is in %@.": "Acest e-mail este în %@.",
-  "Translate": "Tradu"
+  "Translate": "Tradu",
+  "Use another JMAP provider": "Folosește alt furnizor JMAP",
+  "Add another JMAP provider": "Adaugă alt furnizor JMAP"
 }

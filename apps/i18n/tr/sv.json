@@ -68,7 +68,6 @@
   "Add": "Lägg till",
   "Add %@": "Lägg till %@",
   "Add %@ to Calendar": "Lägg till %@ i Kalender",
-  "Add Mail App or another JMAP provider": "Lägg till Mail App eller en annan JMAP-leverantör",
   "Add a Fastmail account": "Lägg till ett Fastmail-konto",
   "Add a guest by name or email": "Lägg till en gäst med namn eller e-post",
   "Add a link": "Lägg till en länk",
@@ -606,7 +605,6 @@
   "Unsubscribed": "Prenumeration avslutad",
   "Unsubscribed. It can take the sender a few days to stop.": "Prenumerationen avslutad. Det kan ta några dagar innan avsändaren slutar.",
   "Until": "Till",
-  "Use Mail App or another JMAP provider": "Använd Mail App eller en annan JMAP-leverantör",
   "Use Move to first, then Move again repeats it.": "Använd Flytta till först, sedan upprepar Flytta igen det.",
   "Use an API token instead": "Använd en API-token i stället",
   "Use the email address and password (or app password) from whoever runs your Cyrus server, and its address.": "Använd e-postadressen och lösenordet (eller applösenordet) från den som driver din Cyrus-server, och serverns adress.",
@@ -1010,5 +1008,7 @@
   "Sign in code": "Inloggningskod",
   "Summarise conversation": "Sammanfatta konversationen",
   "This email is in %@.": "Det här mejlet är på %@.",
-  "Translate": "Översätt"
+  "Translate": "Översätt",
+  "Use another JMAP provider": "Använd en annan JMAP-leverantör",
+  "Add another JMAP provider": "Lägg till en annan JMAP-leverantör"
 }

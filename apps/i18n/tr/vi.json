@@ -53,7 +53,6 @@
   "Add": "Thêm",
   "Add %@": "Thêm %@",
   "Add %@ to Calendar": "Thêm %@ vào Lịch",
-  "Add Mail App or another JMAP provider": "Thêm Mail App hoặc nhà cung cấp JMAP khác",
   "Add a Fastmail account": "Thêm tài khoản Fastmail",
   "Add a guest by name or email": "Thêm khách theo tên hoặc email",
   "Add a link": "Thêm liên kết",
@@ -591,7 +590,6 @@
   "Unsubscribed": "Đã hủy đăng ký",
   "Unsubscribed. It can take the sender a few days to stop.": "Đã hủy đăng ký. Người gửi có thể cần vài ngày để dừng.",
   "Until": "Đến",
-  "Use Mail App or another JMAP provider": "Dùng Mail App hoặc nhà cung cấp JMAP khác",
   "Use Move to first, then Move again repeats it.": "Hãy dùng Di chuyển tới trước, sau đó Di chuyển lại sẽ lặp lại thao tác.",
   "Use an API token instead": "Dùng token API thay vào đó",
   "Use the email address and password (or app password) from whoever runs your Cyrus server, and its address.": "Dùng địa chỉ email và mật khẩu (hoặc mật khẩu ứng dụng) từ người quản lý máy chủ Cyrus của bạn, cùng địa chỉ máy chủ.",
@@ -991,5 +989,7 @@
   "Sign in code": "Mã đăng nhập",
   "Summarise conversation": "Tóm tắt cuộc hội thoại",
   "This email is in %@.": "Email này viết bằng %@.",
-  "Translate": "Dịch"
+  "Translate": "Dịch",
+  "Use another JMAP provider": "Dùng nhà cung cấp JMAP khác",
+  "Add another JMAP provider": "Thêm nhà cung cấp JMAP khác"
 }

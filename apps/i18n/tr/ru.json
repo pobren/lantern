@@ -103,7 +103,6 @@
   "Add": "Добавить",
   "Add %@": "Добавить %@",
   "Add %@ to Calendar": "Добавить «%@» в Календарь",
-  "Add Mail App or another JMAP provider": "Добавить Mail App или другого провайдера JMAP",
   "Add a Fastmail account": "Добавить учетную запись Fastmail",
   "Add a guest by name or email": "Добавить гостя по имени или email",
   "Add a link": "Добавить ссылку",
@@ -691,7 +690,6 @@
   "Unsubscribed": "Подписка отменена",
   "Unsubscribed. It can take the sender a few days to stop.": "Подписка отменена. Отправителю может понадобиться несколько дней, чтобы перестать писать.",
   "Until": "До",
-  "Use Mail App or another JMAP provider": "Использовать Mail App или другого провайдера JMAP",
   "Use Move to first, then Move again repeats it.": "Сначала используйте «Переместить в», тогда «Переместить снова» повторит действие.",
   "Use an API token instead": "Использовать токен API",
   "Use the email address and password (or app password) from whoever runs your Cyrus server, and its address.": "Введите адрес e-mail и пароль (или пароль приложения) от администратора вашего сервера Cyrus, а также его адрес.",
@@ -1114,5 +1112,7 @@
   "Sign in code": "Код входа",
   "Summarise conversation": "Кратко о цепочке",
   "This email is in %@.": "Это письмо на языке: %@.",
-  "Translate": "Перевести"
+  "Translate": "Перевести",
+  "Use another JMAP provider": "Использовать другого провайдера JMAP",
+  "Add another JMAP provider": "Добавить другого провайдера JMAP"
 }

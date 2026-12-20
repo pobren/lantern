@@ -53,7 +53,6 @@
   "Add": "เพิ่ม",
   "Add %@": "เพิ่ม %@",
   "Add %@ to Calendar": "เพิ่ม %@ ไปยังปฏิทิน",
-  "Add Mail App or another JMAP provider": "เพิ่ม Mail App หรือผู้ให้บริการ JMAP อื่น",
   "Add a Fastmail account": "เพิ่มบัญชี Fastmail",
   "Add a guest by name or email": "เพิ่มแขกตามชื่อหรืออีเมล",
   "Add a link": "เพิ่มลิงก์",
@@ -591,7 +590,6 @@
   "Unsubscribed": "ยกเลิกการสมัครแล้ว",
   "Unsubscribed. It can take the sender a few days to stop.": "ยกเลิกการสมัครแล้ว ผู้ส่งอาจใช้เวลาสองสามวันจึงจะหยุดส่ง",
   "Until": "จนถึง",
-  "Use Mail App or another JMAP provider": "ใช้ Mail App หรือผู้ให้บริการ JMAP อื่น",
   "Use Move to first, then Move again repeats it.": "ใช้ย้ายไปที่ก่อน แล้วย้ายอีกครั้งจะทำซ้ำ",
   "Use an API token instead": "ใช้โทเค็น API แทน",
   "Use the email address and password (or app password) from whoever runs your Cyrus server, and its address.": "ใช้ที่อยู่อีเมลและรหัสผ่าน (หรือรหัสผ่านสำหรับแอป) จากผู้ดูแลเซิร์ฟเวอร์ Cyrus ของคุณ พร้อมที่อยู่ของเซิร์ฟเวอร์",
@@ -991,5 +989,7 @@
   "Sign in code": "รหัสลงชื่อเข้า",
   "Summarise conversation": "สรุปการสนทนา",
   "This email is in %@.": "อีเมลนี้เป็นภาษา%@",
-  "Translate": "แปล"
+  "Translate": "แปล",
+  "Use another JMAP provider": "ใช้ผู้ให้บริการ JMAP อื่น",
+  "Add another JMAP provider": "เพิ่มผู้ให้บริการ JMAP อื่น"
 }

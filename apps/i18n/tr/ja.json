@@ -53,7 +53,6 @@
   "Add": "追加",
   "Add %@": "%@を追加",
   "Add %@ to Calendar": "%@をカレンダーに追加",
-  "Add Mail App or another JMAP provider": "Mail Appまたはほかの JMAP プロバイダを追加",
   "Add a Fastmail account": "Fastmailアカウントを追加",
   "Add a guest by name or email": "名前またはメールでゲストを追加",
   "Add a link": "リンクを追加",
@@ -591,7 +590,6 @@
   "Unsubscribed": "配信停止済み",
   "Unsubscribed. It can take the sender a few days to stop.": "配信を停止しました。差出人が停止するまで数日かかることがあります。",
   "Until": "終了",
-  "Use Mail App or another JMAP provider": "Mail Appまたはほかの JMAP プロバイダを使用",
   "Use Move to first, then Move again repeats it.": "先に「移動」を使うと、「もう一度移動」で同じ操作を繰り返せます。",
   "Use an API token instead": "代わりにAPIトークンを使用",
   "Use the email address and password (or app password) from whoever runs your Cyrus server, and its address.": "Cyrusサーバの管理者から提供されたメールアドレスとパスワード(またはApp用パスワード)、サーバのアドレスを使用してください。",
@@ -991,5 +989,7 @@
   "Sign in code": "サインインコード",
   "Summarise conversation": "スレッドを要約",
   "This email is in %@.": "このメールは%@で書かれています。",
-  "Translate": "翻訳"
+  "Translate": "翻訳",
+  "Use another JMAP provider": "ほかの JMAP プロバイダを使用",
+  "Add another JMAP provider": "ほかの JMAP プロバイダを追加"
 }

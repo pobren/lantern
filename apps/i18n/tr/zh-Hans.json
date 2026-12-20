@@ -53,7 +53,6 @@
   "Add": "添加",
   "Add %@": "添加 %@",
   "Add %@ to Calendar": "将%@添加到日历",
-  "Add Mail App or another JMAP provider": "添加 Mail App 或其他 JMAP 提供商",
   "Add a Fastmail account": "添加 Fastmail 账户",
   "Add a guest by name or email": "按姓名或电子邮件添加邀请对象",
   "Add a link": "添加链接",
@@ -591,7 +590,6 @@
   "Unsubscribed": "已退订",
   "Unsubscribed. It can take the sender a few days to stop.": "已退订。发件人可能需要几天才会停止发送。",
   "Until": "截止",
-  "Use Mail App or another JMAP provider": "使用 Mail App 或其他 JMAP 提供商",
   "Use Move to first, then Move again repeats it.": "先使用“移到”,之后“再次移动”会重复该操作。",
   "Use an API token instead": "改用 API 令牌",
   "Use the email address and password (or app password) from whoever runs your Cyrus server, and its address.": "使用 Cyrus 服务器管理员提供的电子邮件地址和密码(或 App 专用密码),以及服务器地址。",
@@ -991,5 +989,7 @@
   "Sign in code": "登录验证码",
   "Summarise conversation": "总结对话",
   "This email is in %@.": "这封邮件使用的是%@。",
-  "Translate": "翻译"
+  "Translate": "翻译",
+  "Use another JMAP provider": "使用其他 JMAP 提供商",
+  "Add another JMAP provider": "添加其他 JMAP 提供商"
 }

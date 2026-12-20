@@ -53,7 +53,6 @@
   "Add": "Tambah",
   "Add %@": "Tambah %@",
   "Add %@ to Calendar": "Tambahkan %@ ke Kalender",
-  "Add Mail App or another JMAP provider": "Tambahkan Mail App atau penyedia JMAP lain",
   "Add a Fastmail account": "Tambahkan akun Fastmail",
   "Add a guest by name or email": "Tambahkan tamu dengan nama atau email",
   "Add a link": "Tambahkan tautan",
@@ -591,7 +590,6 @@
   "Unsubscribed": "Berhenti berlangganan",
   "Unsubscribed. It can take the sender a few days to stop.": "Berhenti berlangganan. Pengirim mungkin perlu beberapa hari untuk berhenti.",
   "Until": "Sampai",
-  "Use Mail App or another JMAP provider": "Gunakan Mail App atau penyedia JMAP lain",
   "Use Move to first, then Move again repeats it.": "Gunakan Pindahkan ke terlebih dahulu, lalu Pindahkan lagi akan mengulanginya.",
   "Use an API token instead": "Gunakan token API sebagai gantinya",
   "Use the email address and password (or app password) from whoever runs your Cyrus server, and its address.": "Gunakan alamat email dan kata sandi (atau kata sandi app) dari pengelola server Cyrus Anda, serta alamat servernya.",
@@ -991,5 +989,7 @@
   "Sign in code": "Kode masuk",
   "Summarise conversation": "Ringkas percakapan",
   "This email is in %@.": "Email ini dalam bahasa %@.",
-  "Translate": "Terjemahkan"
+  "Translate": "Terjemahkan",
+  "Use another JMAP provider": "Gunakan penyedia JMAP lain",
+  "Add another JMAP provider": "Tambahkan penyedia JMAP lain"
 }

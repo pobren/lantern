@@ -53,7 +53,6 @@
   "Add": "Afegir",
   "Add %@": "Afegir %@",
   "Add %@ to Calendar": "Afegir %@ al Calendari",
-  "Add Mail App or another JMAP provider": "Afegir Mail App o un altre proveïdor JMAP",
   "Add a Fastmail account": "Afegir un compte de Fastmail",
   "Add a guest by name or email": "Afegeix un convidat per nom o correu",
   "Add a link": "Afegir un enllaç",
@@ -591,7 +590,6 @@
   "Unsubscribed": "Subscripció cancel·lada",
   "Unsubscribed. It can take the sender a few days to stop.": "Subscripció cancel·lada. El remitent pot trigar uns dies a parar.",
   "Until": "Fins a",
-  "Use Mail App or another JMAP provider": "Fer servir Mail App o un altre proveïdor JMAP",
   "Use Move to first, then Move again repeats it.": "Fes servir primer Moure a, i després Tornar a moure ho repeteix.",
   "Use an API token instead": "Fer servir un testimoni d'API",
   "Use the email address and password (or app password) from whoever runs your Cyrus server, and its address.": "Fes servir l'adreça de correu i la contrasenya (o contrasenya d'app) que et doni qui gestiona el teu servidor Cyrus, i la seva adreça.",
@@ -995,5 +993,7 @@
   "Sign in code": "Codi d’inici de sessió",
   "Summarise conversation": "Resumeix la conversa",
   "This email is in %@.": "Aquest correu és en %@.",
-  "Translate": "Tradueix"
+  "Translate": "Tradueix",
+  "Use another JMAP provider": "Fer servir un altre proveïdor JMAP",
+  "Add another JMAP provider": "Afegir un altre proveïdor JMAP"
 }

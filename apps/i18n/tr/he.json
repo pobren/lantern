@@ -89,7 +89,6 @@
   "Add": "הוסף",
   "Add %@": "הוסף את %@",
   "Add %@ to Calendar": "הוסף את %@ ללוח השנה",
-  "Add Mail App or another JMAP provider": "הוסף את Mail App או ספק JMAP אחר",
   "Add a Fastmail account": "הוסף חשבון Fastmail",
   "Add a guest by name or email": "הוספת אורח לפי שם או דוא״ל",
   "Add a link": "הוסף קישור",
@@ -667,7 +666,6 @@
   "Unsubscribed": "המינוי בוטל",
   "Unsubscribed. It can take the sender a few days to stop.": "המינוי בוטל. ייתכן שיעברו כמה ימים עד שהשולח יפסיק.",
   "Until": "עד",
-  "Use Mail App or another JMAP provider": "השתמש ב-Mail App או בספק JMAP אחר",
   "Use Move to first, then Move again repeats it.": "השתמש קודם ב״העבר אל״, ואז ״העבר שוב״ חוזר על הפעולה.",
   "Use an API token instead": "השתמש באסימון API במקום זאת",
   "Use the email address and password (or app password) from whoever runs your Cyrus server, and its address.": "השתמש בכתובת הדוא״ל ובסיסמה (או בסיסמת יישום) שקיבלת ממי שמנהל את שרת Cyrus שלך, ובכתובת השרת.",
@@ -1077,5 +1075,7 @@
   "Sign in code": "קוד כניסה",
   "Summarise conversation": "סכם את השיחה",
   "This email is in %@.": "ההודעה הזו כתובה ב%@.",
-  "Translate": "תרגם"
+  "Translate": "תרגם",
+  "Use another JMAP provider": "השתמש בספק JMAP אחר",
+  "Add another JMAP provider": "הוסף ספק JMAP אחר"
 }

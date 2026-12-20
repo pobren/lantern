@@ -53,7 +53,6 @@
   "Add": "যোগ করুন",
   "Add %@": "%@ যোগ করুন",
   "Add %@ to Calendar": "%@ ক্যালেন্ডারে যোগ করুন",
-  "Add Mail App or another JMAP provider": "Mail App বা অন্য কোনো JMAP প্রদানকারী যোগ করুন",
   "Add a Fastmail account": "একটি Fastmail অ্যাকাউন্ট যোগ করুন",
   "Add a guest by name or email": "নাম বা ইমেল দিয়ে অতিথি যোগ করুন",
   "Add a link": "লিংক যোগ করুন",
@@ -591,7 +590,6 @@
   "Unsubscribed": "আনসাবস্ক্রাইব করা হয়েছে",
   "Unsubscribed. It can take the sender a few days to stop.": "আনসাবস্ক্রাইব করা হয়েছে। প্রেরকের বন্ধ করতে কয়েক দিন লাগতে পারে।",
   "Until": "পর্যন্ত",
-  "Use Mail App or another JMAP provider": "Mail App বা অন্য কোনো JMAP প্রদানকারী ব্যবহার করুন",
   "Use Move to first, then Move again repeats it.": "আগে এখানে সরান ব্যবহার করুন, তারপর আবার সরান সেটি আবার করবে।",
   "Use an API token instead": "এর বদলে API টোকেন ব্যবহার করুন",
   "Use the email address and password (or app password) from whoever runs your Cyrus server, and its address.": "আপনার Cyrus সার্ভার যিনি চালান তার দেওয়া ইমেল ঠিকানা ও পাসওয়ার্ড (বা অ্যাপ পাসওয়ার্ড), আর এর ঠিকানা ব্যবহার করুন।",
@@ -995,5 +993,7 @@
   "Sign in code": "সাইন ইন কোড",
   "Summarise conversation": "কথোপকথনের সারাংশ",
   "This email is in %@.": "এই ইমেলটি %@ ভাষায়।",
-  "Translate": "অনুবাদ করুন"
+  "Translate": "অনুবাদ করুন",
+  "Use another JMAP provider": "অন্য কোনো JMAP প্রদানকারী ব্যবহার করুন",
+  "Add another JMAP provider": "অন্য কোনো JMAP প্রদানকারী যোগ করুন"
 }

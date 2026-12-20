@@ -103,7 +103,6 @@
   "Add": "Přidat",
   "Add %@": "Přidat %@",
   "Add %@ to Calendar": "Přidat „%@“ do Kalendáře",
-  "Add Mail App or another JMAP provider": "Přidat Mail App nebo jiného poskytovatele JMAP",
   "Add a Fastmail account": "Přidat účet Fastmail",
   "Add a guest by name or email": "Přidat hosta podle jména nebo e-mailu",
   "Add a link": "Přidat odkaz",
@@ -691,7 +690,6 @@
   "Unsubscribed": "Odběr odhlášen",
   "Unsubscribed. It can take the sender a few days to stop.": "Odběr odhlášen. Odesílateli může trvat pár dní, než přestane.",
   "Until": "Do",
-  "Use Mail App or another JMAP provider": "Použít Mail App nebo jiného poskytovatele JMAP",
   "Use Move to first, then Move again repeats it.": "Nejdřív použijte Přesunout do, pak to Přesunout znovu zopakuje.",
   "Use an API token instead": "Použít raději token API",
   "Use the email address and password (or app password) from whoever runs your Cyrus server, and its address.": "Použijte e-mailovou adresu a heslo (nebo heslo pro aplikaci) od správce vašeho serveru Cyrus a jeho adresu.",
@@ -1114,5 +1112,7 @@
   "Sign in code": "Přihlašovací kód",
   "Summarise conversation": "Shrnout konverzaci",
   "This email is in %@.": "Tento e-mail je v jazyce %@.",
-  "Translate": "Přeložit"
+  "Translate": "Přeložit",
+  "Use another JMAP provider": "Použít jiného poskytovatele JMAP",
+  "Add another JMAP provider": "Přidat jiného poskytovatele JMAP"
 }

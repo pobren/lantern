@@ -71,7 +71,6 @@
   "Add": "Προσθήκη",
   "Add %@": "Προσθήκη %@",
   "Add %@ to Calendar": "Προσθήκη «%@» στο Ημερολόγιο",
-  "Add Mail App or another JMAP provider": "Προσθήκη Mail App ή άλλου παρόχου JMAP",
   "Add a Fastmail account": "Προσθήκη λογαριασμού Fastmail",
   "Add a guest by name or email": "Προσθήκη καλεσμένου με όνομα ή email",
   "Add a link": "Προσθήκη συνδέσμου",
@@ -621,7 +620,6 @@
   "Unsubscribed": "Καταργήθηκε η εγγραφή",
   "Unsubscribed. It can take the sender a few days to stop.": "Καταργήθηκε η εγγραφή. Ο αποστολέας μπορεί να χρειαστεί λίγες μέρες για να σταματήσει.",
   "Until": "Έως",
-  "Use Mail App or another JMAP provider": "Χρήση Mail App ή άλλου παρόχου JMAP",
   "Use Move to first, then Move again repeats it.": "Χρησιμοποιήστε πρώτα τη Μετακίνηση σε και μετά η Ξανά μετακίνηση την επαναλαμβάνει.",
   "Use an API token instead": "Χρήση token API",
   "Use the email address and password (or app password) from whoever runs your Cyrus server, and its address.": "Χρησιμοποιήστε τη διεύθυνση email και το συνθηματικό (ή συνθηματικό εφαρμογής) από όποιον διαχειρίζεται τον διακομιστή Cyrus σας, και τη διεύθυνσή του.",
@@ -1025,5 +1023,7 @@
   "Sign in code": "Κωδικός σύνδεσης",
   "Summarise conversation": "Σύνοψη συζήτησης",
   "This email is in %@.": "Αυτό το email είναι στα %@.",
-  "Translate": "Μετάφραση"
+  "Translate": "Μετάφραση",
+  "Use another JMAP provider": "Χρήση άλλου παρόχου JMAP",
+  "Add another JMAP provider": "Προσθήκη άλλου παρόχου JMAP"
 }
