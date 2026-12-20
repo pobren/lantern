@@ -1024,7 +1024,6 @@
     "other": "Máte %lld nepřečtených e-mailů. Nejnovější jsou od: %@."
   },
   "Your inbox is all read.": "Všechna doručená pošta je přečtená.",
-  "Folders follow the order you set in Fastmail or your provider, until you move them here. This only changes this device. Hidden folders still show in Move to and in search.": "Složky mají pořadí nastavené ve Fastmailu nebo u poskytovatele, dokud je nepřesunete tady. Mění se jen toto zařízení. Skryté složky se dál zobrazují v Přesunout do a ve vyhledávání.",
   "Folders in %@": "Složky v %@",
   "Hide %@": "Skrýt %@",
   "Hide from sidebar": "Skrýt z postranního panelu",
@@ -1088,5 +1087,32 @@
   "Download": "Stáhnout",
   "Toolbar": "Panel nástrojů",
   "Show every button in the usual order": "Zobrazit všechna tlačítka v obvyklém pořadí",
-  "Choose the buttons above an email and their order. Everything else is still in the More menu and the Message menu.": "Vyberte tlačítka nad e‑mailem a jejich pořadí. Vše ostatní najdete dál v nabídce Další a v nabídce Zpráva."
+  "Sound when sending": "Zvuk při odesílání",
+  "The whoosh as an email goes. The silent switch mutes it too.": "Zvuk odletu při odeslání e-mailu. Ztlumí ho i přepínač tichého režimu.",
+  "%lld emails": {
+    "one": "%lld e-mail",
+    "few": "%lld e-maily",
+    "many": "%lld e-mailu",
+    "other": "%lld e-mailů"
+  },
+  "AI apps (MCP)": "AI aplikace (MCP)",
+  "Apps using the old key stop working until you give them the new one": "Aplikace se starým klíčem přestanou fungovat, dokud jim nedáte nový",
+  "Choose the buttons above an email and drag them into your order. Everything else is still in the More menu and the Message menu.": "Vyberte tlačítka nad e-mailem a přetáhněte je do svého pořadí. Vše ostatní je dál v nabídce Další a v nabídce Zpráva.",
+  "Claude, Cursor and other AI apps on this Mac can read and search your email and save drafts while JMAP Connect is open. They can't send or delete anything: drafts wait in Drafts for you. Only apps on this Mac with the key can connect.": "Claude, Cursor a další AI aplikace na tomto Macu mohou číst a prohledávat vaši poštu a ukládat koncepty, když je JMAP Connect otevřený. Nemohou nic odeslat ani smazat: koncepty na vás čekají v Konceptech. Připojit se mohou jen aplikace na tomto Macu s klíčem.",
+  "Copy code": "Kopírovat kód",
+  "Copy setup for Claude Code": "Kopírovat nastavení pro Claude Code",
+  "Copy setup for Claude Desktop": "Kopírovat nastavení pro Claude Desktop",
+  "Copy setup for Cursor": "Kopírovat nastavení pro Cursor",
+  "Folders follow the order you set in Fastmail or your provider, until you move them here: drag them or use the arrows. This only changes this device. Hidden folders still show in Move to and in search.": "Složky mají pořadí nastavené ve Fastmailu nebo u vašeho poskytovatele, dokud je nepřesunete tady: přetáhněte je nebo použijte šipky. Změní se jen toto zařízení. Skryté složky se dál zobrazují v Přesunout do a ve vyhledávání.",
+  "Group into conversations": "Seskupit do konverzací",
+  "Key": "Klíč",
+  "Last used %@": "Naposledy použito %@",
+  "Let AI apps use my email": "Povolit AI aplikacím používat můj e-mail",
+  "Make a new key": "Vytvořit nový klíč",
+  "Reading the conversation on this device…": "Čtu konverzaci na tomto zařízení…",
+  "Shows each conversation once, with who's in it and how many emails it holds. Turn off to see every email on its own.": "Zobrazí každou konverzaci jednou, s účastníky a počtem e-mailů. Vypněte, chcete-li vidět každý e-mail zvlášť.",
+  "Sign in code": "Přihlašovací kód",
+  "Summarise conversation": "Shrnout konverzaci",
+  "This email is in %@.": "Tento e-mail je v jazyce %@.",
+  "Translate": "Přeložit"
 }

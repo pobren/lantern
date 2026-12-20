@@ -1000,7 +1000,6 @@
     "other": "Imate %lld nepročitanih e-poruka. Najnovije su od: %@."
   },
   "Your inbox is all read.": "Sva ulazna pošta je pročitana.",
-  "Folders follow the order you set in Fastmail or your provider, until you move them here. This only changes this device. Hidden folders still show in Move to and in search.": "Mape slijede redoslijed postavljen u Fastmailu ili kod pružatelja, dok ih ne premjestite ovdje. Mijenja se samo ovaj uređaj. Skrivene mape i dalje se vide u Premjesti u i u pretraživanju.",
   "Folders in %@": "Mape u %@",
   "Hide %@": "Sakrij %@",
   "Hide from sidebar": "Sakrij s bočne trake",
@@ -1064,5 +1063,31 @@
   "Download": "Preuzmi",
   "Toolbar": "Alatna traka",
   "Show every button in the usual order": "Prikaži sve tipke uobičajenim redoslijedom",
-  "Choose the buttons above an email and their order. Everything else is still in the More menu and the Message menu.": "Odaberite tipke iznad e-pošte i njihov redoslijed. Sve ostalo i dalje je u izborniku Više i izborniku Poruka."
+  "Sound when sending": "Zvuk pri slanju",
+  "The whoosh as an email goes. The silent switch mutes it too.": "Zvuk kad e-pošta ode. Prekidač za utišavanje i njega utišava.",
+  "%lld emails": {
+    "one": "%lld e-poruka",
+    "few": "%lld e-poruke",
+    "other": "%lld e-poruka"
+  },
+  "AI apps (MCP)": "AI aplikacije (MCP)",
+  "Apps using the old key stop working until you give them the new one": "Aplikacije sa starim ključem prestaju raditi dok im ne date novi",
+  "Choose the buttons above an email and drag them into your order. Everything else is still in the More menu and the Message menu.": "Odaberite tipke iznad e-poruke i povucite ih u svoj redoslijed. Sve ostalo i dalje je u izborniku Više i izborniku Poruka.",
+  "Claude, Cursor and other AI apps on this Mac can read and search your email and save drafts while JMAP Connect is open. They can't send or delete anything: drafts wait in Drafts for you. Only apps on this Mac with the key can connect.": "Claude, Cursor i druge AI aplikacije na ovom Macu mogu čitati i pretraživati vašu poštu i spremati skice dok je JMAP Connect otvoren. Ne mogu ništa poslati ni izbrisati: skice vas čekaju u Skicama. Povezati se mogu samo aplikacije na ovom Macu koje imaju ključ.",
+  "Copy code": "Kopiraj kod",
+  "Copy setup for Claude Code": "Kopiraj postavke za Claude Code",
+  "Copy setup for Claude Desktop": "Kopiraj postavke za Claude Desktop",
+  "Copy setup for Cursor": "Kopiraj postavke za Cursor",
+  "Folders follow the order you set in Fastmail or your provider, until you move them here: drag them or use the arrows. This only changes this device. Hidden folders still show in Move to and in search.": "Mape prate redoslijed postavljen u Fastmailu ili kod vašeg pružatelja dok ih ne premjestite ovdje: povucite ih ili upotrijebite strelice. Ovo mijenja samo ovaj uređaj. Skrivene mape i dalje se prikazuju u Premjesti u i u pretraživanju.",
+  "Group into conversations": "Grupiraj u razgovore",
+  "Key": "Ključ",
+  "Last used %@": "Zadnje korišteno %@",
+  "Let AI apps use my email": "Dopusti AI aplikacijama korištenje moje pošte",
+  "Make a new key": "Izradi novi ključ",
+  "Reading the conversation on this device…": "Čitam razgovor na ovom uređaju…",
+  "Shows each conversation once, with who's in it and how many emails it holds. Turn off to see every email on its own.": "Prikazuje svaki razgovor jednom, sa sudionicima i brojem e-poruka. Isključite da biste vidjeli svaku e-poruku zasebno.",
+  "Sign in code": "Kod za prijavu",
+  "Summarise conversation": "Sažmi razgovor",
+  "This email is in %@.": "Ova e-poruka je na jeziku: %@.",
+  "Translate": "Prevedi"
 }

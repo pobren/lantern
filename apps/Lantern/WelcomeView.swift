@@ -563,7 +563,7 @@ struct SettingsView: View {
         switch p {
         case .notifications: notifications
         case .sending: sending; addresses; LargeFilesSection()
-        case .reading: reading
+        case .reading: reading; MCPSection()
         case .appearance: AppearanceSettings()
         case .offline: OfflineSection()
         case .fastmail: fastmailTools

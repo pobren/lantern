@@ -5814,6 +5814,731 @@
         }
       }
     },
+    "%lld emails": {
+      "extractionState": "manual",
+      "localizations": {
+        "af": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld e-pos"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld e-posse"
+                }
+              }
+            }
+          }
+        },
+        "ar": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld رسائل"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld رسالة"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "رسالة واحدة"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld رسالة"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "رسالتان"
+                }
+              },
+              "zero": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld رسالة"
+                }
+              }
+            }
+          }
+        },
+        "bn": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lldটি ইমেল"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lldটি ইমেল"
+                }
+              }
+            }
+          }
+        },
+        "ca": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld correu"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld correus"
+                }
+              }
+            }
+          }
+        },
+        "cs": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld e-maily"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld e-mailu"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld e-mail"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld e-mailů"
+                }
+              }
+            }
+          }
+        },
+        "da": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld e-mail"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld e-mails"
+                }
+              }
+            }
+          }
+        },
+        "de": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld E-Mail"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld E-Mails"
+                }
+              }
+            }
+          }
+        },
+        "el": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld email"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld email"
+                }
+              }
+            }
+          }
+        },
+        "es": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld correo"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld correos"
+                }
+              }
+            }
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld ایمیل"
+          }
+        },
+        "fi": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld sähköposti"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld sähköpostia"
+                }
+              }
+            }
+          }
+        },
+        "fil": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld email"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld na email"
+                }
+              }
+            }
+          }
+        },
+        "fr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld e-mail"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld e-mails"
+                }
+              }
+            }
+          }
+        },
+        "he": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "הודעה אחת"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld הודעות"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld הודעות"
+                }
+              }
+            }
+          }
+        },
+        "hi": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld ईमेल"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld ईमेल"
+                }
+              }
+            }
+          }
+        },
+        "hr": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld e-poruke"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld e-poruka"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld e-poruka"
+                }
+              }
+            }
+          }
+        },
+        "hu": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld e-mail"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld e-mail"
+                }
+              }
+            }
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld email"
+          }
+        },
+        "it": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld email"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld email"
+                }
+              }
+            }
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 件のメール"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이메일 %lld개"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld e-mel"
+          }
+        },
+        "nb": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld e-post"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld e-poster"
+                }
+              }
+            }
+          }
+        },
+        "nl": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld e-mail"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld e-mails"
+                }
+              }
+            }
+          }
+        },
+        "pl": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld e-maile"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld e-maili"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld e-mail"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld e-maila"
+                }
+              }
+            }
+          }
+        },
+        "pt-BR": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld e-mail"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld e-mails"
+                }
+              }
+            }
+          }
+        },
+        "ro": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld e-mailuri"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld e-mail"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld de e-mailuri"
+                }
+              }
+            }
+          }
+        },
+        "ru": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld письма"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld писем"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld письмо"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld письма"
+                }
+              }
+            }
+          }
+        },
+        "sk": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld e-maily"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld e-mailu"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld e-mail"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld e-mailov"
+                }
+              }
+            }
+          }
+        },
+        "sr": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld имејла"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld имејл"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld имејлова"
+                }
+              }
+            }
+          }
+        },
+        "sv": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld mejl"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld mejl"
+                }
+              }
+            }
+          }
+        },
+        "sw": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "barua pepe %lld"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "barua pepe %lld"
+                }
+              }
+            }
+          }
+        },
+        "te": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld ఇమెయిల్"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld ఇమెయిల్‌లు"
+                }
+              }
+            }
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "อีเมล %lld ฉบับ"
+          }
+        },
+        "tr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld e-posta"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld e-posta"
+                }
+              }
+            }
+          }
+        },
+        "uk": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld листи"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld листів"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld лист"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld листа"
+                }
+              }
+            }
+          }
+        },
+        "ur": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld ای میل"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld ای میلز"
+                }
+              }
+            }
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld email"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 封邮件"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 封郵件"
+          }
+        }
+      }
+    },
     "%lld emails match. The newest: %@.": {
       "extractionState": "manual",
       "localizations": {
@@ -15894,6 +16619,251 @@
           "stringUnit": {
             "state": "translated",
             "value": "未讀郵件的快速摘要,在此裝置上產生"
+          }
+        }
+      }
+    },
+    "AI apps (MCP)": {
+      "extractionState": "manual",
+      "localizations": {
+        "af": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "KI-programme (MCP)"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تطبيقات الذكاء الاصطناعي (MCP)"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI অ্যাপ (MCP)"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apps d’IA (MCP)"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI aplikace (MCP)"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI-apps (MCP)"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "KI-Apps (MCP)"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Εφαρμογές AI (MCP)"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apps de IA (MCP)"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "برنامه‌های هوش مصنوعی (MCP)"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tekoälyapit (MCP)"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mga AI app (MCP)"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apps d’IA (MCP)"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אפליקציות AI ‏(MCP)"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI ऐप्स (MCP)"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI aplikacije (MCP)"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MI-appok (MCP)"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App AI (MCP)"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App di IA (MCP)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI アプリ（MCP）"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI 앱(MCP)"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App AI (MCP)"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "KI-apper (MCP)"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI-apps (MCP)"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aplikacje AI (MCP)"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apps de IA (MCP)"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aplicații AI (MCP)"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ИИ-приложения (MCP)"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI aplikácie (MCP)"
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI апликације (MCP)"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI-appar (MCP)"
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Programu za AI (MCP)"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI యాప్‌లు (MCP)"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "แอป AI (MCP)"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yapay zekâ uygulamaları (MCP)"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ШІ-програми (MCP)"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI ایپس (MCP)"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ứng dụng AI (MCP)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI App（MCP）"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI App（MCP）"
           }
         }
       }
@@ -30796,6 +31766,251 @@
         }
       }
     },
+    "Apps using the old key stop working until you give them the new one": {
+      "extractionState": "manual",
+      "localizations": {
+        "af": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Programme met die ou sleutel hou op werk totdat jy hulle die nuwe een gee"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تتوقف التطبيقات التي تستخدم المفتاح القديم عن العمل حتى تعطيها المفتاح الجديد"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "পুরোনো কী ব্যবহার করা অ্যাপগুলো নতুন কী না দেওয়া পর্যন্ত কাজ করবে না"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les apps que fan servir la clau antiga deixen de funcionar fins que els donis la nova"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aplikace se starým klíčem přestanou fungovat, dokud jim nedáte nový"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apps med den gamle nøgle holder op med at virke, indtil du giver dem den nye"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apps mit dem alten Schlüssel funktionieren erst wieder, wenn du ihnen den neuen gibst"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Οι εφαρμογές με το παλιό κλειδί σταματούν να λειτουργούν μέχρι να τους δώσετε το νέο"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las apps que usan la clave antigua dejan de funcionar hasta que les des la nueva"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "برنامه‌هایی که از کلید قدیمی استفاده می‌کنند تا وقتی کلید جدید را به آن‌ها ندهید کار نمی‌کنند"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vanhaa avainta käyttävät apit lakkaavat toimimasta, kunnes annat niille uuden"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Titigil gumana ang mga app na gumagamit ng lumang key hanggang ibigay mo sa kanila ang bago"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les apps qui utilisent l’ancienne clé cessent de fonctionner jusqu’à ce que vous leur donniez la nouvelle"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אפליקציות עם המפתח הישן יפסיקו לעבוד עד שתיתן להן את החדש"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पुरानी की इस्तेमाल करने वाले ऐप्स तब तक काम नहीं करेंगे जब तक आप उन्हें नई की नहीं देते"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aplikacije sa starim ključem prestaju raditi dok im ne date novi"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A régi kulcsot használó appok addig nem működnek, amíg meg nem kapják az újat"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App yang memakai kunci lama berhenti berfungsi sampai Anda memberikan kunci baru"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le app che usano la vecchia chiave smettono di funzionare finché non dai loro quella nuova"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "古いキーを使っている App は、新しいキーを設定するまで動作しなくなります"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이전 키를 사용하는 앱은 새 키를 입력할 때까지 작동하지 않습니다"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App yang menggunakan kunci lama berhenti berfungsi sehingga anda memberikan kunci baharu"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apper med den gamle nøkkelen slutter å virke til du gir dem den nye"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apps met de oude sleutel werken pas weer als je ze de nieuwe geeft"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aplikacje ze starym kluczem przestaną działać, dopóki nie dasz im nowego"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Os apps que usam a chave antiga param de funcionar até você dar a nova a eles"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aplicațiile cu cheia veche nu mai funcționează până nu le dai cheia nouă"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Приложения со старым ключом перестанут работать, пока вы не дадите им новый"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aplikácie so starým kľúčom prestanú fungovať, kým im nedáte nový"
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Апликације са старим кључем престају да раде док им не дате нови"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Appar med den gamla nyckeln slutar fungera tills du ger dem den nya"
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Programu zinazotumia ufunguo wa zamani zitaacha kufanya kazi hadi uzipe ufunguo mpya"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "పాత కీ వాడే యాప్‌లు మీరు కొత్త కీ ఇచ్చే వరకు పనిచేయవు"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "แอปที่ใช้คีย์เก่าจะหยุดทำงานจนกว่าคุณจะให้คีย์ใหม่"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eski anahtarı kullanan uygulamalar, onlara yenisini verene kadar çalışmaz"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Програми зі старим ключем перестануть працювати, доки ви не дасте їм новий"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "پرانی کلید استعمال کرنے والی ایپس تب تک کام نہیں کریں گی جب تک آپ انہیں نئی کلید نہ دیں"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Các ứng dụng dùng khóa cũ sẽ ngừng hoạt động cho đến khi bạn cung cấp khóa mới"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用旧密钥的 App 将停止工作，直到你为它们提供新密钥"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用舊密鑰的 App 會停止運作，直到你提供新的密鑰"
+          }
+        }
+      }
+    },
     "Archive": {
       "extractionState": "manual",
       "localizations": {
@@ -34465,6 +35680,10 @@
           }
         }
       }
+    },
+    "Authorization:Bearer %@": {
+      "extractionState": "manual",
+      "localizations": {}
     },
     "Away from your iPhone": {
       "extractionState": "manual",
@@ -44024,247 +45243,247 @@
         }
       }
     },
-    "Choose the buttons above an email and their order. Everything else is still in the More menu and the Message menu.": {
+    "Choose the buttons above an email and drag them into your order. Everything else is still in the More menu and the Message menu.": {
       "extractionState": "manual",
       "localizations": {
         "af": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kies die knoppies bo ’n e-pos en hul volgorde. Alles anders is steeds in die Meer-kieslys en die Boodskap-kieslys."
+            "value": "Kies die knoppies bo ’n e-pos en sleep hulle in jou volgorde. Alles anders is steeds in die Meer-kieslys en die Boodskap-kieslys."
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "اختر الأزرار التي تظهر فوق الرسالة وترتيبها. كل ما عدا ذلك يبقى في قائمة المزيد وقائمة الرسالة."
+            "value": "اختر الأزرار التي تظهر فوق الرسالة واسحبها بالترتيب الذي تريده. كل ما عدا ذلك لا يزال في قائمة المزيد وقائمة الرسالة."
           }
         },
         "bn": {
           "stringUnit": {
             "state": "translated",
-            "value": "ইমেলের উপরের বোতামগুলো এবং তাদের ক্রম বেছে নিন। বাকি সবকিছু এখনও ‘আরও’ মেনু ও ‘বার্তা’ মেনুতে আছে।"
+            "value": "ইমেলের উপরের বোতামগুলো বেছে নিন এবং টেনে নিজের পছন্দমতো সাজান। বাকি সবকিছু এখনও আরও মেনু ও বার্তা মেনুতে আছে।"
           }
         },
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tria els botons de sobre un correu i el seu ordre. Tota la resta continua al menú Més i al menú Missatge."
+            "value": "Tria els botons que hi ha sobre un correu i arrossega’ls per ordenar-los. Tota la resta continua al menú Més i al menú Missatge."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Vyberte tlačítka nad e‑mailem a jejich pořadí. Vše ostatní najdete dál v nabídce Další a v nabídce Zpráva."
+            "value": "Vyberte tlačítka nad e-mailem a přetáhněte je do svého pořadí. Vše ostatní je dál v nabídce Další a v nabídce Zpráva."
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Vælg knapperne over en e-mail og deres rækkefølge. Alt andet findes stadig i menuen Mere og menuen Besked."
+            "value": "Vælg knapperne over en e-mail, og træk dem i den rækkefølge, du vil. Alt andet findes stadig i menuen Mere og menuen Besked."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wähle die Tasten über einer E-Mail und ihre Reihenfolge. Alles andere findest du weiterhin im Menü „Mehr“ und im Menü „E-Mail“."
+            "value": "Wähle die Tasten über einer E-Mail und zieh sie in deine Reihenfolge. Alles andere findest du weiterhin im Menü „Mehr“ und im Menü „E-Mail“."
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Επιλέξτε τα κουμπιά πάνω από ένα email και τη σειρά τους. Όλα τα υπόλοιπα βρίσκονται ακόμα στο μενού Περισσότερα και στο μενού Μήνυμα."
+            "value": "Επιλέξτε τα κουμπιά πάνω από ένα email και σύρετέ τα στη σειρά που θέλετε. Όλα τα άλλα βρίσκονται ακόμη στο μενού Περισσότερα και στο μενού Μήνυμα."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Elige los botones que aparecen sobre un correo y su orden. Todo lo demás sigue en el menú Más y en el menú Mensaje."
+            "value": "Elige los botones que aparecen sobre un correo y arrástralos para ordenarlos. Todo lo demás sigue en el menú Más y en el menú Mensaje."
           }
         },
         "fa": {
           "stringUnit": {
             "state": "translated",
-            "value": "دکمه‌های بالای ایمیل و ترتیب آن‌ها را انتخاب کنید. بقیه موارد همچنان در منوی بیشتر و منوی پیام هستند."
+            "value": "دکمه‌های بالای ایمیل را انتخاب کنید و آن‌ها را به ترتیب دلخواه بکشید. بقیه موارد همچنان در منوی بیشتر و منوی پیام هستند."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Valitse sähköpostin yläpuolella näkyvät painikkeet ja niiden järjestys. Kaikki muu löytyy edelleen Lisää-valikosta ja Viesti-valikosta."
+            "value": "Valitse sähköpostin yläpuolella näkyvät painikkeet ja vedä ne haluamaasi järjestykseen. Kaikki muu löytyy edelleen Lisää-valikosta ja Viesti-valikosta."
           }
         },
         "fil": {
           "stringUnit": {
             "state": "translated",
-            "value": "Piliin ang mga button sa itaas ng email at ang ayos nila. Nasa menu na Higit pa at menu na Mensahe pa rin ang lahat ng iba."
+            "value": "Piliin ang mga button sa itaas ng email at i-drag sila sa gusto mong pagkakasunod-sunod. Nasa More menu at Message menu pa rin ang lahat ng iba pa."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Choisissez les boutons au-dessus d’un e-mail et leur ordre. Tout le reste se trouve toujours dans le menu Plus et le menu Message."
+            "value": "Choisissez les boutons au-dessus d’un e-mail et faites-les glisser dans l’ordre voulu. Tout le reste se trouve toujours dans le menu Plus et le menu Message."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "בחרו את הכפתורים שמעל הודעה ואת הסדר שלהם. כל השאר עדיין בתפריט ׳עוד׳ ובתפריט ׳הודעה׳."
+            "value": "בחר את הכפתורים שמעל הודעה וגרור אותם לסדר הרצוי. כל השאר עדיין נמצא בתפריט ״עוד״ ובתפריט ״הודעה״."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "ईमेल के ऊपर दिखने वाले बटन और उनका क्रम चुनें। बाकी सब कुछ अब भी ‘और’ मेनू और ‘संदेश’ मेनू में है।"
+            "value": "ईमेल के ऊपर दिखने वाले बटन चुनें और उन्हें अपने क्रम में ड्रैग करें। बाकी सब अब भी ज़्यादा मेन्यू और संदेश मेन्यू में है।"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Odaberite tipke iznad e-pošte i njihov redoslijed. Sve ostalo i dalje je u izborniku Više i izborniku Poruka."
+            "value": "Odaberite tipke iznad e-poruke i povucite ih u svoj redoslijed. Sve ostalo i dalje je u izborniku Više i izborniku Poruka."
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Válaszd ki az e-mail fölötti gombokat és a sorrendjüket. Minden más továbbra is a Továbbiak és az Üzenet menüben van."
+            "value": "Válaszd ki az e-mail feletti gombokat, és húzd őket a kívánt sorrendbe. Minden más továbbra is a Továbbiak és az Üzenet menüben van."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pilih tombol di atas email dan urutannya. Semua yang lain tetap ada di menu Lainnya dan menu Pesan."
+            "value": "Pilih tombol di atas email dan seret ke urutan yang Anda inginkan. Selebihnya tetap ada di menu Lainnya dan menu Pesan."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Scegli i pulsanti sopra un’email e il loro ordine. Tutto il resto è sempre nel menu Altro e nel menu Messaggio."
+            "value": "Scegli i pulsanti sopra un’email e trascinali nell’ordine che preferisci. Tutto il resto si trova sempre nel menu Altro e nel menu Messaggio."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "メールの上に表示するボタンとその順序を選びます。ほかの操作は引き続き「その他」メニューと「メッセージ」メニューにあります。"
+            "value": "メールの上に表示するボタンを選び、ドラッグして好きな順番に並べ替えます。その他の操作は引き続き「その他」メニューと「メッセージ」メニューにあります。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "이메일 위에 표시할 버튼과 순서를 선택하세요. 나머지 기능은 계속 더 보기 메뉴와 메시지 메뉴에 있습니다."
+            "value": "이메일 위에 표시할 버튼을 선택하고 드래그하여 원하는 순서로 정렬하십시오. 나머지는 계속 더 보기 메뉴와 메시지 메뉴에 있습니다."
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pilih butang di atas e-mel dan susunannya. Semua yang lain masih ada dalam menu Lagi dan menu Mesej."
+            "value": "Pilih butang di atas e-mel dan seretnya mengikut susunan anda. Yang lain masih ada dalam menu Lagi dan menu Mesej."
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Velg knappene over en e-post og rekkefølgen deres. Alt annet finnes fortsatt i Mer-menyen og Melding-menyen."
+            "value": "Velg knappene over en e-post, og dra dem i den rekkefølgen du vil. Alt annet finnes fortsatt i Mer-menyen og Melding-menyen."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kies de knoppen boven een e-mail en hun volgorde. Al het andere staat nog in het menu Meer en het menu Bericht."
+            "value": "Kies de knoppen boven een e-mail en sleep ze in jouw volgorde. Al het andere staat nog in het menu Meer en het menu Bericht."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wybierz przyciski nad wiadomością i ich kolejność. Wszystko inne nadal jest w menu Więcej i w menu Wiadomość."
+            "value": "Wybierz przyciski nad wiadomością i przeciągnij je w wybranej kolejności. Wszystko inne nadal jest w menu Więcej i w menu Wiadomość."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Escolha os botões acima de um e-mail e a ordem deles. Todo o resto continua no menu Mais e no menu Mensagem."
+            "value": "Escolha os botões acima de um e-mail e arraste-os para a ordem que quiser. Todo o resto continua no menu Mais e no menu Mensagem."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Alege butoanele de deasupra unui e-mail și ordinea lor. Restul se află în continuare în meniul Mai multe și în meniul Mesaj."
+            "value": "Alege butoanele de deasupra unui e-mail și trage-le în ordinea dorită. Restul se află în continuare în meniul Mai multe și în meniul Mesaj."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Выберите кнопки над письмом и их порядок. Всё остальное по-прежнему в меню «Ещё» и меню «Письмо»."
+            "value": "Выберите кнопки над письмом и перетащите их в нужном порядке. Всё остальное по-прежнему в меню «Ещё» и меню «Сообщение»."
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Vyberte tlačidlá nad e‑mailom a ich poradie. Všetko ostatné nájdete naďalej v ponuke Viac a v ponuke Správa."
+            "value": "Vyberte tlačidlá nad e-mailom a potiahnite ich do svojho poradia. Všetko ostatné je stále v ponuke Viac a v ponuke Správa."
           }
         },
         "sr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Изаберите тастере изнад имејла и њихов редослед. Све остало је и даље у менију Још и менију Порука."
+            "value": "Изаберите дугмад изнад имејла и превуците их у свој редослед. Све остало је и даље у менију Још и менију Порука."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Välj knapparna ovanför ett mejl och deras ordning. Allt annat finns kvar i menyn Mer och menyn Meddelande."
+            "value": "Välj knapparna ovanför ett mejl och dra dem i den ordning du vill. Allt annat finns kvar i menyn Mer och menyn Meddelande."
           }
         },
         "sw": {
           "stringUnit": {
             "state": "translated",
-            "value": "Chagua vitufe vilivyo juu ya barua pepe na mpangilio wake. Kila kitu kingine bado kiko kwenye menyu ya Zaidi na menyu ya Ujumbe."
+            "value": "Chagua vitufe vilivyo juu ya barua pepe na uviburute kwa mpangilio unaotaka. Kila kitu kingine bado kiko kwenye menyu ya Zaidi na menyu ya Ujumbe."
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "ఈమెయిల్ పైన కనిపించే బటన్‌లను, వాటి క్రమాన్ని ఎంచుకోండి. మిగతావన్నీ ఇప్పటికీ ‘మరిన్ని’ మెనూ, ‘సందేశం’ మెనూలో ఉన్నాయి."
+            "value": "ఇమెయిల్ పైన ఉండే బటన్‌లను ఎంచుకుని, మీకు నచ్చిన క్రమంలో లాగండి. మిగతావన్నీ ఇంకా మరిన్ని మెనూ, సందేశం మెనూలో ఉన్నాయి."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "เลือกปุ่มที่อยู่เหนืออีเมลและลำดับของปุ่ม ส่วนอื่นๆ ยังอยู่ในเมนูเพิ่มเติมและเมนูข้อความ"
+            "value": "เลือกปุ่มที่อยู่เหนืออีเมลแล้วลากเพื่อจัดเรียงตามที่คุณต้องการ ส่วนอื่นๆ ยังอยู่ในเมนูเพิ่มเติมและเมนูข้อความ"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bir e-postanın üstündeki düğmeleri ve sıralarını seçin. Diğer her şey yine Diğer menüsünde ve Mesaj menüsünde."
+            "value": "Bir e-postanın üstündeki düğmeleri seçin ve istediğiniz sıraya sürükleyin. Diğer her şey yine Diğer menüsünde ve İleti menüsünde."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Виберіть кнопки над листом і їхній порядок. Усе інше й надалі в меню «Більше» та меню «Лист»."
+            "value": "Виберіть кнопки над листом і перетягніть їх у потрібному порядку. Усе інше й надалі в меню «Ще» та меню «Повідомлення»."
           }
         },
         "ur": {
           "stringUnit": {
             "state": "translated",
-            "value": "ای میل کے اوپر والے بٹن اور ان کی ترتیب چنیں۔ باقی سب کچھ اب بھی ’مزید‘ مینو اور ’پیغام‘ مینو میں ہے۔"
+            "value": "ای میل کے اوپر والے بٹن منتخب کریں اور انہیں اپنی ترتیب میں گھسیٹیں۔ باقی سب کچھ اب بھی مزید مینو اور پیغام مینو میں ہے۔"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Chọn các nút phía trên email và thứ tự của chúng. Mọi thứ khác vẫn có trong menu Thêm và menu Thư."
+            "value": "Chọn các nút phía trên email và kéo chúng theo thứ tự bạn muốn. Mọi thứ khác vẫn nằm trong menu Thêm và menu Thư."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "选择邮件上方显示的按钮及其顺序。其他操作仍在“更多”菜单和“邮件”菜单中。"
+            "value": "选择显示在邮件上方的按钮，并拖移它们来调整顺序。其他操作仍在“更多”菜单和“邮件”菜单中。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "選擇郵件上方顯示的按鈕及其順序。其他操作仍在「更多」選單和「郵件」選單中。"
+            "value": "選擇顯示在郵件上方的按鈕，並拖移它們來調整順序。其他操作仍在「更多」選單和「郵件」選單中。"
           }
         }
       }
@@ -45245,6 +46464,259 @@
           "stringUnit": {
             "state": "translated",
             "value": "請先選擇寄件人。"
+          }
+        }
+      }
+    },
+    "Claude Code": {
+      "extractionState": "manual",
+      "localizations": {}
+    },
+    "Claude Desktop": {
+      "extractionState": "manual",
+      "localizations": {}
+    },
+    "Claude, Cursor and other AI apps on this Mac can read and search your email and save drafts while JMAP Connect is open. They can't send or delete anything: drafts wait in Drafts for you. Only apps on this Mac with the key can connect.": {
+      "extractionState": "manual",
+      "localizations": {
+        "af": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claude, Cursor en ander KI-programme op hierdie Mac kan jou e-pos lees en deursoek en konsepte stoor terwyl JMAP Connect oop is. Hulle kan niks stuur of uitvee nie: konsepte wag vir jou in Konsepte. Net programme op hierdie Mac met die sleutel kan koppel."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يمكن لـ Claude وCursor وتطبيقات الذكاء الاصطناعي الأخرى على هذا الـ Mac قراءة بريدك والبحث فيه وحفظ المسودات أثناء فتح JMAP Connect. لا يمكنها إرسال أو حذف أي شيء: تنتظرك المسودات في المسودات. لا يمكن الاتصال إلا للتطبيقات الموجودة على هذا الـ Mac والتي لديها المفتاح."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "JMAP Connect খোলা থাকলে এই Mac-এর Claude, Cursor ও অন্যান্য AI অ্যাপ আপনার ইমেল পড়তে ও খুঁজতে এবং খসড়া সংরক্ষণ করতে পারে। এগুলো কিছু পাঠাতে বা মুছতে পারে না: খসড়াগুলো খসড়ায় আপনার জন্য অপেক্ষা করে। শুধু এই Mac-এর যেসব অ্যাপের কাছে কী আছে সেগুলোই যুক্ত হতে পারে।"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claude, Cursor i altres apps d’IA d’aquest Mac poden llegir i cercar el teu correu i desar esborranys mentre el JMAP Connect està obert. No poden enviar ni eliminar res: els esborranys t’esperen a Esborranys. Només es poden connectar les apps d’aquest Mac que tinguin la clau."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claude, Cursor a další AI aplikace na tomto Macu mohou číst a prohledávat vaši poštu a ukládat koncepty, když je JMAP Connect otevřený. Nemohou nic odeslat ani smazat: koncepty na vás čekají v Konceptech. Připojit se mohou jen aplikace na tomto Macu s klíčem."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claude, Cursor og andre AI-apps på denne Mac kan læse og søge i din e-mail og gemme kladder, mens JMAP Connect er åben. De kan ikke sende eller slette noget: kladder venter på dig i Kladder. Kun apps på denne Mac med nøglen kan oprette forbindelse."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claude, Cursor und andere KI-Apps auf diesem Mac können deine E-Mails lesen und durchsuchen und Entwürfe sichern, solange JMAP Connect geöffnet ist. Sie können nichts senden oder löschen: Entwürfe warten unter „Entwürfe“ auf dich. Nur Apps auf diesem Mac mit dem Schlüssel können sich verbinden."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Το Claude, το Cursor και άλλες εφαρμογές AI σε αυτό το Mac μπορούν να διαβάζουν και να αναζητούν το email σας και να αποθηκεύουν πρόχειρα όσο το JMAP Connect είναι ανοιχτό. Δεν μπορούν να στείλουν ή να διαγράψουν τίποτα: τα πρόχειρα σας περιμένουν στα Πρόχειρα. Μόνο εφαρμογές σε αυτό το Mac με το κλειδί μπορούν να συνδεθούν."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claude, Cursor y otras apps de IA de este Mac pueden leer y buscar tu correo y guardar borradores mientras JMAP Connect está abierto. No pueden enviar ni eliminar nada: los borradores te esperan en Borradores. Solo pueden conectarse las apps de este Mac que tengan la clave."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claude، Cursor و دیگر برنامه‌های هوش مصنوعی روی این Mac می‌توانند تا وقتی JMAP Connect باز است ایمیل شما را بخوانند، جست‌وجو کنند و پیش‌نویس ذخیره کنند. آن‌ها نمی‌توانند چیزی بفرستند یا حذف کنند: پیش‌نویس‌ها در پیش‌نویس‌ها منتظر شما هستند. فقط برنامه‌های روی این Mac که کلید را دارند می‌توانند وصل شوند."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claude, Cursor ja muut tämän Macin tekoälyapit voivat lukea ja hakea sähköpostejasi sekä tallentaa luonnoksia, kun JMAP Connect on auki. Ne eivät voi lähettää tai poistaa mitään: luonnokset odottavat sinua Luonnokset-kansiossa. Vain tämän Macin apit, joilla on avain, voivat muodostaa yhteyden."
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ang Claude, Cursor at iba pang AI app sa Mac na ito ay puwedeng magbasa at maghanap sa email mo at mag-save ng mga draft habang bukas ang JMAP Connect. Hindi sila makakapagpadala o makakapagbura ng kahit ano: naghihintay sa iyo ang mga draft sa Drafts. Mga app lang sa Mac na ito na may key ang makakakonekta."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claude, Cursor et d’autres apps d’IA sur ce Mac peuvent lire et rechercher vos e-mails et enregistrer des brouillons pendant que JMAP Connect est ouvert. Elles ne peuvent rien envoyer ni supprimer : les brouillons vous attendent dans Brouillons. Seules les apps de ce Mac qui ont la clé peuvent se connecter."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claude,‏ Cursor ואפליקציות AI אחרות במק הזה יכולות לקרוא ולחפש בדואר שלך ולשמור טיוטות כל עוד JMAP Connect פתוחה. הן לא יכולות לשלוח או למחוק שום דבר: הטיוטות מחכות לך ב״טיוטות״. רק אפליקציות במק הזה שיש להן את המפתח יכולות להתחבר."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "JMAP Connect खुला रहने तक इस Mac पर Claude, Cursor और दूसरे AI ऐप्स आपका ईमेल पढ़ और खोज सकते हैं और ड्राफ़्ट सहेज सकते हैं। वे कुछ भी भेज या डिलीट नहीं कर सकते: ड्राफ़्ट, ड्राफ़्ट्स में आपका इंतज़ार करते हैं। केवल इस Mac के वे ऐप्स जुड़ सकते हैं जिनके पास की है।"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claude, Cursor i druge AI aplikacije na ovom Macu mogu čitati i pretraživati vašu poštu i spremati skice dok je JMAP Connect otvoren. Ne mogu ništa poslati ni izbrisati: skice vas čekaju u Skicama. Povezati se mogu samo aplikacije na ovom Macu koje imaju ključ."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A Claude, a Cursor és más MI-appok ezen a Macen olvashatják és kereshetik az e-mailjeidet, és piszkozatokat menthetnek, amíg a JMAP Connect nyitva van. Semmit sem küldhetnek el vagy törölhetnek: a piszkozatok a Piszkozatok mappában várnak rád. Csak a kulccsal rendelkező, ezen a Macen lévő appok kapcsolódhatnak."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claude, Cursor, dan app AI lain di Mac ini dapat membaca dan mencari email Anda serta menyimpan draf selama JMAP Connect terbuka. App tersebut tidak dapat mengirim atau menghapus apa pun: draf menunggu Anda di Draf. Hanya app di Mac ini yang memiliki kunci yang dapat terhubung."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claude, Cursor e altre app di IA su questo Mac possono leggere e cercare le tue email e salvare bozze mentre JMAP Connect è aperto. Non possono inviare né eliminare nulla: le bozze ti aspettano in Bozze. Solo le app su questo Mac con la chiave possono collegarsi."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "JMAP Connect を開いている間、この Mac の Claude、Cursor などの AI アプリがメールを読んだり検索したり、下書きを保存したりできます。送信や削除はできません。下書きは「下書き」で確認できます。接続できるのは、キーを持つこの Mac 上の App だけです。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "JMAP Connect가 열려 있는 동안 이 Mac의 Claude, Cursor 및 기타 AI 앱이 이메일을 읽고 검색하고 임시 저장본을 저장할 수 있습니다. 아무것도 보내거나 삭제할 수 없으며 임시 저장본은 임시 저장 편지함에서 기다립니다. 키가 있는 이 Mac의 앱만 연결할 수 있습니다."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claude, Cursor dan app AI lain pada Mac ini boleh membaca dan mencari e-mel anda serta menyimpan draf semasa JMAP Connect dibuka. Ia tidak boleh menghantar atau memadam apa-apa: draf menunggu anda dalam Draf. Hanya app pada Mac ini yang mempunyai kunci boleh bersambung."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claude, Cursor og andre KI-apper på denne Macen kan lese og søke i e-posten din og lagre utkast mens JMAP Connect er åpen. De kan ikke sende eller slette noe: utkastene venter på deg i Utkast. Bare apper på denne Macen med nøkkelen kan koble til."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claude, Cursor en andere AI-apps op deze Mac kunnen je e-mail lezen en doorzoeken en concepten bewaren terwijl JMAP Connect open is. Ze kunnen niets versturen of verwijderen: concepten wachten op je in Concepten. Alleen apps op deze Mac met de sleutel kunnen verbinden."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claude, Cursor i inne aplikacje AI na tym Macu mogą czytać i przeszukiwać Twoją pocztę oraz zapisywać wersje robocze, gdy JMAP Connect jest otwarty. Nie mogą niczego wysłać ani usunąć: wersje robocze czekają na Ciebie w folderze Robocze. Połączyć się mogą tylko aplikacje na tym Macu, które mają klucz."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claude, Cursor e outros apps de IA neste Mac podem ler e buscar seus e-mails e salvar rascunhos enquanto o JMAP Connect estiver aberto. Eles não podem enviar nem apagar nada: os rascunhos esperam por você em Rascunhos. Só apps deste Mac com a chave podem se conectar."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claude, Cursor și alte aplicații AI de pe acest Mac pot citi și căuta în e-mailul tău și pot salva ciorne cât timp JMAP Connect este deschis. Nu pot trimite sau șterge nimic: ciornele te așteaptă în Ciorne. Se pot conecta doar aplicațiile de pe acest Mac care au cheia."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claude, Cursor и другие ИИ-приложения на этом Mac могут читать и искать вашу почту и сохранять черновики, пока JMAP Connect открыт. Они не могут ничего отправить или удалить: черновики ждут вас в папке «Черновики». Подключиться могут только приложения на этом Mac с ключом."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claude, Cursor a ďalšie AI aplikácie na tomto Macu môžu čítať a prehľadávať vašu poštu a ukladať koncepty, kým je JMAP Connect otvorený. Nemôžu nič odoslať ani vymazať: koncepty na vás čakajú v Konceptoch. Pripojiť sa môžu len aplikácie na tomto Macu s kľúčom."
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claude, Cursor и друге AI апликације на овом Mac-у могу да читају и претражују вашу пошту и чувају нацрте док је JMAP Connect отворен. Не могу ништа да пошаљу ни избришу: нацрти вас чекају у Нацртима. Повезати се могу само апликације на овом Mac-у које имају кључ."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claude, Cursor och andra AI-appar på den här Macen kan läsa och söka i din mejl och spara utkast medan JMAP Connect är öppet. De kan inte skicka eller radera något: utkasten väntar i Utkast. Bara appar på den här Macen med nyckeln kan ansluta."
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claude, Cursor na programu nyingine za AI kwenye Mac hii zinaweza kusoma na kutafuta barua pepe zako na kuhifadhi rasimu wakati JMAP Connect iko wazi. Haziwezi kutuma wala kufuta chochote: rasimu zinakusubiri kwenye Rasimu. Ni programu za Mac hii zenye ufunguo pekee zinazoweza kuunganisha."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "JMAP Connect తెరిచి ఉన్నప్పుడు ఈ Macలోని Claude, Cursor, ఇతర AI యాప్‌లు మీ ఇమెయిల్‌ను చదవగలవు, వెతకగలవు, డ్రాఫ్ట్‌లను సేవ్ చేయగలవు. అవి దేన్నీ పంపలేవు లేదా తొలగించలేవు: డ్రాఫ్ట్‌లు డ్రాఫ్ట్‌లలో మీ కోసం వేచి ఉంటాయి. కీ ఉన్న ఈ Macలోని యాప్‌లు మాత్రమే కనెక్ట్ కాగలవు."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claude, Cursor และแอป AI อื่นๆ บน Mac เครื่องนี้สามารถอ่านและค้นหาอีเมลของคุณและบันทึกฉบับร่างได้ขณะที่ JMAP Connect เปิดอยู่ แอปเหล่านี้ส่งหรือลบอะไรไม่ได้ ฉบับร่างจะรอคุณอยู่ในฉบับร่าง เฉพาะแอปบน Mac เครื่องนี้ที่มีคีย์เท่านั้นที่เชื่อมต่อได้"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claude, Cursor ve bu Mac’teki diğer yapay zekâ uygulamaları, JMAP Connect açıkken e-postanızı okuyabilir, arayabilir ve taslak kaydedebilir. Hiçbir şey gönderemez veya silemezler: taslaklar sizi Taslaklar’da bekler. Yalnızca bu Mac’te anahtara sahip uygulamalar bağlanabilir."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claude, Cursor та інші ШІ-програми на цьому Mac можуть читати й шукати вашу пошту та зберігати чернетки, поки JMAP Connect відкрито. Вони не можуть нічого надіслати чи видалити: чернетки чекають на вас у теці «Чернетки». Під’єднатися можуть лише програми на цьому Mac із ключем."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جب تک JMAP Connect کھلا ہے، اس Mac پر Claude، Cursor اور دوسری AI ایپس آپ کی ای میل پڑھ اور تلاش کر سکتی ہیں اور ڈرافٹ محفوظ کر سکتی ہیں۔ وہ کچھ بھیج یا حذف نہیں کر سکتیں: ڈرافٹ آپ کا ڈرافٹس میں انتظار کرتے ہیں۔ صرف اس Mac کی وہ ایپس جڑ سکتی ہیں جن کے پاس کلید ہے۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claude, Cursor và các ứng dụng AI khác trên máy Mac này có thể đọc, tìm kiếm email của bạn và lưu thư nháp khi JMAP Connect đang mở. Chúng không thể gửi hay xóa bất cứ thứ gì: thư nháp chờ bạn trong Nháp. Chỉ các ứng dụng trên máy Mac này có khóa mới kết nối được."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "JMAP Connect 打开时，这台 Mac 上的 Claude、Cursor 及其他 AI App 可以阅读和搜索你的邮件并存储草稿。它们无法发送或删除任何内容：草稿会在“草稿”中等你处理。只有这台 Mac 上拥有密钥的 App 才能连接。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "JMAP Connect 開啟時，這部 Mac 上的 Claude、Cursor 和其他 AI App 可以閱讀和搜尋你的郵件並儲存草稿。它們無法傳送或刪除任何內容：草稿會在「草稿」中等你處理。只有這部 Mac 上擁有密鑰的 App 才能連線。"
           }
         }
       }
@@ -49659,6 +51131,251 @@
         }
       }
     },
+    "Copy code": {
+      "extractionState": "manual",
+      "localizations": {
+        "af": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopieer kode"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نسخ الرمز"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "কোড কপি করুন"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copia el codi"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopírovat kód"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopiér kode"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Code kopieren"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Αντιγραφή κωδικού"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copiar código"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "کپی کد"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopioi koodi"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopyahin ang code"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copier le code"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "העתק קוד"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कोड कॉपी करें"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopiraj kod"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kód másolása"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salin kode"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copia codice"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "コードをコピー"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "코드 복사"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salin kod"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopier kode"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopieer code"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopiuj kod"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copiar código"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copiază codul"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скопировать код"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopírovať kód"
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Копирај код"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopiera kod"
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nakili msimbo"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "కోడ్ కాపీ చేయండి"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "คัดลอกรหัส"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kodu kopyala"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скопіювати код"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "کوڈ کاپی کریں"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sao chép mã"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拷贝代码"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拷貝代碼"
+          }
+        }
+      }
+    },
     "Copy every header": {
       "extractionState": "manual",
       "localizations": {
@@ -50390,6 +52107,741 @@
           "stringUnit": {
             "state": "translated",
             "value": "拷貝連結"
+          }
+        }
+      }
+    },
+    "Copy setup for Claude Code": {
+      "extractionState": "manual",
+      "localizations": {
+        "af": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopieer opstelling vir Claude Code"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نسخ الإعداد لـ Claude Code"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claude Code-এর সেটআপ কপি করুন"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copia la configuració per a Claude Code"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopírovat nastavení pro Claude Code"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopiér opsætning til Claude Code"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Einrichtung für Claude Code kopieren"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Αντιγραφή ρύθμισης για το Claude Code"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copiar configuración para Claude Code"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "کپی تنظیمات برای Claude Code"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopioi asetukset Claude Codelle"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopyahin ang setup para sa Claude Code"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copier la configuration pour Claude Code"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "העתק הגדרה ל-Claude Code"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claude Code के लिए सेटअप कॉपी करें"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopiraj postavke za Claude Code"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beállítás másolása a Claude Code-hoz"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salin pengaturan untuk Claude Code"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copia configurazione per Claude Code"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claude Code 用の設定をコピー"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claude Code용 설정 복사"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salin tetapan untuk Claude Code"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopier oppsett for Claude Code"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopieer instellingen voor Claude Code"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopiuj konfigurację dla Claude Code"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copiar configuração para Claude Code"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copiază configurarea pentru Claude Code"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скопировать настройку для Claude Code"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopírovať nastavenie pre Claude Code"
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Копирај подешавање за Claude Code"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopiera inställning för Claude Code"
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nakili mipangilio ya Claude Code"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claude Code కోసం సెటప్ కాపీ చేయండి"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "คัดลอกการตั้งค่าสำหรับ Claude Code"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claude Code için kurulumu kopyala"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скопіювати налаштування для Claude Code"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claude Code کے لیے سیٹ اپ کاپی کریں"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sao chép cài đặt cho Claude Code"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拷贝 Claude Code 设置"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拷貝 Claude Code 設定"
+          }
+        }
+      }
+    },
+    "Copy setup for Claude Desktop": {
+      "extractionState": "manual",
+      "localizations": {
+        "af": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopieer opstelling vir Claude Desktop"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نسخ الإعداد لـ Claude Desktop"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claude Desktop-এর সেটআপ কপি করুন"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copia la configuració per a Claude Desktop"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopírovat nastavení pro Claude Desktop"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopiér opsætning til Claude Desktop"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Einrichtung für Claude Desktop kopieren"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Αντιγραφή ρύθμισης για το Claude Desktop"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copiar configuración para Claude Desktop"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "کپی تنظیمات برای Claude Desktop"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopioi asetukset Claude Desktopille"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopyahin ang setup para sa Claude Desktop"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copier la configuration pour Claude Desktop"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "העתק הגדרה ל-Claude Desktop"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claude Desktop के लिए सेटअप कॉपी करें"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopiraj postavke za Claude Desktop"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beállítás másolása a Claude Desktophoz"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salin pengaturan untuk Claude Desktop"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copia configurazione per Claude Desktop"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claude Desktop 用の設定をコピー"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claude Desktop용 설정 복사"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salin tetapan untuk Claude Desktop"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopier oppsett for Claude Desktop"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopieer instellingen voor Claude Desktop"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopiuj konfigurację dla Claude Desktop"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copiar configuração para Claude Desktop"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copiază configurarea pentru Claude Desktop"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скопировать настройку для Claude Desktop"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopírovať nastavenie pre Claude Desktop"
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Копирај подешавање за Claude Desktop"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopiera inställning för Claude Desktop"
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nakili mipangilio ya Claude Desktop"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claude Desktop కోసం సెటప్ కాపీ చేయండి"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "คัดลอกการตั้งค่าสำหรับ Claude Desktop"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claude Desktop için kurulumu kopyala"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скопіювати налаштування для Claude Desktop"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claude Desktop کے لیے سیٹ اپ کاپی کریں"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sao chép cài đặt cho Claude Desktop"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拷贝 Claude Desktop 设置"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拷貝 Claude Desktop 設定"
+          }
+        }
+      }
+    },
+    "Copy setup for Cursor": {
+      "extractionState": "manual",
+      "localizations": {
+        "af": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopieer opstelling vir Cursor"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نسخ الإعداد لـ Cursor"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cursor-এর সেটআপ কপি করুন"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copia la configuració per a Cursor"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopírovat nastavení pro Cursor"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopiér opsætning til Cursor"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Einrichtung für Cursor kopieren"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Αντιγραφή ρύθμισης για το Cursor"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copiar configuración para Cursor"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "کپی تنظیمات برای Cursor"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopioi asetukset Cursorille"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopyahin ang setup para sa Cursor"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copier la configuration pour Cursor"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "העתק הגדרה ל-Cursor"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cursor के लिए सेटअप कॉपी करें"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopiraj postavke za Cursor"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beállítás másolása a Cursorhoz"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salin pengaturan untuk Cursor"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copia configurazione per Cursor"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cursor 用の設定をコピー"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cursor용 설정 복사"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salin tetapan untuk Cursor"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopier oppsett for Cursor"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopieer instellingen voor Cursor"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopiuj konfigurację dla Cursor"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copiar configuração para Cursor"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copiază configurarea pentru Cursor"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скопировать настройку для Cursor"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopírovať nastavenie pre Cursor"
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Копирај подешавање за Cursor"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopiera inställning för Cursor"
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nakili mipangilio ya Cursor"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cursor కోసం సెటప్ కాపీ చేయండి"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "คัดลอกการตั้งค่าสำหรับ Cursor"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cursor için kurulumu kopyala"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скопіювати налаштування для Cursor"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cursor کے لیے سیٹ اپ کاپی کریں"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sao chép cài đặt cho Cursor"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拷贝 Cursor 设置"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拷貝 Cursor 設定"
           }
         }
       }
@@ -56028,6 +58480,10 @@
           }
         }
       }
+    },
+    "Cursor": {
+      "extractionState": "manual",
+      "localizations": {}
     },
     "Cyrus": {
       "extractionState": "manual",
@@ -76118,247 +78574,247 @@
         }
       }
     },
-    "Folders follow the order you set in Fastmail or your provider, until you move them here. This only changes this device. Hidden folders still show in Move to and in search.": {
+    "Folders follow the order you set in Fastmail or your provider, until you move them here: drag them or use the arrows. This only changes this device. Hidden folders still show in Move to and in search.": {
       "extractionState": "manual",
       "localizations": {
         "af": {
           "stringUnit": {
             "state": "translated",
-            "value": "Vouers volg die volgorde wat jy in Fastmail of by jou verskaffer gestel het, totdat jy hulle hier skuif. Dit verander net hierdie toestel. Versteekte vouers wys steeds in Skuif na en in soektogte."
+            "value": "Vouers volg die volgorde wat jy in Fastmail of by jou verskaffer gestel het, totdat jy hulle hier skuif: sleep hulle of gebruik die pyle. Dit verander net hierdie toestel. Versteekte vouers wys steeds in Skuif na en in soektogte."
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "تتبع المجلدات الترتيب الذي حددته في Fastmail أو لدى مزودك، إلى أن تنقلها هنا. يتغير هذا الجهاز فقط. تظل المجلدات المخفية ظاهرة في النقل إلى وفي البحث."
+            "value": "تتبع المجلدات الترتيب الذي حددته في Fastmail أو لدى مزودك حتى تنقلها هنا: اسحبها أو استخدم الأسهم. يغيّر هذا هذا الجهاز فقط. تظل المجلدات المخفية ظاهرة في نقل إلى وفي البحث."
           }
         },
         "bn": {
           "stringUnit": {
             "state": "translated",
-            "value": "এখানে সরানো পর্যন্ত ফোল্ডারগুলো Fastmail বা আপনার প্রদানকারীতে রাখা ক্রম মেনে চলে। শুধু এই ডিভাইস বদলায়। লুকানো ফোল্ডার এখনও সরান এবং অনুসন্ধানে দেখা যায়।"
+            "value": "আপনি এখানে সরানো পর্যন্ত ফোল্ডারগুলো Fastmail বা আপনার প্রদানকারীতে ঠিক করা ক্রম মেনে চলে: টেনে আনুন বা তীর ব্যবহার করুন। এতে শুধু এই ডিভাইস বদলায়। লুকানো ফোল্ডার এখনও সরান-এ এবং খোঁজায় দেখা যায়।"
           }
         },
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Les carpetes segueixen l'ordre que tens a Fastmail o al teu proveïdor, fins que les moguis aquí. Només canvia aquest dispositiu. Les carpetes amagades continuen apareixent a Mou a i a la cerca."
+            "value": "Les carpetes segueixen l’ordre que has definit a Fastmail o al teu proveïdor fins que les moguis aquí: arrossega-les o fes servir les fletxes. Això només canvia aquest dispositiu. Les carpetes ocultes continuen apareixent a Mou a i a la cerca."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Složky mají pořadí nastavené ve Fastmailu nebo u poskytovatele, dokud je nepřesunete tady. Mění se jen toto zařízení. Skryté složky se dál zobrazují v Přesunout do a ve vyhledávání."
+            "value": "Složky mají pořadí nastavené ve Fastmailu nebo u vašeho poskytovatele, dokud je nepřesunete tady: přetáhněte je nebo použijte šipky. Změní se jen toto zařízení. Skryté složky se dál zobrazují v Přesunout do a ve vyhledávání."
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mapper følger den rækkefølge, du har i Fastmail eller hos din udbyder, indtil du flytter dem her. Det ændrer kun denne enhed. Skjulte mapper vises stadig i Flyt til og i søgning."
+            "value": "Mapper følger rækkefølgen fra Fastmail eller din udbyder, indtil du flytter dem her: træk dem, eller brug pilene. Det ændrer kun denne enhed. Skjulte mapper vises stadig i Flyt til og i søgning."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ordner folgen der Reihenfolge aus Fastmail oder von deinem Anbieter, bis du sie hier verschiebst. Das ändert nur dieses Gerät. Ausgeblendete Ordner erscheinen weiter bei Bewegen nach und in der Suche."
+            "value": "Ordner folgen der Reihenfolge aus Fastmail oder von deinem Anbieter, bis du sie hier verschiebst: zieh sie oder nutze die Pfeile. Das ändert nur dieses Gerät. Ausgeblendete Ordner erscheinen weiterhin unter „Bewegen nach“ und in der Suche."
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Οι φάκελοι ακολουθούν τη σειρά που ορίσατε στο Fastmail ή στον πάροχό σας, μέχρι να τους μετακινήσετε εδώ. Αλλάζει μόνο αυτή η συσκευή. Οι κρυφοί φάκελοι εμφανίζονται ακόμη στη Μετακίνηση σε και στην αναζήτηση."
+            "value": "Οι φάκελοι ακολουθούν τη σειρά που ορίσατε στο Fastmail ή στον πάροχό σας, μέχρι να τους μετακινήσετε εδώ: σύρετέ τους ή χρησιμοποιήστε τα βέλη. Αλλάζει μόνο αυτή η συσκευή. Οι κρυφοί φάκελοι εμφανίζονται ακόμη στη Μετακίνηση σε και στην αναζήτηση."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Las carpetas siguen el orden que fijaste en Fastmail o en tu proveedor, hasta que las muevas aquí. Solo cambia este dispositivo. Las carpetas ocultas siguen apareciendo en Mover a y en la búsqueda."
+            "value": "Las carpetas siguen el orden que estableciste en Fastmail o en tu proveedor hasta que las muevas aquí: arrástralas o usa las flechas. Esto solo cambia este dispositivo. Las carpetas ocultas siguen apareciendo en Mover a y en la búsqueda."
           }
         },
         "fa": {
           "stringUnit": {
             "state": "translated",
-            "value": "پوشه‌ها به ترتیبی هستند که در Fastmail یا نزد ارائه‌دهنده‌تان تنظیم کرده‌اید، تا وقتی که اینجا جابه‌جایشان کنید. فقط همین دستگاه تغییر می‌کند. پوشه‌های پنهان همچنان در انتقال به و جست‌وجو دیده می‌شوند."
+            "value": "پوشه‌ها به ترتیبی که در Fastmail یا ارائه‌دهنده‌تان تعیین کرده‌اید هستند تا وقتی آن‌ها را اینجا جابه‌جا کنید: آن‌ها را بکشید یا از پیکان‌ها استفاده کنید. این فقط همین دستگاه را تغییر می‌دهد. پوشه‌های پنهان همچنان در انتقال به و در جست‌وجو دیده می‌شوند."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kansiot ovat Fastmailissa tai palveluntarjoajallasi asettamassasi järjestyksessä, kunnes siirrät niitä täällä. Muutos koskee vain tätä laitetta. Piilotetut kansiot näkyvät yhä Siirrä kohteeseen -valikossa ja haussa."
+            "value": "Kansiot noudattavat Fastmailissa tai palveluntarjoajallasi asetettua järjestystä, kunnes siirrät ne täällä: vedä ne tai käytä nuolia. Tämä muuttaa vain tätä laitetta. Piilotetut kansiot näkyvät yhä Siirrä kohteeseen -valikossa ja haussa."
           }
         },
         "fil": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sinusunod ng mga folder ang ayos na itinakda mo sa Fastmail o sa provider mo, hanggang ilipat mo sila rito. Ang device na ito lang ang nababago. Lumalabas pa rin ang mga nakatagong folder sa Ilipat sa at sa paghahanap."
+            "value": "Sinusunod ng mga folder ang ayos na itinakda mo sa Fastmail o sa provider mo, hanggang ilipat mo sila rito: i-drag sila o gamitin ang mga arrow. Device na ito lang ang nababago. Lumalabas pa rin ang mga nakatagong folder sa Ilipat sa at sa paghahanap."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Les dossiers suivent l'ordre défini dans Fastmail ou chez votre fournisseur, jusqu'à ce que vous les déplaciez ici. Cela ne change que cet appareil. Les dossiers masqués restent visibles dans Déplacer vers et dans la recherche."
+            "value": "Les dossiers suivent l’ordre défini dans Fastmail ou chez votre fournisseur, jusqu’à ce que vous les déplaciez ici : faites-les glisser ou utilisez les flèches. Cela ne change que cet appareil. Les dossiers masqués restent visibles dans Déplacer vers et dans la recherche."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "התיקיות מסודרות לפי הסדר שקבעת ב-Fastmail או אצל הספק שלך, עד שתזיז אותן כאן. רק המכשיר הזה משתנה. תיקיות מוסתרות עדיין מופיעות בהעברה אל ובחיפוש."
+            "value": "התיקיות מסודרות לפי הסדר שקבעת ב-Fastmail או אצל הספק שלך, עד שתזיז אותן כאן: גרור אותן או השתמש בחצים. זה משנה רק את המכשיר הזה. תיקיות מוסתרות עדיין מופיעות ב״העבר אל״ ובחיפוש."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "फ़ोल्डर उसी क्रम में रहते हैं जो आपने Fastmail या अपने प्रदाता में रखा है, जब तक आप उन्हें यहाँ न खिसकाएँ। यह केवल इस डिवाइस को बदलता है। छिपे फ़ोल्डर फिर भी यहाँ ले जाएँ और खोज में दिखते हैं।"
+            "value": "फ़ोल्डर उसी क्रम में रहते हैं जो आपने Fastmail या अपने प्रोवाइडर में सेट किया है, जब तक आप उन्हें यहाँ नहीं हिलाते: ड्रैग करें या तीर इस्तेमाल करें। इससे सिर्फ़ यह डिवाइस बदलता है। छिपे फ़ोल्डर अब भी यहाँ ले जाएँ और खोज में दिखते हैं।"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mape slijede redoslijed postavljen u Fastmailu ili kod pružatelja, dok ih ne premjestite ovdje. Mijenja se samo ovaj uređaj. Skrivene mape i dalje se vide u Premjesti u i u pretraživanju."
+            "value": "Mape prate redoslijed postavljen u Fastmailu ili kod vašeg pružatelja dok ih ne premjestite ovdje: povucite ih ili upotrijebite strelice. Ovo mijenja samo ovaj uređaj. Skrivene mape i dalje se prikazuju u Premjesti u i u pretraživanju."
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "A mappák a Fastmailben vagy a szolgáltatódnál beállított sorrendet követik, amíg itt át nem rendezed őket. Csak ezt az eszközt érinti. A rejtett mappák továbbra is látszanak az Áthelyezés és a keresés helyen."
+            "value": "A mappák a Fastmailben vagy a szolgáltatódnál beállított sorrendet követik, amíg itt át nem rendezed őket: húzd őket, vagy használd a nyilakat. Ez csak ezt az eszközt módosítja. A rejtett mappák továbbra is megjelennek az Áthelyezés ide menüben és a keresésben."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Folder mengikuti urutan yang Anda atur di Fastmail atau penyedia Anda, sampai Anda memindahkannya di sini. Hanya mengubah perangkat ini. Folder tersembunyi tetap muncul di Pindahkan ke dan pencarian."
+            "value": "Folder mengikuti urutan yang Anda atur di Fastmail atau penyedia Anda, sampai Anda memindahkannya di sini: seret atau gunakan panah. Ini hanya mengubah perangkat ini. Folder tersembunyi tetap muncul di Pindahkan ke dan di pencarian."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Le cartelle seguono l'ordine impostato in Fastmail o dal tuo provider, finché non le sposti qui. Cambia solo questo dispositivo. Le cartelle nascoste restano visibili in Sposta in e nella ricerca."
+            "value": "Le cartelle seguono l’ordine impostato in Fastmail o dal tuo provider, finché non le sposti qui: trascinale o usa le frecce. Cambia solo questo dispositivo. Le cartelle nascoste restano visibili in Sposta in e nella ricerca."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "フォルダは、ここで並べ替えるまで Fastmail やプロバイダで設定した順に並びます。変更はこのデバイスだけに適用されます。非表示のフォルダも「移動」と検索には表示されます。"
+            "value": "ここで移動するまで、フォルダは Fastmail やプロバイダで設定した順番に並びます。ドラッグするか矢印で移動できます。変更されるのはこのデバイスだけです。非表示のフォルダも「移動先」と検索には表示されます。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "여기서 옮기기 전까지 폴더는 Fastmail이나 제공업체에서 정한 순서를 따릅니다. 이 기기에만 적용됩니다. 숨긴 폴더도 이동 및 검색에는 계속 표시됩니다."
+            "value": "여기에서 이동하기 전까지 폴더는 Fastmail 또는 제공업체에서 설정한 순서를 따릅니다. 드래그하거나 화살표를 사용하십시오. 이 기기만 변경됩니다. 가려진 폴더도 이동 위치와 검색에는 계속 표시됩니다."
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Folder mengikut susunan yang anda tetapkan dalam Fastmail atau pembekal anda, sehingga anda mengalihkannya di sini. Hanya peranti ini berubah. Folder tersembunyi masih muncul dalam Alih ke dan carian."
+            "value": "Folder mengikut susunan yang anda tetapkan dalam Fastmail atau pembekal anda, sehingga anda memindahkannya di sini: seret atau gunakan anak panah. Ini hanya mengubah peranti ini. Folder tersembunyi masih ditunjukkan dalam Alih ke dan dalam carian."
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mapper følger rekkefølgen du har i Fastmail eller hos leverandøren din, til du flytter dem her. Det endrer bare denne enheten. Skjulte mapper vises fortsatt i Flytt til og i søk."
+            "value": "Mappene følger rekkefølgen fra Fastmail eller leverandøren din til du flytter dem her: dra dem eller bruk pilene. Dette endrer bare denne enheten. Skjulte mapper vises fortsatt i Flytt til og i søk."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mappen volgen de volgorde die je in Fastmail of bij je provider hebt ingesteld, tot je ze hier verplaatst. Dit verandert alleen dit apparaat. Verborgen mappen blijven zichtbaar bij Verplaats naar en in zoeken."
+            "value": "Mappen volgen de volgorde uit Fastmail of van je provider, totdat je ze hier verplaatst: sleep ze of gebruik de pijlen. Dit verandert alleen dit apparaat. Verborgen mappen staan nog in Verplaats naar en in zoeken."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Foldery mają kolejność ustawioną w Fastmail lub u dostawcy, dopóki nie przeniesiesz ich tutaj. Zmienia się tylko to urządzenie. Ukryte foldery nadal widać w Przenieś do i w wyszukiwaniu."
+            "value": "Foldery mają kolejność ustawioną w Fastmail lub u Twojego dostawcy, dopóki nie przeniesiesz ich tutaj: przeciągnij je lub użyj strzałek. Zmienia to tylko to urządzenie. Ukryte foldery nadal są widoczne w Przenieś do i w wyszukiwaniu."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "As pastas seguem a ordem definida no Fastmail ou no seu provedor, até você movê-las aqui. Isso só muda este dispositivo. Pastas ocultas continuam aparecendo em Mover para e na busca."
+            "value": "As pastas seguem a ordem definida no Fastmail ou no seu provedor até você movê-las aqui: arraste-as ou use as setas. Isso só muda este dispositivo. Pastas ocultas continuam aparecendo em Mover para e na busca."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dosarele urmează ordinea setată în Fastmail sau la furnizorul tău, până când le muți aici. Se schimbă doar acest dispozitiv. Dosarele ascunse apar în continuare în Mută în și în căutare."
+            "value": "Dosarele urmează ordinea setată în Fastmail sau la furnizorul tău până le muți aici: trage-le sau folosește săgețile. Se schimbă doar acest dispozitiv. Dosarele ascunse apar în continuare în Mută în și în căutare."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Папки идут в том порядке, что задан в Fastmail или у вашего провайдера, пока вы не переставите их здесь. Меняется только это устройство. Скрытые папки по-прежнему видны в «Переместить в» и в поиске."
+            "value": "Папки идут в порядке, заданном в Fastmail или у вашего провайдера, пока вы не переместите их здесь: перетащите их или используйте стрелки. Это меняет только это устройство. Скрытые папки по-прежнему видны в «Переместить в» и в поиске."
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Priečinky majú poradie nastavené vo Fastmaile alebo u poskytovateľa, kým ich nepresuniete tu. Mení sa len toto zariadenie. Skryté priečinky sa stále zobrazujú v Presunúť do a vo vyhľadávaní."
+            "value": "Priečinky majú poradie nastavené vo Fastmaile alebo u vášho poskytovateľa, kým ich nepresuniete tu: potiahnite ich alebo použite šípky. Zmení sa len toto zariadenie. Skryté priečinky sa stále zobrazujú v Presunúť do a vo vyhľadávaní."
           }
         },
         "sr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Фасцикле прате редослед постављен у Fastmail-у или код провајдера, док их не померите овде. Мења се само овај уређај. Скривене фасцикле се и даље виде у Премести у и у претрази."
+            "value": "Фасцикле прате редослед постављен у Fastmail-у или код вашег провајдера док их не преместите овде: превуците их или користите стрелице. Ово мења само овај уређај. Скривене фасцикле се и даље приказују у Премести у и у претрази."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mappar följer ordningen du har i Fastmail eller hos din leverantör, tills du flyttar dem här. Det ändrar bara den här enheten. Dolda mappar visas ändå i Flytta till och i sökningen."
+            "value": "Mapparna följer ordningen i Fastmail eller hos din leverantör tills du flyttar dem här: dra dem eller använd pilarna. Det ändrar bara den här enheten. Dolda mappar syns fortfarande i Flytta till och i sökningen."
           }
         },
         "sw": {
           "stringUnit": {
             "state": "translated",
-            "value": "Folda hufuata mpangilio uliouweka kwenye Fastmail au kwa mtoa huduma wako, hadi uzisogeze hapa. Hubadilisha kifaa hiki tu. Folda zilizofichwa bado huonekana kwenye Hamishia na katika utafutaji."
+            "value": "Folda hufuata mpangilio uliouweka kwenye Fastmail au kwa mtoa huduma wako, hadi uzisogeze hapa: ziburute au tumia mishale. Hii hubadilisha kifaa hiki tu. Folda zilizofichwa bado zinaonekana kwenye Hamishia na katika utafutaji."
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "మీరు ఇక్కడ కదిలించే వరకు ఫోల్డర్‌లు Fastmail లేదా మీ ప్రొవైడర్‌లో పెట్టిన క్రమాన్ని పాటిస్తాయి. ఇది ఈ పరికరాన్ని మాత్రమే మారుస్తుంది. దాచిన ఫోల్డర్‌లు తరలించు మరియు శోధనలో ఇంకా కనిపిస్తాయి."
+            "value": "మీరు ఇక్కడ కదిలించే వరకు ఫోల్డర్‌లు Fastmailలో లేదా మీ ప్రొవైడర్‌లో మీరు సెట్ చేసిన క్రమాన్ని పాటిస్తాయి: వాటిని లాగండి లేదా బాణాలు వాడండి. ఇది ఈ పరికరాన్ని మాత్రమే మారుస్తుంది. దాచిన ఫోల్డర్‌లు ఇంకా ఇక్కడికి తరలించు, శోధనలో కనిపిస్తాయి."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "โฟลเดอร์จะเรียงตามที่คุณตั้งไว้ใน Fastmail หรือผู้ให้บริการ จนกว่าคุณจะย้ายที่นี่ เปลี่ยนเฉพาะอุปกรณ์นี้ โฟลเดอร์ที่ซ่อนยังแสดงใน ย้ายไปที่ และการค้นหา"
+            "value": "โฟลเดอร์จะเรียงตามลำดับที่ตั้งไว้ใน Fastmail หรือผู้ให้บริการของคุณ จนกว่าคุณจะย้ายที่นี่ โดยลากหรือใช้ลูกศร การเปลี่ยนแปลงนี้มีผลกับอุปกรณ์นี้เท่านั้น โฟลเดอร์ที่ซ่อนยังคงแสดงในย้ายไปและในการค้นหา"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Klasörler, burada taşıyana kadar Fastmail'de veya sağlayıcınızda belirlediğiniz sırayı izler. Yalnızca bu cihaz değişir. Gizli klasörler Taşı ve aramada görünmeye devam eder."
+            "value": "Klasörler, burada taşıyana kadar Fastmail’de veya sağlayıcınızda belirlediğiniz sırayı izler: sürükleyin veya okları kullanın. Bu yalnızca bu aygıtı değiştirir. Gizli klasörler Şuraya taşı menüsünde ve aramada görünmeye devam eder."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Теки йдуть у порядку, заданому у Fastmail чи у вашого провайдера, доки ви не переставите їх тут. Змінюється лише цей пристрій. Приховані теки й далі видно в «Перемістити до» та в пошуку."
+            "value": "Теки йдуть у порядку, заданому у Fastmail або у вашого провайдера, доки ви не перемістите їх тут: перетягніть їх або скористайтеся стрілками. Це змінює лише цей пристрій. Приховані теки й далі видно в «Перемістити до» та в пошуку."
           }
         },
         "ur": {
           "stringUnit": {
             "state": "translated",
-            "value": "فولڈرز وہی ترتیب رکھتے ہیں جو آپ نے Fastmail یا اپنے فراہم کنندہ میں رکھی ہے، جب تک آپ انہیں یہاں نہ ہٹائیں۔ صرف یہ ڈیوائس بدلتی ہے۔ چھپے فولڈرز اب بھی منتقل کریں اور تلاش میں دکھتے ہیں۔"
+            "value": "فولڈرز اسی ترتیب میں رہتے ہیں جو آپ نے Fastmail یا اپنے فراہم کنندہ میں رکھی ہے، جب تک آپ انہیں یہاں منتقل نہ کریں: انہیں گھسیٹیں یا تیر استعمال کریں۔ اس سے صرف یہ آلہ بدلتا ہے۔ چھپے فولڈرز اب بھی منتقل کریں اور تلاش میں دکھائی دیتے ہیں۔"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Thư mục theo thứ tự bạn đặt trong Fastmail hoặc nhà cung cấp, cho đến khi bạn di chuyển chúng ở đây. Chỉ thay đổi thiết bị này. Thư mục ẩn vẫn hiện trong Chuyển đến và tìm kiếm."
+            "value": "Các thư mục theo thứ tự bạn đặt trong Fastmail hoặc nhà cung cấp, cho đến khi bạn di chuyển chúng ở đây: kéo hoặc dùng mũi tên. Việc này chỉ thay đổi thiết bị này. Thư mục bị ẩn vẫn hiển thị trong Di chuyển đến và khi tìm kiếm."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "在这里移动之前，文件夹按你在 Fastmail 或服务商中设置的顺序排列。只会更改这台设备。隐藏的文件夹仍会出现在“移动到”和搜索中。"
+            "value": "文件夹按 Fastmail 或你的服务商中设定的顺序排列，直到你在这里移动它们：拖移或使用箭头。这只会更改这台设备。隐藏的文件夹仍会显示在“移到”和搜索中。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "在這裡移動之前，檔案夾會依你在 Fastmail 或服務商設定的順序排列。只會更改這部裝置。隱藏的檔案夾仍會出現在「移到」和搜尋中。"
+            "value": "檔案夾會依照你在 Fastmail 或服務供應商設定的順序排列，直到你在這裡移動它們：拖移或使用箭頭。這只會更改這部裝置。隱藏的檔案夾仍會顯示在「移到」和搜尋中。"
           }
         }
       }
@@ -81014,6 +83470,251 @@
           "stringUnit": {
             "state": "translated",
             "value": "灰色"
+          }
+        }
+      }
+    },
+    "Group into conversations": {
+      "extractionState": "manual",
+      "localizations": {
+        "af": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Groepeer in gesprekke"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تجميع في محادثات"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "কথোপকথনে গুচ্ছ করুন"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Agrupa en converses"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seskupit do konverzací"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saml i samtaler"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In Konversationen gruppieren"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ομαδοποίηση σε συζητήσεις"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Agrupar en conversaciones"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "گروه‌بندی در گفتگوها"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ryhmittele keskusteluiksi"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ipangkat sa mga usapan"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Regrouper en conversations"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "קבץ לשיחות"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बातचीत में समूह बनाएँ"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grupiraj u razgovore"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Csoportosítás beszélgetésekbe"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kelompokkan menjadi percakapan"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Raggruppa in conversazioni"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "スレッドにまとめる"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "대화별로 묶기"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kumpulkan mengikut perbualan"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grupper i samtaler"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Groepeer in gesprekken"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grupuj w wątki"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Agrupar em conversas"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grupează în conversații"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Группировать в цепочки"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zoskupiť do konverzácií"
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Групиши у разговоре"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gruppera i konversationer"
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Panga katika mazungumzo"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "సంభాషణలుగా గుంపు చేయండి"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "จัดกลุ่มเป็นการสนทนา"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yazışmalar halinde grupla"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Групувати в розмови"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "گفتگو میں گروپ کریں"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nhóm thành cuộc hội thoại"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "按对话分组"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "依對話分組"
           }
         }
       }
@@ -94966,6 +97667,251 @@
         }
       }
     },
+    "Key": {
+      "extractionState": "manual",
+      "localizations": {
+        "af": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sleutel"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المفتاح"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "কী"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clau"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klíč"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nøgle"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schlüssel"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Κλειδί"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clave"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "کلید"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avain"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Key"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clé"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מפתח"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "की"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ključ"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kulcs"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kunci"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chiave"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "キー"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "키"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kunci"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nøkkel"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sleutel"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klucz"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chave"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cheie"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ключ"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kľúč"
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Кључ"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nyckel"
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ufunguo"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "కీ"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "คีย์"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anahtar"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ключ"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "کلید"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Khóa"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "密钥"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "密鑰"
+          }
+        }
+      }
+    },
     "Keyboard shortcuts": {
       "extractionState": "manual",
       "localizations": {
@@ -97171,6 +100117,251 @@
         }
       }
     },
+    "Last used %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "af": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Laas gebruik %@"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "آخر استخدام %@"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "শেষ ব্যবহার %@"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Últim ús: %@"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Naposledy použito %@"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sidst brugt %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zuletzt verwendet: %@"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Τελευταία χρήση %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Último uso: %@"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "آخرین استفاده %@"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Viimeksi käytetty %@"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Huling ginamit %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dernière utilisation %@"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שימוש אחרון %@"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पिछला इस्तेमाल %@"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zadnje korišteno %@"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utoljára használva: %@"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terakhir digunakan %@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ultimo utilizzo: %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最終使用：%@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "마지막 사용: %@"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kali terakhir digunakan %@"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sist brukt %@"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Laatst gebruikt: %@"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ostatnio użyto: %@"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Último uso: %@"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Folosită ultima dată %@"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Последнее использование: %@"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Naposledy použité %@"
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Последње коришћено %@"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Senast använd %@"
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ilitumika mwisho %@"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "చివరిగా వాడినది %@"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ใช้ล่าสุด %@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son kullanım %@"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Востаннє використано %@"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "آخری بار استعمال %@"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dùng lần cuối %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上次使用：%@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上次使用：%@"
+          }
+        }
+      }
+    },
     "Later": {
       "extractionState": "manual",
       "localizations": {
@@ -98147,6 +101338,251 @@
           "stringUnit": {
             "state": "translated",
             "value": "最少閱讀"
+          }
+        }
+      }
+    },
+    "Let AI apps use my email": {
+      "extractionState": "manual",
+      "localizations": {
+        "af": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Laat KI-programme my e-pos gebruik"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "السماح لتطبيقات الذكاء الاصطناعي باستخدام بريدي"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI অ্যাপকে আমার ইমেল ব্যবহার করতে দিন"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permet que les apps d’IA facin servir el meu correu"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Povolit AI aplikacím používat můj e-mail"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lad AI-apps bruge min e-mail"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "KI-Apps meine E-Mails nutzen lassen"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Να επιτρέπεται στις εφαρμογές AI να χρησιμοποιούν το email μου"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permitir que las apps de IA usen mi correo"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اجازه به برنامه‌های هوش مصنوعی برای استفاده از ایمیلم"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anna tekoälyappien käyttää sähköpostiani"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Payagan ang mga AI app na gamitin ang email ko"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autoriser les apps d’IA à utiliser mes e-mails"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אפשר לאפליקציות AI להשתמש בדואר שלי"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI ऐप्स को मेरा ईमेल इस्तेमाल करने दें"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dopusti AI aplikacijama korištenje moje pošte"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MI-appok használhatják az e-mailjeimet"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Izinkan app AI menggunakan email saya"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Consenti alle app di IA di usare la mia email"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI アプリにメールの使用を許可"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI 앱이 내 이메일을 사용하도록 허용"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Benarkan app AI menggunakan e-mel saya"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La KI-apper bruke e-posten min"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Laat AI-apps mijn e-mail gebruiken"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pozwól aplikacjom AI korzystać z mojej poczty"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permitir que apps de IA usem meu e-mail"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permite aplicațiilor AI să folosească e-mailul meu"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Разрешить ИИ-приложениям использовать мою почту"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Povoliť AI aplikáciám používať môj e-mail"
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Дозволи AI апликацијама да користе моју пошту"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Låt AI-appar använda min mejl"
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ruhusu programu za AI zitumie barua pepe zangu"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI యాప్‌లు నా ఇమెయిల్ వాడేలా అనుమతించండి"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "อนุญาตให้แอป AI ใช้อีเมลของฉัน"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yapay zekâ uygulamaları e-postamı kullanabilsin"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Дозволити ШІ-програмам використовувати мою пошту"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI ایپس کو میری ای میل استعمال کرنے دیں"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cho phép ứng dụng AI dùng email của tôi"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "允许 AI App 使用我的邮件"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "允許 AI App 使用我的郵件"
           }
         }
       }
@@ -103537,6 +106973,251 @@
           "stringUnit": {
             "state": "translated",
             "value": "建立 Masked Email 地址"
+          }
+        }
+      }
+    },
+    "Make a new key": {
+      "extractionState": "manual",
+      "localizations": {
+        "af": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maak ’n nuwe sleutel"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إنشاء مفتاح جديد"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "নতুন কী তৈরি করুন"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crea una clau nova"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vytvořit nový klíč"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lav en ny nøgle"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neuen Schlüssel erstellen"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Δημιουργία νέου κλειδιού"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crear una clave nueva"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ساخت کلید جدید"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luo uusi avain"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gumawa ng bagong key"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Créer une nouvelle clé"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "צור מפתח חדש"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "नई की बनाएँ"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Izradi novi ključ"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Új kulcs készítése"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buat kunci baru"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crea una nuova chiave"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新しいキーを作成"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "새 키 만들기"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buat kunci baharu"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lag en ny nøkkel"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maak een nieuwe sleutel"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utwórz nowy klucz"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Criar uma nova chave"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Creează o cheie nouă"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Создать новый ключ"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vytvoriť nový kľúč"
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Направи нови кључ"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skapa en ny nyckel"
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tengeneza ufunguo mpya"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "కొత్త కీ తయారు చేయండి"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "สร้างคีย์ใหม่"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeni anahtar oluştur"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Створити новий ключ"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نئی کلید بنائیں"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tạo khóa mới"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "生成新密钥"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "製作新密鑰"
           }
         }
       }
@@ -147856,6 +151537,251 @@
         }
       }
     },
+    "Reading the conversation on this device…": {
+      "extractionState": "manual",
+      "localizations": {
+        "af": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lees die gesprek op hierdie toestel…"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جارٍ قراءة المحادثة على هذا الجهاز…"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "এই ডিভাইসে কথোপকথন পড়া হচ্ছে…"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Llegint la conversa en aquest dispositiu…"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Čtu konverzaci na tomto zařízení…"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Læser samtalen på denne enhed…"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Konversation wird auf diesem Gerät gelesen …"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ανάγνωση της συζήτησης σε αυτή τη συσκευή…"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leyendo la conversación en este dispositivo…"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "در حال خواندن گفتگو روی این دستگاه…"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luetaan keskustelua tällä laitteella…"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Binabasa ang usapan sa device na ito…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lecture de la conversation sur cet appareil…"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "קורא את השיחה במכשיר הזה…"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इस डिवाइस पर बातचीत पढ़ी जा रही है…"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Čitam razgovor na ovom uređaju…"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beszélgetés olvasása ezen az eszközön…"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Membaca percakapan di perangkat ini…"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lettura della conversazione su questo dispositivo…"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "このデバイスでスレッドを読み込み中…"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 기기에서 대화를 읽는 중…"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Membaca perbualan pada peranti ini…"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leser samtalen på denne enheten …"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gesprek wordt op dit apparaat gelezen…"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Czytanie wątku na tym urządzeniu…"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lendo a conversa neste dispositivo…"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se citește conversația pe acest dispozitiv…"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Читаю цепочку на этом устройстве…"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Čítam konverzáciu na tomto zariadení…"
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Читам разговор на овом уређају…"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Läser konversationen på den här enheten…"
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inasoma mazungumzo kwenye kifaa hiki…"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ఈ పరికరంలో సంభాషణను చదువుతోంది…"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "กำลังอ่านการสนทนาบนอุปกรณ์นี้…"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yazışma bu aygıtta okunuyor…"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Читаю розмову на цьому пристрої…"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اس آلے پر گفتگو پڑھی جا رہی ہے…"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đang đọc cuộc hội thoại trên thiết bị này…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在这台设备上读取对话…"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在這部裝置上讀取對話⋯"
+          }
+        }
+      }
+    },
     "Reading your unread email on this device…": {
       "extractionState": "manual",
       "localizations": {
@@ -175046,6 +178972,251 @@
         }
       }
     },
+    "Shows each conversation once, with who's in it and how many emails it holds. Turn off to see every email on its own.": {
+      "extractionState": "manual",
+      "localizations": {
+        "af": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wys elke gesprek een keer, met wie daarin is en hoeveel e-posse dit bevat. Skakel af om elke e-pos apart te sien."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يعرض كل محادثة مرة واحدة مع المشاركين فيها وعدد رسائلها. أوقفه لرؤية كل رسالة على حدة."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "প্রতিটি কথোপকথন একবার দেখায়, কারা আছেন ও কতগুলো ইমেল আছে তা সহ। প্রতিটি ইমেল আলাদা দেখতে বন্ধ করুন।"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostra cada conversa una sola vegada, amb qui hi participa i quants correus té. Desactiva-ho per veure cada correu per separat."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zobrazí každou konverzaci jednou, s účastníky a počtem e-mailů. Vypněte, chcete-li vidět každý e-mail zvlášť."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Viser hver samtale én gang med deltagerne og antallet af e-mails. Slå fra for at se hver e-mail for sig."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zeigt jede Konversation nur einmal, mit den Beteiligten und der Anzahl der E-Mails. Ausschalten, um jede E-Mail einzeln zu sehen."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Δείχνει κάθε συζήτηση μία φορά, με τους συμμετέχοντες και το πλήθος των email. Απενεργοποιήστε για να βλέπετε κάθε email χωριστά."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Muestra cada conversación una sola vez, con quién participa y cuántos correos tiene. Desactívalo para ver cada correo por separado."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هر گفتگو را یک بار نشان می‌دهد، با افراد حاضر در آن و تعداد ایمیل‌هایش. برای دیدن هر ایمیل به‌تنهایی خاموشش کنید."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Näyttää jokaisen keskustelun kerran, osallistujat ja sähköpostien määrän. Laita pois, niin näet jokaisen sähköpostin erikseen."
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ipinapakita nang isang beses ang bawat usapan, kasama kung sino ang kasali at ilang email ang laman. I-off para makita nang hiwalay ang bawat email."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Affiche chaque conversation une seule fois, avec ses participants et son nombre d’e-mails. Désactivez pour voir chaque e-mail séparément."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מציג כל שיחה פעם אחת, עם המשתתפים ומספר ההודעות. כבה כדי לראות כל הודעה בנפרד."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "हर बातचीत एक बार दिखाता है, उसमें शामिल लोगों और ईमेल की संख्या के साथ। हर ईमेल अलग से देखने के लिए बंद करें।"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prikazuje svaki razgovor jednom, sa sudionicima i brojem e-poruka. Isključite da biste vidjeli svaku e-poruku zasebno."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Minden beszélgetést egyszer mutat, a résztvevőkkel és az e-mailek számával. Kapcsold ki, ha minden e-mailt külön szeretnél látni."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menampilkan setiap percakapan sekali, dengan siapa saja di dalamnya dan berapa banyak emailnya. Matikan untuk melihat setiap email secara terpisah."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostra ogni conversazione una sola volta, con chi partecipa e quante email contiene. Disattiva per vedere ogni email separatamente."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "各スレッドを 1 回だけ表示し、参加者とメールの件数を示します。オフにすると、すべてのメールを個別に表示します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "각 대화를 한 번만 표시하고 참여자와 이메일 수를 보여줍니다. 끄면 모든 이메일을 따로 봅니다."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menunjukkan setiap perbualan sekali, dengan siapa yang terlibat dan bilangan e-melnya. Matikan untuk melihat setiap e-mel secara berasingan."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Viser hver samtale én gang, med hvem som er med og hvor mange e-poster den har. Slå av for å se hver e-post for seg."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toont elk gesprek één keer, met wie erin zit en hoeveel e-mails het bevat. Zet uit om elke e-mail los te zien."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pokazuje każdy wątek raz, z osobami, które w nim są, i liczbą wiadomości. Wyłącz, aby widzieć każdą wiadomość osobno."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostra cada conversa uma vez, com quem participa e quantos e-mails ela tem. Desative para ver cada e-mail separadamente."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arată fiecare conversație o singură dată, cu participanții și numărul de e-mailuri. Dezactivează pentru a vedea fiecare e-mail separat."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Показывает каждую цепочку один раз, с участниками и числом писем. Выключите, чтобы видеть каждое письмо отдельно."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zobrazí každú konverzáciu raz, s účastníkmi a počtom e-mailov. Vypnite, ak chcete vidieť každý e-mail zvlášť."
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Приказује сваки разговор једном, са учесницима и бројем имејлова. Искључите да бисте видели сваки имејл засебно."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Visar varje konversation en gång, med vilka som är med och hur många mejl den har. Stäng av för att se varje mejl för sig."
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Huonyesha kila mazungumzo mara moja, pamoja na waliomo na idadi ya barua pepe. Zima ili kuona kila barua pepe peke yake."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ప్రతి సంభాషణను ఒకసారి చూపిస్తుంది, అందులో ఎవరున్నారు, ఎన్ని ఇమెయిల్‌లు ఉన్నాయో సహా. ప్రతి ఇమెయిల్‌ను విడిగా చూడటానికి ఆఫ్ చేయండి."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "แสดงการสนทนาแต่ละรายการครั้งเดียว พร้อมผู้ร่วมสนทนาและจำนวนอีเมล ปิดเพื่อดูอีเมลแต่ละฉบับแยกกัน"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Her yazışmayı bir kez, kimlerin olduğunu ve kaç e-posta içerdiğini göstererek listeler. Her e-postayı ayrı görmek için kapatın."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Показує кожну розмову один раз, з учасниками та кількістю листів. Вимкніть, щоб бачити кожен лист окремо."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ہر گفتگو ایک بار دکھاتا ہے، اس میں شامل لوگوں اور ای میلز کی تعداد کے ساتھ۔ ہر ای میل الگ دیکھنے کے لیے بند کریں۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hiển thị mỗi cuộc hội thoại một lần, kèm người tham gia và số email. Tắt để xem từng email riêng."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每个对话只显示一次，并显示参与者和邮件数量。关闭后将分别显示每封邮件。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每個對話只顯示一次，並顯示參與者和郵件數量。關閉後會分別顯示每封郵件。"
+          }
+        }
+      }
+    },
     "Shows the list": {
       "extractionState": "manual",
       "localizations": {
@@ -176022,6 +180193,251 @@
           "stringUnit": {
             "state": "translated",
             "value": "登入"
+          }
+        }
+      }
+    },
+    "Sign in code": {
+      "extractionState": "manual",
+      "localizations": {
+        "af": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aanmeldkode"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "رمز تسجيل الدخول"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "সাইন ইন কোড"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Codi d’inici de sessió"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Přihlašovací kód"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Loginkode"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anmeldecode"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Κωδικός σύνδεσης"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Código de inicio de sesión"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "کد ورود"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kirjautumiskoodi"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sign in code"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Code de connexion"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "קוד כניסה"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "साइन इन कोड"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kod za prijavu"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bejelentkezési kód"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kode masuk"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Codice di accesso"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "サインインコード"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "로그인 코드"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kod log masuk"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Påloggingskode"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inlogcode"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kod logowania"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Código de acesso"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cod de conectare"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Код входа"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prihlasovací kód"
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Код за пријаву"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inloggningskod"
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Msimbo wa kuingia"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "సైన్ ఇన్ కోడ్"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "รหัสลงชื่อเข้า"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Giriş kodu"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Код входу"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سائن ان کوڈ"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mã đăng nhập"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "登录验证码"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "登入代碼"
           }
         }
       }
@@ -186067,6 +190483,251 @@
           "stringUnit": {
             "state": "translated",
             "value": "摘要"
+          }
+        }
+      }
+    },
+    "Summarise conversation": {
+      "extractionState": "manual",
+      "localizations": {
+        "af": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Som gesprek op"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تلخيص المحادثة"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "কথোপকথনের সারাংশ"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resumeix la conversa"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shrnout konverzaci"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opsummer samtale"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Konversation zusammenfassen"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Σύνοψη συζήτησης"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resumir conversación"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "خلاصه گفتگو"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tiivistä keskustelu"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ibuod ang usapan"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Résumer la conversation"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "סכם את השיחה"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बातचीत का सारांश"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sažmi razgovor"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beszélgetés összefoglalása"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ringkas percakapan"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Riassumi conversazione"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "スレッドを要約"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "대화 요약"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ringkaskan perbualan"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oppsummer samtalen"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vat gesprek samen"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Podsumuj wątek"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resumir conversa"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rezumă conversația"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Кратко о цепочке"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zhrnúť konverzáciu"
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сажми разговор"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sammanfatta konversationen"
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fupisha mazungumzo"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "సంభాషణ సారాంశం"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "สรุปการสนทนา"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yazışmayı özetle"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Підсумувати розмову"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "گفتگو کا خلاصہ"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tóm tắt cuộc hội thoại"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "总结对话"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "摘要對話"
           }
         }
       }
@@ -199017,6 +203678,251 @@
         }
       }
     },
+    "This email is in %@.": {
+      "extractionState": "manual",
+      "localizations": {
+        "af": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hierdie e-pos is in %@."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هذه الرسالة باللغة %@."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "এই ইমেলটি %@ ভাষায়।"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aquest correu és en %@."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tento e-mail je v jazyce %@."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Denne e-mail er på %@."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diese E-Mail ist auf %@."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Αυτό το email είναι στα %@."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Este correo está en %@."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "این ایمیل به زبان %@ است."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tämä sähköposti on kielellä %@."
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nasa %@ ang email na ito."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cet e-mail est en %@."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ההודעה הזו כתובה ב%@."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "यह ईमेल %@ में है।"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ova e-poruka je na jeziku: %@."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ez az e-mail nyelve: %@."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Email ini dalam bahasa %@."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Questa email è in %@."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "このメールは%@で書かれています。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 이메일은 %@로 작성되었습니다."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "E-mel ini dalam bahasa %@."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Denne e-posten er på %@."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deze e-mail is in het %@."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ta wiadomość jest w języku: %@."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Este e-mail está em %@."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Acest e-mail este în %@."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Это письмо на языке: %@."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tento e-mail je v jazyku %@."
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Овај имејл је на језику: %@."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Det här mejlet är på %@."
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Barua pepe hii iko kwa %@."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ఈ ఇమెయిల్ %@లో ఉంది."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "อีเมลนี้เป็นภาษา%@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu e-posta %@ dilinde."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Цей лист мовою: %@."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "یہ ای میل %@ میں ہے۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Email này viết bằng %@."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这封邮件使用的是%@。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "這封郵件使用的是%@。"
+          }
+        }
+      }
+    },
     "This email is in your Drafts folder.": {
       "extractionState": "manual",
       "localizations": {
@@ -205873,6 +210779,251 @@
           "stringUnit": {
             "state": "translated",
             "value": "已阻擋追蹤器"
+          }
+        }
+      }
+    },
+    "Translate": {
+      "extractionState": "manual",
+      "localizations": {
+        "af": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vertaal"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ترجمة"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "অনুবাদ করুন"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tradueix"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Přeložit"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oversæt"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Übersetzen"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Μετάφραση"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Traducir"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ترجمه"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Käännä"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Isalin"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Traduire"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תרגם"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अनुवाद करें"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prevedi"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fordítás"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terjemahkan"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Traduci"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "翻訳"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "번역"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terjemah"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oversett"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vertaal"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przetłumacz"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Traduzir"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tradu"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Перевести"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preložiť"
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Преведи"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Översätt"
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tafsiri"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "అనువదించండి"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "แปล"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çevir"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Перекласти"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ترجمہ کریں"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dịch"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "翻译"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "翻譯"
           }
         }
       }
@@ -235331,6 +240482,10 @@
         }
       }
     },
+    "claude mcp add --transport http jmap-connect %@ --header \"Authorization: Bearer %@\"": {
+      "extractionState": "manual",
+      "localizations": {}
+    },
     "event: state": {
       "extractionState": "manual",
       "localizations": {
@@ -239740,6 +244895,10 @@
           }
         }
       }
+    },
+    "⌫ or ⌘⌫": {
+      "extractionState": "manual",
+      "localizations": {}
     }
   },
   "version": "1.0"
