@@ -76,6 +76,8 @@ struct AppearanceSettings: View {
     /// short note that the icon changed.
     @MainActor static func applyIcon() {
         let match = UserDefaults.standard.object(forKey: iconKey) as? Bool ?? true
+        // Website clips and shots: no "you have changed the icon" alert over the screen being filmed.
+        guard !Demo.launchedForScreens else { return }
         let wanted = match ? Theme.current.iconName : nil
         guard UIApplication.shared.supportsAlternateIcons, UIApplication.shared.alternateIconName != wanted else { return }
         UIApplication.shared.setAlternateIconName(wanted) { _ in }

@@ -48,6 +48,7 @@ jobs:
             -destination "generic/platform=macOS" -derivedDataPath build/mac \
             CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM= ENABLE_HARDENED_RUNTIME=NO > /tmp/mac.log 2>&1 || { grep -E "error:" /tmp/mac.log | sort -u | head -40; tail -n 20 /tmp/mac.log; exit 1; }
       - name: Shoot iPhone and iPad
+        if: "!contains(github.event.head_commit.message, '[clipsonly]')"
         run: |
           APP=$(find build/ios -name "JMAP Connect.app" -path "*iphonesimulator*" | head -1)
           [ -n "$APP" ] || { echo "No simulator app built"; exit 1; }
@@ -103,15 +104,30 @@ jobs:
       - name: Record short clips on the iPhone
         continue-on-error: true
         run: |
-          UDID=$(cat /tmp/udid-iphone)
+          if [ -f /tmp/udid-iphone ]; then
+            UDID=$(cat /tmp/udid-iphone)
+          else
+            RUNTIME=$(xcrun simctl list runtimes -j | python3 -c 'import json,sys; r=[x for x in json.load(sys.stdin)["runtimes"] if x["platform"]=="iOS" and x["isAvailable"]]; print(r[-1]["identifier"])')
+            TYPE=$(xcrun simctl list devicetypes -j | python3 -c "import json,sys,re; t=[x for x in json.load(sys.stdin)['devicetypes'] if re.search('iPhone 1[6-9] Pro Max', x['name'])]; print(t[-1]['identifier'])")
+            UDID=$(xcrun simctl create "Clips iPhone" "$TYPE" "$RUNTIME")
+            xcrun simctl boot "$UDID"; xcrun simctl bootstatus "$UDID" -b
+            xcrun simctl status_bar "$UDID" override --time "9:41" --dataNetwork wifi --wifiMode active --wifiBars 3 \
+              --cellularMode active --cellularBars 4 --batteryState charged --batteryLevel 100 || true
+            xcrun simctl spawn "$UDID" defaults write com.apple.keyboard.preferences DidShowContinuousPathIntroduction -bool true || true
+          fi
           xcrun simctl ui "$UDID" appearance light
           set -o pipefail
           xcodebuild build-for-testing -project Lantern.xcodeproj -scheme SiteClips -configuration Debug \
             -destination "id=$UDID" -derivedDataPath build/clips CODE_SIGNING_ALLOWED=NO DEVELOPMENT_TEAM= > /tmp/clips.log 2>&1 \
             || { grep -E "error:" /tmp/clips.log | sort -u | head -40; tail -n 20 /tmp/clips.log; exit 1; }
           mkdir -p site-shots/clips
-          for t in testColourThemes testDragToReorder testSwipeToArchive testCopyCode testOpenConversation; do
+          # The test runner is installed and warmed up first, so each clip starts close to the app opening.
+          xcodebuild test-without-building -project Lantern.xcodeproj -scheme SiteClips -configuration Debug \
+            -destination "id=$UDID" -derivedDataPath build/clips -only-testing:"SiteClips/SiteClips/testCopyCode" > /tmp/warm.log 2>&1 || true
+          for t in testColourThemes testDragToReorder testSwipeToArchive testCopyCode testOpenConversation testTranslate \
+                   testVideoInbox testVideoWrite testVideoSearch testVideoMasked testVideoDark; do
             xcrun simctl terminate "$UDID" dev.paulobrien.lantern 2>/dev/null || true
+            if [ "$t" = testVideoDark ]; then xcrun simctl ui "$UDID" appearance dark; fi
             xcrun simctl io "$UDID" recordVideo --codec=h264 --force "site-shots/clips/$t.mp4" &
             REC=$!
             sleep 2
@@ -137,6 +153,7 @@ jobs:
             sudo sqlite3 "/Library/Application Support/com.apple.TCC/TCC.db" "INSERT OR REPLACE INTO access VALUES('kTCCServiceScreenCapture','$p',1,2,4,1,NULL,NULL,0,'UNUSED',NULL,0,$now,NULL,NULL,'UNUSED',$now);" && echo "granted $p" || true
           done
       - name: Shoot the Mac
+        if: "!contains(github.event.head_commit.message, '[clipsonly]')"
         run: |
           APP=$(find build/mac -name "JMAP Connect.app" -path "*Debug/*" -not -path "*iphonesimulator*" | head -1)
           [ -n "$APP" ] || { echo "No Mac app built"; exit 1; }
