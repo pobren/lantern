@@ -29,4 +29,7 @@ The app works the same in every region where it's offered.
 5. REGULATED INDUSTRY OR THIRD PARTY MATERIAL
 Not applicable. JMAP Connect is an independent app. It uses Fastmail's public JMAP API, which Fastmail documents for third party apps at fastmail.com/dev. It isn't made by or affiliated with Fastmail, and the listing says so. It contains no third party content.
 
+6. LOCAL NETWORK SERVER (MAC)
+The Mac app has the com.apple.security.network.server entitlement for one optional feature: Settings > Reading > "Let AI apps use my email". It is off by default. When turned on, it listens only on 127.0.0.1 (this Mac), and every request must carry a secret key shown in Settings. AI apps on the same Mac (Claude Desktop, Cursor) can then read and search email and save drafts. They can't send, move or delete anything.
+
 Contact: Paul O'Brien, hello@paulobrien.com
