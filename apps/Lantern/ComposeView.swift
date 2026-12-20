@@ -1169,9 +1169,15 @@ final class DraftKeeper {
 }
 
 /// The whoosh as an email goes, as in Apple's Mail (iPhone and iPad). A system sound, so the silent switch mutes it.
+/// iOS doesn't let other apps read Settings > Sounds & Haptics > Sent Mail, so the app has its own switch
+/// (Settings > Sending > Sound when sending), on unless turned off.
 enum SentSound {
+    static let key = "sentSound"
+    static var on: Bool { UserDefaults.standard.object(forKey: key) as? Bool ?? true }
+
     static func play() {
         #if os(iOS)
+        guard on else { return }
         AudioServicesPlaySystemSound(1001)   // Mail's own "sent" sound
         #endif
     }

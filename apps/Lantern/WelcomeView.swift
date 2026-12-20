@@ -395,6 +395,7 @@ struct SettingsView: View {
     /// Opened from the Get started box on iPhone and iPad: shows just that page.
     var start: SettingsStart? = nil
     @AppStorage(Store.labelsKey) private var showLabels = false
+    @AppStorage(SentSound.key) private var sentSound = true
     @State private var adding: ServerKind?
     @State private var addingOther = false
     @State private var masking: AccountState?
@@ -654,6 +655,13 @@ struct SettingsView: View {
         } footer: {
             Text("After you press Send, there's an Undo button for this long. Your mail server holds the email meanwhile, so it still goes if you close the app.")
         }
+        #if os(iOS)
+        Section {
+            Toggle(isOn: $sentSound) { Label("Sound when sending", systemImage: "speaker.wave.2") }
+        } footer: {
+            Text("The whoosh as an email goes. The silent switch mutes it too.")
+        }
+        #endif
         Section {
             Toggle(isOn: $showLabels) { Label("I use labels, not folders", systemImage: "tag") }
         } footer: {
