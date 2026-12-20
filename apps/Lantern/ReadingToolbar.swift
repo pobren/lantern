@@ -78,10 +78,12 @@ struct ReadingToolbarSettings: View {
                            up: i > 0 ? { bar.move(id, by: -1) } : nil,
                            down: i < bar.order.count - 1 ? { bar.move(id, by: 1) } : nil)
             }
+            // Drag a button to its new place (1.8, community #57).
+            .onMove { from, to in bar.order.move(fromOffsets: from, toOffset: to) }
             Button { bar.reset() } label: { Label("Show every button in the usual order", systemImage: "arrow.counterclockwise") }
                 .disabled(bar.isUsual)
         } header: { Text("Toolbar") } footer: {
-            Text("Choose the buttons above an email and their order. Everything else is still in the More menu and the Message menu.")
+            Text("Choose the buttons above an email and drag them into your order. Everything else is still in the More menu and the Message menu.")
         }
     }
 }

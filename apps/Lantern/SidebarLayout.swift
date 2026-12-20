@@ -63,6 +63,35 @@ final class SidebarLayout: ObservableObject {
         return siblings.indices.contains(i + step)
     }
 
+    /// A folder dragged to a new place in Settings (1.8, community #57). `rows` is the list as shown, nested folders
+    /// included; a folder only moves among the folders that share its parent, so a drop anywhere else does nothing.
+    func dropFolder(from: IndexSet, to: Int, rows: [FolderEntry], in s: AccountState) {
+        guard let i = from.first, rows.indices.contains(i) else { return }
+        let moved = rows[i].box
+        var siblings = s.tree.filter { $0.box.parentId == moved.parentId }.map(\.box.id)
+        guard let old = siblings.firstIndex(of: moved.id) else { return }
+        // The sibling the folder lands in front of, or the sibling (or a folder inside it) just above the gap.
+        let below = rows.indices.contains(to) ? rows[to] : nil
+        let above = to > 0 && rows.indices.contains(to - 1) ? rows[to - 1] : nil
+        siblings.remove(at: old)
+        if let below, below.box.parentId == moved.parentId, below.box.id != moved.id, let j = siblings.firstIndex(of: below.box.id) {
+            siblings.insert(moved.id, at: j)
+        } else if let above, let owner = ([above.box.id] + above.ancestors.reversed()).first(where: { siblings.contains($0) }),
+                  let j = siblings.firstIndex(of: owner) {
+            siblings.insert(moved.id, at: j + 1)
+        } else if above == nil, moved.parentId == nil {
+            siblings.insert(moved.id, at: 0)
+        } else { return }
+        folderOrder[s.id + "/" + (moved.parentId ?? "top")] = siblings
+    }
+
+    /// A label dragged to a new place in Settings.
+    func dropLabel(from: IndexSet, to: Int, among keys: [String]) {
+        var ids = arrangeLabels(keys)
+        ids.move(fromOffsets: from, toOffset: to)
+        labelOrder = ids
+    }
+
     func arrangeLabels(_ keys: [String]) -> [String] {
         guard !labelOrder.isEmpty else { return keys }
         let place = Dictionary(labelOrder.enumerated().map { ($1, $0) }, uniquingKeysWith: { a, _ in a })
@@ -111,22 +140,23 @@ struct SidebarSettings: View {
         }
         ForEach(store.accounts) { s in
             Section {
-                ForEach(s.tree) { entry in
-                    if entry.box.role != "inbox" {
-                        ArrangeRow(name: entry.box.name, icon: entry.box.icon, depth: entry.depth,
-                                   shown: !layout.isHidden(entry.box, account: s.id),
-                                   toggle: { layout.setHidden(entry.box, account: s.id, !$0) },
-                                   up: layout.canMove(entry.box, by: -1, in: s) ? { layout.move(entry.box, by: -1, in: s) } : nil,
-                                   down: layout.canMove(entry.box, by: 1, in: s) ? { layout.move(entry.box, by: 1, in: s) } : nil)
-                    }
+                let rows = s.tree.filter { $0.box.role != "inbox" }
+                ForEach(rows) { entry in
+                    ArrangeRow(name: entry.box.name, icon: entry.box.icon, depth: entry.depth,
+                               shown: !layout.isHidden(entry.box, account: s.id),
+                               toggle: { layout.setHidden(entry.box, account: s.id, !$0) },
+                               up: layout.canMove(entry.box, by: -1, in: s) ? { layout.move(entry.box, by: -1, in: s) } : nil,
+                               down: layout.canMove(entry.box, by: 1, in: s) ? { layout.move(entry.box, by: 1, in: s) } : nil)
                 }
+                // Drag a folder to put it somewhere else among the folders beside it (1.8).
+                .onMove { from, to in layout.dropFolder(from: from, to: to, rows: rows, in: s) }
             } header: {
                 Text(store.accounts.count > 1 ? String(localized: "Folders in \(s.account.label)") : String(localized: "Folders"))
             }
         }
         if !book.all.isEmpty {
             Section("Labels") {
-                let keys = book.all
+                let keys = layout.arrangeLabels(book.all)
                 ForEach(Array(keys.enumerated()), id: \.element) { i, k in
                     ArrangeRow(name: book.name(k), icon: "tag.fill", depth: MailLabels.depth(k),
                                shown: !layout.hiddenLabels.contains(k),
@@ -134,13 +164,14 @@ struct SidebarSettings: View {
                                up: i > 0 ? { layout.moveLabel(k, by: -1, among: keys) } : nil,
                                down: i < keys.count - 1 ? { layout.moveLabel(k, by: 1, among: keys) } : nil)
                 }
+                .onMove { from, to in layout.dropLabel(from: from, to: to, among: keys) }
             }
         }
         Section {
             Button { layout.reset(); newsletterManager = true } label: { Label("Use the server's order and show everything", systemImage: "arrow.counterclockwise") }
                 .disabled(!layout.hasOwnOrder && layout.hiddenPlaces.isEmpty && layout.hiddenFolders.isEmpty && layout.hiddenLabels.isEmpty)
         } footer: {
-            Text("Folders follow the order you set in Fastmail or your provider, until you move them here. This only changes this device. Hidden folders still show in Move to and in search.")
+            Text("Folders follow the order you set in Fastmail or your provider, until you move them here: drag them or use the arrows. This only changes this device. Hidden folders still show in Move to and in search.")
         }
     }
 }
