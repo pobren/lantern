@@ -281,10 +281,19 @@ struct ReadingPane: View {
         .navigationBarTitleDisplayMode(.inline)
         #endif
         .task {
-            thread = await store.conversation(item)
+            // Faster flicking (Paul, 19 Dec 2026): show the conversation we already know (if any) and start on the
+            // email straight away, while the fresh conversation comes in alongside rather than first.
+            if let known = store.knownConversation(item) { thread = known }
             open = thread.last?.id
+            async let fresh = store.conversation(item)
             await load()
+            let all = await fresh
+            let was = shown.id, last = open
+            thread = all
+            if open == last { open = all.last?.id }
+            if shown.id != was { await load() }
             await store.markRead(thread, account: item.account)
+            store.warmNeighbours(of: item)
         }
     }
 
@@ -383,16 +392,23 @@ struct ReadingPane: View {
             let u = await store.unsubscribe(e, account: account)
             if open == e.id || (open == nil && e.id == shown.id) { unsub = u }
         }
+        // The saved copy shows at once; the fresh one replaces it when it arrives.
+        if let quick = await store.quickPage(e, account: account) {
+            page = quick
+            loading = false
+        }
         // Fetched outside this view's task, so a list refresh that redraws the view can't cancel it halfway
         // and leave only the preview line showing. Tried twice before giving up.
-        page = await Task { @MainActor () -> (html: String, attachments: [Attachment])? in
+        if let fresh = await Task(operation: { @MainActor () -> (html: String, attachments: [Attachment])? in
             for attempt in 0..<2 {
                 if let p = await store.page(e, account: account) { return p }
                 if attempt == 0 { try? await Task.sleep(nanoseconds: 600_000_000) }
             }
             return nil
-        }.value
-        if page == nil, open == e.id {
+        }).value, open == e.id || (open == nil && e.id == shown.id) {
+            if fresh.html != page?.html || fresh.attachments.map(\.blobId) != page?.attachments.map(\.blobId) { page = fresh }
+        }
+        if page == nil, open == e.id || (open == nil && e.id == shown.id) {
             // Still nothing: show the whole plain text rather than just the preview line.
             let text = await store.text(e, account: account)
             if !text.isEmpty, text != e.preview { page = (EmailWebView.plain(text), []) } else { failed = true }
