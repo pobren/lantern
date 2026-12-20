@@ -64,7 +64,7 @@ enum PrivateAI {
         let recent = emails.suffix(10)
         let each = max(600, 7000 / max(recent.count, 1))
         let body = recent.map { e, text in
-            "From: \(e.email.sender.display), \(When.short(e.email.date))\n" + String(withoutQuotes(text).prefix(each))
+            "From: \(e.sender.display), \(When.short(e.date))\n" + String(withoutQuotes(text).prefix(each))
         }.joined(separator: "\n\n---\n\n")
         return try await ask(
             "You summarise email conversations for someone who is part of them. " + house,
