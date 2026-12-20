@@ -402,7 +402,7 @@ struct SettingsView: View {
     @State private var away: AccountState?
     @State private var removing: AccountState?
     #if os(macOS)
-    @State private var pane: MacPane? = .notifications
+    @State private var pane: MacPane? = MacPane(rawValue: Demo.pane ?? "") ?? .notifications
     #endif
 
     private func remove(forgetKey: Bool) {
@@ -438,6 +438,8 @@ struct SettingsView: View {
                         switch start {
                         case .notifications: page("Notifications") { notifications }
                         case .accounts: page("Accounts") { Section { accounts } }
+                        case .appearance: page("Appearance") { AppearanceSettings() }
+                        case .reading: page("Reading") { reading }
                         }
                     }
                     .toolbar {
@@ -548,6 +550,8 @@ struct SettingsView: View {
             switch note.object as? SettingsStart {
             case .notifications: pane = .notifications
             case .accounts: pane = .accounts
+            case .appearance: pane = .appearance
+            case .reading: pane = .reading
             case nil: break
             }
         }

@@ -32,7 +32,7 @@ struct RootView: View {
     @State private var compact: NavigationSplitViewColumn = {
         switch Demo.screen {
         case "folders": return .sidebar
-        case "email", "compose", "contact", "newsletter", "tracker": return .detail
+        case "email", "compose", "contact", "newsletter", "tracker", "code", "translate", "conversation": return .detail
         case "smart": return .sidebar
         default: return .content
         }
@@ -147,6 +147,14 @@ struct RootView: View {
             compact = screen == "newsletter" ? .detail : .content
         case "tracker":
             store.selection = store.list.first { ($0.email.subject ?? "").hasPrefix("Five things") }?.id
+        case "code":
+            store.selection = store.list.first { ($0.email.subject ?? "").hasPrefix("Your sign in code") }?.id
+        case "translate":
+            store.selection = store.list.first { ($0.email.subject ?? "").hasPrefix("Neue Entwürfe") }?.id
+        case "conversation":
+            store.selection = store.list.first { ($0.email.subject ?? "").contains("Lisbon") }?.id
+        case "appearance", "reading":
+            settings = true
         case "smart":
             SmartFolders.shared.add("from:maya")
             SmartFolders.shared.add("has:attachment")
@@ -186,7 +194,7 @@ struct RootView: View {
             }
         }
         .composing($composing)
-        .sheet(isPresented: $settings) { SettingsView().environmentObject(store) }
+        .sheet(isPresented: $settings) { SettingsView(start: Demo.settingsStart).environmentObject(store) }
         .sheet(item: $store.labelPicking) { LabelPicker(target: $0).environmentObject(store) }
         .labelEditing()
         .sheet(item: $maskShot) { s in MaskedEmailView(state: s) }

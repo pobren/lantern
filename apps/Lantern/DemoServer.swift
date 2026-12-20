@@ -18,6 +18,13 @@ enum Demo {
     /// Website feature shots (-JCSite): sample contacts, Masked Email, newsletters and the rest, for jmapconnect.app only.
     /// The App Store screenshots and "Try it with sample mail" never pass it, so they stay as they are.
     static var siteShots: Bool { ProcessInfo.processInfo.arguments.contains("-JCSite") }
+    /// Website shots: the Settings page to open (-JCPane appearance or reading).
+    static var pane: String? {
+        let a = ProcessInfo.processInfo.arguments
+        guard let i = a.firstIndex(of: "-JCPane"), i + 1 < a.count else { return nil }
+        return a[i + 1]
+    }
+    static var settingsStart: SettingsStart? { pane.flatMap(SettingsStart.init(rawValue:)) }
     static var screen: String? {
         let a = ProcessInfo.processInfo.arguments
         guard let i = a.firstIndex(of: "-JCScreen"), i + 1 < a.count else { return nil }
@@ -595,6 +602,34 @@ final class DemoServer: @unchecked Sendable {
 
         // Website feature shots only: newsletters for the newsletter manager, one with a tracking pixel.
         guard Demo.siteShots else { return }
+        // 1.8 features: a sign in code, an email in German to translate and a longer conversation.
+        _ = add("inbox", EmailAddress(name: "Brightwell Accounts", email: "no-reply@brightwell.example"), "Your sign in code", """
+        Hi Sam,
+
+        Your sign in code is 482913. It works for the next 10 minutes.
+
+        If you didn't ask for it, you can ignore this email.
+        """, at(0, 8, 41), read: false)
+        _ = add("inbox", EmailAddress(name: "Jonas Weber", email: "jonas@weber-design.example"), "Neue Entwürfe für die Startseite", """
+        Hallo Sam,
+
+        die neuen Entwürfe für die Startseite liegen im gemeinsamen Ordner. Ich habe die Farben etwas wärmer gemacht und die Überschriften gekürzt.
+
+        Kannst du bis Donnerstag einen Blick darauf werfen? Dann schicke ich die finalen Dateien am Freitag.
+
+        Viele Grüße
+        Jonas
+        """, at(0, 7, 58), read: false)
+        let held = add("sent", studio, to: [leo], "Re: Lisbon in April", """
+        Yes please, hold it. I'll book the flights tonight.
+
+        Sam
+        """, at(2, 12, 40), thread: lisbon.threadId, replyTo: lisbon.messageId)
+        _ = add("inbox", leo, "Re: Lisbon in April", """
+        Done: the apartment is ours for four nights from the 14th. I've sent you the address.
+
+        Leo
+        """, at(1, 9, 5), read: false, thread: lisbon.threadId, replyTo: held.messageId)
         let weekly = EmailAddress(name: "The Weekly Brief", email: "brief@weeklybrief.example")
         let garden = EmailAddress(name: "Garden Notes", email: "hello@gardennotes.example")
         let deals = EmailAddress(name: "Outdoor Deals", email: "offers@outdoordeals.example")

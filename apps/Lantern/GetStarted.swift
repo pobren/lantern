@@ -295,6 +295,8 @@ struct GetStartedCard: View {
 /// Where Settings opens from the Get started box.
 enum SettingsStart: String, Identifiable {
     case notifications, accounts
+    /// Only for the website shots (Demo.pane).
+    case appearance, reading
     var id: String { rawValue }
 }
 

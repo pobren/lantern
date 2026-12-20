@@ -1,4 +1,6 @@
-# Website feature shots for jmapconnect.app (not the App Store): -JCSite adds sample contacts, Masked Email and newsletters.
+# Website feature shots and short clips for jmapconnect.app (not the App Store): -JCSite adds sample contacts,
+# Masked Email, newsletters, a sign in code, an email in German and a longer conversation. Every colour theme is
+# shot too (-theme name), and the SiteClips UI tests are recorded as short iPhone videos.
 # Takes screenshots from sample mail, so they never show anyone's real email.
 # It runs when a commit message contains [screens], or by hand from the Actions tab. It builds the app for the
 # iPhone and iPad simulators and for the Mac (no signing needed), opens each screen with -JCDemo -JCScreen,
@@ -55,10 +57,13 @@ jobs:
           IPHONE=$(pick 'iPhone 1[6-9] Pro Max')
           IPAD=$(pick 'iPad Pro 13-inch')
           echo "Runtime $RUNTIME, iPhone $IPHONE, iPad $IPAD"
+          rm -rf site-shots
+          # Each shot is name:screen[:extra launch arguments, comma separated]. "dark" in the name means dark mode.
           shoot() {
             local device=$1 type=$2; shift 2
             local udid
             udid=$(xcrun simctl create "Shots $device" "$type" "$RUNTIME")
+            echo "$udid" > "/tmp/udid-$device"
             xcrun simctl boot "$udid"
             xcrun simctl bootstatus "$udid" -b
             xcrun simctl status_bar "$udid" override --time "9:41" --dataNetwork wifi --wifiMode active --wifiBars 3 \
@@ -71,21 +76,52 @@ jobs:
             xcrun simctl launch "$udid" dev.paulobrien.lantern -JCDemo -JCSite -JCScreen email
             sleep 15
             mkdir -p "site-shots/$device"
-            local n=0
-            for screen in "$@"; do
-              n=$((n + 1))
-              local mode=light arg=$screen
-              if [ "$screen" = dark ]; then mode=dark; arg=email; fi
+            for spec in "$@"; do
+              IFS=: read -r name screen extra <<< "$spec"
+              local mode=light
+              case "$name" in *dark*) mode=dark ;; esac
               xcrun simctl ui "$udid" appearance "$mode"
               xcrun simctl terminate "$udid" dev.paulobrien.lantern 2>/dev/null || true
-              xcrun simctl launch "$udid" dev.paulobrien.lantern -JCDemo -JCSite -JCScreen "$arg"
+              # shellcheck disable=SC2086
+              xcrun simctl launch "$udid" dev.paulobrien.lantern -JCDemo -JCSite -JCScreen "$screen" -themeIcon NO ${extra//,/ }
               sleep 8
-              xcrun simctl io "$udid" screenshot "site-shots/$device/$n-$screen.png"
+              xcrun simctl io "$udid" screenshot "site-shots/$device/$name.png"
             done
-            xcrun simctl shutdown "$udid" || true
           }
-          shoot iphone "$IPHONE" inbox email compose contacts contact newsletters newsletter masked away tracker smart settings dark
-          shoot ipad "$IPAD" email contacts newsletters tracker smart folders compose
+          THEMES=""
+          for t in blue indigo teal green orange rose purple graphite; do THEMES="$THEMES theme-$t:inbox:-theme,$t theme-email-$t:email:-theme,$t"; done
+          # shellcheck disable=SC2086
+          shoot iphone "$IPHONE" inbox:inbox email:email compose:compose contacts:contacts contact:contact \
+            newsletters:newsletters newsletter:newsletter masked:masked away:away tracker:tracker smart:smart \
+            code:code translate:translate conversation:conversation appearance:appearance:-JCPane,appearance \
+            reading:reading:-JCPane,reading settings:settings dark:email dark-black:email:-paper,black \
+            warm:email:-paper,warm $THEMES
+          shoot ipad "$IPAD" email:email contacts:contacts newsletters:newsletters tracker:tracker smart:smart \
+            folders:folders compose:compose code:code conversation:conversation translate:translate \
+            appearance:appearance:-JCPane,appearance dark:email
+          xcrun simctl shutdown "$(cat /tmp/udid-ipad)" || true
+      - name: Record short clips on the iPhone
+        continue-on-error: true
+        run: |
+          UDID=$(cat /tmp/udid-iphone)
+          xcrun simctl ui "$UDID" appearance light
+          set -o pipefail
+          xcodebuild build-for-testing -project Lantern.xcodeproj -scheme SiteClips -configuration Debug \
+            -destination "id=$UDID" -derivedDataPath build/clips CODE_SIGNING_ALLOWED=NO DEVELOPMENT_TEAM= > /tmp/clips.log 2>&1 \
+            || { grep -E "error:" /tmp/clips.log | sort -u | head -40; tail -n 20 /tmp/clips.log; exit 1; }
+          mkdir -p site-shots/clips
+          for t in testColourThemes testDragToReorder testSwipeToArchive testCopyCode testOpenConversation; do
+            xcrun simctl terminate "$UDID" dev.paulobrien.lantern 2>/dev/null || true
+            xcrun simctl io "$UDID" recordVideo --codec=h264 --force "site-shots/clips/$t.mp4" &
+            REC=$!
+            sleep 2
+            xcodebuild test-without-building -project Lantern.xcodeproj -scheme SiteClips -configuration Debug \
+              -destination "id=$UDID" -derivedDataPath build/clips -only-testing:"SiteClips/SiteClips/$t" > "/tmp/$t.log" 2>&1 \
+              && echo "$t: done" || { echo "::warning::$t didn't finish"; grep -E "error|failed|XCTAssert" "/tmp/$t.log" | head -20; }
+            sleep 1
+            kill -INT "$REC"; wait "$REC" || true
+          done
+          ls -la site-shots/clips
       - name: Let screencapture see app windows (Screen Recording permission on this throwaway Mac)
         continue-on-error: true
         run: |
@@ -106,10 +142,16 @@ jobs:
           [ -n "$APP" ] || { echo "No Mac app built"; exit 1; }
           mkdir -p site-shots/mac
           n=0
-          for screen in email contacts newsletters tracker compose settings dark; do
+          SHOTS="email contacts newsletters tracker compose code conversation translate appearance reading dark"
+          for t in blue indigo teal green orange rose purple graphite; do SHOTS="$SHOTS theme-$t"; done
+          for screen in $SHOTS; do
             n=$((n + 1))
             arg=$screen; extra=()
-            if [ "$screen" = dark ]; then arg=email; extra=(-JCDark); fi
+            case "$screen" in
+              dark) arg=email; extra=(-JCDark) ;;
+              appearance|reading) extra=(-JCPane "$screen") ;;
+              theme-*) arg=email; extra=(-theme "${screen#theme-}") ;;
+            esac
             pkill -x "JMAP Connect" 2>/dev/null || true
             sleep 1
             : > /tmp/app.log
@@ -124,7 +166,7 @@ jobs:
             done
             grep -E "JCDEBUG|JCSHOT" /tmp/app.log || true
             if [ -n "$shot" ] && [ -f "$shot" ]; then
-              cp "$shot" "site-shots/mac/$n-$screen.png"
+              cp "$shot" "site-shots/mac/$screen.png"
               echo "$screen: saved"
             else
               echo "::warning::The app didn't save a picture for $screen"
