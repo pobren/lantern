@@ -379,7 +379,7 @@ final class JMAPClient: @unchecked Sendable {
     }
 
     /// The newest emails matching a filter, with what the lists need (no bodies). `position` pages further down.
-    func emails(filter: [String: Any], limit: Int = 100, position: Int = 0, collapseThreads: Bool = true) async throws -> [Email] {
+    func emails(filter: [String: Any], limit: Int = 100, position: Int = 0, collapseThreads: Bool = Conversations.grouped) async throws -> [Email] {
         guard let acc = accountId else { throw JMAPError.missing("an account") }
         var query: [String: Any] = ["accountId": acc, "filter": filter,
                                     "sort": [["property": "receivedAt", "isAscending": false]],
@@ -492,6 +492,21 @@ final class JMAPClient: @unchecked Sendable {
         ])
         let list = try Self.decode([Email].self, from: r["g"]?["list"])
         return list.sorted { $0.date < $1.date }
+    }
+
+    /// Every email in each of these conversations, for the list to show who's in it and how many emails it holds.
+    func threads(_ threadIds: [String]) async throws -> [String: [Email]] {
+        guard let acc = accountId else { throw JMAPError.missing("an account") }
+        guard !threadIds.isEmpty else { return [:] }
+        let r = try await call([
+            ["Thread/get", ["accountId": acc, "ids": threadIds], "t"],
+            ["Email/get", ["accountId": acc, "#ids": ["resultOf": "t", "name": "Thread/get", "path": "/list/*/emailIds"],
+                           "properties": ["id", "threadId", "from", "mailboxIds", "keywords", "receivedAt"]], "g"]
+        ])
+        var out: [String: [Email]] = [:]
+        // Only the fields asked for come back; the rest of Email is optional, so they read as empty.
+        for e in try Self.decode([Email].self, from: r["g"]?["list"]) { out[e.threadId, default: []].append(e) }
+        return out
     }
 
     /// The plain text of one email, for quoting in replies and forwards.

@@ -259,7 +259,7 @@ struct ReadingPane: View {
         }
         #if os(macOS)
         .onChange(of: page?.html, initial: true) { _, html in
-            found = FoundItem.find(in: String((html.map(EmailText.plain) ?? "").prefix(20_000)))
+            found = FoundItem.find(in: String((html.map(EmailText.plain) ?? "").prefix(20_000)), sent: shown.date)
         }
         #endif
         .onChange(of: page?.html, initial: true) { _, html in cleaned = html.map(Trackers.clean) }

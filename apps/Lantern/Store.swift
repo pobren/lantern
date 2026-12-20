@@ -130,7 +130,15 @@ final class Store: ObservableObject {
 
     // The middle column.
     @Published var folder: Folder = .allInboxes
-    @Published var list: [Item] = [] { didSet { LabelBook.shared.saw(list.map(\.email)) } }
+    @Published var list: [Item] = [] {
+        didSet {
+            LabelBook.shared.saw(list.map(\.email))
+            if Conversations.grouped { Task { await fillConversations() } }
+        }
+    }
+    /// Who's in each conversation in the list and how many emails it holds, by Conversations.key.
+    @Published var conversationInfo: [String: Conversations.Info] = [:]
+    private var conversationAsked = Set<String>()
     @Published var listLoading = false
     @Published var search = ""
     /// Where a search looks: every folder (apart from Bin and Spam) in every account, or just the folder on screen.
@@ -666,6 +674,33 @@ final class Store: ObservableObject {
     private var conversations: [String: [Email]] = [:]
     private var warming: Task<Void, Never>?
     func clearPages() { pages = [:]; conversations = [:] }
+
+    /// Fills in who's in each conversation on screen and how many emails it holds (Paul, 19 Dec 2026), one request
+    /// per account for the conversations not counted yet. A new reply changes the newest email, so it's counted again.
+    func fillConversations() async {
+        let wanted = list.filter { !conversationAsked.contains(Conversations.key($0)) }
+        guard !wanted.isEmpty, !offline else { return }
+        conversationAsked.formUnion(wanted.map { Conversations.key($0) })
+        for (accountId, items) in Dictionary(grouping: wanted, by: { $0.account.id }) {
+            guard let s = accounts.first(where: { $0.id == accountId }) else { continue }
+            // A few conversations at a time, so a long conversation can't push one request past a server's limit.
+            let ids = Array(Set(items.map(\.email.threadId)))
+            var found: [String: [Email]] = [:]
+            for start in stride(from: 0, to: ids.count, by: 20) {
+                if let part = try? await s.client.threads(Array(ids[start..<min(start + 20, ids.count)])) {
+                    found.merge(part) { a, _ in a }
+                }
+            }
+            let trash = s.box("trash")?.id
+            let mine = Set(s.identities.map { $0.email.lowercased() })
+            for item in items where found[item.email.threadId] != nil {
+                let emails = (found[item.email.threadId] ?? []).filter { e in
+                    !e.isDraft && (trash == nil || e.mailboxIds.keys.contains { $0 != trash })
+                }
+                conversationInfo[Conversations.key(item)] = Conversations.Info(emails: emails, mine: mine)
+            }
+        }
+    }
 
     func knownConversation(_ item: Item) -> [Email]? { conversations[item.account.id + "/" + item.email.threadId] }
 

@@ -416,6 +416,7 @@ struct SettingsView: View {
     @AppStorage("remoteImages") private var remoteImages = true
     @AppStorage(Gravatar.key) private var gravatar = true
     @AppStorage(ListStyle.key) private var listStyle = ListStyle.comfortable
+    @AppStorage(Conversations.key) private var grouped = true
     @AppStorage(TextSize.key) private var textSize = TextSize.standard
     @AppStorage(Theme.key) private var theme = Theme.blue
     @AppStorage(Spotlight.key) private var spotlight = true
@@ -704,6 +705,12 @@ struct SettingsView: View {
             }
         } footer: {
             Text("Compact shows just the sender and subject, so more emails fit on screen.")
+        }
+        Section {
+            Toggle(isOn: $grouped) { Label("Group into conversations", systemImage: "bubble.left.and.bubble.right") }
+                .onChange(of: grouped) { Task { await store.reloadList() } }
+        } footer: {
+            Text("Shows each conversation once, with who's in it and how many emails it holds. Turn off to see every email on its own.")
         }
         Section {
             Picker(selection: $textSize) {

@@ -23,7 +23,7 @@ struct KeyboardShortcutsView: View {
             Shortcut(name: "Forward", keys: "⇧⌘F"),
             Shortcut(name: "Edit draft", keys: "⌘E"),
             Shortcut(name: "Archive", keys: "⌃⌘A"),
-            Shortcut(name: "Delete", keys: "⌘⌫"),
+            Shortcut(name: "Delete", keys: "⌫ or ⌘⌫"),
             Shortcut(name: "Mark as spam", keys: "⇧⌘J"),
             Shortcut(name: "Move again", keys: "⌥⌘T"),
             Shortcut(name: "Mark as unread", keys: "⇧⌘U"),

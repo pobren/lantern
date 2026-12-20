@@ -96,7 +96,9 @@ struct FoundItem: Identifiable, Hashable {
     let kind: Kind
     let text: String
 
-    static func find(in text: String) -> [FoundItem] {
+    /// `sent` is when the email arrived: "tonight" or "tomorrow" in an email from last week means then, not now
+    /// (Paul, 19 Dec 2026: his own reply's "tonight" showed as the day he read it).
+    static func find(in text: String, sent: Date = Date()) -> [FoundItem] {
         let types: NSTextCheckingResult.CheckingType = [.date, .address, .phoneNumber]
         guard let detector = try? NSDataDetector(types: types.rawValue) else { return [] }
         let ns = text as NSString
@@ -107,7 +109,9 @@ struct FoundItem: Identifiable, Hashable {
             guard seen.insert(words.lowercased()).inserted else { continue }
             switch m.resultType {
             case .date:
-                guard let d = m.date, d > Date().addingTimeInterval(-3600) else { continue }   // only what's still ahead
+                guard let found = m.date else { continue }
+                let d = anchored(found, words: words, sent: sent)
+                guard d > Date().addingTimeInterval(-3600) else { continue }   // only what's still ahead
                 // A bare weekday or "today" on its own isn't worth a button; a time or a real date is.
                 guard words.count > 5 else { continue }
                 let end = m.duration > 0 ? d.addingTimeInterval(m.duration) : nil
@@ -123,6 +127,39 @@ struct FoundItem: Identifiable, Hashable {
             if out.count >= 5 { break }
         }
         return out
+    }
+}
+
+extension FoundItem {
+    private static let relative = ["today", "tonight", "tomorrow", "yesterday", "this morning", "this afternoon", "this evening"]
+    private static let weekdays = ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"]
+
+    /// The detector reads "tomorrow" or "Friday" from today. Read them from the day the email arrived instead.
+    /// A date with numbers in it ("19 Dec", "12/1") stays as it is.
+    static func anchored(_ date: Date, words: String, sent: Date, calendar: Calendar = .current) -> Date {
+        let lower = words.lowercased()
+        let today = calendar.startOfDay(for: Date()), sentDay = calendar.startOfDay(for: sent)
+        guard sentDay != today else { return date }
+        let ownDate = [#"\d{1,2}(st|nd|rd|th)?\s+(of\s+)?(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)"#,
+                       #"(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+\d"#,
+                       #"\d{1,4}[/.-]\d{1,2}([/.-]\d{1,4})?"#, #"\b\d{4}\b"#]
+        let hasOwnDate = ownDate.contains { lower.range(of: $0, options: .regularExpression) != nil }
+        guard !hasOwnDate else { return date }
+        let time = calendar.dateComponents([.hour, .minute, .second], from: date)
+        func at(_ day: Date) -> Date { calendar.date(byAdding: time, to: day) ?? day }
+        if let i = weekdays.firstIndex(where: { lower.contains($0) }) {
+            // The next one on or after the day it was sent ("next Friday" a week after that).
+            var day = sentDay
+            while calendar.component(.weekday, from: day) != i + 1 { day = calendar.date(byAdding: .day, value: 1, to: day) ?? day }
+            if lower.contains("next ") { day = calendar.date(byAdding: .day, value: 7, to: day) ?? day }
+            return at(day)
+        }
+        if relative.contains(where: { lower.contains($0) }) {
+            // Move the same number of days the detector moved from today.
+            let shift = calendar.dateComponents([.day], from: today, to: calendar.startOfDay(for: date)).day ?? 0
+            return at(calendar.date(byAdding: .day, value: shift, to: sentDay) ?? sentDay)
+        }
+        return date
     }
 }
 
