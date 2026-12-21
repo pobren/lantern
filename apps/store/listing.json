@@ -1,5 +1,5 @@
 {
-  "version": "1.7",
+  "version": "1.8",
   "copyright": "2026 Paul O'Brien",
   "primaryCategory": "PRODUCTIVITY",
   "secondaryCategory": "BUSINESS",
@@ -30,5 +30,5 @@
   },
   "build": "399",
   "keepScreenshots": true,
-  "whatsNew": "Send big files as links, and a Mac toolbar your way.\n\n• Send large files as links: files from the size you choose go to your own S3 compatible storage, such as Cloudflare R2 or Backblaze B2, and the email gets a neat file card with a Download button\n• Choose when links are deleted (7, 30 or 90 days, or never) and see every file you've sent in Settings, Sending and signatures\n• Your keys stay in iCloud Keychain and files go straight to your storage, never through us\n• On Mac, choose which buttons show above an email and put them in your order, in Settings, Appearance, Toolbar\n• Contacts now load on Stalwart and other servers with big address books\n• Hide keyboard now works from the Subject line on iPhone and iPad"
+  "whatsNew": "Faster emails, clearer conversations and AI apps on the Mac.\n\n• Emails now load faster as you flick through them\n• Conversations show who is in them and how many emails there are. You can turn grouping off in Settings, Reading\n• Earlier emails in a conversation show as tidy cards\n• Copy a sign in code with one tap\n• Translate emails written in another language\n• Summarise a whole conversation with Apple Intelligence\n• Drag to reorder folders, labels and toolbar buttons in Settings\n• Press Delete on a keyboard to delete the selected email\n• Turn off the sound when sending (iPhone)\n• On the Mac, let Claude and other AI apps read your email and write drafts. It's off until you turn it on in Settings, Reading"
 }
