@@ -758,7 +758,7 @@ struct SettingsView: View {
     }
 
     @ViewBuilder private var fastmailTools: some View {
-        let fastmail = store.accounts.filter { $0.account.kind == "fastmail" }
+        let fastmail = store.accounts.filter { $0.account.kind == "fastmail" || $0.client.canMasked }
         let canAway = store.accounts.filter { $0.client.canVacation }
         if !fastmail.isEmpty || !canAway.isEmpty {
             Section {

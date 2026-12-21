@@ -32,6 +32,10 @@ struct MaskedAddress: Codable, Identifiable, Hashable {
 extension JMAPClient {
     static let masked = "https://www.fastmail.com/dev/maskedemail"
 
+    /// Whether the server offers Masked Email: Fastmail always, and any other server that advertises the same
+    /// capability (Stalwart has a MaskedEmail object too), such as Kagi Mail if it turns it on (Mike, 21 Dec 2026).
+    var canMasked: Bool { capabilities[Self.masked] != nil }
+
     private var maskedAccount: String? { session?.primaryAccounts[Self.masked] ?? accountId }
 
     func maskedAddresses() async throws -> [MaskedAddress] {
