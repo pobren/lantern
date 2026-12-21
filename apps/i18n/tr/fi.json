@@ -1007,5 +1007,6 @@
   "This email is in %@.": "Tämä sähköposti on kielellä %@.",
   "Translate": "Käännä",
   "Use another JMAP provider": "Käytä muuta JMAP-palveluntarjoajaa",
-  "Add another JMAP provider": "Lisää muu JMAP-palveluntarjoaja"
+  "Add another JMAP provider": "Lisää muu JMAP-palveluntarjoaja",
+  "Received": "Vastaanotettu"
 }

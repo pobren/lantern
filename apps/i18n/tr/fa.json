@@ -992,5 +992,6 @@
   "This email is in %@.": "این ایمیل به زبان %@ است.",
   "Translate": "ترجمه",
   "Use another JMAP provider": "استفاده از ارائه‌دهنده JMAP دیگر",
-  "Add another JMAP provider": "افزودن ارائه‌دهنده JMAP دیگر"
+  "Add another JMAP provider": "افزودن ارائه‌دهنده JMAP دیگر",
+  "Received": "دریافتی"
 }

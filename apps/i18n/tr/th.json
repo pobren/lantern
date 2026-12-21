@@ -991,5 +991,6 @@
   "This email is in %@.": "อีเมลนี้เป็นภาษา%@",
   "Translate": "แปล",
   "Use another JMAP provider": "ใช้ผู้ให้บริการ JMAP อื่น",
-  "Add another JMAP provider": "เพิ่มผู้ให้บริการ JMAP อื่น"
+  "Add another JMAP provider": "เพิ่มผู้ให้บริการ JMAP อื่น",
+  "Received": "ได้รับ"
 }

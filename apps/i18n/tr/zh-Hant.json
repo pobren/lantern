@@ -991,5 +991,6 @@
   "This email is in %@.": "這封郵件使用的是%@。",
   "Translate": "翻譯",
   "Use another JMAP provider": "使用其他 JMAP 供應商",
-  "Add another JMAP provider": "加入其他 JMAP 供應商"
+  "Add another JMAP provider": "加入其他 JMAP 供應商",
+  "Received": "已收到"
 }

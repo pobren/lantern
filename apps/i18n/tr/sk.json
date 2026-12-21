@@ -1114,5 +1114,6 @@
   "This email is in %@.": "Tento e-mail je v jazyku %@.",
   "Translate": "Preložiť",
   "Use another JMAP provider": "Použiť iného poskytovateľa JMAP",
-  "Add another JMAP provider": "Pridať iného poskytovateľa JMAP"
+  "Add another JMAP provider": "Pridať iného poskytovateľa JMAP",
+  "Received": "Prijaté"
 }

@@ -1089,5 +1089,6 @@
   "This email is in %@.": "Ova e-poruka je na jeziku: %@.",
   "Translate": "Prevedi",
   "Use another JMAP provider": "Upotrijebi drugog JMAP pružatelja",
-  "Add another JMAP provider": "Dodaj drugog JMAP pružatelja"
+  "Add another JMAP provider": "Dodaj drugog JMAP pružatelja",
+  "Received": "Primljeno"
 }

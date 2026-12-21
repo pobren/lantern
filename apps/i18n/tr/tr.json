@@ -995,5 +995,6 @@
   "This email is in %@.": "Bu e-posta %@ dilinde.",
   "Translate": "Çevir",
   "Use another JMAP provider": "Başka bir JMAP sağlayıcısı kullan",
-  "Add another JMAP provider": "Başka bir JMAP sağlayıcısı ekle"
+  "Add another JMAP provider": "Başka bir JMAP sağlayıcısı ekle",
+  "Received": "Alındı"
 }

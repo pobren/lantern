@@ -991,5 +991,6 @@
   "This email is in %@.": "このメールは%@で書かれています。",
   "Translate": "翻訳",
   "Use another JMAP provider": "ほかの JMAP プロバイダを使用",
-  "Add another JMAP provider": "ほかの JMAP プロバイダを追加"
+  "Add another JMAP provider": "ほかの JMAP プロバイダを追加",
+  "Received": "受信"
 }

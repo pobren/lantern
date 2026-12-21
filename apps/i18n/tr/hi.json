@@ -995,5 +995,6 @@
   "This email is in %@.": "यह ईमेल %@ में है।",
   "Translate": "अनुवाद करें",
   "Use another JMAP provider": "कोई दूसरा JMAP प्रदाता इस्तेमाल करें",
-  "Add another JMAP provider": "कोई दूसरा JMAP प्रदाता जोड़ें"
+  "Add another JMAP provider": "कोई दूसरा JMAP प्रदाता जोड़ें",
+  "Received": "प्राप्त"
 }

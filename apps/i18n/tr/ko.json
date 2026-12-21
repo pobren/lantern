@@ -991,5 +991,6 @@
   "This email is in %@.": "이 이메일은 %@로 작성되었습니다.",
   "Translate": "번역",
   "Use another JMAP provider": "다른 JMAP 제공업체 사용",
-  "Add another JMAP provider": "다른 JMAP 제공업체 추가"
+  "Add another JMAP provider": "다른 JMAP 제공업체 추가",
+  "Received": "받음"
 }

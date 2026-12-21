@@ -1143,5 +1143,6 @@
   "This email is in %@.": "هذه الرسالة باللغة %@.",
   "Translate": "ترجمة",
   "Use another JMAP provider": "استخدام مزود JMAP آخر",
-  "Add another JMAP provider": "إضافة مزود JMAP آخر"
+  "Add another JMAP provider": "إضافة مزود JMAP آخر",
+  "Received": "مستلمة"
 }

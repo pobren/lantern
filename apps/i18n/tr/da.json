@@ -1007,5 +1007,6 @@
   "This email is in %@.": "Denne e-mail er på %@.",
   "Translate": "Oversæt",
   "Use another JMAP provider": "Brug en anden JMAP-udbyder",
-  "Add another JMAP provider": "Tilføj en anden JMAP-udbyder"
+  "Add another JMAP provider": "Tilføj en anden JMAP-udbyder",
+  "Received": "Modtaget"
 }

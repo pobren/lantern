@@ -63,32 +63,28 @@ final class SidebarLayout: ObservableObject {
         return siblings.indices.contains(i + step)
     }
 
-    /// A folder dragged to a new place in Settings (1.8, community #57). `rows` is the list as shown, nested folders
-    /// included; a folder only moves among the folders that share its parent, so a drop anywhere else does nothing.
-    func dropFolder(from: IndexSet, to: Int, rows: [FolderEntry], in s: AccountState) {
-        guard let i = from.first, rows.indices.contains(i) else { return }
-        let moved = rows[i].box
+    /// A folder dropped on another folder in Settings (1.8, community #57) goes just above it, when both share a parent.
+    func drop(dragged: String, onto target: Mailbox, in s: AccountState) {
+        let prefix = "f/" + s.id + "/"
+        guard dragged.hasPrefix(prefix) else { return }
+        let movedID = String(dragged.dropFirst(prefix.count))
+        guard let moved = s.mailboxes.first(where: { $0.id == movedID }), moved.parentId == target.parentId else { return }
         var siblings = s.tree.filter { $0.box.parentId == moved.parentId }.map(\.box.id)
-        guard let old = siblings.firstIndex(of: moved.id) else { return }
-        // The sibling the folder lands in front of, or the sibling (or a folder inside it) just above the gap.
-        let below = rows.indices.contains(to) ? rows[to] : nil
-        let above = to > 0 && rows.indices.contains(to - 1) ? rows[to - 1] : nil
-        siblings.remove(at: old)
-        if let below, below.box.parentId == moved.parentId, below.box.id != moved.id, let j = siblings.firstIndex(of: below.box.id) {
-            siblings.insert(moved.id, at: j)
-        } else if let above, let owner = ([above.box.id] + above.ancestors.reversed()).first(where: { siblings.contains($0) }),
-                  let j = siblings.firstIndex(of: owner) {
-            siblings.insert(moved.id, at: j + 1)
-        } else if above == nil, moved.parentId == nil {
-            siblings.insert(moved.id, at: 0)
-        } else { return }
+        siblings.removeAll { $0 == movedID }
+        guard let j = siblings.firstIndex(of: target.id) else { return }
+        siblings.insert(movedID, at: j)
         folderOrder[s.id + "/" + (moved.parentId ?? "top")] = siblings
     }
 
-    /// A label dragged to a new place in Settings.
-    func dropLabel(from: IndexSet, to: Int, among keys: [String]) {
+    /// A label dropped on another label in Settings goes just above it.
+    func dropLabel(_ dragged: String, onto target: String, among keys: [String]) {
+        guard dragged.hasPrefix("l/") else { return }
+        let k = String(dragged.dropFirst(2))
         var ids = arrangeLabels(keys)
-        ids.move(fromOffsets: from, toOffset: to)
+        guard ids.contains(k) else { return }
+        ids.removeAll { $0 == k }
+        guard let j = ids.firstIndex(of: target) else { return }
+        ids.insert(k, at: j)
         labelOrder = ids
     }
 
@@ -146,10 +142,10 @@ struct SidebarSettings: View {
                                shown: !layout.isHidden(entry.box, account: s.id),
                                toggle: { layout.setHidden(entry.box, account: s.id, !$0) },
                                up: layout.canMove(entry.box, by: -1, in: s) ? { layout.move(entry.box, by: -1, in: s) } : nil,
-                               down: layout.canMove(entry.box, by: 1, in: s) ? { layout.move(entry.box, by: 1, in: s) } : nil)
+                               down: layout.canMove(entry.box, by: 1, in: s) ? { layout.move(entry.box, by: 1, in: s) } : nil,
+                               dragID: "f/" + s.id + "/" + entry.box.id,
+                               dropped: { layout.drop(dragged: $0, onto: entry.box, in: s) })
                 }
-                // Drag a folder to put it somewhere else among the folders beside it (1.8).
-                .onMove { from, to in layout.dropFolder(from: from, to: to, rows: rows, in: s) }
             } header: {
                 Text(store.accounts.count > 1 ? String(localized: "Folders in \(s.account.label)") : String(localized: "Folders"))
             }
@@ -162,9 +158,10 @@ struct SidebarSettings: View {
                                shown: !layout.hiddenLabels.contains(k),
                                toggle: { layout.setLabelHidden(k, !$0) },
                                up: i > 0 ? { layout.moveLabel(k, by: -1, among: keys) } : nil,
-                               down: i < keys.count - 1 ? { layout.moveLabel(k, by: 1, among: keys) } : nil)
+                               down: i < keys.count - 1 ? { layout.moveLabel(k, by: 1, among: keys) } : nil,
+                               dragID: "l/" + k,
+                               dropped: { layout.dropLabel($0, onto: k, among: keys) })
                 }
-                .onMove { from, to in layout.dropLabel(from: from, to: to, among: keys) }
             }
         }
         Section {
@@ -185,9 +182,17 @@ struct ArrangeRow: View {
     let toggle: (Bool) -> Void
     let up: (() -> Void)?
     let down: (() -> Void)?
+    /// Dragging (1.8): this row's id, and what to do when another row is dropped on it (that row goes above this one).
+    var dragID: String? = nil
+    var dropped: ((String) -> Void)? = nil
+    @State private var targeted = false
 
     var body: some View {
         HStack(spacing: 10) {
+            if dragID != nil {
+                Image(systemName: "line.3.horizontal").foregroundStyle(.tertiary)
+                    .accessibilityHidden(true)
+            }
             Button { toggle(!shown) } label: {
                 Image(systemName: shown ? "eye" : "eye.slash")
                     .foregroundStyle(shown ? Look.accent : Color.secondary)
@@ -207,5 +212,36 @@ struct ArrangeRow: View {
                 .buttonStyle(.borderless).disabled(down == nil)
                 .accessibilityLabel(String(localized: "Move \(name) down"))
         }
+        .contentShape(Rectangle())
+        .overlay(alignment: .top) {
+            if targeted { Rectangle().fill(Look.accent).frame(height: 2).offset(y: -4) }
+        }
+        .modifier(ArrangeDrag(id: dragID, dropped: dropped, targeted: $targeted))
     }
+}
+
+/// Settings rows sit in a Form, where List's own reordering doesn't work on the Mac (Paul, 21 Dec 2026), so each row
+/// can be dragged and dropped on another row instead.
+private struct ArrangeDrag: ViewModifier {
+    let id: String?
+    let dropped: ((String) -> Void)?
+    @Binding var targeted: Bool
+
+    func body(content: Content) -> some View {
+        if let id, let dropped {
+            content
+                .draggable(ArrangeDrag.prefix + id)
+                .dropDestination(for: String.self) { items, _ in
+                    guard let first = items.first, first.hasPrefix(ArrangeDrag.prefix) else { return false }
+                    let moved = String(first.dropFirst(ArrangeDrag.prefix.count))
+                    guard moved != id else { return false }
+                    dropped(moved)
+                    return true
+                } isTargeted: { targeted = $0 }
+        } else {
+            content
+        }
+    }
+
+    static let prefix = "jmapconnect-arrange:"
 }

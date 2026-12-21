@@ -995,5 +995,6 @@
   "This email is in %@.": "Aquest correu és en %@.",
   "Translate": "Tradueix",
   "Use another JMAP provider": "Fer servir un altre proveïdor JMAP",
-  "Add another JMAP provider": "Afegir un altre proveïdor JMAP"
+  "Add another JMAP provider": "Afegir un altre proveïdor JMAP",
+  "Received": "Rebut"
 }

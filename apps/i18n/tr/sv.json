@@ -1010,5 +1010,6 @@
   "This email is in %@.": "Det här mejlet är på %@.",
   "Translate": "Översätt",
   "Use another JMAP provider": "Använd en annan JMAP-leverantör",
-  "Add another JMAP provider": "Lägg till en annan JMAP-leverantör"
+  "Add another JMAP provider": "Lägg till en annan JMAP-leverantör",
+  "Received": "Mottaget"
 }

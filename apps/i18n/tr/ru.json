@@ -1114,5 +1114,6 @@
   "This email is in %@.": "Это письмо на языке: %@.",
   "Translate": "Перевести",
   "Use another JMAP provider": "Использовать другого провайдера JMAP",
-  "Add another JMAP provider": "Добавить другого провайдера JMAP"
+  "Add another JMAP provider": "Добавить другого провайдера JMAP",
+  "Received": "Получено"
 }

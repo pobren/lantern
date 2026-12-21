@@ -995,5 +995,6 @@
   "This email is in %@.": "Diese E-Mail ist auf %@.",
   "Translate": "Übersetzen",
   "Use another JMAP provider": "Anderen JMAP-Anbieter verwenden",
-  "Add another JMAP provider": "Anderen JMAP-Anbieter hinzufügen"
+  "Add another JMAP provider": "Anderen JMAP-Anbieter hinzufügen",
+  "Received": "Empfangen"
 }

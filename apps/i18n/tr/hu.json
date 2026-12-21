@@ -995,5 +995,6 @@
   "This email is in %@.": "Ez az e-mail nyelve: %@.",
   "Translate": "Fordítás",
   "Use another JMAP provider": "Más JMAP-szolgáltató használata",
-  "Add another JMAP provider": "Más JMAP-szolgáltató hozzáadása"
+  "Add another JMAP provider": "Más JMAP-szolgáltató hozzáadása",
+  "Received": "Beérkezett"
 }

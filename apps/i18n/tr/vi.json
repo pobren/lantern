@@ -991,5 +991,6 @@
   "This email is in %@.": "Email này viết bằng %@.",
   "Translate": "Dịch",
   "Use another JMAP provider": "Dùng nhà cung cấp JMAP khác",
-  "Add another JMAP provider": "Thêm nhà cung cấp JMAP khác"
+  "Add another JMAP provider": "Thêm nhà cung cấp JMAP khác",
+  "Received": "Đã nhận"
 }

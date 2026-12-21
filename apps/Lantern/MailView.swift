@@ -561,6 +561,19 @@ struct MessageList: View {
         }
     }
 
+    /// Deletes the picked emails, or the one that's open. False when there's nothing to delete.
+    @discardableResult
+    private func deleteChosen() -> Bool {
+        if store.selecting {
+            guard !store.picked.isEmpty else { return false }
+            Task { await store.bulkDelete() }
+            return true
+        }
+        guard let id = store.selection, let item = store.list.first(where: { $0.id == id }) else { return false }
+        Task { await store.delete(item) }
+        return true
+    }
+
     var body: some View {
         List(selection: rowTap) {
             ForEach(store.list) { item in
@@ -625,16 +638,12 @@ struct MessageList: View {
         .listStyle(.plain)
         // The Delete key on its own deletes the open email, or the ticked ones while selecting, on the Mac and on an
         // iPad with a keyboard (Paul, 19 Dec 2026). Only while the list has the keyboard, so never while typing.
-        .onKeyPress(keys: [.delete, .deleteForward]) { _ in
-            if store.selecting {
-                guard !store.picked.isEmpty else { return .ignored }
-                Task { await store.bulkDelete() }
-                return .handled
-            }
-            guard let id = store.selection, let item = store.list.first(where: { $0.id == id }) else { return .ignored }
-            Task { await store.delete(item) }
-            return .handled
-        }
+        // The Delete key deletes the chosen email (Paul, 20 Dec 2026). On the Mac the list keeps the key for itself,
+        // so it comes through the Delete command; on an iPad keyboard it arrives as a key press.
+        #if os(macOS)
+        .onDeleteCommand { deleteChosen() }
+        #endif
+        .onKeyPress(keys: [.delete, .deleteForward]) { _ in deleteChosen() ? .handled : .ignored }
         #if os(macOS)
         // Right click for actions; double click opens the email in a window of its own.
         .contextMenu(forSelectionType: Item.ID.self) { ids in

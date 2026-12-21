@@ -991,5 +991,6 @@
   "This email is in %@.": "Email ini dalam bahasa %@.",
   "Translate": "Terjemahkan",
   "Use another JMAP provider": "Gunakan penyedia JMAP lain",
-  "Add another JMAP provider": "Tambahkan penyedia JMAP lain"
+  "Add another JMAP provider": "Tambahkan penyedia JMAP lain",
+  "Received": "Diterima"
 }

@@ -1025,5 +1025,6 @@
   "This email is in %@.": "Αυτό το email είναι στα %@.",
   "Translate": "Μετάφραση",
   "Use another JMAP provider": "Χρήση άλλου παρόχου JMAP",
-  "Add another JMAP provider": "Προσθήκη άλλου παρόχου JMAP"
+  "Add another JMAP provider": "Προσθήκη άλλου παρόχου JMAP",
+  "Received": "Ελήφθη"
 }

@@ -97,17 +97,20 @@ struct ReadingPane: View {
             }
 
             if !earlier.isEmpty {
+                // The rest of the conversation as a stack of cards, oldest first: who, sent or received, star and
+                // time (Paul, 21 Dec 2026, after Proton's conversation view). Click one to read it.
+                let mine = Set(store.state(for: item.account)?.identities.map { $0.email.lowercased() } ?? [])
                 ScrollView {
-                    VStack(spacing: 0) {
+                    VStack(spacing: 6) {
                         ForEach(earlier) { e in
-                            Button { choose(e) } label: { Folded(email: e) }
+                            Button { choose(e) } label: { Folded(email: e, sent: mine.contains(e.sender.email.lowercased())) }
                                 .buttonStyle(.plain)
-                            Divider().padding(.leading, 22)
                         }
                     }
+                    .padding(.horizontal, 18).padding(.vertical, 4)
                 }
-                .frame(maxHeight: 190)
-                .fixedSize(horizontal: false, vertical: earlier.count < 4)
+                .frame(maxHeight: 260)
+                .fixedSize(horizontal: false, vertical: earlier.count < 5)
             }
 
             Header(email: shown, account: item.account)
@@ -681,19 +684,34 @@ struct ReadingPane: View {
     }
 }
 
-/// An earlier email in the conversation, folded to one line until you open it.
+/// An earlier email in the conversation, folded to a card until you open it.
 private struct Folded: View {
     let email: Email
+    /// Sent by you (one of your addresses), so it shows a paper plane rather than a tray.
+    let sent: Bool
     @AppStorage(Gravatar.key) private var pictures = true
+    @Environment(\.colorScheme) private var scheme
     var body: some View {
         HStack(spacing: 10) {
-            if pictures { Avatar(address: email.sender, size: 26) }
-            Text(email.sender.display).font(Look.size(13, weight: .medium)).lineLimit(1)
+            if pictures { Avatar(address: email.sender, size: 24) }
+            Text(email.sender.display)
+                .font(Look.size(13.5, weight: email.isUnread ? .bold : .medium)).lineLimit(1)
+                .layoutPriority(1)
             Text(email.preview ?? "").font(Look.size(13)).foregroundStyle(.secondary).lineLimit(1)
             Spacer(minLength: 8)
-            Text(When.short(email.date)).font(.caption).foregroundStyle(.secondary)
+            if email.isFlagged { Image(systemName: "star.fill").font(.caption).foregroundStyle(Look.star).accessibilityLabel("Starred") }
+            if email.hasAttachment == true { Image(systemName: "paperclip").font(.caption).foregroundStyle(.secondary).accessibilityLabel("Attachment") }
+            Image(systemName: sent ? "paperplane" : "tray")
+                .font(.caption).foregroundStyle(.secondary)
+                .accessibilityLabel(sent ? Text("Sent") : Text("Received"))
+            Text(When.short(email.date))
+                .font(Look.size(12, weight: email.isUnread ? .semibold : .regular))
+                .foregroundStyle(email.isUnread ? .primary : .secondary)
+            if email.isUnread { Circle().fill(Look.accent).frame(width: 7, height: 7).accessibilityLabel("Unread") }
         }
-        .padding(.horizontal, 22).padding(.vertical, 9)
+        .padding(.horizontal, 12).padding(.vertical, 9)
+        .background(RoundedRectangle(cornerRadius: 9).fill(scheme == .dark ? Color.white.opacity(0.05) : Color.black.opacity(0.03)))
+        .overlay(RoundedRectangle(cornerRadius: 9).strokeBorder(Color.secondary.opacity(0.18)))
         .contentShape(Rectangle())
     }
 }

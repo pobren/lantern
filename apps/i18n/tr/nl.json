@@ -995,5 +995,6 @@
   "This email is in %@.": "Deze e-mail is in het %@.",
   "Translate": "Vertaal",
   "Use another JMAP provider": "Gebruik een andere JMAP-aanbieder",
-  "Add another JMAP provider": "Voeg een andere JMAP-aanbieder toe"
+  "Add another JMAP provider": "Voeg een andere JMAP-aanbieder toe",
+  "Received": "Ontvangen"
 }

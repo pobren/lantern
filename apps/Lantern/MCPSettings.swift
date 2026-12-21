@@ -37,20 +37,30 @@ struct MCPSection: View {
         }
     }
 
+    /// The whole of Claude's config file when it has no other servers (Claude, Settings, Developer, Edit Config).
     private var claudeDesktop: String {
         """
-        "jmap-connect": {
-          "command": "npx",
-          "args": ["-y", "mcp-remote", "\(server.url)", "--header", "Authorization:Bearer \(server.token)"]
+        {
+          "mcpServers": {
+            "jmap-connect": {
+              "command": "npx",
+              "args": ["-y", "mcp-remote", "\(server.url)", "--header", "Authorization:Bearer \(server.token)"]
+            }
+          }
         }
         """
     }
 
+    /// The whole of Cursor's mcp.json when it has no other servers.
     private var cursor: String {
         """
-        "jmap-connect": {
-          "url": "\(server.url)",
-          "headers": { "Authorization": "Bearer \(server.token)" }
+        {
+          "mcpServers": {
+            "jmap-connect": {
+              "url": "\(server.url)",
+              "headers": { "Authorization": "Bearer \(server.token)" }
+            }
+          }
         }
         """
     }

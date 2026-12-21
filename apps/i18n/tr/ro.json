@@ -1081,5 +1081,6 @@
   "This email is in %@.": "Acest e-mail este în %@.",
   "Translate": "Tradu",
   "Use another JMAP provider": "Folosește alt furnizor JMAP",
-  "Add another JMAP provider": "Adaugă alt furnizor JMAP"
+  "Add another JMAP provider": "Adaugă alt furnizor JMAP",
+  "Received": "Primit"
 }
