@@ -996,5 +996,7 @@
   "Translate": "Tafsiri",
   "Use another JMAP provider": "Tumia mtoa huduma mwingine wa JMAP",
   "Add another JMAP provider": "Ongeza mtoa huduma mwingine wa JMAP",
-  "Received": "Imepokelewa"
+  "Received": "Imepokelewa",
+  "Add to Claude": "Ongeza kwenye Claude",
+  "Save the extension, then drag it into Claude, Settings, Extensions, or double click it.": "Hifadhi kiendelezi, kisha kiburute hadi Claude, Mipangilio, Viendelezi, au ubofye mara mbili."
 }

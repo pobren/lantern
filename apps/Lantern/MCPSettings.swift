@@ -21,6 +21,11 @@ struct MCPSection: View {
                 LabeledContent("Key") {
                     HStack { Text(String(server.token.prefix(6)) + "…").font(.callout.monospaced()); copy(server.token, "key") }
                 }
+                Button { ClaudeExtension.save(url: server.url, key: server.token, message: String(localized: "Save the extension, then drag it into Claude, Settings, Extensions, or double click it.")) } label: {
+                    Label("Add to Claude", systemImage: "puzzlepiece.extension")
+                }
+                .buttonStyle(.borderedProminent)
+                .help("Save the extension, then drag it into Claude, Settings, Extensions, or double click it.")
                 HStack {
                     copy(claudeDesktop, "Claude Desktop", label: "Copy setup for Claude Desktop")
                     copy(cursor, "Cursor", label: "Copy setup for Cursor")

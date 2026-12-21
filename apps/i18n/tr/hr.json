@@ -1090,5 +1090,7 @@
   "Translate": "Prevedi",
   "Use another JMAP provider": "Upotrijebi drugog JMAP pružatelja",
   "Add another JMAP provider": "Dodaj drugog JMAP pružatelja",
-  "Received": "Primljeno"
+  "Received": "Primljeno",
+  "Add to Claude": "Dodaj u Claude",
+  "Save the extension, then drag it into Claude, Settings, Extensions, or double click it.": "Spremite proširenje, zatim ga povucite u Claude, Postavke, Proširenja, ili ga dvaput kliknite."
 }

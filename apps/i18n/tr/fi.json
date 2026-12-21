@@ -1008,5 +1008,7 @@
   "Translate": "Käännä",
   "Use another JMAP provider": "Käytä muuta JMAP-palveluntarjoajaa",
   "Add another JMAP provider": "Lisää muu JMAP-palveluntarjoaja",
-  "Received": "Vastaanotettu"
+  "Received": "Vastaanotettu",
+  "Add to Claude": "Lisää Claudeen",
+  "Save the extension, then drag it into Claude, Settings, Extensions, or double click it.": "Tallenna laajennus ja vedä se sitten Clauden kohtaan Asetukset, Laajennukset, tai kaksoisosoita sitä."
 }

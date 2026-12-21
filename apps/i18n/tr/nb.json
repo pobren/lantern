@@ -1008,5 +1008,7 @@
   "Translate": "Oversett",
   "Use another JMAP provider": "Bruk en annen JMAP-leverandør",
   "Add another JMAP provider": "Legg til en annen JMAP-leverandør",
-  "Received": "Mottatt"
+  "Received": "Mottatt",
+  "Add to Claude": "Legg til i Claude",
+  "Save the extension, then drag it into Claude, Settings, Extensions, or double click it.": "Lagre utvidelsen, og dra den til Claude, Innstillinger, Utvidelser, eller dobbeltklikk på den."
 }

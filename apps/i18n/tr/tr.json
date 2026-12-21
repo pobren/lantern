@@ -996,5 +996,7 @@
   "Translate": "Çevir",
   "Use another JMAP provider": "Başka bir JMAP sağlayıcısı kullan",
   "Add another JMAP provider": "Başka bir JMAP sağlayıcısı ekle",
-  "Received": "Alındı"
+  "Received": "Alındı",
+  "Add to Claude": "Claude’a ekle",
+  "Save the extension, then drag it into Claude, Settings, Extensions, or double click it.": "Uzantıyı kaydedin, ardından Claude’da Ayarlar, Uzantılar bölümüne sürükleyin veya çift tıklayın."
 }

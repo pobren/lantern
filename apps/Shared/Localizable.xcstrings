@@ -24412,6 +24412,251 @@
         }
       }
     },
+    "Add to Claude": {
+      "extractionState": "manual",
+      "localizations": {
+        "af": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voeg by Claude"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إضافة إلى Claude"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claude-এ যোগ করুন"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afegeix a Claude"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Přidat do Claude"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Føj til Claude"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zu Claude hinzufügen"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Προσθήκη στο Claude"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añadir a Claude"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "افزودن به Claude"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lisää Claudeen"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Idagdag sa Claude"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajouter à Claude"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הוסף ל-Claude"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claude में जोड़ें"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dodaj u Claude"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hozzáadás a Claude-hoz"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tambahkan ke Claude"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aggiungi a Claude"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claude に追加"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claude에 추가"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tambah ke Claude"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Legg til i Claude"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voeg toe aan Claude"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dodaj do Claude"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adicionar ao Claude"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adaugă în Claude"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Добавить в Claude"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pridať do Claude"
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Додај у Claude"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lägg till i Claude"
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ongeza kwenye Claude"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claudeకు జోడించండి"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เพิ่มไปยัง Claude"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claude’a ekle"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Додати до Claude"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claude میں شامل کریں"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thêm vào Claude"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "添加到 Claude"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "加入 Claude"
+          }
+        }
+      }
+    },
     "Add your Fastmail account": {
       "extractionState": "manual",
       "localizations": {
@@ -162068,6 +162313,251 @@
           "stringUnit": {
             "state": "translated",
             "value": "儲存為⋯"
+          }
+        }
+      }
+    },
+    "Save the extension, then drag it into Claude, Settings, Extensions, or double click it.": {
+      "extractionState": "manual",
+      "localizations": {
+        "af": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stoor die uitbreiding en sleep dit dan na Claude, Instellings, Uitbreidings, of dubbelklik daarop."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "احفظ الإضافة ثم اسحبها إلى Claude، الإعدادات، الإضافات، أو انقر عليها مرتين."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "এক্সটেনশনটি সংরক্ষণ করুন, তারপর Claude, সেটিংস, এক্সটেনশনে টেনে আনুন বা ডাবল ক্লিক করুন।"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desa l’extensió i arrossega-la a Claude, Configuració, Extensions, o fes-hi doble clic."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uložte rozšíření a pak ho přetáhněte do Claude, Nastavení, Rozšíření, nebo na něj dvakrát klikněte."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gem udvidelsen, og træk den derefter til Claude, Indstillinger, Udvidelser, eller dobbeltklik på den."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sichere die Erweiterung und zieh sie dann in Claude zu Einstellungen, Erweiterungen, oder doppelklicke darauf."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Αποθηκεύστε την επέκταση και σύρετέ την στο Claude, Ρυθμίσεις, Επεκτάσεις, ή κάντε διπλό κλικ σε αυτή."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guarda la extensión y arrástrala a Claude, Ajustes, Extensiones, o haz doble clic en ella."
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "افزونه را ذخیره کنید، سپس آن را به Claude، تنظیمات، افزونه‌ها بکشید یا روی آن دوبار کلیک کنید."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tallenna laajennus ja vedä se sitten Clauden kohtaan Asetukset, Laajennukset, tai kaksoisosoita sitä."
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I-save ang extension, saka i-drag ito sa Claude, Settings, Extensions, o i-double click ito."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enregistrez l’extension, puis faites-la glisser dans Claude, Réglages, Extensions, ou double-cliquez dessus."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שמור את ההרחבה ואז גרור אותה ל-Claude, הגדרות, הרחבות, או לחץ עליה פעמיים."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "एक्सटेंशन सहेजें, फिर उसे Claude, सेटिंग्स, एक्सटेंशन में ड्रैग करें या उस पर डबल क्लिक करें।"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spremite proširenje, zatim ga povucite u Claude, Postavke, Proširenja, ili ga dvaput kliknite."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mentsd el a bővítményt, majd húzd a Claude Beállítások, Bővítmények részébe, vagy kattints rá duplán."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Simpan ekstensi, lalu seret ke Claude, Pengaturan, Ekstensi, atau klik dua kali."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salva l’estensione, poi trascinala in Claude, Impostazioni, Estensioni, oppure fai doppio clic."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拡張機能を保存してから、Claude の「設定」>「拡張機能」にドラッグするか、ダブルクリックします。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "확장 프로그램을 저장한 다음 Claude의 설정 > 확장 프로그램으로 드래그하거나 이중 클릭하십시오."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Simpan sambungan, kemudian seretnya ke Claude, Tetapan, Sambungan, atau dwiklik padanya."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lagre utvidelsen, og dra den til Claude, Innstillinger, Utvidelser, eller dobbeltklikk på den."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bewaar de extensie en sleep hem naar Claude, Instellingen, Extensies, of dubbelklik erop."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zapisz rozszerzenie, a potem przeciągnij je do Claude, Ustawienia, Rozszerzenia, albo kliknij je dwukrotnie."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salve a extensão e arraste-a para Claude, Ajustes, Extensões, ou clique duas vezes nela."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salvează extensia, apoi trage-o în Claude, Setări, Extensii, sau dă dublu clic pe ea."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сохраните расширение, затем перетащите его в Claude, «Настройки», «Расширения» или дважды нажмите на него."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uložte rozšírenie a potom ho potiahnite do Claude, Nastavenia, Rozšírenia, alebo naň dvakrát kliknite."
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сачувајте проширење, па га превуците у Claude, Подешавања, Проширења, или кликните двапут на њега."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spara tillägget och dra det sedan till Claude, Inställningar, Tillägg, eller dubbelklicka på det."
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hifadhi kiendelezi, kisha kiburute hadi Claude, Mipangilio, Viendelezi, au ubofye mara mbili."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ఎక్స్‌టెన్షన్‌ను సేవ్ చేసి, Claude, సెట్టింగ్‌లు, ఎక్స్‌టెన్షన్‌లలోకి లాగండి లేదా దానిపై డబుల్ క్లిక్ చేయండి."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "บันทึกส่วนขยาย แล้วลากไปที่ Claude การตั้งค่า ส่วนขยาย หรือคลิกสองครั้ง"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uzantıyı kaydedin, ardından Claude’da Ayarlar, Uzantılar bölümüne sürükleyin veya çift tıklayın."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Збережіть розширення, потім перетягніть його в Claude, «Параметри», «Розширення» або двічі клацніть його."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ایکسٹینشن محفوظ کریں، پھر اسے Claude، سیٹنگز، ایکسٹینشنز میں گھسیٹیں یا اس پر ڈبل کلک کریں۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lưu tiện ích mở rộng, rồi kéo vào Claude, Cài đặt, Tiện ích mở rộng, hoặc bấm đúp vào nó."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "存储扩展，然后将其拖到 Claude 的“设置”>“扩展”中，或连按它。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "儲存延伸功能，然後將其拖到 Claude 的「設定」>「延伸功能」，或按兩下它。"
           }
         }
       }

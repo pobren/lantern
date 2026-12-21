@@ -996,5 +996,7 @@
   "Translate": "Vertaal",
   "Use another JMAP provider": "Gebruik 'n ander JMAP-verskaffer",
   "Add another JMAP provider": "Voeg 'n ander JMAP-verskaffer by",
-  "Received": "Ontvang"
+  "Received": "Ontvang",
+  "Add to Claude": "Voeg by Claude",
+  "Save the extension, then drag it into Claude, Settings, Extensions, or double click it.": "Stoor die uitbreiding en sleep dit dan na Claude, Instellings, Uitbreidings, of dubbelklik daarop."
 }

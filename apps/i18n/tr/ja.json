@@ -992,5 +992,7 @@
   "Translate": "翻訳",
   "Use another JMAP provider": "ほかの JMAP プロバイダを使用",
   "Add another JMAP provider": "ほかの JMAP プロバイダを追加",
-  "Received": "受信"
+  "Received": "受信",
+  "Add to Claude": "Claude に追加",
+  "Save the extension, then drag it into Claude, Settings, Extensions, or double click it.": "拡張機能を保存してから、Claude の「設定」>「拡張機能」にドラッグするか、ダブルクリックします。"
 }

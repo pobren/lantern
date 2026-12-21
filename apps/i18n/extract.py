@@ -8,7 +8,7 @@ Run from apps/: python3 i18n/extract.py
 """
 import json, os, re, sys
 
-SKIP_FILES = {"MCPServer.swift", "DemoServer.swift", "Cache.swift", "PushCrypto.swift", "CalDAV.swift", "ICal.swift"}
+SKIP_FILES = {"MCPServer.swift", "ClaudeExtension.swift", "DemoServer.swift", "Cache.swift", "PushCrypto.swift", "CalDAV.swift", "ICal.swift"}
 SKIP_DIRS = {"i18n", "screenshots", "store", "TapTest", "MacClickTest"}
 # Literal text that is never shown: prompts, sample mail, wire formats.
 SKIP_TEXT = re.compile(r"px;|^[a-z-]+: [^;]+;|^(SELECT|INSERT|DELETE|UPDATE|CREATE|PRAGMA|DROP)\b|https?://|urn:|^Bearer|^Basic|Content-|^[a-z]+:[a-z]|"

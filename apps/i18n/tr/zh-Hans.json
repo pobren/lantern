@@ -992,5 +992,7 @@
   "Translate": "翻译",
   "Use another JMAP provider": "使用其他 JMAP 提供商",
   "Add another JMAP provider": "添加其他 JMAP 提供商",
-  "Received": "已收到"
+  "Received": "已收到",
+  "Add to Claude": "添加到 Claude",
+  "Save the extension, then drag it into Claude, Settings, Extensions, or double click it.": "存储扩展，然后将其拖到 Claude 的“设置”>“扩展”中，或连按它。"
 }

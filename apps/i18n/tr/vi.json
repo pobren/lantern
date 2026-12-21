@@ -992,5 +992,7 @@
   "Translate": "Dịch",
   "Use another JMAP provider": "Dùng nhà cung cấp JMAP khác",
   "Add another JMAP provider": "Thêm nhà cung cấp JMAP khác",
-  "Received": "Đã nhận"
+  "Received": "Đã nhận",
+  "Add to Claude": "Thêm vào Claude",
+  "Save the extension, then drag it into Claude, Settings, Extensions, or double click it.": "Lưu tiện ích mở rộng, rồi kéo vào Claude, Cài đặt, Tiện ích mở rộng, hoặc bấm đúp vào nó."
 }

@@ -1026,5 +1026,7 @@
   "Translate": "Μετάφραση",
   "Use another JMAP provider": "Χρήση άλλου παρόχου JMAP",
   "Add another JMAP provider": "Προσθήκη άλλου παρόχου JMAP",
-  "Received": "Ελήφθη"
+  "Received": "Ελήφθη",
+  "Add to Claude": "Προσθήκη στο Claude",
+  "Save the extension, then drag it into Claude, Settings, Extensions, or double click it.": "Αποθηκεύστε την επέκταση και σύρετέ την στο Claude, Ρυθμίσεις, Επεκτάσεις, ή κάντε διπλό κλικ σε αυτή."
 }

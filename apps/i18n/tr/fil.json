@@ -996,5 +996,7 @@
   "Translate": "Isalin",
   "Use another JMAP provider": "Gumamit ng ibang JMAP provider",
   "Add another JMAP provider": "Magdagdag ng ibang JMAP provider",
-  "Received": "Natanggap"
+  "Received": "Natanggap",
+  "Add to Claude": "Idagdag sa Claude",
+  "Save the extension, then drag it into Claude, Settings, Extensions, or double click it.": "I-save ang extension, saka i-drag ito sa Claude, Settings, Extensions, o i-double click ito."
 }

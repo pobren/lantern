@@ -992,5 +992,7 @@
   "Translate": "แปล",
   "Use another JMAP provider": "ใช้ผู้ให้บริการ JMAP อื่น",
   "Add another JMAP provider": "เพิ่มผู้ให้บริการ JMAP อื่น",
-  "Received": "ได้รับ"
+  "Received": "ได้รับ",
+  "Add to Claude": "เพิ่มไปยัง Claude",
+  "Save the extension, then drag it into Claude, Settings, Extensions, or double click it.": "บันทึกส่วนขยาย แล้วลากไปที่ Claude การตั้งค่า ส่วนขยาย หรือคลิกสองครั้ง"
 }

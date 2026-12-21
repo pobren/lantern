@@ -996,5 +996,7 @@
   "Translate": "Fordítás",
   "Use another JMAP provider": "Más JMAP-szolgáltató használata",
   "Add another JMAP provider": "Más JMAP-szolgáltató hozzáadása",
-  "Received": "Beérkezett"
+  "Received": "Beérkezett",
+  "Add to Claude": "Hozzáadás a Claude-hoz",
+  "Save the extension, then drag it into Claude, Settings, Extensions, or double click it.": "Mentsd el a bővítményt, majd húzd a Claude Beállítások, Bővítmények részébe, vagy kattints rá duplán."
 }

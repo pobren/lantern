@@ -992,5 +992,7 @@
   "Translate": "Terjemahkan",
   "Use another JMAP provider": "Gunakan penyedia JMAP lain",
   "Add another JMAP provider": "Tambahkan penyedia JMAP lain",
-  "Received": "Diterima"
+  "Received": "Diterima",
+  "Add to Claude": "Tambahkan ke Claude",
+  "Save the extension, then drag it into Claude, Settings, Extensions, or double click it.": "Simpan ekstensi, lalu seret ke Claude, Pengaturan, Ekstensi, atau klik dua kali."
 }

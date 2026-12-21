@@ -996,5 +996,7 @@
   "Translate": "অনুবাদ করুন",
   "Use another JMAP provider": "অন্য কোনো JMAP প্রদানকারী ব্যবহার করুন",
   "Add another JMAP provider": "অন্য কোনো JMAP প্রদানকারী যোগ করুন",
-  "Received": "প্রাপ্ত"
+  "Received": "প্রাপ্ত",
+  "Add to Claude": "Claude-এ যোগ করুন",
+  "Save the extension, then drag it into Claude, Settings, Extensions, or double click it.": "এক্সটেনশনটি সংরক্ষণ করুন, তারপর Claude, সেটিংস, এক্সটেনশনে টেনে আনুন বা ডাবল ক্লিক করুন।"
 }

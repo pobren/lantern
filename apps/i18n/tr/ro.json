@@ -1082,5 +1082,7 @@
   "Translate": "Tradu",
   "Use another JMAP provider": "Folosește alt furnizor JMAP",
   "Add another JMAP provider": "Adaugă alt furnizor JMAP",
-  "Received": "Primit"
+  "Received": "Primit",
+  "Add to Claude": "Adaugă în Claude",
+  "Save the extension, then drag it into Claude, Settings, Extensions, or double click it.": "Salvează extensia, apoi trage-o în Claude, Setări, Extensii, sau dă dublu clic pe ea."
 }

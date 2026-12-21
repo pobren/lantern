@@ -1144,5 +1144,7 @@
   "Translate": "ترجمة",
   "Use another JMAP provider": "استخدام مزود JMAP آخر",
   "Add another JMAP provider": "إضافة مزود JMAP آخر",
-  "Received": "مستلمة"
+  "Received": "مستلمة",
+  "Add to Claude": "إضافة إلى Claude",
+  "Save the extension, then drag it into Claude, Settings, Extensions, or double click it.": "احفظ الإضافة ثم اسحبها إلى Claude، الإعدادات، الإضافات، أو انقر عليها مرتين."
 }

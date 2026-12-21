@@ -996,5 +996,7 @@
   "Translate": "అనువదించండి",
   "Use another JMAP provider": "మరో JMAP ప్రొవైడర్‌ను ఉపయోగించండి",
   "Add another JMAP provider": "మరో JMAP ప్రొవైడర్‌ను జోడించండి",
-  "Received": "స్వీకరించినది"
+  "Received": "స్వీకరించినది",
+  "Add to Claude": "Claudeకు జోడించండి",
+  "Save the extension, then drag it into Claude, Settings, Extensions, or double click it.": "ఎక్స్‌టెన్షన్‌ను సేవ్ చేసి, Claude, సెట్టింగ్‌లు, ఎక్స్‌టెన్షన్‌లలోకి లాగండి లేదా దానిపై డబుల్ క్లిక్ చేయండి."
 }
