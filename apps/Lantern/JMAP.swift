@@ -284,6 +284,7 @@ final class JMAPClient: @unchecked Sendable {
             rawAccounts = raw["accounts"] as? [String: Any]
         }
         session = s
+        sessionFetched = Date()
         return s
     }
 
@@ -325,6 +326,7 @@ final class JMAPClient: @unchecked Sendable {
     /// addresses, limits or accounts changed, so the session is fetched again before the next request.
     private let sessionLock = NSLock()
     private var _sessionStale = false
+    private var sessionFetched = Date.distantPast
     private var sessionStale: Bool {
         get { sessionLock.lock(); defer { sessionLock.unlock() }; return _sessionStale }
         set { sessionLock.lock(); _sessionStale = newValue; sessionLock.unlock() }
@@ -375,7 +377,9 @@ final class JMAPClient: @unchecked Sendable {
         }
         guard let root = try JSONSerialization.jsonObject(with: data) as? [String: Any],
               let responses = root["methodResponses"] as? [[Any]] else { throw JMAPError.missing("an answer") }
-        if let state = root["sessionState"] as? String, let held = session?.state, state != held { sessionStale = true }
+        // At most once every five minutes, in case a server hands out a fresh sessionState with every answer.
+        if let state = root["sessionState"] as? String, let held = session?.state, state != held,
+           Date().timeIntervalSince(sessionFetched) > 300 { sessionStale = true }
         var out: [String: [String: Any]] = [:]
         for r in responses where r.count == 3 {
             guard let name = r[0] as? String, let args = r[1] as? [String: Any], let id = r[2] as? String else { continue }

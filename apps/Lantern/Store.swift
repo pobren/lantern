@@ -524,6 +524,8 @@ final class Store: ObservableObject {
                 ids.removeAll { removed.contains($0) }
                 for added in moved.added.sorted(by: { $0.index < $1.index }) { ids.insert(added.id, at: min(added.index, ids.count)) }
                 if ids.count > 100 { ids = Array(ids.prefix(100)) }
+                // Emails left the Inbox and more wait further down: a full fetch fills the list back up to 100.
+                if ids.count < min(100, state.inbox.count), (moved.total ?? 0) > ids.count { throw JMAPError.method("tooManyChanges", nil) }
                 let shown = Set(ids)
                 let wanted = Set(changes.changedIds + moved.added.map(\.id)).intersection(shown)
                 let fresh = Dictionary(try await c.emails(ids: Array(wanted)).map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
