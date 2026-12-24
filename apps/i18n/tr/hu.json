@@ -998,5 +998,13 @@
   "Add another JMAP provider": "Más JMAP-szolgáltató hozzáadása",
   "Received": "Beérkezett",
   "Add to Claude": "Hozzáadás a Claude-hoz",
-  "Save the extension, then drag it into Claude, Settings, Extensions, or double click it.": "Mentsd el a bővítményt, majd húzd a Claude Beállítások, Bővítmények részébe, vagy kattints rá duplán."
+  "Save the extension, then drag it into Claude, Settings, Extensions, or double click it.": "Mentsd el a bővítményt, majd húzd a Claude Beállítások, Bővítmények részébe, vagy kattints rá duplán.",
+  "(off)": "(ki)",
+  "Mail to %@ will go straight to the bin. You can turn it back on in Masked Email.": "A(z) %@ címre érkező levelek egyenesen a kukába kerülnek. A Masked Emailben újra bekapcsolhatod.",
+  "Masked email": "Masked Email",
+  "Masked email:": "Masked Email:",
+  "Sent from %@, the site you made it for": "Innen küldték: %@, az a webhely, amelyhez létrehoztad",
+  "Turn off this address": "Cím kikapcsolása",
+  "Turn off this masked address?": "Kikapcsolod ezt a maszkolt címet?",
+  "You made this address for %@, but this email came from %@.": "Ezt a címet ehhez hoztad létre: %1$@, de ez a levél innen jött: %2$@."
 }

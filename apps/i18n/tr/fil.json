@@ -998,5 +998,13 @@
   "Add another JMAP provider": "Magdagdag ng ibang JMAP provider",
   "Received": "Natanggap",
   "Add to Claude": "Idagdag sa Claude",
-  "Save the extension, then drag it into Claude, Settings, Extensions, or double click it.": "I-save ang extension, saka i-drag ito sa Claude, Settings, Extensions, o i-double click ito."
+  "Save the extension, then drag it into Claude, Settings, Extensions, or double click it.": "I-save ang extension, saka i-drag ito sa Claude, Settings, Extensions, o i-double click ito.",
+  "(off)": "(naka-off)",
+  "Mail to %@ will go straight to the bin. You can turn it back on in Masked Email.": "Ang mail sa %@ ay diretsong mapupunta sa basurahan. Maaari mo itong i-on muli sa Masked Email.",
+  "Masked email": "Masked Email",
+  "Masked email:": "Masked Email:",
+  "Sent from %@, the site you made it for": "Ipinadala mula sa %@, ang site kung saan mo ito ginawa",
+  "Turn off this address": "I-off ang address na ito",
+  "Turn off this masked address?": "I-off ang naka-mask na address na ito?",
+  "You made this address for %@, but this email came from %@.": "Ginawa mo ang address na ito para sa %1$@, pero galing ang email na ito sa %2$@."
 }

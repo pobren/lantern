@@ -994,5 +994,13 @@
   "Add another JMAP provider": "Tambahkan penyedia JMAP lain",
   "Received": "Diterima",
   "Add to Claude": "Tambahkan ke Claude",
-  "Save the extension, then drag it into Claude, Settings, Extensions, or double click it.": "Simpan ekstensi, lalu seret ke Claude, Pengaturan, Ekstensi, atau klik dua kali."
+  "Save the extension, then drag it into Claude, Settings, Extensions, or double click it.": "Simpan ekstensi, lalu seret ke Claude, Pengaturan, Ekstensi, atau klik dua kali.",
+  "(off)": "(mati)",
+  "Mail to %@ will go straight to the bin. You can turn it back on in Masked Email.": "Email ke %@ akan langsung masuk ke tempat sampah. Anda dapat menyalakannya lagi di Masked Email.",
+  "Masked email": "Masked Email",
+  "Masked email:": "Masked Email:",
+  "Sent from %@, the site you made it for": "Dikirim dari %@, situs tempat Anda membuatnya",
+  "Turn off this address": "Matikan alamat ini",
+  "Turn off this masked address?": "Matikan alamat samaran ini?",
+  "You made this address for %@, but this email came from %@.": "Anda membuat alamat ini untuk %1$@, tetapi email ini datang dari %2$@."
 }

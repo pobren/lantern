@@ -1092,5 +1092,13 @@
   "Add another JMAP provider": "Додај другог JMAP добављача",
   "Received": "Примљено",
   "Add to Claude": "Додај у Claude",
-  "Save the extension, then drag it into Claude, Settings, Extensions, or double click it.": "Сачувајте проширење, па га превуците у Claude, Подешавања, Проширења, или кликните двапут на њега."
+  "Save the extension, then drag it into Claude, Settings, Extensions, or double click it.": "Сачувајте проширење, па га превуците у Claude, Подешавања, Проширења, или кликните двапут на њега.",
+  "(off)": "(искључено)",
+  "Mail to %@ will go straight to the bin. You can turn it back on in Masked Email.": "Пошта на %@ ићи ће право у смеће. Можете је поново укључити у Masked Email.",
+  "Masked email": "Masked Email",
+  "Masked email:": "Masked Email:",
+  "Sent from %@, the site you made it for": "Послато са %@, сајта за који сте је направили",
+  "Turn off this address": "Искључи ову адресу",
+  "Turn off this masked address?": "Искључити ову маскирану адресу?",
+  "You made this address for %@, but this email came from %@.": "Ову адресу сте направили за %1$@, али ова порука је стигла са %2$@."
 }

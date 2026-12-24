@@ -998,5 +998,13 @@
   "Add another JMAP provider": "Voeg 'n ander JMAP-verskaffer by",
   "Received": "Ontvang",
   "Add to Claude": "Voeg by Claude",
-  "Save the extension, then drag it into Claude, Settings, Extensions, or double click it.": "Stoor die uitbreiding en sleep dit dan na Claude, Instellings, Uitbreidings, of dubbelklik daarop."
+  "Save the extension, then drag it into Claude, Settings, Extensions, or double click it.": "Stoor die uitbreiding en sleep dit dan na Claude, Instellings, Uitbreidings, of dubbelklik daarop.",
+  "(off)": "(af)",
+  "Mail to %@ will go straight to the bin. You can turn it back on in Masked Email.": "E-pos na %@ gaan reguit na die asblik. Jy kan dit weer in Masked Email aanskakel.",
+  "Masked email": "Masked Email",
+  "Masked email:": "Masked Email:",
+  "Sent from %@, the site you made it for": "Gestuur vanaf %@, die webwerf waarvoor jy dit gemaak het",
+  "Turn off this address": "Skakel hierdie adres af",
+  "Turn off this masked address?": "Skakel hierdie gemaskerde adres af?",
+  "You made this address for %@, but this email came from %@.": "Jy het hierdie adres vir %1$@ gemaak, maar hierdie e-pos kom van %2$@."
 }

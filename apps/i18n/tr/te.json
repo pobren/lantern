@@ -998,5 +998,13 @@
   "Add another JMAP provider": "మరో JMAP ప్రొవైడర్‌ను జోడించండి",
   "Received": "స్వీకరించినది",
   "Add to Claude": "Claudeకు జోడించండి",
-  "Save the extension, then drag it into Claude, Settings, Extensions, or double click it.": "ఎక్స్‌టెన్షన్‌ను సేవ్ చేసి, Claude, సెట్టింగ్‌లు, ఎక్స్‌టెన్షన్‌లలోకి లాగండి లేదా దానిపై డబుల్ క్లిక్ చేయండి."
+  "Save the extension, then drag it into Claude, Settings, Extensions, or double click it.": "ఎక్స్‌టెన్షన్‌ను సేవ్ చేసి, Claude, సెట్టింగ్‌లు, ఎక్స్‌టెన్షన్‌లలోకి లాగండి లేదా దానిపై డబుల్ క్లిక్ చేయండి.",
+  "(off)": "(ఆఫ్)",
+  "Mail to %@ will go straight to the bin. You can turn it back on in Masked Email.": "%@ కు వచ్చే మెయిల్ నేరుగా బిన్‌కు వెళ్తుంది. Masked Email లో మళ్లీ ఆన్ చేయవచ్చు.",
+  "Masked email": "Masked Email",
+  "Masked email:": "Masked Email:",
+  "Sent from %@, the site you made it for": "మీరు దీన్ని సృష్టించిన సైట్ %@ నుండి పంపబడింది",
+  "Turn off this address": "ఈ చిరునామాను ఆఫ్ చేయి",
+  "Turn off this masked address?": "ఈ మాస్క్‌డ్ చిరునామాను ఆఫ్ చేయాలా?",
+  "You made this address for %@, but this email came from %@.": "మీరు ఈ చిరునామాను %1$@ కోసం సృష్టించారు, కానీ ఈ ఇమెయిల్ %2$@ నుండి వచ్చింది."
 }

@@ -994,5 +994,13 @@
   "Add another JMAP provider": "ほかの JMAP プロバイダを追加",
   "Received": "受信",
   "Add to Claude": "Claude に追加",
-  "Save the extension, then drag it into Claude, Settings, Extensions, or double click it.": "拡張機能を保存してから、Claude の「設定」>「拡張機能」にドラッグするか、ダブルクリックします。"
+  "Save the extension, then drag it into Claude, Settings, Extensions, or double click it.": "拡張機能を保存してから、Claude の「設定」>「拡張機能」にドラッグするか、ダブルクリックします。",
+  "(off)": "(オフ)",
+  "Mail to %@ will go straight to the bin. You can turn it back on in Masked Email.": "%@ 宛てのメールはそのままゴミ箱に入ります。Masked Email でいつでもオンに戻せます。",
+  "Masked email": "Masked Email",
+  "Masked email:": "Masked Email:",
+  "Sent from %@, the site you made it for": "作成したサイト %@ から送信されています",
+  "Turn off this address": "このアドレスをオフにする",
+  "Turn off this masked address?": "このマスクアドレスをオフにしますか?",
+  "You made this address for %@, but this email came from %@.": "このアドレスは %1$@ 用に作成しましたが、このメールは %2$@ から届いています。"
 }

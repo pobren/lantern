@@ -1117,5 +1117,13 @@
   "Add another JMAP provider": "Добавить другого провайдера JMAP",
   "Received": "Получено",
   "Add to Claude": "Добавить в Claude",
-  "Save the extension, then drag it into Claude, Settings, Extensions, or double click it.": "Сохраните расширение, затем перетащите его в Claude, «Настройки», «Расширения» или дважды нажмите на него."
+  "Save the extension, then drag it into Claude, Settings, Extensions, or double click it.": "Сохраните расширение, затем перетащите его в Claude, «Настройки», «Расширения» или дважды нажмите на него.",
+  "(off)": "(выкл.)",
+  "Mail to %@ will go straight to the bin. You can turn it back on in Masked Email.": "Письма на %@ будут сразу попадать в корзину. Его можно снова включить в Masked Email.",
+  "Masked email": "Masked Email",
+  "Masked email:": "Masked Email:",
+  "Sent from %@, the site you made it for": "Отправлено с %@, сайта, для которого вы его создали",
+  "Turn off this address": "Выключить этот адрес",
+  "Turn off this masked address?": "Выключить этот скрытый адрес?",
+  "You made this address for %@, but this email came from %@.": "Вы создали этот адрес для %1$@, но это письмо пришло с %2$@."
 }

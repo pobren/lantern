@@ -998,5 +998,13 @@
   "Add another JMAP provider": "Başka bir JMAP sağlayıcısı ekle",
   "Received": "Alındı",
   "Add to Claude": "Claude’a ekle",
-  "Save the extension, then drag it into Claude, Settings, Extensions, or double click it.": "Uzantıyı kaydedin, ardından Claude’da Ayarlar, Uzantılar bölümüne sürükleyin veya çift tıklayın."
+  "Save the extension, then drag it into Claude, Settings, Extensions, or double click it.": "Uzantıyı kaydedin, ardından Claude’da Ayarlar, Uzantılar bölümüne sürükleyin veya çift tıklayın.",
+  "(off)": "(kapalı)",
+  "Mail to %@ will go straight to the bin. You can turn it back on in Masked Email.": "%@ adresine gelen e-postalar doğrudan çöp kutusuna gidecek. Masked Email’dan yeniden açabilirsiniz.",
+  "Masked email": "Masked Email",
+  "Masked email:": "Masked Email:",
+  "Sent from %@, the site you made it for": "Oluşturduğunuz site olan %@ adresinden gönderildi",
+  "Turn off this address": "Bu adresi kapat",
+  "Turn off this masked address?": "Bu maskeli adres kapatılsın mı?",
+  "You made this address for %@, but this email came from %@.": "Bu adresi %1$@ için oluşturdunuz, ancak bu e-posta %2$@ adresinden geldi."
 }

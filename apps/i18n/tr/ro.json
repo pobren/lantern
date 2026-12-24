@@ -1084,5 +1084,13 @@
   "Add another JMAP provider": "Adaugă alt furnizor JMAP",
   "Received": "Primit",
   "Add to Claude": "Adaugă în Claude",
-  "Save the extension, then drag it into Claude, Settings, Extensions, or double click it.": "Salvează extensia, apoi trage-o în Claude, Setări, Extensii, sau dă dublu clic pe ea."
+  "Save the extension, then drag it into Claude, Settings, Extensions, or double click it.": "Salvează extensia, apoi trage-o în Claude, Setări, Extensii, sau dă dublu clic pe ea.",
+  "(off)": "(dezactivată)",
+  "Mail to %@ will go straight to the bin. You can turn it back on in Masked Email.": "E-mailurile trimise la %@ vor merge direct în coș. O poți reactiva din Masked Email.",
+  "Masked email": "Masked Email",
+  "Masked email:": "Masked Email:",
+  "Sent from %@, the site you made it for": "Trimis de pe %@, site-ul pentru care ai creat-o",
+  "Turn off this address": "Dezactivează această adresă",
+  "Turn off this masked address?": "Dezactivezi această adresă mascată?",
+  "You made this address for %@, but this email came from %@.": "Ai creat această adresă pentru %1$@, dar acest e-mail vine de la %2$@."
 }

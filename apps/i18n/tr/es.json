@@ -998,5 +998,13 @@
   "Add another JMAP provider": "Añadir otro proveedor JMAP",
   "Received": "Recibido",
   "Add to Claude": "Añadir a Claude",
-  "Save the extension, then drag it into Claude, Settings, Extensions, or double click it.": "Guarda la extensión y arrástrala a Claude, Ajustes, Extensiones, o haz doble clic en ella."
+  "Save the extension, then drag it into Claude, Settings, Extensions, or double click it.": "Guarda la extensión y arrástrala a Claude, Ajustes, Extensiones, o haz doble clic en ella.",
+  "(off)": "(desactivada)",
+  "Mail to %@ will go straight to the bin. You can turn it back on in Masked Email.": "El correo enviado a %@ irá directamente a la papelera. Puedes volver a activarla en Masked Email.",
+  "Masked email": "Masked Email",
+  "Masked email:": "Masked Email:",
+  "Sent from %@, the site you made it for": "Enviado desde %@, el sitio para el que la creaste",
+  "Turn off this address": "Desactivar esta dirección",
+  "Turn off this masked address?": "¿Desactivar esta dirección enmascarada?",
+  "You made this address for %@, but this email came from %@.": "Creaste esta dirección para %1$@, pero este correo viene de %2$@."
 }

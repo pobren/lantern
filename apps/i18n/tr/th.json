@@ -994,5 +994,13 @@
   "Add another JMAP provider": "เพิ่มผู้ให้บริการ JMAP อื่น",
   "Received": "ได้รับ",
   "Add to Claude": "เพิ่มไปยัง Claude",
-  "Save the extension, then drag it into Claude, Settings, Extensions, or double click it.": "บันทึกส่วนขยาย แล้วลากไปที่ Claude การตั้งค่า ส่วนขยาย หรือคลิกสองครั้ง"
+  "Save the extension, then drag it into Claude, Settings, Extensions, or double click it.": "บันทึกส่วนขยาย แล้วลากไปที่ Claude การตั้งค่า ส่วนขยาย หรือคลิกสองครั้ง",
+  "(off)": "(ปิด)",
+  "Mail to %@ will go straight to the bin. You can turn it back on in Masked Email.": "อีเมลที่ส่งถึง %@ จะไปที่ถังขยะทันที คุณเปิดใหม่ได้ใน Masked Email",
+  "Masked email": "Masked Email",
+  "Masked email:": "Masked Email:",
+  "Sent from %@, the site you made it for": "ส่งจาก %@ ซึ่งเป็นเว็บไซต์ที่คุณสร้างที่อยู่นี้ไว้ให้",
+  "Turn off this address": "ปิดที่อยู่นี้",
+  "Turn off this masked address?": "ปิดที่อยู่แบบปิดบังนี้ไหม",
+  "You made this address for %@, but this email came from %@.": "คุณสร้างที่อยู่นี้ไว้สำหรับ %1$@ แต่อีเมลนี้มาจาก %2$@"
 }

@@ -741,6 +741,8 @@ private struct Header: View {
                 if let cc = email.cc, !cc.isEmpty {
                     Text("Cc " + cc.map(\.display).joined(separator: ", ")).font(Look.size(12.5)).foregroundStyle(.secondary).lineLimit(1)
                 }
+                // What the masked address it came to is for, and whether the sender matches (Alister, 24 Dec 2026).
+                MaskedToNote(email: email, account: account)
                 HStack(spacing: 5) { AccountDot(account: account, size: 6); Text(account.label) }
                     .font(Look.size(11.5)).foregroundStyle(.secondary)
             }

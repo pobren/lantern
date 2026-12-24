@@ -1010,5 +1010,13 @@
   "Add another JMAP provider": "Legg til en annen JMAP-leverandør",
   "Received": "Mottatt",
   "Add to Claude": "Legg til i Claude",
-  "Save the extension, then drag it into Claude, Settings, Extensions, or double click it.": "Lagre utvidelsen, og dra den til Claude, Innstillinger, Utvidelser, eller dobbeltklikk på den."
+  "Save the extension, then drag it into Claude, Settings, Extensions, or double click it.": "Lagre utvidelsen, og dra den til Claude, Innstillinger, Utvidelser, eller dobbeltklikk på den.",
+  "(off)": "(av)",
+  "Mail to %@ will go straight to the bin. You can turn it back on in Masked Email.": "E-post til %@ går rett i papirkurven. Du kan slå den på igjen i Masked Email.",
+  "Masked email": "Masked Email",
+  "Masked email:": "Masked Email:",
+  "Sent from %@, the site you made it for": "Sendt fra %@, nettstedet du laget den for",
+  "Turn off this address": "Slå av denne adressen",
+  "Turn off this masked address?": "Vil du slå av denne maskerte adressen?",
+  "You made this address for %@, but this email came from %@.": "Du laget denne adressen for %1$@, men denne e-posten kom fra %2$@."
 }

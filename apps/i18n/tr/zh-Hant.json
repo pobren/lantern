@@ -994,5 +994,13 @@
   "Add another JMAP provider": "加入其他 JMAP 供應商",
   "Received": "已收到",
   "Add to Claude": "加入 Claude",
-  "Save the extension, then drag it into Claude, Settings, Extensions, or double click it.": "儲存延伸功能，然後將其拖到 Claude 的「設定」>「延伸功能」，或按兩下它。"
+  "Save the extension, then drag it into Claude, Settings, Extensions, or double click it.": "儲存延伸功能，然後將其拖到 Claude 的「設定」>「延伸功能」，或按兩下它。",
+  "(off)": "(已關閉)",
+  "Mail to %@ will go straight to the bin. You can turn it back on in Masked Email.": "寄往 %@ 的郵件會直接移到垃圾桶。你可以在 Masked Email 中重新開啟。",
+  "Masked email": "Masked Email",
+  "Masked email:": "Masked Email:",
+  "Sent from %@, the site you made it for": "來自 %@,即你建立此地址時對應的網站",
+  "Turn off this address": "關閉此地址",
+  "Turn off this masked address?": "要關閉此隱藏地址嗎?",
+  "You made this address for %@, but this email came from %@.": "你為 %1$@ 建立了此地址,但這封郵件來自 %2$@。"
 }

@@ -1028,5 +1028,13 @@
   "Add another JMAP provider": "Προσθήκη άλλου παρόχου JMAP",
   "Received": "Ελήφθη",
   "Add to Claude": "Προσθήκη στο Claude",
-  "Save the extension, then drag it into Claude, Settings, Extensions, or double click it.": "Αποθηκεύστε την επέκταση και σύρετέ την στο Claude, Ρυθμίσεις, Επεκτάσεις, ή κάντε διπλό κλικ σε αυτή."
+  "Save the extension, then drag it into Claude, Settings, Extensions, or double click it.": "Αποθηκεύστε την επέκταση και σύρετέ την στο Claude, Ρυθμίσεις, Επεκτάσεις, ή κάντε διπλό κλικ σε αυτή.",
+  "(off)": "(ανενεργή)",
+  "Mail to %@ will go straight to the bin. You can turn it back on in Masked Email.": "Τα email προς %@ θα πηγαίνουν κατευθείαν στον κάδο. Μπορείτε να την ενεργοποιήσετε ξανά στο Masked Email.",
+  "Masked email": "Masked Email",
+  "Masked email:": "Masked Email:",
+  "Sent from %@, the site you made it for": "Στάλθηκε από %@, τον ιστότοπο για τον οποίο τη δημιουργήσατε",
+  "Turn off this address": "Απενεργοποίηση αυτής της διεύθυνσης",
+  "Turn off this masked address?": "Απενεργοποίηση αυτής της κρυφής διεύθυνσης;",
+  "You made this address for %@, but this email came from %@.": "Δημιουργήσατε αυτή τη διεύθυνση για %1$@, αλλά αυτό το email ήρθε από %2$@."
 }

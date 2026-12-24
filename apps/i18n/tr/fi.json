@@ -1010,5 +1010,13 @@
   "Add another JMAP provider": "Lisää muu JMAP-palveluntarjoaja",
   "Received": "Vastaanotettu",
   "Add to Claude": "Lisää Claudeen",
-  "Save the extension, then drag it into Claude, Settings, Extensions, or double click it.": "Tallenna laajennus ja vedä se sitten Clauden kohtaan Asetukset, Laajennukset, tai kaksoisosoita sitä."
+  "Save the extension, then drag it into Claude, Settings, Extensions, or double click it.": "Tallenna laajennus ja vedä se sitten Clauden kohtaan Asetukset, Laajennukset, tai kaksoisosoita sitä.",
+  "(off)": "(pois)",
+  "Mail to %@ will go straight to the bin. You can turn it back on in Masked Email.": "Osoitteeseen %@ tuleva posti menee suoraan roskakoriin. Voit laittaa sen takaisin päälle Masked Emailissa.",
+  "Masked email": "Masked Email",
+  "Masked email:": "Masked Email:",
+  "Sent from %@, the site you made it for": "Lähetetty sivustolta %@, jota varten loit sen",
+  "Turn off this address": "Laita tämä osoite pois",
+  "Turn off this masked address?": "Laitetaanko tämä peiteosoite pois?",
+  "You made this address for %@, but this email came from %@.": "Loit tämän osoitteen sivustolle %1$@, mutta tämä viesti tuli osoitteesta %2$@."
 }

@@ -998,5 +998,13 @@
   "Add another JMAP provider": "Ongeza mtoa huduma mwingine wa JMAP",
   "Received": "Imepokelewa",
   "Add to Claude": "Ongeza kwenye Claude",
-  "Save the extension, then drag it into Claude, Settings, Extensions, or double click it.": "Hifadhi kiendelezi, kisha kiburute hadi Claude, Mipangilio, Viendelezi, au ubofye mara mbili."
+  "Save the extension, then drag it into Claude, Settings, Extensions, or double click it.": "Hifadhi kiendelezi, kisha kiburute hadi Claude, Mipangilio, Viendelezi, au ubofye mara mbili.",
+  "(off)": "(imezimwa)",
+  "Mail to %@ will go straight to the bin. You can turn it back on in Masked Email.": "Barua kwa %@ zitaenda moja kwa moja kwenye pipa. Unaweza kuiwasha tena katika Masked Email.",
+  "Masked email": "Masked Email",
+  "Masked email:": "Masked Email:",
+  "Sent from %@, the site you made it for": "Imetumwa kutoka %@, tovuti uliyoitengenezea",
+  "Turn off this address": "Zima anwani hii",
+  "Turn off this masked address?": "Zima anwani hii iliyofichwa?",
+  "You made this address for %@, but this email came from %@.": "Uliunda anwani hii kwa ajili ya %1$@, lakini barua pepe hii imetoka %2$@."
 }

@@ -994,5 +994,13 @@
   "Add another JMAP provider": "Thêm nhà cung cấp JMAP khác",
   "Received": "Đã nhận",
   "Add to Claude": "Thêm vào Claude",
-  "Save the extension, then drag it into Claude, Settings, Extensions, or double click it.": "Lưu tiện ích mở rộng, rồi kéo vào Claude, Cài đặt, Tiện ích mở rộng, hoặc bấm đúp vào nó."
+  "Save the extension, then drag it into Claude, Settings, Extensions, or double click it.": "Lưu tiện ích mở rộng, rồi kéo vào Claude, Cài đặt, Tiện ích mở rộng, hoặc bấm đúp vào nó.",
+  "(off)": "(đã tắt)",
+  "Mail to %@ will go straight to the bin. You can turn it back on in Masked Email.": "Thư gửi đến %@ sẽ vào thẳng thùng rác. Bạn có thể bật lại trong Masked Email.",
+  "Masked email": "Masked Email",
+  "Masked email:": "Masked Email:",
+  "Sent from %@, the site you made it for": "Gửi từ %@, trang web bạn đã tạo địa chỉ này",
+  "Turn off this address": "Tắt địa chỉ này",
+  "Turn off this masked address?": "Tắt địa chỉ ẩn này?",
+  "You made this address for %@, but this email came from %@.": "Bạn đã tạo địa chỉ này cho %1$@, nhưng email này đến từ %2$@."
 }

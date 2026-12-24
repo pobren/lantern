@@ -1117,5 +1117,13 @@
   "Add another JMAP provider": "Přidat jiného poskytovatele JMAP",
   "Received": "Přijato",
   "Add to Claude": "Přidat do Claude",
-  "Save the extension, then drag it into Claude, Settings, Extensions, or double click it.": "Uložte rozšíření a pak ho přetáhněte do Claude, Nastavení, Rozšíření, nebo na něj dvakrát klikněte."
+  "Save the extension, then drag it into Claude, Settings, Extensions, or double click it.": "Uložte rozšíření a pak ho přetáhněte do Claude, Nastavení, Rozšíření, nebo na něj dvakrát klikněte.",
+  "(off)": "(vypnuto)",
+  "Mail to %@ will go straight to the bin. You can turn it back on in Masked Email.": "Pošta na %@ půjde rovnou do koše. Znovu ji můžete zapnout v Masked Email.",
+  "Masked email": "Masked Email",
+  "Masked email:": "Masked Email:",
+  "Sent from %@, the site you made it for": "Odesláno z %@, webu, pro který jste ji vytvořili",
+  "Turn off this address": "Vypnout tuto adresu",
+  "Turn off this masked address?": "Vypnout tuto maskovanou adresu?",
+  "You made this address for %@, but this email came from %@.": "Tuto adresu jste vytvořili pro %1$@, ale tento e‑mail přišel z %2$@."
 }

@@ -1080,5 +1080,13 @@
   "Add another JMAP provider": "הוסף ספק JMAP אחר",
   "Received": "התקבל",
   "Add to Claude": "הוסף ל-Claude",
-  "Save the extension, then drag it into Claude, Settings, Extensions, or double click it.": "שמור את ההרחבה ואז גרור אותה ל-Claude, הגדרות, הרחבות, או לחץ עליה פעמיים."
+  "Save the extension, then drag it into Claude, Settings, Extensions, or double click it.": "שמור את ההרחבה ואז גרור אותה ל-Claude, הגדרות, הרחבות, או לחץ עליה פעמיים.",
+  "(off)": "(כבויה)",
+  "Mail to %@ will go straight to the bin. You can turn it back on in Masked Email.": "דואר אל %@ יעבור ישר לפח. אפשר להפעיל אותה שוב ב-Masked Email.",
+  "Masked email": "Masked Email",
+  "Masked email:": "Masked Email:",
+  "Sent from %@, the site you made it for": "נשלח מ-%@, האתר שבשבילו יצרת אותה",
+  "Turn off this address": "כבה את הכתובת הזו",
+  "Turn off this masked address?": "לכבות את הכתובת המוסווית הזו?",
+  "You made this address for %@, but this email came from %@.": "יצרת את הכתובת הזו עבור %1$@, אבל הדוא״ל הזה הגיע מ-%2$@."
 }

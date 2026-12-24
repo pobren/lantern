@@ -995,5 +995,13 @@
   "Add another JMAP provider": "افزودن ارائه‌دهنده JMAP دیگر",
   "Received": "دریافتی",
   "Add to Claude": "افزودن به Claude",
-  "Save the extension, then drag it into Claude, Settings, Extensions, or double click it.": "افزونه را ذخیره کنید، سپس آن را به Claude، تنظیمات، افزونه‌ها بکشید یا روی آن دوبار کلیک کنید."
+  "Save the extension, then drag it into Claude, Settings, Extensions, or double click it.": "افزونه را ذخیره کنید، سپس آن را به Claude، تنظیمات، افزونه‌ها بکشید یا روی آن دوبار کلیک کنید.",
+  "(off)": "(خاموش)",
+  "Mail to %@ will go straight to the bin. You can turn it back on in Masked Email.": "نامه‌های ارسالی به %@ مستقیم به سطل زباله می‌روند. می‌توانید آن را دوباره در Masked Email روشن کنید.",
+  "Masked email": "Masked Email",
+  "Masked email:": "Masked Email:",
+  "Sent from %@, the site you made it for": "ارسال‌شده از %@، همان سایتی که این نشانی را برایش ساختید",
+  "Turn off this address": "خاموش کردن این نشانی",
+  "Turn off this masked address?": "این نشانی پوشیده خاموش شود؟",
+  "You made this address for %@, but this email came from %@.": "این نشانی را برای %1$@ ساختید، اما این ایمیل از %2$@ آمده است."
 }
