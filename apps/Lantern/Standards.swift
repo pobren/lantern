@@ -341,20 +341,6 @@ extension JMAPClient {
                                         types: p["types"] as? [String])
         }
     }
-
-    /// Sends the verification code the server pushed to our relay back to the server (RFC 8620 7.2.2), which
-    /// turns the subscription on.
-    func verifyPush(subscriptionId: String, code: String) async throws {
-        let r = try await call([["PushSubscription/set", ["update": [subscriptionId: ["verificationCode": code]]], "v"]], using: [Self.core])
-        if let failed = r["v"]?["notUpdated"] as? [String: Any], let first = failed.values.first as? [String: Any] {
-            throw JMAPError.method(first["type"] as? String ?? "notUpdated", first["description"] as? String)
-        }
-    }
-
-    /// Moves a subscription's expiry on (servers cap it; Fastmail at 7 days), so alerts don't quietly stop.
-    func renewPush(subscriptionId: String, until: Date) async throws {
-        _ = try await call([["PushSubscription/set", ["update": [subscriptionId: ["expires": Self.utc(until)]]], "r"]], using: [Self.core])
-    }
 }
 
 struct ConnectionTest {
