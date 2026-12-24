@@ -289,8 +289,8 @@ extension JMAPClient {
 
     /// Copies files (attachments) from another account on the same server into this one, so an email written here
     /// can attach them without downloading and uploading again. Returns the new blob ids by the old ones.
-    func copyBlobs(_ blobIds: [String], from fromAccountId: String) async throws -> [String: String] {
-        guard let acc = accountId, !blobIds.isEmpty else { return [:] }
+    func copyBlobs(_ blobIds: [String], from fromAccountId: String, to toAccountId: String? = nil) async throws -> [String: String] {
+        guard let acc = toAccountId ?? accountId, !blobIds.isEmpty else { return [:] }
         let r = try await call([["Blob/copy", ["fromAccountId": fromAccountId, "accountId": acc, "blobIds": blobIds], "b"]])
         if let failed = r["b"]?["notCopied"] as? [String: Any], let first = failed.values.first as? [String: Any] {
             throw JMAPError.method(first["type"] as? String ?? "notCopied", first["description"] as? String)

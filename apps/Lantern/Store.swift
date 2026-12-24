@@ -1101,6 +1101,24 @@ final class Store: ObservableObject {
     /// With folders an email is only ever in one mailbox, so all three come out the same as a plain move.
     // MARK: Between accounts on the same server (Email/copy, 1.9)
 
+    /// A draft's files when it switches to another account: copied on the server (Blob/copy) when one sign in reaches
+    /// both accounts, otherwise downloaded and uploaded again. Files that can't be brought along are left out.
+    func carry(_ files: [Outgoing], from: Account, to: Account) async -> [Outgoing] {
+        guard let a = state(for: from), let b = state(for: to), a.id != b.id, !files.isEmpty else { return files }
+        if let client = copier(from: a, to: b), let fromId = a.client.accountId, let toId = b.client.accountId,
+           let copied = try? await client.copyBlobs(files.map(\.blobId), from: fromId, to: toId),
+           files.allSatisfy({ copied[$0.blobId] != nil }) {
+            return files.map { Outgoing(blobId: copied[$0.blobId] ?? $0.blobId, name: $0.name, type: $0.type, size: $0.size) }
+        }
+        var out: [Outgoing] = []
+        for f in files {
+            guard let data = try? await a.client.download(blobId: f.blobId, type: f.type),
+                  let blob = try? await b.client.upload(data, type: f.type) else { continue }
+            out.append(Outgoing(blobId: blob, name: f.name, type: f.type, size: f.size))
+        }
+        return out
+    }
+
     /// The sign in that can reach both accounts, when one can: a server that shares accounts (a shared mailbox, or
     /// two accounts you can both open) lists both in one session, and Email/copy works between them.
     func copier(from source: AccountState, to target: AccountState) -> JMAPClient? {

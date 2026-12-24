@@ -344,7 +344,17 @@ struct ComposeView: View {
                 let parts = key.split(separator: "|").map(String.init)
                 guard parts.count == 2 else { return }
                 let old = identity(draft.account, draft.identityId).map { ComposeDraft.signed(store.signature(for: $0)) } ?? ""
+                let before = draft.account
                 draft.account = store.accounts.first { $0.id == parts[0] }?.account
+                // Files belong to the account they were uploaded to; bring them along (Blob/copy when it can, 1.9).
+                if let before, let after = draft.account, before.id != after.id, !files.isEmpty {
+                    let moving = files
+                    uploading += 1
+                    Task {
+                        files = await store.carry(moving, from: before, to: after)
+                        uploading -= 1
+                    }
+                }
                 draft.identityId = parts[1]
                 let new = identity(draft.account, draft.identityId).map { ComposeDraft.signed(store.signature(for: $0)) } ?? ""
                 if !old.isEmpty, draft.text.contains(old) {
