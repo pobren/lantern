@@ -318,10 +318,10 @@ extension JMAPClient {
     /// What the server offers, in a line, for the Test connection result.
     var serverSummary: String {
         var parts: [String] = []
-        if capabilities[Self.submission] != nil { parts.append(String(localized: "sending")) }
+        if capabilities[Self.submission] != nil { parts.append(String(localized: "sending mail")) }
         if session?.eventSourceUrl != nil { parts.append(String(localized: "live updates")) }
         if capabilities["urn:ietf:params:jmap:vacationresponse"] != nil { parts.append(String(localized: "out of office")) }
-        if capabilities["urn:ietf:params:jmap:contacts"] != nil { parts.append(String(localized: "contacts")) }
+        if capabilities["urn:ietf:params:jmap:contacts"] != nil { parts.append(String(localized: "address books")) }
         if capabilities["https://www.fastmail.com/dev/maskedemail"] != nil || capabilities["urn:ietf:params:jmap:maskedemail"] != nil {
             parts.append(String(localized: "Masked Email"))
         }
