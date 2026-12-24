@@ -152,13 +152,16 @@ extension JMAPClient {
     // MARK: Mailbox/query (RFC 8621 2.3)
 
     /// The server's own folder order: sortAsTree puts each folder straight after its parent, by sortOrder then name,
-    /// as the server's webmail shows them. Returns each folder's place, or nil if the server doesn't offer it.
-    func mailboxOrder() async -> [String: Int]? {
+    /// as the server's webmail shows them. Returns each folder's place and the query state (for Mailbox/queryChanges),
+    /// or nil if the server doesn't offer Mailbox/query.
+    func mailboxOrderWithState() async -> (places: [String: Int], queryState: String?)? {
         guard let acc = accountId else { return nil }
         let sort: [[String: Any]] = [["property": "sortOrder", "isAscending": true], ["property": "name", "isAscending": true]]
         guard let r = try? await call([["Mailbox/query", ["accountId": acc, "sortAsTree": true, "sort": sort], "q"]]),
               let ids = r["q"]?["ids"] as? [String], !ids.isEmpty else { return nil }
-        return Dictionary(ids.enumerated().map { ($1, $0) }, uniquingKeysWith: { a, _ in a })
+        let canChange = (r["q"]?["canCalculateChanges"] as? Bool) ?? false
+        return (Dictionary(ids.enumerated().map { ($1, $0) }, uniquingKeysWith: { a, _ in a }),
+                canChange ? r["q"]?["queryState"] as? String : nil)
     }
 
     /// Some folders by id (after Mailbox/changes), with only `properties` when only the counts changed.
