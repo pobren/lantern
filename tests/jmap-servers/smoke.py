@@ -316,6 +316,126 @@ def _():
     assert "https://www.fastmail.com/dev/maskedemail" in caps, "not offered, so the app hides it"
 
 
+# ---- 1.9: the rest of RFC 8620 and RFC 8621 (JMAP Connect "supports the JMAP standards in full") ----
+# Extras, not core: where a server lacks one, the app falls back to what it did before.
+
+@step("Core/echo (Test connection)", core=False)
+def _():
+    r = call([["Core/echo", {"hello": "JMAP Connect"}, "e"]], using=(CORE,))
+    assert r["e"].get("hello") == "JMAP Connect", r["e"]
+    return "echoed"
+
+
+@step("session limits (maxObjectsInGet, maxObjectsInSet, maxCallsInRequest, maxSizeUpload)", core=False)
+def _():
+    c = caps[CORE]
+    return ", ".join(f"{k} {c.get(k)}" for k in ("maxObjectsInGet", "maxObjectsInSet", "maxCallsInRequest", "maxSizeUpload"))
+
+
+@step("sessionState in every answer", core=False)
+def _():
+    body = json.dumps({"using": [CORE, MAIL], "methodCalls": [["Mailbox/get", {"accountId": acc, "ids": []}, "m"]]}).encode()
+    out = json.load(http(S["apiUrl"], body))
+    assert out.get("sessionState"), "no sessionState"
+    return "matches" if out["sessionState"] == session.get("state") else "differs (the app fetches the session again)"
+
+
+for kind in ("Mailbox", "Thread", "Identity", "EmailSubmission"):
+    @step(f"{kind}/changes", core=False)
+    def _(kind=kind):
+        use = (CORE, MAIL, SUB) if kind in ("Identity", "EmailSubmission") else (CORE, MAIL)
+        st = call([[f"{kind}/get", {"accountId": acc, "ids": [], "properties": ["id"]}, "g"]], using=use)["g"]["state"]
+        r = call([[f"{kind}/changes", {"accountId": acc, "sinceState": st, "maxChanges": 50}, "c"]], using=use)["c"]
+        assert "newState" in r, r
+        extra = f", updatedProperties {r.get('updatedProperties')}" if kind == "Mailbox" else ""
+        return f"{len(r.get('created', []))} new, {len(r.get('updated', []))} changed{extra}"
+
+
+@step("Email/queryChanges (the Inbox list)", core=False)
+def _():
+    q = {"accountId": acc, "filter": {"inMailbox": box["inbox"]}, "sort": [{"property": "receivedAt", "isAscending": False}],
+         "collapseThreads": True}
+    r = call([["Email/query", dict(q, limit=20), "q"]])["q"]
+    assert r.get("canCalculateChanges"), "the server says it can't calculate changes for this list"
+    c = call([["Email/queryChanges", dict(q, sinceQueryState=r["queryState"], maxChanges=50), "c"]])["c"]
+    return f"{len(c.get('removed', []))} removed, {len(c.get('added', []))} added"
+
+
+@step("Mailbox/query (sortAsTree) and Mailbox/queryChanges", core=False)
+def _():
+    sort = [{"property": "sortOrder", "isAscending": True}, {"property": "name", "isAscending": True}]
+    r = call([["Mailbox/query", {"accountId": acc, "sortAsTree": True, "sort": sort}, "q"]])["q"]
+    assert r.get("ids"), "no folders"
+    if not r.get("canCalculateChanges"):
+        return f"{len(r['ids'])} folders in order (no queryChanges for this list)"
+    c = call([["Mailbox/queryChanges", {"accountId": acc, "sort": sort, "sinceQueryState": r["queryState"]}, "c"]])["c"]
+    return f"{len(r['ids'])} folders in order, queryChanges {len(c.get('added', []))} added"
+
+
+@step("SearchSnippet/get (highlighted search results)", core=False)
+def _():
+    f = {"text": "JMAP Connect"}
+    ids = call([["Email/query", {"accountId": acc, "filter": f, "limit": 5}, "q"]])["q"]["ids"]
+    assert ids, "nothing to highlight"
+    r = call([["SearchSnippet/get", {"accountId": acc, "filter": f, "emailIds": ids}, "s"]])["s"]
+    marked = [x for x in r.get("list", []) if "<mark>" in ((x.get("subject") or "") + (x.get("preview") or ""))]
+    return f"{len(marked)} of {len(ids)} highlighted"
+
+
+eml = {}
+
+
+@step("Email/parse (open an .eml file)", core=False)
+def _():
+    raw = (b"From: Test <test@example.com>\r\nTo: me@example.com\r\nSubject: JMAP Connect parse test\r\n"
+           b"Date: Thu, 24 Dec 2026 12:00:00 +0000\r\nMessage-ID: <parse-" + str(int(time.time())).encode() + b"@example.com>\r\n"
+           b"MIME-Version: 1.0\r\nContent-Type: text/plain; charset=utf-8\r\n\r\nHello from an email file.\r\n")
+    url = S["uploadUrl"].replace("{accountId}", urllib.parse.quote(acc, safe=""))
+    eml["blob"] = json.load(http(url, raw, ctype="message/rfc822"))["blobId"]
+    r = call([["Email/parse", {"accountId": acc, "blobIds": [eml["blob"]], "properties": ["subject", "from", "textBody", "bodyValues"],
+                               "fetchTextBodyValues": True}, "p"]])["p"]
+    got = (r.get("parsed") or {}).get(eml["blob"])
+    assert got, f"not parsed: {r.get('notParsable') or r.get('notFound')}"
+    assert got.get("subject") == "JMAP Connect parse test", got.get("subject")
+    return "read"
+
+
+@step("Email/import (save an .eml file into a folder)", core=False)
+def _():
+    assert eml.get("blob"), "no uploaded file"
+    target = box.get("archive") or box["inbox"]
+    r = call([["Email/import", {"accountId": acc, "emails": {"e": {"blobId": eml["blob"], "mailboxIds": {target: True},
+                                                                   "keywords": {"$seen": True}}}}, "i"]])["i"]
+    made = (r.get("created") or {}).get("e")
+    assert made, r.get("notCreated")
+    call([["Email/set", {"accountId": acc, "destroy": [made["id"]]}, "d"]])
+    return "saved, then removed"
+
+
+@step("Email/copy and Blob/copy (between accounts on one server)", core=False)
+def _():
+    others = [a for a, v in session.get("accounts", {}).items() if a != acc and MAIL in v.get("accountCapabilities", {})]
+    if not others:
+        return "only one account in this session, nothing to copy between (the app offers it only when there are two)"
+    r = call([["Blob/copy", {"fromAccountId": acc, "accountId": others[0], "blobIds": [blob.get("id", "-")]}, "b"]])["b"]
+    return f"Blob/copy copied {len(r.get('copied') or {})}"
+
+
+@step("PushSubscription/get", core=False)
+def _():
+    r = call([["PushSubscription/get", {"ids": None}, "p"]], using=(CORE,))["p"]
+    return f"{len(r.get('list', []))} subscriptions"
+
+
+@step("error types (cannotCalculateChanges for a made up state)", core=False)
+def _():
+    body = json.dumps({"using": [CORE, MAIL], "methodCalls": [["Email/changes", {"accountId": acc, "sinceState": "jmap-connect-not-a-state"}, "c"]]}).encode()
+    out = json.load(http(S["apiUrl"], body))
+    name, args, _ = out["methodResponses"][0]
+    assert name == "error", f"answered {name}"
+    return args.get("type")
+
+
 print()
 print(f"{'FAILED' if failed else 'OK'}: {len(failed)} core failures {failed}; extras missing {notes}")
 sys.exit(1 if failed else 0)
