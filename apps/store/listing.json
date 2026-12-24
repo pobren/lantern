@@ -28,7 +28,7 @@
       "APP_DESKTOP": "mac-"
     }
   },
-  "build": "399",
+  "build": "409",
   "keepScreenshots": true,
   "whatsNew": "Faster emails, clearer conversations and AI apps on the Mac.\n\n• Emails now load faster as you flick through them\n• Conversations show who is in them and how many emails there are. You can turn grouping off in Settings, Reading\n• Earlier emails in a conversation show as tidy cards\n• Copy a sign in code with one tap\n• Translate emails written in another language\n• Summarise a whole conversation with Apple Intelligence\n• Drag to reorder folders, labels and toolbar buttons in Settings\n• Press Delete on a keyboard to delete the selected email\n• Turn off the sound when sending (iPhone)\n• See what each masked email is for, right beside the To address, with a warning if the sender doesn't match the site you made it for\n• On the Mac, let Claude and other AI apps read your email and write drafts. It's off until you turn it on in Settings, Reading"
 }
