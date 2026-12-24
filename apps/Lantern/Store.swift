@@ -1099,6 +1099,41 @@ final class Store: ObservableObject {
     /// - Archive (keepLabels) only takes the Inbox label off, and files it in Archive when nothing else is left.
     /// - Any other move swaps the label you're looking at for the new one and keeps the rest.
     /// With folders an email is only ever in one mailbox, so all three come out the same as a plain move.
+    // MARK: Between accounts on the same server (Email/copy, 1.9)
+
+    /// The sign in that can reach both accounts, when one can: a server that shares accounts (a shared mailbox, or
+    /// two accounts you can both open) lists both in one session, and Email/copy works between them.
+    func copier(from source: AccountState, to target: AccountState) -> JMAPClient? {
+        guard source.id != target.id, !isSample(source), !isSample(target),
+              let from = source.client.accountId, let to = target.client.accountId, from != to else { return nil }
+        if source.client.reachableAccounts.contains(where: { $0.id == to && !$0.readOnly }) { return source.client }
+        if target.client.reachableAccounts.contains(where: { $0.id == from }) && !(target.client.reachableAccounts.first { $0.id == to }?.readOnly ?? false) {
+            return target.client
+        }
+        return nil
+    }
+
+    /// Copies (or moves) a conversation's emails in their folder into a folder of another account on the same server.
+    func copyAcross(_ item: Item, to target: AccountState, box: Mailbox, move: Bool) async {
+        guard let s = state(for: item.account), let client = copier(from: s, to: target),
+              let fromAccount = s.client.accountId, let toAccount = target.client.accountId else { return }
+        let here = source(for: item, in: s)?.id
+        var ids = [item.email.id]
+        if let thread = try? await s.client.thread(item.email.threadId) {
+            let inFolder = thread.filter { e in here.map { e.mailboxIds[$0] == true } ?? true }.map(\.id)
+            if !inFolder.isEmpty { ids = inFolder }
+        }
+        do {
+            try await client.copyEmails(ids, from: fromAccount, to: toAccount, into: box.id, move: move)
+            if move, selection == item.id { selection = nil }
+            await load(s)
+            await load(target)
+            await reloadList(quietly: true)
+        } catch {
+            report(s, error)
+        }
+    }
+
     func move(_ item: Item, to target: Mailbox, also extra: [String: Any] = [:], keepLabels: Bool = false) async {
         guard let s = state(for: item.account), let from = source(for: item, in: s), from.id != target.id else { return }
         var thread: [Email]

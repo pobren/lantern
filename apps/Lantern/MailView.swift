@@ -927,6 +927,25 @@ struct MoveMenu: View {
                         Task { await store.move(item, to: entry.box) }
                     }
                 }
+                // Other accounts on the same server that this sign in can reach (Email/copy, 1.9).
+                let others = store.accounts.filter { store.copier(from: s, to: $0) != nil }
+                if !others.isEmpty {
+                    Divider()
+                    ForEach(others) { other in
+                        Menu {
+                            ForEach(other.tree) { entry in
+                                Menu(String(repeating: "  ", count: entry.depth) + entry.box.name) {
+                                    Button { Task { await store.copyAcross(item, to: other, box: entry.box, move: true) } } label: {
+                                        Label("Move here", systemImage: "folder")
+                                    }
+                                    Button { Task { await store.copyAcross(item, to: other, box: entry.box, move: false) } } label: {
+                                        Label("Copy here", systemImage: "doc.on.doc")
+                                    }
+                                }
+                            }
+                        } label: { Label(other.account.label, systemImage: "person.crop.circle") }
+                    }
+                }
             }
         } label: { Label("Move to", systemImage: "folder") }
         .sheet(isPresented: $finding) {

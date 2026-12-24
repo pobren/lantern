@@ -401,6 +401,9 @@ struct SettingsView: View {
     @State private var masking: AccountState?
     @State private var away: AccountState?
     @State private var removing: AccountState?
+    /// Test connection (1.9, Core/echo): which account is being tested, and what it found.
+    @State private var testing: String?
+    @State private var tested: (title: String, message: String)?
     #if os(macOS)
     @State private var pane: MacPane? = .notifications
     #endif
@@ -796,12 +799,25 @@ struct SettingsView: View {
                     Text(s.account.kindName).font(.caption).foregroundStyle(.secondary)
                 }
                 Spacer()
+                if testing == s.id {
+                    ProgressView().controlSize(.small)
+                } else if s.account.kind != Demo.kind {
+                    Button { test(s) } label: { Label("Test connection", systemImage: "antenna.radiowaves.left.and.right") }
+                    .labelStyle(.iconOnly).buttonStyle(.borderless)
+                    .help("Test connection")
+                    .accessibilityLabel("Test connection for \(s.account.label)")
+                }
                 Button(role: .destructive) { removing = s } label: { Label("Remove", systemImage: "minus.circle") }
                 .labelStyle(.iconOnly).buttonStyle(.borderless).foregroundStyle(.red)
                 .accessibilityLabel("Remove \(s.account.label)")
             }
         }
         Color.clear.frame(height: 0)
+            .alert(tested?.title ?? "", isPresented: Binding(get: { tested != nil }, set: { if !$0 { tested = nil } })) {
+                Button("OK", role: .cancel) { tested = nil }
+            } message: {
+                Text(tested?.message ?? "")
+            }
             .confirmationDialog("Remove \(removing?.account.label ?? "this account")?",
                                 isPresented: Binding(get: { removing != nil }, set: { if !$0 { removing = nil } }),
                                 titleVisibility: .visible) {
@@ -816,6 +832,21 @@ struct SettingsView: View {
         Button { adding = .fastmail } label: { Label("Add a Fastmail account", systemImage: "plus.circle.fill") }
         if ServerKind.otherProviders {
             Button { addingOther = true } label: { Label("Add another JMAP provider", systemImage: "server.rack") }
+        }
+    }
+
+    /// Signs in afresh and bounces a message off the server (Core/echo), then says plainly how it went.
+    private func test(_ s: AccountState) {
+        testing = s.id
+        Task {
+            let r = await s.client.testConnection()
+            testing = nil
+            if r.ok {
+                let offers = r.server.isEmpty ? "" : String(localized: " Your server offers \(r.server).")
+                tested = (String(localized: "Connected"), String(localized: "\(s.account.label) answered in \(r.milliseconds) ms.") + offers)
+            } else {
+                tested = (String(localized: "Couldn't connect"), r.detail ?? String(localized: "Your mail server didn't answer."))
+            }
         }
     }
 
