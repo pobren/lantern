@@ -112,6 +112,32 @@ extension Text {
         }
         return Text(a)
     }
+
+    /// The server's search snippet (RFC 8621 SearchSnippet): HTML escaped text with <mark> around each match,
+    /// shown with the same highlight as matches the app finds itself.
+    static func marked(_ html: String) -> Text {
+        var a = AttributedString()
+        var rest = Substring(html)
+        func plain(_ s: Substring) -> String {
+            var t = String(s)
+            for (from, to) in [("&lt;", "<"), ("&gt;", ">"), ("&quot;", "\""), ("&#39;", "'"), ("&apos;", "'"), ("&nbsp;", " "), ("&amp;", "&")] {
+                t = t.replacingOccurrences(of: from, with: to)
+            }
+            return t
+        }
+        while let open = rest.range(of: "<mark>", options: .caseInsensitive) {
+            a += AttributedString(plain(rest[rest.startIndex..<open.lowerBound]))
+            let after = rest[open.upperBound...]
+            let close = after.range(of: "</mark>", options: .caseInsensitive)
+            var hit = AttributedString(plain(after[after.startIndex..<(close?.lowerBound ?? after.endIndex)]))
+            hit.inlinePresentationIntent = .stronglyEmphasized
+            hit.foregroundColor = Look.accent
+            a += hit
+            rest = close.map { after[$0.upperBound...] } ?? after[after.endIndex...]
+        }
+        a += AttributedString(plain(rest))
+        return Text(a)
+    }
 }
 
 /// One suggestion under the search box.

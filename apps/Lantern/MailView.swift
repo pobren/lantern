@@ -586,7 +586,8 @@ struct MessageList: View {
                     }
                     Row(item: item, showAccount: store.accounts.count > 1 && (store.folder == .allInboxes || store.searchingAllMail),
                         place: store.searchingAllMail ? store.place(of: item) : nil, query: query,
-                        thread: Conversations.grouped ? store.conversationInfo[Conversations.key(item)] : nil)
+                        thread: Conversations.grouped ? store.conversationInfo[Conversations.key(item)] : nil,
+                        snippet: query == nil ? nil : store.snippets[item.id])
                 }
                     .contentShape(Rectangle())
                     // Found by the tap test that runs before every TestFlight build (TapTest/TapTest.swift).
@@ -820,6 +821,8 @@ struct Row: View {
     var query: SearchQuery? = nil
     /// Who's in the conversation and how many emails it holds, once the store has counted them.
     var thread: Conversations.Info? = nil
+    /// While searching: the server's highlighted subject and preview (SearchSnippet/get), when it gives them.
+    var snippet: SearchSnippet? = nil
     @AppStorage(ListStyle.key) private var style = ListStyle.comfortable
 
     private var compact: Bool { style == .compact }
@@ -861,14 +864,14 @@ struct Row: View {
                         .foregroundStyle(e.isUnread ? Look.accent : .secondary)
                 }
                 HStack(spacing: 6) {
-                    Text.highlighting(e.title, query?.highlights ?? [])
+                    (snippet?.subject.map(Text.marked) ?? Text.highlighting(e.title, query?.highlights ?? []))
                         .font(Look.size(14, weight: e.isUnread ? .medium : .regular))
                         .lineLimit(1)
                     Spacer(minLength: 0)
                     LabelChips(email: e, small: true).layoutPriority(-1)
                 }
                 if !compact {
-                    Text.highlighting(e.preview ?? "", query?.highlights ?? [])
+                    (snippet?.preview.map(Text.marked) ?? Text.highlighting(e.preview ?? "", query?.highlights ?? []))
                         .font(Look.size(13.5))
                         .foregroundStyle(.secondary)
                         .lineLimit(2)

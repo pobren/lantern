@@ -692,11 +692,14 @@ final class Store: ObservableObject {
         var items: [Item] = []
         var reached = false
         let query = SearchQuery(words)
+        /// The search filter used for each account, to ask the server which words matched (SearchSnippet/get).
+        var searched: [String: [String: Any]] = [:]
         if !words.isEmpty && scope == .allMail {
             for s in shownAccounts {
                 let skip = [s.box("trash")?.id, s.box("junk")?.id].compactMap { $0 }
                 let base: [String: Any] = skip.isEmpty ? [:] : ["inMailboxOtherThan": skip]
                 let filter = narrowed(query.filter(adding: base))
+                searched[s.id] = filter
                 do {
                     items += try await s.client.emails(filter: filter, limit: listLimit).map { Item(account: s.account, email: $0) }
                     reached = true
@@ -712,6 +715,7 @@ final class Store: ObservableObject {
                     for s in shownAccounts {
                         guard let inbox = s.box("inbox") else { continue }
                         let filter = narrowed(words.isEmpty ? ["inMailbox": inbox.id] : query.filter(adding: ["inMailbox": inbox.id]))
+                        if !words.isEmpty { searched[s.id] = filter }
                         do {
                             items += try await s.client.emails(filter: filter, limit: listLimit).map { Item(account: s.account, email: $0) }
                             reached = true
@@ -721,6 +725,7 @@ final class Store: ObservableObject {
             case .mailbox(let accountId, let boxId):
                 guard let s = state(id: accountId) else { break }
                 let filter = narrowed(words.isEmpty ? ["inMailbox": boxId] : query.filter(adding: ["inMailbox": boxId]))
+                if !words.isEmpty { searched[s.id] = filter }
                 do {
                     items = try await s.client.emails(filter: filter, limit: listLimit).map { Item(account: s.account, email: $0) }
                     reached = true
@@ -737,6 +742,24 @@ final class Store: ObservableObject {
         list = shown.sorted { $0.email.date > $1.email.date }
         mayHaveMore = items.count >= listLimit
         await remember(items)
+        await highlight(shown, filters: searched, stillCurrent: current)
+    }
+
+    /// Search results: the server's own highlighted subject and preview (SearchSnippet/get), which also catch
+    /// matches the app can't see itself, such as words found only in the body.
+    @Published var snippets: [String: SearchSnippet] = [:]
+
+    private func highlight(_ items: [Item], filters: [String: [String: Any]], stillCurrent: () -> Bool) async {
+        guard !filters.isEmpty else { if !snippets.isEmpty { snippets = [:] }; return }
+        var found: [String: SearchSnippet] = [:]
+        for (accountId, filter) in filters {
+            guard let s = state(id: accountId), !isSample(s) else { continue }
+            let ids = items.filter { $0.account.id == accountId }.map(\.email.id)
+            for (emailId, snippet) in await s.client.searchSnippets(filter: filter, emailIds: ids) {
+                found[accountId + "/" + emailId] = snippet
+            }
+        }
+        if stillCurrent() { snippets = found }
     }
 
     /// Searches saved mail as you type, before anything goes to the server.
