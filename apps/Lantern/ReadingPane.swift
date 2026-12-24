@@ -120,7 +120,11 @@ struct ReadingPane: View {
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(spacing: 8) {
                         ForEach(files) { a in
-                            Button { Task { preview = await store.file(a, account: item.account) } } label: {
+                            Button {
+                                // A forwarded email opens as an email, not as a file (Email/parse, 1.9).
+                                if EmailFiles.isEmail(a) { EmailFiles.shared.open = EmailFileRequest(account: item.account, source: .blob(a.blobId)) }
+                                else { Task { preview = await store.file(a, account: item.account) } }
+                            } label: {
                                 Label { (Text("\(a.name)  ") + Text(a.sizeText).foregroundColor(.secondary)).lineLimit(1) }
                                     icon: { Image(systemName: a.icon) }
                                     .font(Look.size(12.5))

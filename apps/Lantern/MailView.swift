@@ -180,7 +180,12 @@ struct RootView: View {
             store.search = words
             Task { await store.reloadList() }
         }
-        .onOpenURL { url in _ = MailLinks.shared.open(url, store: store) }
+        .onOpenURL { url in
+            // An email file (.eml) opened from Files or Finder: the mail server reads it (Email/parse, 1.9).
+            if EmailFiles.isEmail(url) { EmailFiles.shared.openFile(url, store: store) }
+            else { _ = MailLinks.shared.open(url, store: store) }
+        }
+        .modifier(EmailFileSheet())
         #if os(macOS)
         // Mail links open a new email in this window rather than a second main window.
         .handlesExternalEvents(preferring: ["mailto"], allowing: ["*"])

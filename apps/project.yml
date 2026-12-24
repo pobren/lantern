@@ -56,6 +56,14 @@ targets:
           - CFBundleURLName: dev.paulobrien.lantern.mailto
             CFBundleTypeRole: Editor
             CFBundleURLSchemes: [mailto]
+        # Email files (.eml) open in JMAP Connect from Files and Finder (1.9, Email/parse). Alternate, so Apple Mail
+        # stays the default for them unless the person picks JMAP Connect.
+        CFBundleDocumentTypes:
+          - CFBundleTypeName: Email message
+            CFBundleTypeRole: Viewer
+            LSHandlerRank: Alternate
+            LSItemContentTypes: [com.apple.mail.email, public.email-message]
+        LSSupportsOpeningDocumentsInPlace: false
         # Emails still link pictures over plain http; let the email viewer (only) load them like any mail app.
         NSAppTransportSecurity:
           NSAllowsArbitraryLoadsInWebContent: true
