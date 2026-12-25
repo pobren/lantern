@@ -777,6 +777,45 @@ final class JMAPClient: @unchecked Sendable {
         }
     }
 
+    /// Deletes emails for good, the way Empty Bin does on the web (George, community, 25 Dec 2026). Unlike `destroy`
+    /// it says when the server refused any of them, so the app can tell you instead of quietly leaving them.
+    func destroyForGood(_ ids: [String]) async throws {
+        guard let acc = accountId, !ids.isEmpty else { return }
+        for start in stride(from: 0, to: ids.count, by: maxObjectsInSet) {
+            let part = Array(ids[start..<min(start + maxObjectsInSet, ids.count)])
+            let r = try await call([["Email/set", ["accountId": acc, "destroy": part], "d"]])
+            if let failed = r["d"]?["notDestroyed"] as? [String: Any], let first = failed.values.first as? [String: Any] {
+                throw JMAPError.method(first["type"] as? String ?? "notDestroyed", first["description"] as? String)
+            }
+        }
+    }
+
+    /// Every email in one folder, with the folders each is in, a page at a time (for emptying the Bin or Spam).
+    func emailsIn(mailbox id: String) async throws -> [(id: String, mailboxIds: [String: Bool])] {
+        guard let acc = accountId else { throw JMAPError.missing("an account") }
+        let page = min(maxObjectsInGet, 500)
+        var out: [(id: String, mailboxIds: [String: Bool])] = []
+        var position = 0
+        for _ in 0..<200 {
+            let r = try await call([
+                ["Email/query", ["accountId": acc, "filter": ["inMailbox": id], "collapseThreads": false,
+                                 "position": position, "limit": page], "q"],
+                ["Email/get", ["accountId": acc, "#ids": ["resultOf": "q", "name": "Email/query", "path": "/ids"],
+                               "properties": ["id", "mailboxIds"]], "g"]
+            ])
+            let ids = (r["q"]?["ids"] as? [String]) ?? []
+            let list = (r["g"]?["list"] as? [[String: Any]]) ?? []
+            for e in list {
+                guard let eid = e["id"] as? String else { continue }
+                out.append((eid, (e["mailboxIds"] as? [String: Bool]) ?? [id: true]))
+            }
+            position += ids.count
+            if ids.isEmpty || ids.count < page { break }
+            if let total = (r["q"]?["total"] as? NSNumber)?.intValue, position >= total { break }
+        }
+        return out
+    }
+
     /// The email as JMAP wants it, ready to save in Drafts (and, when sending, to submit).
     private func message(from identity: Identity, as address: String?, to: [EmailAddress], cc: [EmailAddress], bcc: [EmailAddress], subject: String, text: String,
                          inReplyTo: String?, references: [String], attachments: [Outgoing], drafts: String,

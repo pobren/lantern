@@ -208,6 +208,8 @@ struct RootView: View {
         .overlay(alignment: .bottom) {
             UndoMoveBar()
         }
+        // Deleting for good (in the Bin) and Empty Bin ask here first (DeleteForGood.swift).
+        .modifier(ForGoodQuestion())
         // A Focus changed which accounts show: redraw and reload the list.
         .onReceive(NotificationCenter.default.publisher(for: FocusAccounts.changed)) { _ in
             store.objectWillChange.send()
@@ -503,6 +505,9 @@ struct FolderRow: View {
             if SidebarLayout.shared.canMove(box, by: 1, in: state) {
                 Button { SidebarLayout.shared.move(box, by: 1, in: state) } label: { Label("Move down", systemImage: "arrow.down") }
             }
+            if store.canEmpty(box) {
+                Button(role: .destructive) { store.askToEmpty(box, in: state) } label: { Label(String(localized: "Empty \(box.name)"), systemImage: "trash.slash") }
+            }
             if box.role != "inbox" {
                 Button { SidebarLayout.shared.setHidden(box, account: state.id, true) } label: { Label("Hide from sidebar", systemImage: "eye.slash") }
             }
@@ -716,6 +721,7 @@ struct MessageList: View {
             Task { if words.isEmpty { await store.reloadList() } else { await store.searchSaved() } }
         }
         .safeAreaInset(edge: .top, spacing: 0) { PausedBar() }
+        .safeAreaInset(edge: .top, spacing: 0) { EmptyFolderBar() }
         .safeAreaInset(edge: .bottom, spacing: 0) {
             if store.selecting { SelectionBar() }
             else if store.offline || store.outbox > 0 { OfflineBar() }

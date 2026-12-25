@@ -26,7 +26,14 @@ extension Store {
         await bulkMove({ $0 == 1 ? String(localized: "Archived 1 conversation") : String(localized: "Archived \($0) conversations") }) { await self.archive($0) }
     }
 
+    /// Picked conversations already in the Bin are deleted for good after asking once; the rest go to the Bin.
     func bulkDelete() async {
+        let binned = pickedItems.filter { inBin($0) }
+        if !binned.isEmpty {
+            picked.subtract(binned.map(\.id))
+            forGood = .conversations(binned)
+            if picked.isEmpty { endSelecting(); return }
+        }
         await bulkMove({ $0 == 1 ? String(localized: "Deleted 1 conversation") : String(localized: "Deleted \($0) conversations") }) { await self.delete($0) }
     }
 
