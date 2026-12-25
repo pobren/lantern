@@ -79,8 +79,6 @@ targets:
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_KEY_CFBundleDisplayName: JMAP Connect
         INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.productivity
-        # iPhone and iPad copy an opened .eml in rather than editing it in place (the Mac refuses this key).
-        "INFOPLIST_KEY_LSSupportsOpeningDocumentsInPlace[sdk=iphone*]": NO
         INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: NO
         INFOPLIST_KEY_UILaunchScreen_Generation: YES
         INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
