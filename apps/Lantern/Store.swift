@@ -133,6 +133,8 @@ final class Store: ObservableObject {
 
     @Published var accounts: [AccountState] = []
     @Published var problem: String?
+    /// Waiting for a yes before deleting for good: conversations in the Bin, or a whole Bin or Spam folder.
+    @Published var forGood: ForGood?
 
     // The middle column.
     @Published var folder: Folder = .allInboxes
@@ -1070,13 +1072,74 @@ final class Store: ObservableObject {
         await move(item, to: archive, keepLabels: true)
     }
 
+    /// Delete moves a conversation to the Bin. One that's already in the Bin is deleted for good, after asking
+    /// (George, community, 25 Dec 2026: it used to say it was already in the bin, with no way to get rid of it).
     func delete(_ item: Item) async {
         guard let s = state(for: item.account), let trash = s.box("trash") else { return }
         if source(for: item, in: s)?.id == trash.id {
-            problem = "That conversation is already in the bin."
+            forGood = .conversations([item])
             return
         }
         await move(item, to: trash)
+    }
+
+    /// Whether you're looking at this conversation in the Bin, where Delete means delete for good.
+    func inBin(_ item: Item) -> Bool {
+        guard let s = state(for: item.account), let trash = s.box("trash") else { return false }
+        return source(for: item, in: s)?.id == trash.id
+    }
+
+    /// The folder on screen, when it's one folder of one account.
+    var shownBox: (state: AccountState, box: Mailbox)? {
+        guard case .mailbox(let a, let id) = folder, let s = state(id: a), let box = s.box(id: id) else { return nil }
+        return (s, box)
+    }
+
+    /// Deletes these conversations' emails in the Bin for good. An email that also has another label (Fastmail with
+    /// labels) only leaves the Bin, so nothing filed elsewhere is lost.
+    func deleteForGood(_ items: [Item]) async {
+        for (accountId, group) in Dictionary(grouping: items, by: { $0.account.id }) {
+            guard let s = state(id: accountId), let trash = s.box("trash") else { continue }
+            var gone: [String] = []
+            var keep: [String: [String: Any]] = [:]
+            for item in group {
+                var thread = (try? await s.client.thread(item.email.threadId)) ?? []
+                if thread.isEmpty { thread = [item.email] }
+                for e in thread where e.mailboxIds[trash.id] == true {
+                    if e.mailboxIds.contains(where: { $0.key != trash.id && $0.value }) {
+                        keep[e.id] = ["mailboxIds/\(trash.id)": NSNull()]
+                    } else {
+                        gone.append(e.id)
+                    }
+                }
+                takeOut(item)
+            }
+            do {
+                try await s.client.destroyForGood(gone)
+                if !keep.isEmpty { try await s.client.update(keep) }
+            } catch {
+                report(s, error)
+            }
+            await load(s)
+        }
+        await reloadList(quietly: true)
+    }
+
+    /// Empty Bin (or Spam): deletes every email in the folder for good, as Fastmail's web app does.
+    func empty(_ box: Mailbox, in s: AccountState) async {
+        do {
+            let all = try await s.client.emailsIn(mailbox: box.id)
+            let gone = all.filter { e in !e.mailboxIds.contains { $0.key != box.id && $0.value } }.map(\.id)
+            let keep = Dictionary(uniqueKeysWithValues: all.filter { e in e.mailboxIds.contains { $0.key != box.id && $0.value } }
+                .map { ($0.id, ["mailboxIds/\(box.id)": NSNull()] as [String: Any]) })
+            if case .mailbox(let a, let id) = folder, a == s.id, id == box.id { list = []; selection = nil }
+            try await s.client.destroyForGood(gone)
+            if !keep.isEmpty { try await s.client.update(keep) }
+        } catch {
+            report(s, error)
+        }
+        await load(s)
+        await reloadList(quietly: true)
     }
 
     /// Whether you're looking at this conversation in Spam, so the button offers Not spam instead.
