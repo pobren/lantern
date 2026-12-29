@@ -445,6 +445,7 @@ final class Store: ObservableObject {
             if let inbox = state.box("inbox") {
                 try await syncInbox(state, inbox: inbox.id)
                 await sweepKeepOut(state)
+                await autoSort(state)
                 Notifier.newMail(in: await alertMail(state, inbox: inbox.id), account: state.account)
             }
             problem = nil

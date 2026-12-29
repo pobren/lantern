@@ -215,6 +215,8 @@ struct ReadingPane: View {
                     .padding(.horizontal, 22).padding(.bottom, 8)
             }
 
+            AutoSortBar(item: item)
+
             if let code = signInCode {
                 SignInCodeBar(code: code)
                     .padding(.horizontal, 22).padding(.bottom, 8)
