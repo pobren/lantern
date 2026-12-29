@@ -425,7 +425,7 @@ struct AutoSortView: View {
                     HStack(alignment: .top) {
                         VStack(alignment: .leading, spacing: 2) {
                             Text(m.subject).lineLimit(1)
-                            Text("\(m.senderName) to \(m.folderName)").font(.caption).foregroundStyle(.secondary).lineLimit(1)
+                            Text("\(m.senderName), moved to \(m.folderName)").font(.caption).foregroundStyle(.secondary).lineLimit(1)
                             if !m.reason.isEmpty { Text(m.reason).font(.caption).foregroundStyle(.secondary).lineLimit(2) }
                         }
                         Spacer()
