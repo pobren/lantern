@@ -362,7 +362,7 @@ private struct SenderRow: Identifiable {
     let state: AccountState
     let sender: String
     let folder: String
-    var id: String { state.id + "/" + sender }
+    let id: String
 }
 
 struct AutoSortView: View {
@@ -394,7 +394,7 @@ struct AutoSortView: View {
 
     @ViewBuilder private var remembered: some View {
         let rows = store.accounts.flatMap { s in
-            (auto.saved.senders[s.id] ?? [:]).sorted { $0.key < $1.key }.map { SenderRow(state: s, sender: $0.key, folder: $0.value) }
+            (auto.saved.senders[s.id] ?? [:]).sorted { $0.key < $1.key }.map { SenderRow(state: s, sender: $0.key, folder: $0.value, id: s.id + "/" + $0.key) }
         }
         if !rows.isEmpty {
             Section {
