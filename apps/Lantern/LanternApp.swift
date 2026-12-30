@@ -23,6 +23,9 @@ struct LanternApp: App {
 
     init() {
         UNUserNotificationCenter.current().delegate = NotificationDelegate.shared
+        #if os(macOS)
+        MCPServer.shared.startIfOn(Store.app)
+        #endif
         #if os(iOS)
         AlertActions.register()
         #endif

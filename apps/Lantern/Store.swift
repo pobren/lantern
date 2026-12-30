@@ -130,7 +130,15 @@ final class Store: ObservableObject {
 
     // The middle column.
     @Published var folder: Folder = .allInboxes
-    @Published var list: [Item] = [] { didSet { LabelBook.shared.saw(list.map(\.email)) } }
+    @Published var list: [Item] = [] {
+        didSet {
+            LabelBook.shared.saw(list.map(\.email))
+            if Conversations.grouped { Task { await fillConversations() } }
+        }
+    }
+    /// Who's in each conversation in the list and how many emails it holds, by Conversations.key.
+    @Published var conversationInfo: [String: Conversations.Info] = [:]
+    private var conversationAsked = Set<String>()
     @Published var listLoading = false
     @Published var search = ""
     /// Where a search looks: every folder (apart from Bin and Spam) in every account, or just the folder on screen.
@@ -661,7 +669,40 @@ final class Store: ObservableObject {
     // MARK: Reading
 
     private var pages: [String: (html: String, attachments: [Attachment])] = [:]
-    func clearPages() { pages = [:] }
+    private var pageLoads: [String: Task<(html: String, attachments: [Attachment])?, Never>] = [:]
+    /// The last conversation seen for each thread, shown at once next time while a fresh copy is fetched.
+    private var conversations: [String: [Email]] = [:]
+    private var warming: Task<Void, Never>?
+    func clearPages() { pages = [:]; conversations = [:] }
+
+    /// Fills in who's in each conversation on screen and how many emails it holds (Paul, 19 Dec 2026), one request
+    /// per account for the conversations not counted yet. A new reply changes the newest email, so it's counted again.
+    func fillConversations() async {
+        let wanted = list.filter { !conversationAsked.contains(Conversations.key($0)) }
+        guard !wanted.isEmpty, !offline else { return }
+        conversationAsked.formUnion(wanted.map { Conversations.key($0) })
+        for (accountId, items) in Dictionary(grouping: wanted, by: { $0.account.id }) {
+            guard let s = accounts.first(where: { $0.id == accountId }) else { continue }
+            // A few conversations at a time, so a long conversation can't push one request past a server's limit.
+            let ids = Array(Set(items.map(\.email.threadId)))
+            var found: [String: [Email]] = [:]
+            for start in stride(from: 0, to: ids.count, by: 20) {
+                if let part = try? await s.client.threads(Array(ids[start..<min(start + 20, ids.count)])) {
+                    found.merge(part) { a, _ in a }
+                }
+            }
+            let trash = s.box("trash")?.id
+            let mine = Set(s.identities.map { $0.email.lowercased() })
+            for item in items where found[item.email.threadId] != nil {
+                let emails = (found[item.email.threadId] ?? []).filter { e in
+                    !e.isDraft && (trash == nil || e.mailboxIds.keys.contains { $0 != trash })
+                }
+                conversationInfo[Conversations.key(item)] = Conversations.Info(emails: emails, mine: mine)
+            }
+        }
+    }
+
+    func knownConversation(_ item: Item) -> [Email]? { conversations[item.account.id + "/" + item.email.threadId] }
 
     func conversation(_ item: Item) async -> [Email] {
         guard let s = state(for: item.account) else { return [item.email] }
@@ -678,7 +719,9 @@ final class Store: ObservableObject {
         let trash = s.box("trash")?.id
         let lookingInTrash = source(for: item, in: s)?.role == "trash"
         let shown = all.filter { e in !e.isDraft && (lookingInTrash || trash == nil || e.mailboxIds.keys.contains { $0 != trash }) }
-        return shown.isEmpty ? [item.email] : shown
+        let result = shown.isEmpty ? [item.email] : shown
+        conversations[item.account.id + "/" + item.email.threadId] = result
+        return result
     }
 
     /// The email laid out as its sender designed it, plus its attachments.
@@ -710,9 +753,46 @@ final class Store: ObservableObject {
         return u?.any == true ? u : nil
     }
 
+    /// The email as its sender designed it. Asked for twice at once (the reading pane and the background warm up),
+    /// it's fetched only once.
     func page(_ email: Email, account: Account) async -> (html: String, attachments: [Attachment])? {
         let key = account.id + "/" + email.id
         if let cached = pages[key] { return cached }
+        if let running = pageLoads[key] { return await running.value }
+        let load = Task { await self.fetchPage(email, account: account, key: key) }
+        pageLoads[key] = load
+        let page = await load.value
+        pageLoads[key] = nil
+        return page
+    }
+
+    /// What can be shown this instant, without asking the server: the copy in memory, or the one saved on the device
+    /// (which may be missing pictures sent inside the email until the fresh copy arrives).
+    func quickPage(_ email: Email, account: Account) async -> (html: String, attachments: [Attachment])? {
+        let key = account.id + "/" + email.id
+        if let cached = pages[key] { return cached }
+        guard let s = state(for: account), !isSample(s), let saved = await cache.page(email.id, account: account.id),
+              !saved.html.isEmpty else { return nil }
+        return (saved.html, saved.attachments)
+    }
+
+    /// Faster flicking (Paul, 19 Dec 2026): while you read one email, the next few in the list (and the one before)
+    /// are fetched quietly, conversation and all, so opening them is instant. Not offline or on mobile data.
+    func warmNeighbours(of item: Item) {
+        guard !offline, network?.metered != true, let i = list.firstIndex(where: { $0.id == item.id }) else { return }
+        let around = [i + 1, i + 2, i + 3, i - 1].filter { list.indices.contains($0) }.map { list[$0] }
+        warming?.cancel()
+        warming = Task {
+            for n in around {
+                if Task.isCancelled { return }
+                async let page = self.page(n.email, account: n.account)
+                async let talk = self.conversation(n)
+                _ = await (page, talk)
+            }
+        }
+    }
+
+    private func fetchPage(_ email: Email, account: Account, key: String) async -> (html: String, attachments: [Attachment])? {
         guard let s = state(for: account) else { return nil }
         let saved = isSample(s) ? nil : await cache.page(email.id, account: account.id)
         if let saved, saved.complete {

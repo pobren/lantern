@@ -32,6 +32,10 @@ struct MaskedAddress: Codable, Identifiable, Hashable {
 extension JMAPClient {
     static let masked = "https://www.fastmail.com/dev/maskedemail"
 
+    /// Whether the server offers Masked Email: Fastmail always, and any other server that advertises the same
+    /// capability (Stalwart has a MaskedEmail object too), such as Kagi Mail if it turns it on (Mike, 21 Dec 2026).
+    var canMasked: Bool { capabilities[Self.masked] != nil }
+
     private var maskedAccount: String? { session?.primaryAccounts[Self.masked] ?? accountId }
 
     func maskedAddresses() async throws -> [MaskedAddress] {
@@ -153,6 +157,7 @@ struct MaskedEmailView: View {
             if needsTurnOn {
                 MaskedTurnOnView(state: state) { got in
                     list = got
+                    MaskedBook.shared.store(got, account: state.id)
                     usesOwnKey = true
                     client = MaskedKey.token(state).map(MaskedKey.client)
                     problem = nil
@@ -220,6 +225,7 @@ struct MaskedEmailView: View {
                 if let client {
                     NewMaskedView(client: client) { made in
                         list.insert(made, at: 0)
+                        MaskedBook.shared.changed(made, account: state.id)
                         copy(made.email)
                         UserDefaults.standard.set(true, forKey: GetStarted.maskedKey)
                     }
@@ -259,6 +265,7 @@ struct MaskedEmailView: View {
             let c = MaskedKey.client(key)
             do {
                 list = try await c.maskedAddresses()
+                MaskedBook.shared.store(list, account: state.id)
                 client = c
                 usesOwnKey = true
                 problem = nil
@@ -281,6 +288,7 @@ struct MaskedEmailView: View {
                 return
             }
             list = try await state.client.maskedAddresses()
+            MaskedBook.shared.store(list, account: state.id)
             client = state.client
             problem = nil
         } catch {
@@ -294,6 +302,9 @@ struct MaskedEmailView: View {
             try await client.setMaskedState(m.id, to)
             if to == "deleted" { list.removeAll { $0.id == m.id } }
             else if let i = list.firstIndex(where: { $0.id == m.id }) { list[i].state = to }
+            var now = m
+            now.state = to
+            MaskedBook.shared.changed(now, account: state.id)
         } catch { problem = Self.explain(error) }
     }
 

@@ -30,7 +30,7 @@ struct WelcomeView: View {
                 .buttonStyle(.borderedProminent).controlSize(.large)
                 if ServerKind.otherProviders {
                     Button { other = true } label: {
-                        Label("Use Mail App or another JMAP provider", systemImage: "server.rack")
+                        Label("Use another JMAP provider", systemImage: "server.rack")
                     }
                     .buttonStyle(.borderless)
                     .font(.callout)
@@ -266,7 +266,7 @@ struct OtherAccountView: View {
 
     private var form: some View {
         VStack(alignment: .leading, spacing: 16) {
-            Text("Add Mail App or another JMAP provider").font(Look.size(20, weight: .semibold))
+            Text("Add another JMAP provider").font(Look.size(20, weight: .semibold))
             let saved = store.savedKeys(kinds: ServerKind.providers)
             if !saved.isEmpty {
                 ForEach(saved) { k in
@@ -395,6 +395,7 @@ struct SettingsView: View {
     /// Opened from the Get started box on iPhone and iPad: shows just that page.
     var start: SettingsStart? = nil
     @AppStorage(Store.labelsKey) private var showLabels = false
+    @AppStorage(SentSound.key) private var sentSound = true
     @State private var adding: ServerKind?
     @State private var addingOther = false
     @State private var masking: AccountState?
@@ -415,6 +416,7 @@ struct SettingsView: View {
     @AppStorage("remoteImages") private var remoteImages = true
     @AppStorage(Gravatar.key) private var gravatar = true
     @AppStorage(ListStyle.key) private var listStyle = ListStyle.comfortable
+    @AppStorage(Conversations.key) private var grouped = true
     @AppStorage(TextSize.key) private var textSize = TextSize.standard
     @AppStorage(Theme.key) private var theme = Theme.blue
     @AppStorage(Spotlight.key) private var spotlight = true
@@ -561,7 +563,7 @@ struct SettingsView: View {
         switch p {
         case .notifications: notifications
         case .sending: sending; addresses; LargeFilesSection()
-        case .reading: reading
+        case .reading: reading; MCPSection()
         case .appearance: AppearanceSettings()
         case .offline: OfflineSection()
         case .fastmail: fastmailTools
@@ -654,6 +656,13 @@ struct SettingsView: View {
         } footer: {
             Text("After you press Send, there's an Undo button for this long. Your mail server holds the email meanwhile, so it still goes if you close the app.")
         }
+        #if os(iOS)
+        Section {
+            Toggle(isOn: $sentSound) { Label("Sound when sending", systemImage: "speaker.wave.2") }
+        } footer: {
+            Text("The whoosh as an email goes. The silent switch mutes it too.")
+        }
+        #endif
         Section {
             Toggle(isOn: $showLabels) { Label("I use labels, not folders", systemImage: "tag") }
         } footer: {
@@ -696,6 +705,12 @@ struct SettingsView: View {
             }
         } footer: {
             Text("Compact shows just the sender and subject, so more emails fit on screen.")
+        }
+        Section {
+            Toggle(isOn: $grouped) { Label("Group into conversations", systemImage: "bubble.left.and.bubble.right") }
+                .onChange(of: grouped) { Task { await store.reloadList() } }
+        } footer: {
+            Text("Shows each conversation once, with who's in it and how many emails it holds. Turn off to see every email on its own.")
         }
         Section {
             Picker(selection: $textSize) {
@@ -743,7 +758,7 @@ struct SettingsView: View {
     }
 
     @ViewBuilder private var fastmailTools: some View {
-        let fastmail = store.accounts.filter { $0.account.kind == "fastmail" }
+        let fastmail = store.accounts.filter { $0.account.kind == "fastmail" || $0.client.canMasked }
         let canAway = store.accounts.filter { $0.client.canVacation }
         if !fastmail.isEmpty || !canAway.isEmpty {
             Section {
@@ -800,7 +815,7 @@ struct SettingsView: View {
             }
         Button { adding = .fastmail } label: { Label("Add a Fastmail account", systemImage: "plus.circle.fill") }
         if ServerKind.otherProviders {
-            Button { addingOther = true } label: { Label("Add Mail App or another JMAP provider", systemImage: "server.rack") }
+            Button { addingOther = true } label: { Label("Add another JMAP provider", systemImage: "server.rack") }
         }
     }
 

@@ -561,6 +561,19 @@ struct MessageList: View {
         }
     }
 
+    /// Deletes the picked emails, or the one that's open. False when there's nothing to delete.
+    @discardableResult
+    private func deleteChosen() -> Bool {
+        if store.selecting {
+            guard !store.picked.isEmpty else { return false }
+            Task { await store.bulkDelete() }
+            return true
+        }
+        guard let id = store.selection, let item = store.list.first(where: { $0.id == id }) else { return false }
+        Task { await store.delete(item) }
+        return true
+    }
+
     var body: some View {
         List(selection: rowTap) {
             ForEach(store.list) { item in
@@ -572,7 +585,8 @@ struct MessageList: View {
                             .accessibilityLabel(store.picked.contains(item.id) ? "Selected" : "Not selected")
                     }
                     Row(item: item, showAccount: store.accounts.count > 1 && (store.folder == .allInboxes || store.searchingAllMail),
-                        place: store.searchingAllMail ? store.place(of: item) : nil, query: query)
+                        place: store.searchingAllMail ? store.place(of: item) : nil, query: query,
+                        thread: Conversations.grouped ? store.conversationInfo[Conversations.key(item)] : nil)
                 }
                     .contentShape(Rectangle())
                     // Found by the tap test that runs before every TestFlight build (TapTest/TapTest.swift).
@@ -622,6 +636,14 @@ struct MessageList: View {
             }
         }
         .listStyle(.plain)
+        // The Delete key on its own deletes the open email, or the ticked ones while selecting, on the Mac and on an
+        // iPad with a keyboard (Paul, 19 Dec 2026). Only while the list has the keyboard, so never while typing.
+        // The Delete key deletes the chosen email (Paul, 20 Dec 2026). On the Mac the list keeps the key for itself,
+        // so it comes through the Delete command; on an iPad keyboard it arrives as a key press.
+        #if os(macOS)
+        .onDeleteCommand { deleteChosen() }
+        #endif
+        .onKeyPress(keys: [.delete, .deleteForward]) { _ in deleteChosen() ? .handled : .ignored }
         #if os(macOS)
         // Right click for actions; double click opens the email in a window of its own.
         .contextMenu(forSelectionType: Item.ID.self) { ids in
@@ -796,6 +818,8 @@ struct Row: View {
     var place: String? = nil
     /// While searching: what was searched for, so the row can show why it matched.
     var query: SearchQuery? = nil
+    /// Who's in the conversation and how many emails it holds, once the store has counted them.
+    var thread: Conversations.Info? = nil
     @AppStorage(ListStyle.key) private var style = ListStyle.comfortable
 
     private var compact: Bool { style == .compact }
@@ -810,9 +834,24 @@ struct Row: View {
             VStack(alignment: .leading, spacing: compact ? 1 : 3) {
                 HStack(spacing: 6) {
                     if e.isUnread { Circle().fill(Look.accent).frame(width: 7, height: 7).accessibilityLabel("Unread") }
-                    Text(e.sender.display)
-                        .font(Look.size(15, weight: e.isUnread ? .bold : .semibold))
-                        .lineLimit(1)
+                    // A conversation of two or more emails shows everyone in it ("Julien, me") and how many there are,
+                    // so a reply can't hide behind the first sender's name (Paul, 19 Dec 2026).
+                    if let thread, thread.count > 1, !thread.people.isEmpty {
+                        Text(thread.people)
+                            .font(Look.size(15, weight: e.isUnread ? .bold : .semibold))
+                            .lineLimit(1)
+                        Text("\(thread.count)")
+                            .font(Look.size(12, weight: .semibold)).monospacedDigit()
+                            .foregroundStyle(.secondary)
+                            .padding(.horizontal, 5).padding(.vertical, 1)
+                            .background(Capsule().fill(.secondary.opacity(0.15)))
+                            .accessibilityLabel(Text("\(thread.count) emails"))
+                            .fixedSize()
+                    } else {
+                        Text(e.sender.display)
+                            .font(Look.size(15, weight: e.isUnread ? .bold : .semibold))
+                            .lineLimit(1)
+                    }
                     Spacer(minLength: 6)
                     if e.isFlagged { Image(systemName: "star.fill").font(.caption2).foregroundStyle(Look.star).accessibilityLabel("Starred") }
                     if e.isMuted { Image(systemName: "bell.slash.fill").font(.caption2).foregroundStyle(.secondary).accessibilityLabel("Muted") }

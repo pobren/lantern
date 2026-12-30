@@ -28,6 +28,12 @@ struct ReadingPane: View {
     @State private var thread: [Email] = []
     @State private var open: String?
     @State private var page: (html: String, attachments: [Attachment])?
+    /// A one time code in the email, for the Copy code button.
+    @State private var signInCode: String?
+    /// The email's words and, when it's in a language you don't read, which one (for Translate).
+    @State private var plainText = ""
+    @State private var foreignLanguage: Locale.Language?
+    @State private var translating = false
     @State private var loading = true
     @State private var showImagesOnce = false
     @State private var preview: URL?
@@ -91,17 +97,20 @@ struct ReadingPane: View {
             }
 
             if !earlier.isEmpty {
+                // The rest of the conversation as a stack of cards, oldest first: who, sent or received, star and
+                // time (Paul, 21 Dec 2026, after Proton's conversation view). Click one to read it.
+                let mine = Set(store.state(for: item.account)?.identities.map { $0.email.lowercased() } ?? [])
                 ScrollView {
-                    VStack(spacing: 0) {
+                    VStack(spacing: 6) {
                         ForEach(earlier) { e in
-                            Button { choose(e) } label: { Folded(email: e) }
+                            Button { choose(e) } label: { Folded(email: e, sent: mine.contains(e.sender.email.lowercased())) }
                                 .buttonStyle(.plain)
-                            Divider().padding(.leading, 22)
                         }
                     }
+                    .padding(.horizontal, 18).padding(.vertical, 4)
                 }
-                .frame(maxHeight: 190)
-                .fixedSize(horizontal: false, vertical: earlier.count < 4)
+                .frame(maxHeight: 260)
+                .fixedSize(horizontal: false, vertical: earlier.count < 5)
             }
 
             Header(email: shown, account: item.account)
@@ -197,8 +206,18 @@ struct ReadingPane: View {
                 } message: { unsubMessage }
             }
 
+            if let language = foreignLanguage, EmailLanguage.available {
+                TranslateBar(text: plainText, language: language)
+                    .padding(.horizontal, 22).padding(.bottom, 8)
+            }
+
+            if let code = signInCode {
+                SignInCodeBar(code: code)
+                    .padding(.horizontal, 22).padding(.bottom, 8)
+            }
+
             if aiOn && PrivateAI.available {
-                AIEmailTools(email: shown, account: item.account, compose: compose)
+                AIEmailTools(email: shown, account: item.account, thread: thread, compose: compose)
                     .padding(.horizontal, 22).padding(.bottom, 8)
             }
 
@@ -259,10 +278,15 @@ struct ReadingPane: View {
         }
         #if os(macOS)
         .onChange(of: page?.html, initial: true) { _, html in
-            found = FoundItem.find(in: String((html.map(EmailText.plain) ?? "").prefix(20_000)))
+            found = FoundItem.find(in: String((html.map(EmailText.plain) ?? "").prefix(20_000)), sent: shown.date)
         }
         #endif
         .onChange(of: page?.html, initial: true) { _, html in cleaned = html.map(Trackers.clean) }
+        .onChange(of: page?.html, initial: true) { _, html in
+            plainText = html.map(EmailText.plain) ?? shown.preview ?? ""
+            signInCode = SignInCode.find(subject: shown.subject ?? "", text: plainText)
+            foreignLanguage = EmailLanguage.foreign(plainText)
+        }
         .onChange(of: blockTrackers) { _, _ in cleaned = page.map { Trackers.clean($0.html) } }
         .background(Look.paper)
         .quickLookPreview($preview)
@@ -281,10 +305,19 @@ struct ReadingPane: View {
         .navigationBarTitleDisplayMode(.inline)
         #endif
         .task {
-            thread = await store.conversation(item)
+            // Faster flicking (Paul, 19 Dec 2026): show the conversation we already know (if any) and start on the
+            // email straight away, while the fresh conversation comes in alongside rather than first.
+            if let known = store.knownConversation(item) { thread = known }
             open = thread.last?.id
+            async let fresh = store.conversation(item)
             await load()
+            let all = await fresh
+            let was = shown.id, last = open
+            thread = all
+            if open == last { open = all.last?.id }
+            if shown.id != was { await load() }
             await store.markRead(thread, account: item.account)
+            store.warmNeighbours(of: item)
         }
     }
 
@@ -383,16 +416,23 @@ struct ReadingPane: View {
             let u = await store.unsubscribe(e, account: account)
             if open == e.id || (open == nil && e.id == shown.id) { unsub = u }
         }
+        // The saved copy shows at once; the fresh one replaces it when it arrives.
+        if let quick = await store.quickPage(e, account: account) {
+            page = quick
+            loading = false
+        }
         // Fetched outside this view's task, so a list refresh that redraws the view can't cancel it halfway
         // and leave only the preview line showing. Tried twice before giving up.
-        page = await Task { @MainActor () -> (html: String, attachments: [Attachment])? in
+        if let fresh = await Task(operation: { @MainActor () -> (html: String, attachments: [Attachment])? in
             for attempt in 0..<2 {
                 if let p = await store.page(e, account: account) { return p }
                 if attempt == 0 { try? await Task.sleep(nanoseconds: 600_000_000) }
             }
             return nil
-        }.value
-        if page == nil, open == e.id {
+        }).value, open == e.id || (open == nil && e.id == shown.id) {
+            if fresh.html != page?.html || fresh.attachments.map(\.blobId) != page?.attachments.map(\.blobId) { page = fresh }
+        }
+        if page == nil, open == e.id || (open == nil && e.id == shown.id) {
             // Still nothing: show the whole plain text rather than just the preview line.
             let text = await store.text(e, account: account)
             if !text.isEmpty, text != e.preview { page = (EmailWebView.plain(text), []) } else { failed = true }
@@ -584,6 +624,9 @@ struct ReadingPane: View {
             ShareLink(item: EmailText.forSharing(shown, html: page?.html), subject: Text(shown.title)) {
                 Label("Share…", systemImage: "square.and.arrow.up")
             }
+            if EmailLanguage.available && !plainText.isEmpty {
+                Button { translating = true } label: { Label("Translate", systemImage: "character.bubble") }
+            }
             Button { printEmail() } label: { Label("Print…", systemImage: "printer") }
             Button { save() } label: { Label("Save as…", systemImage: "square.and.arrow.down") }
                 .keyboardShortcut("s", modifiers: [.command, .shift])
@@ -596,6 +639,7 @@ struct ReadingPane: View {
                 .help("See this email on white, the way its sender designed it")
             }
         } label: { Label("More", systemImage: "ellipsis.circle") }
+        .modifier(TranslateSheet(text: plainText, showing: $translating))
     }
 
     private func printEmail() {
@@ -640,19 +684,34 @@ struct ReadingPane: View {
     }
 }
 
-/// An earlier email in the conversation, folded to one line until you open it.
+/// An earlier email in the conversation, folded to a card until you open it.
 private struct Folded: View {
     let email: Email
+    /// Sent by you (one of your addresses), so it shows a paper plane rather than a tray.
+    let sent: Bool
     @AppStorage(Gravatar.key) private var pictures = true
+    @Environment(\.colorScheme) private var scheme
     var body: some View {
         HStack(spacing: 10) {
-            if pictures { Avatar(address: email.sender, size: 26) }
-            Text(email.sender.display).font(Look.size(13, weight: .medium)).lineLimit(1)
+            if pictures { Avatar(address: email.sender, size: 24) }
+            Text(email.sender.display)
+                .font(Look.size(13.5, weight: email.isUnread ? .bold : .medium)).lineLimit(1)
+                .layoutPriority(1)
             Text(email.preview ?? "").font(Look.size(13)).foregroundStyle(.secondary).lineLimit(1)
             Spacer(minLength: 8)
-            Text(When.short(email.date)).font(.caption).foregroundStyle(.secondary)
+            if email.isFlagged { Image(systemName: "star.fill").font(.caption).foregroundStyle(Look.star).accessibilityLabel("Starred") }
+            if email.hasAttachment == true { Image(systemName: "paperclip").font(.caption).foregroundStyle(.secondary).accessibilityLabel("Attachment") }
+            Image(systemName: sent ? "paperplane" : "tray")
+                .font(.caption).foregroundStyle(.secondary)
+                .accessibilityLabel(sent ? Text("Sent") : Text("Received"))
+            Text(When.short(email.date))
+                .font(Look.size(12, weight: email.isUnread ? .semibold : .regular))
+                .foregroundStyle(email.isUnread ? .primary : .secondary)
+            if email.isUnread { Circle().fill(Look.accent).frame(width: 7, height: 7).accessibilityLabel("Unread") }
         }
-        .padding(.horizontal, 22).padding(.vertical, 9)
+        .padding(.horizontal, 12).padding(.vertical, 9)
+        .background(RoundedRectangle(cornerRadius: 9).fill(scheme == .dark ? Color.white.opacity(0.05) : Color.black.opacity(0.03)))
+        .overlay(RoundedRectangle(cornerRadius: 9).strokeBorder(Color.secondary.opacity(0.18)))
         .contentShape(Rectangle())
     }
 }
@@ -682,6 +741,8 @@ private struct Header: View {
                 if let cc = email.cc, !cc.isEmpty {
                     Text("Cc " + cc.map(\.display).joined(separator: ", ")).font(Look.size(12.5)).foregroundStyle(.secondary).lineLimit(1)
                 }
+                // What the masked address it came to is for, and whether the sender matches (Alister, 24 Dec 2026).
+                MaskedToNote(email: email, account: account)
                 HStack(spacing: 5) { AccountDot(account: account, size: 6); Text(account.label) }
                     .font(Look.size(11.5)).foregroundStyle(.secondary)
             }

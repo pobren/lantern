@@ -33,6 +33,16 @@ final class ReadingToolbar: ObservableObject {
         order.swapAt(i, i + step)
     }
 
+    /// A button dropped on another in Settings goes just above it (1.8).
+    func drop(_ dragged: String, onto target: String) {
+        guard dragged.hasPrefix("t/") else { return }
+        let id = String(dragged.dropFirst(2))
+        guard order.contains(id) else { return }
+        order.removeAll { $0 == id }
+        guard let j = order.firstIndex(of: target) else { order.append(id); return }
+        order.insert(id, at: j)
+    }
+
     func reset() { order = Self.all; hidden = [] }
 
     static func name(_ id: String) -> String {
@@ -76,12 +86,14 @@ struct ReadingToolbarSettings: View {
                            shown: !bar.hidden.contains(id),
                            toggle: { on in if on { bar.hidden.remove(id) } else { bar.hidden.insert(id) } },
                            up: i > 0 ? { bar.move(id, by: -1) } : nil,
-                           down: i < bar.order.count - 1 ? { bar.move(id, by: 1) } : nil)
+                           down: i < bar.order.count - 1 ? { bar.move(id, by: 1) } : nil,
+                           dragID: "t/" + id,
+                           dropped: { bar.drop($0, onto: id) })
             }
             Button { bar.reset() } label: { Label("Show every button in the usual order", systemImage: "arrow.counterclockwise") }
                 .disabled(bar.isUsual)
         } header: { Text("Toolbar") } footer: {
-            Text("Choose the buttons above an email and their order. Everything else is still in the More menu and the Message menu.")
+            Text("Choose the buttons above an email and drag them into your order. Everything else is still in the More menu and the Message menu.")
         }
     }
 }
