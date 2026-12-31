@@ -1,0 +1,5 @@
+{
+ "build": "416",
+ "limit": "10",
+ "what_to_test": "JMAP Connect 1.9 test build. Please try it on iPhone Duo, folded and unfolded. Unfolded, the inner screen should show your folders, your emails and the open email side by side, like on iPad. Folded, the outer screen should show the usual iPhone layout. Also new in 1.9: support for the JMAP standards in full, and Delete for good with Empty Bin and Empty Spam."
+}

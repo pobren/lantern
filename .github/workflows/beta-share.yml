@@ -1,8 +1,11 @@
 # Shares an iPhone/iPad TestFlight build with the external Friends group: What to Test, Beta App Review and a
-# public link with a small tester limit (apps/store/asc_share.py). Run by hand from the Actions tab.
+# public link with a small tester limit (apps/store/asc_share.py). Runs when apps/store/beta-share.json changes on a
+# branch (a new workflow can only be started by hand once it is on main), or by hand from the Actions tab.
 name: TestFlight public link
 
 on:
+  push:
+    paths: ["apps/store/beta-share.json"]
   workflow_dispatch:
     inputs:
       build:
@@ -33,4 +36,11 @@ jobs:
           BUILD: ${{ inputs.build }}
           WHAT_TO_TEST: ${{ inputs.what_to_test }}
           LINK_LIMIT: ${{ inputs.limit }}
-        run: python3 apps/store/asc_share.py
+        run: |
+          # On a push, the settings come from apps/store/beta-share.json.
+          if [ "${{ github.event_name }}" = push ]; then
+            export BUILD=$(jq -r '.build // ""' apps/store/beta-share.json)
+            export WHAT_TO_TEST=$(jq -r '.what_to_test // ""' apps/store/beta-share.json)
+            export LINK_LIMIT=$(jq -r '.limit // "10"' apps/store/beta-share.json)
+          fi
+          python3 apps/store/asc_share.py
