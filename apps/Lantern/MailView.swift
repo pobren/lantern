@@ -117,7 +117,7 @@ struct RootView: View {
             w.makeKeyAndOrderFront(nil)
         }
         #else
-        let openEmail = screen == "email" || UIDevice.current.userInterfaceIdiom == .pad
+        let openEmail = screen == "email" || regular
         #endif
         if openEmail { store.selection = store.list.first?.id }
         try? await Task.sleep(nanoseconds: 600_000_000)
@@ -525,6 +525,10 @@ struct FolderRow: View {
 // MARK: The list
 
 struct MessageList: View {
+    #if os(iOS)
+    /// Regular on iPad and on the iPhone Duo's inner screen, compact on other iPhones and the Duo's outer screen.
+    @Environment(\.horizontalSizeClass) private var sizeClass
+    #endif
     @EnvironmentObject var store: Store
     #if os(macOS)
     @Environment(\.openWindow) private var openWindow
@@ -752,9 +756,10 @@ struct MessageList: View {
             ToolbarItem(placement: .topBarTrailing) { CatchUpButton() }
             ToolbarItem(placement: .bottomBar) { PauseMenu() }
             ToolbarItem(placement: .bottomBar) { Spacer() }
-            // iPad: at the top of the list, as in Apple's Mail. Down in the corner it sat over the emails and got lost
-            // (Paul, 9 Dec). iPhone keeps it at the bottom, within reach of a thumb.
-            ToolbarItem(placement: UIDevice.current.userInterfaceIdiom == .pad ? .topBarTrailing : .bottomBar) {
+            // Wide screens (iPad, the iPhone Duo's inner screen): at the top of the list, as in Apple's Mail. Down in the
+            // corner it sat over the emails and got lost (Paul, 9 Dec). Narrow screens (iPhone, the Duo's outer screen)
+            // keep it at the bottom, within reach of a thumb. Screen size, not device, as the Duo is both.
+            ToolbarItem(placement: sizeClass == .regular ? .topBarTrailing : .bottomBar) {
                 Button(action: compose) { Label("New message", systemImage: "square.and.pencil") }
             }
         }
