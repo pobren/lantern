@@ -1,0 +1,36 @@
+# Shares an iPhone/iPad TestFlight build with the external Friends group: What to Test, Beta App Review and a
+# public link with a small tester limit (apps/store/asc_share.py). Run by hand from the Actions tab.
+name: TestFlight public link
+
+on:
+  workflow_dispatch:
+    inputs:
+      build:
+        description: Build number (empty for the newest iPhone/iPad build)
+        type: string
+        default: ""
+      what_to_test:
+        description: What to Test text for testers and Apple's beta review
+        type: string
+        default: ""
+      limit:
+        description: Most testers the public link lets in
+        type: string
+        default: "10"
+
+jobs:
+  share:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install --quiet pyjwt cryptography requests
+      - name: Share the build through the Friends group's public link
+        env:
+          ASC_KEY: ${{ secrets.ASC_KEY }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          BUILD: ${{ inputs.build }}
+          WHAT_TO_TEST: ${{ inputs.what_to_test }}
+          LINK_LIMIT: ${{ inputs.limit }}
+        run: python3 apps/store/asc_share.py
