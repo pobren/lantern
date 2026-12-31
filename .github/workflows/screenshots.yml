@@ -15,7 +15,7 @@ permissions:
 jobs:
   shots:
     if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[screens]')
-    runs-on: macos-26
+    runs-on: xcode-27   # GitHub's Xcode 27 Mac (macOS 27). Xcode 27.1 or newer lets the app fill the iPhone Duo's inner screen
     timeout-minutes: 60
     defaults:
       run:
@@ -24,10 +24,13 @@ jobs:
       - uses: actions/checkout@v4
       - name: Use the newest Xcode
         run: |
-          X=$(ls -d /Applications/Xcode_2[6-9]*.app 2>/dev/null | grep -v -i beta | sort -V | tail -1)
-          [ -n "$X" ] || { echo "No Xcode 26 or newer on this Mac"; exit 1; }
+          X=$(ls -d /Applications/Xcode_2[7-9]*.app 2>/dev/null | grep -v -i beta | sort -V | tail -1)
+          [ -n "$X" ] || { echo "No Xcode 27 or newer on this Mac"; exit 1; }
           sudo xcode-select -s "$X"
           xcodebuild -version
+          # The iPhone Duo only lets apps fill its inner screen once they're built with the iOS 27.1 SDK.
+          V=$(xcodebuild -version | awk 'NR==1{print $2}')
+          printf '27.1\n%s\n' "$V" | sort -V -C || { echo "Xcode $V is older than 27.1"; exit 1; }
       - name: Make the Xcode project
         run: |
           if curl -fsSL -o /tmp/xcodegen.zip https://github.com/yonaskolb/XcodeGen/releases/download/2.42.0/xcodegen.zip && unzip -q /tmp/xcodegen.zip -d /tmp/xg; then
@@ -53,11 +56,14 @@ jobs:
           pick() { echo "$TYPES" | python3 -c "import json,sys,re; t=[x for x in json.load(sys.stdin)['devicetypes'] if re.search(sys.argv[1], x['name'])]; print(t[-1]['identifier'] if t else '')" "$1"; }
           IPHONE=$(pick 'iPhone 1[6-9] Pro Max')
           IPAD=$(pick 'iPad Pro 13-inch')
-          echo "Runtime $RUNTIME, iPhone $IPHONE, iPad $IPAD"
+          DUO=$(pick 'iPhone Duo')
+          # Some runtimes are made for one device (the Duo has its own), so each device gets the newest runtime that takes it.
+          runtime_for() { xcrun simctl list runtimes -j | python3 -c 'import json,sys; d=sys.argv[1]; r=[x for x in json.load(sys.stdin)["runtimes"] if x["platform"]=="iOS" and x["isAvailable"] and any(t.get("identifier")==d for t in x.get("supportedDeviceTypes",[]))]; print(r[-1]["identifier"] if r else "")' "$1"; }
+          echo "Runtime $RUNTIME, iPhone $IPHONE, iPad $IPAD, iPhone Duo ${DUO:-none}"
           shoot() {
             local device=$1 type=$2; shift 2
             local udid
-            udid=$(xcrun simctl create "Shots $device" "$type" "$RUNTIME")
+            udid=$(xcrun simctl create "Shots $device" "$type" "$(runtime_for "$type")")
             xcrun simctl boot "$udid"
             xcrun simctl bootstatus "$udid" -b
             xcrun simctl status_bar "$udid" override --time "9:41" --dataNetwork wifi --wifiMode active --wifiBars 3 \
@@ -79,12 +85,25 @@ jobs:
               xcrun simctl terminate "$udid" dev.paulobrien.lantern 2>/dev/null || true
               xcrun simctl launch "$udid" dev.paulobrien.lantern -JCDemo -JCScreen "$arg"
               sleep 8
-              xcrun simctl io "$udid" screenshot "screenshots/raw/$device/$n-$screen.png"
+              # The iPhone Duo has two screens: then each one is shot (display numbers from simctl's own message).
+              if ! xcrun simctl io "$udid" screenshot "screenshots/raw/$device/$n-$screen.png" 2>/tmp/shot.err; then
+                cat /tmp/shot.err
+                for d in $(grep -o -- '--display=[0-9]*' /tmp/shot.err | cut -d= -f2); do
+                  xcrun simctl io "$udid" screenshot --display="$d" "screenshots/raw/$device/$n-$screen-display$d.png"
+                done
+              fi
             done
             xcrun simctl shutdown "$udid" || true
           }
           shoot iphone "$IPHONE" inbox email compose dark settings
           shoot ipad "$IPAD" email compose folders dark settings
+          # iPhone Duo: not an App Store size yet, so frame.py leaves these out; they come with the raw download for
+          # checking the inner screen layout. A Duo that won't start never stops the run.
+          if [ -n "$DUO" ] && [ -n "$(runtime_for "$DUO")" ]; then
+            shoot duo "$DUO" inbox email compose folders dark || echo "::warning::Couldn't shoot the iPhone Duo"
+          else
+            echo "::warning::No simulator runtime here takes the iPhone Duo"
+          fi
       - name: Let screencapture see app windows (Screen Recording permission on this throwaway Mac)
         continue-on-error: true
         run: |
