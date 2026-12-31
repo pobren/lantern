@@ -37,8 +37,9 @@ jobs:
       - name: Shoot
         run: |
           APP=$(find build/ios -name "JMAP Connect.app" -path "*iphonesimulator*" | head -1)
-          RUNTIME=$(xcrun simctl list runtimes -j | python3 -c 'import json,sys; r=[x for x in json.load(sys.stdin)["runtimes"] if x["platform"]=="iOS" and x["isAvailable"]]; print(r[-1]["identifier"])')
           TYPE=$(xcrun simctl list devicetypes -j | python3 -c "import json,sys,re; t=[x for x in json.load(sys.stdin)['devicetypes'] if re.search('iPhone 1[6-9] Pro\$', x['name'])]; print(t[-1]['identifier'])")
+          # Newest runtime that takes this iPhone (some runtimes are made for one device only, such as the iPhone Duo's).
+          RUNTIME=$(xcrun simctl list runtimes -j | python3 -c 'import json,sys; d=sys.argv[1]; r=[x for x in json.load(sys.stdin)["runtimes"] if x["platform"]=="iOS" and x["isAvailable"] and any(t.get("identifier")==d for t in x.get("supportedDeviceTypes",[]))]; print(r[-1]["identifier"])' "$TYPE")
           udid=$(xcrun simctl create "Grabs" "$TYPE" "$RUNTIME")
           xcrun simctl boot "$udid"; xcrun simctl bootstatus "$udid" -b
           xcrun simctl status_bar "$udid" override --time "9:41" --batteryState charged --batteryLevel 100 || true

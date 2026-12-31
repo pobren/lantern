@@ -57,11 +57,13 @@ jobs:
           IPHONE=$(pick 'iPhone 1[6-9] Pro Max')
           IPAD=$(pick 'iPad Pro 13-inch')
           DUO=$(pick 'iPhone Duo')
+          # Some runtimes are made for one device (the Duo has its own), so each device gets the newest runtime that takes it.
+          runtime_for() { xcrun simctl list runtimes -j | python3 -c 'import json,sys; d=sys.argv[1]; r=[x for x in json.load(sys.stdin)["runtimes"] if x["platform"]=="iOS" and x["isAvailable"] and any(t.get("identifier")==d for t in x.get("supportedDeviceTypes",[]))]; print(r[-1]["identifier"] if r else "")' "$1"; }
           echo "Runtime $RUNTIME, iPhone $IPHONE, iPad $IPAD, iPhone Duo ${DUO:-none}"
           shoot() {
             local device=$1 type=$2; shift 2
             local udid
-            udid=$(xcrun simctl create "Shots $device" "$type" "$RUNTIME")
+            udid=$(xcrun simctl create "Shots $device" "$type" "$(runtime_for "$type")")
             xcrun simctl boot "$udid"
             xcrun simctl bootstatus "$udid" -b
             xcrun simctl status_bar "$udid" override --time "9:41" --dataNetwork wifi --wifiMode active --wifiBars 3 \
@@ -91,11 +93,8 @@ jobs:
           shoot ipad "$IPAD" email compose folders dark settings
           # iPhone Duo: not an App Store size yet, so frame.py leaves these out; they come with the raw download for
           # checking the inner screen layout. A Duo that won't start never stops the run.
-          # Not every iOS simulator runtime takes the Duo, so use the newest one that lists it.
-          DUO_RUNTIME=$(xcrun simctl list runtimes -j | python3 -c 'import json,sys; d=sys.argv[1]; r=[x for x in json.load(sys.stdin)["runtimes"] if x["platform"]=="iOS" and x["isAvailable"] and any(t.get("identifier")==d for t in x.get("supportedDeviceTypes",[]))]; print(r[-1]["identifier"] if r else "")' "$DUO")
-          echo "iPhone Duo runtime: ${DUO_RUNTIME:-none}"; xcrun simctl list runtimes || true
-          if [ -n "$DUO" ] && [ -n "$DUO_RUNTIME" ]; then
-            RUNTIME=$DUO_RUNTIME shoot duo "$DUO" inbox email compose folders dark || echo "::warning::Couldn't shoot the iPhone Duo"
+          if [ -n "$DUO" ] && [ -n "$(runtime_for "$DUO")" ]; then
+            shoot duo "$DUO" inbox email compose folders dark || echo "::warning::Couldn't shoot the iPhone Duo"
           else
             echo "::warning::No simulator runtime here takes the iPhone Duo"
           fi
