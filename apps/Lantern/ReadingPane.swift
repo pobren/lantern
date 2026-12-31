@@ -7,6 +7,9 @@ import UniformTypeIdentifiers
 
 struct ReadingPane: View {
     @EnvironmentObject var store: Store
+    #if os(macOS)
+    @ObservedObject private var toolbar = ReadingToolbar.shared
+    #endif
     @AppStorage("remoteImages") private var remoteImages = true
     @AppStorage(Trackers.key) private var blockTrackers = true
     @AppStorage(PrivateAI.key) private var aiOn = false
@@ -403,17 +406,12 @@ struct ReadingPane: View {
         #if os(macOS)
         ToolbarItemGroup {
             Group {
-            replyButtons
-            Divider()
-            Button { Task { await store.archive(item) } } label: { Label("Archive", systemImage: "archivebox") }
-                .help("Archive (⌃⌘A)")
-            SnoozeMenu(item: item).help("Snooze: back in your inbox later")
-            Button { Task { await store.delete(item) } } label: { Label("Delete", systemImage: "trash") }
-                .help("Delete (⌘⌫)")
-            MoveMenu(item: item).help("Move to a folder")
-            Button { pickingLabels = true } label: { Label("Labels", systemImage: "tag") }
-                .help("Add or take off labels (⇧⌘T)")
-            spamButton
+            if store.isEditableDraft(item, shown) {
+                Button { editDraft() } label: { Label("Edit draft", systemImage: "pencil") }
+                    .help("Carry on writing this draft (⌘E)")
+            }
+            // In the order you set in Settings, Appearance, Toolbar (Chris W., #33).
+            ForEach(toolbar.shown, id: \.self) { id in toolButton(id) }
             more
             }
             // The buttons take the theme colour, so the theme shows on the Mac (Paul, 17 Dec 2026).
@@ -434,6 +432,34 @@ struct ReadingPane: View {
         ToolbarItem(placement: .topBarTrailing) { more }
         #endif
     }
+
+    #if os(macOS)
+    /// One button of the reading toolbar, by its id in ReadingToolbar.
+    @ViewBuilder private func toolButton(_ id: String) -> some View {
+        switch id {
+        case "reply":
+            Button { reply(all: false) } label: { Label("Reply", systemImage: "arrowshape.turn.up.left") }.help("Reply (⌘R)")
+        case "replyAll":
+            Button { reply(all: true) } label: { Label("Reply all", systemImage: "arrowshape.turn.up.left.2") }.help("Reply all (⇧⌘R)")
+        case "forward":
+            Button { forward() } label: { Label("Forward", systemImage: "arrowshape.turn.up.right") }.help("Forward (⇧⌘F)")
+        case "archive":
+            Button { Task { await store.archive(item) } } label: { Label("Archive", systemImage: "archivebox") }.help("Archive (⌃⌘A)")
+        case "snooze":
+            SnoozeMenu(item: item).help("Snooze: back in your inbox later")
+        case "delete":
+            Button { Task { await store.delete(item) } } label: { Label("Delete", systemImage: "trash") }.help("Delete (⌘⌫)")
+        case "move":
+            MoveMenu(item: item).help("Move to a folder")
+        case "labels":
+            Button { pickingLabels = true } label: { Label("Labels", systemImage: "tag") }.help("Add or take off labels (⇧⌘T)")
+        case "spam":
+            spamButton
+        default:
+            EmptyView()
+        }
+    }
+    #endif
 
     #if os(macOS)
     /// The Touch Bar on MacBook Pros that have one: the everyday actions for the open email.

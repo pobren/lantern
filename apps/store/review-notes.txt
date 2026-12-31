@@ -1,5 +1,5 @@
-WHAT'S NEW IN 1.6
-Colour themes (eight colours, matching app icon), Warm paper and True black backgrounds, dark mode for emails (Show as sent in the More menu), Siri and Shortcuts (App Shortcuts: check inbox, search mail, new email), Spotlight search of mail, default email app on Mac, folder order from the server, hide and reorder sidebar items, Find a folder in Move to, a new label picker with drag a label onto an email, and a Keyboard shortcuts window on Mac (Help menu). All can be tried with sample mail.
+WHAT'S NEW IN 1.7
+Optional Large files setting (Settings, Sending and signatures, off by default): files over a chosen size upload from the device to the user's own S3 compatible storage (Cloudflare R2, Backblaze B2 and others; keys kept in iCloud Keychain) and the email gets a download link. No data passes through us. It needs the user's own storage, so it can't be tried with sample mail. Also on Mac: choose and order the reading toolbar buttons in Settings, Appearance, Toolbar (works with sample mail).
 
 1. PURPOSE AND AUDIENCE
 JMAP Connect is a free email app for people who use Fastmail, a paid email service, or another email service that supports JMAP, the open email standard (RFC 8620 and RFC 8621). It's a fast, native app for iPhone, iPad, Mac and Apple Watch. It has no ads, no tracking and no in app purchases.

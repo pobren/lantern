@@ -54,6 +54,9 @@ struct AppearanceSettings: View {
         } footer: {
             Text("Draws emails dark when your device is in dark mode. Some newsletters are designed for white: use Show as sent on any email to see it the way it was sent.")
         }
+        #if os(macOS)
+        ReadingToolbarSettings()
+        #endif
         SidebarSettings()
     }
 

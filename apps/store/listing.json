@@ -1,5 +1,5 @@
 {
-  "version": "1.6",
+  "version": "1.7",
   "copyright": "2026 Paul O'Brien",
   "primaryCategory": "PRODUCTIVITY",
   "secondaryCategory": "BUSINESS",
@@ -28,7 +28,7 @@
       "APP_DESKTOP": "mac-"
     }
   },
-  "build": "384",
+  "build": "399",
   "keepScreenshots": true,
-  "whatsNew": "Colour themes, dark emails, Siri and Spotlight.\n\n• Colour themes: pick from eight colours in Settings, Appearance, and your Apple Watch and widgets match\n• On iPhone and iPad, the app icon can change to match your colour\n• Background: Warm paper for a soft cream look in light mode, or True black for dark mode on OLED iPhones\n• Emails now go dark in dark mode, with Show as sent in the More menu for newsletters designed for white\n• Siri and Shortcuts: \"Check my inbox in JMAP Connect\", \"Search mail in JMAP Connect\" and \"New email in JMAP Connect\"\n• Find your mail with Spotlight, from anywhere on your Mac, iPhone or iPad\n• On Mac, choose JMAP Connect as your default email app, so mail links open a new email in it\n• Folders now follow the order you set in Fastmail or your provider\n• Tidy the sidebar: hide Contacts, Calendar, folders or labels, and move folders and labels up or down, in Settings, Appearance\n• Move to has Find a folder: type any part of a folder's name to find it\n• A cleaner label picker with tick boxes, and drag a label from the sidebar onto an email to add it\n• On Mac, Help, Keyboard shortcuts lists every shortcut"
+  "whatsNew": "Send big files as links, and a Mac toolbar your way.\n\n• Send large files as links: files from the size you choose go to your own S3 compatible storage, such as Cloudflare R2 or Backblaze B2, and the email gets a neat file card with a Download button\n• Choose when links are deleted (7, 30 or 90 days, or never) and see every file you've sent in Settings, Sending and signatures\n• Your keys stay in iCloud Keychain and files go straight to your storage, never through us\n• On Mac, choose which buttons show above an email and put them in your order, in Settings, Appearance, Toolbar\n• Contacts now load on Stalwart and other servers with big address books\n• Hide keyboard now works from the Subject line on iPhone and iPad"
 }
