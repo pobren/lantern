@@ -148,6 +148,10 @@ struct RootView: View {
                     // Screenshots start on the column the shot needs. In normal use the iPhone opens on the inbox,
                     // and tapping a folder always moves on to its conversations.
                     NavigationSplitView(columnVisibility: $columns, preferredCompactColumn: $compact) { sidebar } content: { middle } detail: { detail }
+                        #if os(iOS)
+                        // The columns themselves report a compact width even on iPad, so they're told the whole screen's.
+                        .environment(\.wideScreen, regular)
+                        #endif
                         // Redrawn when the text size changes, so every screen picks up the new size at once.
                         .id("\(textSize.rawValue)-\(String(describing: systemTextSize))")
                 }
@@ -526,8 +530,8 @@ struct FolderRow: View {
 
 struct MessageList: View {
     #if os(iOS)
-    /// Regular on iPad and on the iPhone Duo's inner screen, compact on other iPhones and the Duo's outer screen.
-    @Environment(\.horizontalSizeClass) private var sizeClass
+    /// True on iPad and on the iPhone Duo's inner screen, false on other iPhones and the Duo's outer screen.
+    @Environment(\.wideScreen) private var wideScreen
     #endif
     @EnvironmentObject var store: Store
     #if os(macOS)
@@ -759,7 +763,7 @@ struct MessageList: View {
             // Wide screens (iPad, the iPhone Duo's inner screen): at the top of the list, as in Apple's Mail. Down in the
             // corner it sat over the emails and got lost (Paul, 9 Dec). Narrow screens (iPhone, the Duo's outer screen)
             // keep it at the bottom, within reach of a thumb. Screen size, not device, as the Duo is both.
-            ToolbarItem(placement: sizeClass == .regular ? .topBarTrailing : .bottomBar) {
+            ToolbarItem(placement: wideScreen ? .topBarTrailing : .bottomBar) {
                 Button(action: compose) { Label("New message", systemImage: "square.and.pencil") }
             }
         }
@@ -1069,3 +1073,15 @@ private struct SolidForScreenshots: ViewModifier {
         #endif
     }
 }
+
+#if os(iOS)
+/// Whether the whole screen is wide (regular width), as on iPad and the iPhone Duo's inner screen. Set once on the
+/// mail columns, because a column on its own reports a compact width even on a wide screen.
+private struct WideScreenKey: EnvironmentKey { static let defaultValue = false }
+extension EnvironmentValues {
+    var wideScreen: Bool {
+        get { self[WideScreenKey.self] }
+        set { self[WideScreenKey.self] = newValue }
+    }
+}
+#endif
