@@ -91,7 +91,14 @@ jobs:
           shoot ipad "$IPAD" email compose folders dark settings
           # iPhone Duo: not an App Store size yet, so frame.py leaves these out; they come with the raw download for
           # checking the inner screen layout. A Duo that won't start never stops the run.
-          if [ -n "$DUO" ]; then shoot duo "$DUO" inbox email compose folders dark || echo "::warning::Couldn't shoot the iPhone Duo"; fi
+          # Not every iOS simulator runtime takes the Duo, so use the newest one that lists it.
+          DUO_RUNTIME=$(xcrun simctl list runtimes -j | python3 -c 'import json,sys; d=sys.argv[1]; r=[x for x in json.load(sys.stdin)["runtimes"] if x["platform"]=="iOS" and x["isAvailable"] and any(t.get("identifier")==d for t in x.get("supportedDeviceTypes",[]))]; print(r[-1]["identifier"] if r else "")' "$DUO")
+          echo "iPhone Duo runtime: ${DUO_RUNTIME:-none}"; xcrun simctl list runtimes || true
+          if [ -n "$DUO" ] && [ -n "$DUO_RUNTIME" ]; then
+            RUNTIME=$DUO_RUNTIME shoot duo "$DUO" inbox email compose folders dark || echo "::warning::Couldn't shoot the iPhone Duo"
+          else
+            echo "::warning::No simulator runtime here takes the iPhone Duo"
+          fi
       - name: Let screencapture see app windows (Screen Recording permission on this throwaway Mac)
         continue-on-error: true
         run: |
