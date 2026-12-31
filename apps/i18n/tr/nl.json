@@ -1006,5 +1006,18 @@
   "Sent from %@, the site you made it for": "Verstuurd vanaf %@, de site waarvoor je het hebt gemaakt",
   "Turn off this address": "Zet dit adres uit",
   "Turn off this masked address?": "Dit gemaskeerde adres uitzetten?",
-  "You made this address for %@, but this email came from %@.": "Je hebt dit adres gemaakt voor %1$@, maar deze e-mail komt van %2$@."
+  "You made this address for %@, but this email came from %@.": "Je hebt dit adres gemaakt voor %1$@, maar deze e-mail komt van %2$@.",
+  "After 1 hour": "Na 1 uur",
+  "After 1 minute": "Na 1 minuut",
+  "After 15 minutes": "Na 15 minuten",
+  "Ask again": "Opnieuw vragen",
+  "Asks for your face, fingerprint or passcode when you come back to JMAP Connect, and hides your mail in the app switcher. Alerts and widgets follow their own settings.": "Vraagt om je gezicht, vingerafdruk of toegangscode als je terugkomt in JMAP Connect, en verbergt je mail in de appkiezer. Meldingen en widgets volgen hun eigen instellingen.",
+  "Immediately": "Meteen",
+  "JMAP Connect is locked": "JMAP Connect is vergrendeld",
+  "Lock with Face ID": "Vergrendel met Face ID",
+  "Lock with Optic ID": "Vergrendel met Optic ID",
+  "Lock with Touch ID": "Vergrendel met Touch ID",
+  "Lock with your passcode": "Vergrendel met je toegangscode",
+  "Unlock": "Ontgrendel",
+  "Unlock your email": "Ontgrendel je e-mail"
 }

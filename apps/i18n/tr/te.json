@@ -1006,5 +1006,18 @@
   "Sent from %@, the site you made it for": "మీరు దీన్ని సృష్టించిన సైట్ %@ నుండి పంపబడింది",
   "Turn off this address": "ఈ చిరునామాను ఆఫ్ చేయి",
   "Turn off this masked address?": "ఈ మాస్క్‌డ్ చిరునామాను ఆఫ్ చేయాలా?",
-  "You made this address for %@, but this email came from %@.": "మీరు ఈ చిరునామాను %1$@ కోసం సృష్టించారు, కానీ ఈ ఇమెయిల్ %2$@ నుండి వచ్చింది."
+  "You made this address for %@, but this email came from %@.": "మీరు ఈ చిరునామాను %1$@ కోసం సృష్టించారు, కానీ ఈ ఇమెయిల్ %2$@ నుండి వచ్చింది.",
+  "After 1 hour": "1 గంట తర్వాత",
+  "After 1 minute": "1 నిమిషం తర్వాత",
+  "After 15 minutes": "15 నిమిషాల తర్వాత",
+  "Ask again": "మళ్లీ అడగండి",
+  "Asks for your face, fingerprint or passcode when you come back to JMAP Connect, and hides your mail in the app switcher. Alerts and widgets follow their own settings.": "JMAP Connectకు తిరిగి వచ్చినప్పుడు మీ ముఖం, వేలిముద్ర లేదా పాస్‌కోడ్ అడుగుతుంది, యాప్ స్విచర్‌లో మీ మెయిల్‌ను దాచుతుంది. అలర్ట్‌లు, విడ్జెట్‌లు వాటి సెట్టింగ్స్‌ను పాటిస్తాయి.",
+  "Immediately": "వెంటనే",
+  "JMAP Connect is locked": "JMAP Connect లాక్ అయింది",
+  "Lock with Face ID": "Face IDతో లాక్ చేయండి",
+  "Lock with Optic ID": "Optic IDతో లాక్ చేయండి",
+  "Lock with Touch ID": "Touch IDతో లాక్ చేయండి",
+  "Lock with your passcode": "పాస్‌కోడ్‌తో లాక్ చేయండి",
+  "Unlock": "అన్‌లాక్",
+  "Unlock your email": "మీ ఈమెయిల్‌ను అన్‌లాక్ చేయండి"
 }

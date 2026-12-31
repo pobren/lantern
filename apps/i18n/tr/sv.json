@@ -1021,5 +1021,18 @@
   "Sent from %@, the site you made it for": "Skickat från %@, webbplatsen du skapade den för",
   "Turn off this address": "Stäng av den här adressen",
   "Turn off this masked address?": "Vill du stänga av den här maskerade adressen?",
-  "You made this address for %@, but this email came from %@.": "Du skapade den här adressen för %1$@, men mejlet kom från %2$@."
+  "You made this address for %@, but this email came from %@.": "Du skapade den här adressen för %1$@, men mejlet kom från %2$@.",
+  "After 1 hour": "Efter 1 timme",
+  "After 1 minute": "Efter 1 minut",
+  "After 15 minutes": "Efter 15 minuter",
+  "Ask again": "Fråga igen",
+  "Asks for your face, fingerprint or passcode when you come back to JMAP Connect, and hides your mail in the app switcher. Alerts and widgets follow their own settings.": "Ber om ditt ansikte, fingeravtryck eller din lösenkod när du kommer tillbaka till JMAP Connect, och döljer din e-post i appväxlaren. Notiser och widgetar följer sina egna inställningar.",
+  "Immediately": "Direkt",
+  "JMAP Connect is locked": "JMAP Connect är låst",
+  "Lock with Face ID": "Lås med Face ID",
+  "Lock with Optic ID": "Lås med Optic ID",
+  "Lock with Touch ID": "Lås med Touch ID",
+  "Lock with your passcode": "Lås med lösenkod",
+  "Unlock": "Lås upp",
+  "Unlock your email": "Lås upp din e-post"
 }

@@ -1006,5 +1006,18 @@
   "Sent from %@, the site you made it for": "Imetumwa kutoka %@, tovuti uliyoitengenezea",
   "Turn off this address": "Zima anwani hii",
   "Turn off this masked address?": "Zima anwani hii iliyofichwa?",
-  "You made this address for %@, but this email came from %@.": "Uliunda anwani hii kwa ajili ya %1$@, lakini barua pepe hii imetoka %2$@."
+  "You made this address for %@, but this email came from %@.": "Uliunda anwani hii kwa ajili ya %1$@, lakini barua pepe hii imetoka %2$@.",
+  "After 1 hour": "Baada ya saa 1",
+  "After 1 minute": "Baada ya dakika 1",
+  "After 15 minutes": "Baada ya dakika 15",
+  "Ask again": "Uliza tena",
+  "Asks for your face, fingerprint or passcode when you come back to JMAP Connect, and hides your mail in the app switcher. Alerts and widgets follow their own settings.": "Huomba uso, alama ya kidole au nambari ya siri unaporudi kwenye JMAP Connect, na huficha barua pepe zako kwenye kibadilisha programu. Arifa na wijeti hufuata mipangilio yao.",
+  "Immediately": "Mara moja",
+  "JMAP Connect is locked": "JMAP Connect imefungwa",
+  "Lock with Face ID": "Funga kwa Face ID",
+  "Lock with Optic ID": "Funga kwa Optic ID",
+  "Lock with Touch ID": "Funga kwa Touch ID",
+  "Lock with your passcode": "Funga kwa nambari ya siri",
+  "Unlock": "Fungua",
+  "Unlock your email": "Fungua barua pepe zako"
 }

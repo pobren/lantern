@@ -1154,5 +1154,18 @@
   "Sent from %@, the site you made it for": "مُرسل من %@، الموقع الذي أنشأته له",
   "Turn off this address": "إيقاف هذا العنوان",
   "Turn off this masked address?": "هل تريد إيقاف هذا العنوان المقنّع؟",
-  "You made this address for %@, but this email came from %@.": "أنشأت هذا العنوان لـ %1$@، لكن هذه الرسالة جاءت من %2$@."
+  "You made this address for %@, but this email came from %@.": "أنشأت هذا العنوان لـ %1$@، لكن هذه الرسالة جاءت من %2$@.",
+  "After 1 hour": "بعد ساعة",
+  "After 1 minute": "بعد دقيقة",
+  "After 15 minutes": "بعد 15 دقيقة",
+  "Ask again": "اطلب مرة أخرى",
+  "Asks for your face, fingerprint or passcode when you come back to JMAP Connect, and hides your mail in the app switcher. Alerts and widgets follow their own settings.": "يطلب وجهك أو بصمتك أو رمز الدخول عند عودتك إلى JMAP Connect، ويخفي بريدك في مبدّل التطبيقات. تتبع التنبيهات والأدوات إعداداتها الخاصة.",
+  "Immediately": "فورًا",
+  "JMAP Connect is locked": "JMAP Connect مقفل",
+  "Lock with Face ID": "القفل باستخدام Face ID",
+  "Lock with Optic ID": "القفل باستخدام Optic ID",
+  "Lock with Touch ID": "القفل باستخدام Touch ID",
+  "Lock with your passcode": "القفل برمز الدخول",
+  "Unlock": "فتح القفل",
+  "Unlock your email": "افتح بريدك"
 }

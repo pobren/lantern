@@ -1003,5 +1003,18 @@
   "Sent from %@, the site you made it for": "ارسال‌شده از %@، همان سایتی که این نشانی را برایش ساختید",
   "Turn off this address": "خاموش کردن این نشانی",
   "Turn off this masked address?": "این نشانی پوشیده خاموش شود؟",
-  "You made this address for %@, but this email came from %@.": "این نشانی را برای %1$@ ساختید، اما این ایمیل از %2$@ آمده است."
+  "You made this address for %@, but this email came from %@.": "این نشانی را برای %1$@ ساختید، اما این ایمیل از %2$@ آمده است.",
+  "After 1 hour": "پس از ۱ ساعت",
+  "After 1 minute": "پس از ۱ دقیقه",
+  "After 15 minutes": "پس از ۱۵ دقیقه",
+  "Ask again": "درخواست دوباره",
+  "Asks for your face, fingerprint or passcode when you come back to JMAP Connect, and hides your mail in the app switcher. Alerts and widgets follow their own settings.": "وقتی به JMAP Connect برمی‌گردید چهره، اثر انگشت یا رمز عبور را می‌خواهد و ایمیل شما را در جابه‌جاکن برنامه‌ها پنهان می‌کند. هشدارها و ابزارک‌ها از تنظیمات خودشان پیروی می‌کنند.",
+  "Immediately": "فوراً",
+  "JMAP Connect is locked": "JMAP Connect قفل است",
+  "Lock with Face ID": "قفل با Face ID",
+  "Lock with Optic ID": "قفل با Optic ID",
+  "Lock with Touch ID": "قفل با Touch ID",
+  "Lock with your passcode": "قفل با رمز عبور",
+  "Unlock": "باز کردن قفل",
+  "Unlock your email": "قفل ایمیل خود را باز کنید"
 }

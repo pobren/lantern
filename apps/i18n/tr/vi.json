@@ -1002,5 +1002,18 @@
   "Sent from %@, the site you made it for": "Gửi từ %@, trang web bạn đã tạo địa chỉ này",
   "Turn off this address": "Tắt địa chỉ này",
   "Turn off this masked address?": "Tắt địa chỉ ẩn này?",
-  "You made this address for %@, but this email came from %@.": "Bạn đã tạo địa chỉ này cho %1$@, nhưng email này đến từ %2$@."
+  "You made this address for %@, but this email came from %@.": "Bạn đã tạo địa chỉ này cho %1$@, nhưng email này đến từ %2$@.",
+  "After 1 hour": "Sau 1 giờ",
+  "After 1 minute": "Sau 1 phút",
+  "After 15 minutes": "Sau 15 phút",
+  "Ask again": "Hỏi lại",
+  "Asks for your face, fingerprint or passcode when you come back to JMAP Connect, and hides your mail in the app switcher. Alerts and widgets follow their own settings.": "Yêu cầu khuôn mặt, vân tay hoặc mật mã khi bạn quay lại JMAP Connect và ẩn thư của bạn trong trình chuyển đổi ứng dụng. Thông báo và tiện ích làm theo cài đặt riêng.",
+  "Immediately": "Ngay lập tức",
+  "JMAP Connect is locked": "JMAP Connect đang khoá",
+  "Lock with Face ID": "Khoá bằng Face ID",
+  "Lock with Optic ID": "Khoá bằng Optic ID",
+  "Lock with Touch ID": "Khoá bằng Touch ID",
+  "Lock with your passcode": "Khoá bằng mật mã",
+  "Unlock": "Mở khoá",
+  "Unlock your email": "Mở khoá email của bạn"
 }

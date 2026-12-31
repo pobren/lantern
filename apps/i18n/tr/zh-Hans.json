@@ -1002,5 +1002,18 @@
   "Sent from %@, the site you made it for": "来自 %@,即你创建此地址时对应的网站",
   "Turn off this address": "关闭此地址",
   "Turn off this masked address?": "要关闭此隐藏地址吗?",
-  "You made this address for %@, but this email came from %@.": "你为 %1$@ 创建了此地址,但这封邮件来自 %2$@。"
+  "You made this address for %@, but this email came from %@.": "你为 %1$@ 创建了此地址,但这封邮件来自 %2$@。",
+  "After 1 hour": "1 小时后",
+  "After 1 minute": "1 分钟后",
+  "After 15 minutes": "15 分钟后",
+  "Ask again": "再次询问",
+  "Asks for your face, fingerprint or passcode when you come back to JMAP Connect, and hides your mail in the app switcher. Alerts and widgets follow their own settings.": "返回 JMAP Connect 时要求面容、指纹或密码，并在应用切换器中隐藏你的邮件。通知和小组件按各自的设置运行。",
+  "Immediately": "立即",
+  "JMAP Connect is locked": "JMAP Connect 已锁定",
+  "Lock with Face ID": "使用面容 ID 锁定",
+  "Lock with Optic ID": "使用 Optic ID 锁定",
+  "Lock with Touch ID": "使用触控 ID 锁定",
+  "Lock with your passcode": "使用密码锁定",
+  "Unlock": "解锁",
+  "Unlock your email": "解锁你的邮件"
 }

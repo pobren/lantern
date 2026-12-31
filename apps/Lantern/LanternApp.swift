@@ -59,6 +59,7 @@ struct LanternApp: App {
         WindowGroup("Email", for: MessageRef.self) { $ref in
             if let ref {
                 MessageWindow(ref: ref)
+                    .appLock()
                     .environmentObject(store)
                     .tint(theme.colour)
                     .frame(minWidth: 520, minHeight: 420)
@@ -122,6 +123,7 @@ struct LanternApp: App {
         WindowGroup("New message", for: UUID.self) { $id in
             if let id {
                 ComposeWindow(id: id)
+                    .appLock()
                     .environmentObject(store)
                     .tint(theme.colour)
             }
@@ -130,6 +132,8 @@ struct LanternApp: App {
 
     private var window: some View {
         RootView()
+            // Lock with Face ID (Settings, Reading): covers the mail until Face ID, Touch ID or the passcode.
+            .appLock()
             .environmentObject(store)
             .tint(theme.colour)
             #if os(macOS)

@@ -1006,5 +1006,18 @@
   "Sent from %@, the site you made it for": "Enviat des de %@, el lloc per al qual la vas crear",
   "Turn off this address": "Desactivar aquesta adreça",
   "Turn off this masked address?": "Vols desactivar aquesta adreça emmascarada?",
-  "You made this address for %@, but this email came from %@.": "Vas crear aquesta adreça per a %1$@, però aquest correu ve de %2$@."
+  "You made this address for %@, but this email came from %@.": "Vas crear aquesta adreça per a %1$@, però aquest correu ve de %2$@.",
+  "After 1 hour": "Al cap d'1 hora",
+  "After 1 minute": "Al cap d'1 minut",
+  "After 15 minutes": "Al cap de 15 minuts",
+  "Ask again": "Tornar a demanar",
+  "Asks for your face, fingerprint or passcode when you come back to JMAP Connect, and hides your mail in the app switcher. Alerts and widgets follow their own settings.": "Demana la cara, l'empremta o el codi quan tornes a JMAP Connect i amaga el correu al selector d'apps. Els avisos i els ginys segueixen la seva configuració.",
+  "Immediately": "Immediatament",
+  "JMAP Connect is locked": "JMAP Connect està bloquejat",
+  "Lock with Face ID": "Bloqueja amb Face ID",
+  "Lock with Optic ID": "Bloqueja amb Optic ID",
+  "Lock with Touch ID": "Bloqueja amb Touch ID",
+  "Lock with your passcode": "Bloqueja amb el codi",
+  "Unlock": "Desbloqueja",
+  "Unlock your email": "Desbloqueja el correu"
 }

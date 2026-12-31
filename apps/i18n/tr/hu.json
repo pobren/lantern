@@ -1006,5 +1006,18 @@
   "Sent from %@, the site you made it for": "Innen küldték: %@, az a webhely, amelyhez létrehoztad",
   "Turn off this address": "Cím kikapcsolása",
   "Turn off this masked address?": "Kikapcsolod ezt a maszkolt címet?",
-  "You made this address for %@, but this email came from %@.": "Ezt a címet ehhez hoztad létre: %1$@, de ez a levél innen jött: %2$@."
+  "You made this address for %@, but this email came from %@.": "Ezt a címet ehhez hoztad létre: %1$@, de ez a levél innen jött: %2$@.",
+  "After 1 hour": "1 óra után",
+  "After 1 minute": "1 perc után",
+  "After 15 minutes": "15 perc után",
+  "Ask again": "Újra kérje",
+  "Asks for your face, fingerprint or passcode when you come back to JMAP Connect, and hides your mail in the app switcher. Alerts and widgets follow their own settings.": "Visszatéréskor arcot, ujjlenyomatot vagy jelkódot kér a JMAP Connect, és elrejti a leveleidet az appváltóban. Az értesítések és a widgetek a saját beállításaikat követik.",
+  "Immediately": "Azonnal",
+  "JMAP Connect is locked": "A JMAP Connect zárolva van",
+  "Lock with Face ID": "Zárolás Face ID-val",
+  "Lock with Optic ID": "Zárolás Optic ID-val",
+  "Lock with Touch ID": "Zárolás Touch ID-val",
+  "Lock with your passcode": "Zárolás jelkóddal",
+  "Unlock": "Feloldás",
+  "Unlock your email": "Oldd fel a leveleidet"
 }

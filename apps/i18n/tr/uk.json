@@ -1125,5 +1125,18 @@
   "Sent from %@, the site you made it for": "Надіслано з %@, сайту, для якого ви його створили",
   "Turn off this address": "Вимкнути цю адресу",
   "Turn off this masked address?": "Вимкнути цю приховану адресу?",
-  "You made this address for %@, but this email came from %@.": "Ви створили цю адресу для %1$@, але цей лист надійшов з %2$@."
+  "You made this address for %@, but this email came from %@.": "Ви створили цю адресу для %1$@, але цей лист надійшов з %2$@.",
+  "After 1 hour": "Через 1 годину",
+  "After 1 minute": "Через 1 хвилину",
+  "After 15 minutes": "Через 15 хвилин",
+  "Ask again": "Запитувати знову",
+  "Asks for your face, fingerprint or passcode when you come back to JMAP Connect, and hides your mail in the app switcher. Alerts and widgets follow their own settings.": "Запитує обличчя, відбиток пальця або код, коли ви повертаєтеся до JMAP Connect, і ховає пошту в перемикачі програм. Сповіщення та віджети діють за власними налаштуваннями.",
+  "Immediately": "Одразу",
+  "JMAP Connect is locked": "JMAP Connect заблоковано",
+  "Lock with Face ID": "Блокувати з Face ID",
+  "Lock with Optic ID": "Блокувати з Optic ID",
+  "Lock with Touch ID": "Блокувати з Touch ID",
+  "Lock with your passcode": "Блокувати кодом",
+  "Unlock": "Розблокувати",
+  "Unlock your email": "Розблокуйте пошту"
 }

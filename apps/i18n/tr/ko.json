@@ -1002,5 +1002,18 @@
   "Sent from %@, the site you made it for": "이 주소를 만든 사이트인 %@에서 보냄",
   "Turn off this address": "이 주소 끄기",
   "Turn off this masked address?": "이 마스크 주소를 끄시겠습니까?",
-  "You made this address for %@, but this email came from %@.": "이 주소는 %1$@용으로 만들었지만 이 이메일은 %2$@에서 왔습니다."
+  "You made this address for %@, but this email came from %@.": "이 주소는 %1$@용으로 만들었지만 이 이메일은 %2$@에서 왔습니다.",
+  "After 1 hour": "1시간 후",
+  "After 1 minute": "1분 후",
+  "After 15 minutes": "15분 후",
+  "Ask again": "다시 묻기",
+  "Asks for your face, fingerprint or passcode when you come back to JMAP Connect, and hides your mail in the app switcher. Alerts and widgets follow their own settings.": "JMAP Connect로 돌아올 때 얼굴, 지문 또는 암호를 요청하고 앱 전환기에서 메일을 숨깁니다. 알림과 위젯은 각자의 설정을 따릅니다.",
+  "Immediately": "즉시",
+  "JMAP Connect is locked": "JMAP Connect가 잠겨 있음",
+  "Lock with Face ID": "Face ID로 잠그기",
+  "Lock with Optic ID": "Optic ID로 잠그기",
+  "Lock with Touch ID": "Touch ID로 잠그기",
+  "Lock with your passcode": "암호로 잠그기",
+  "Unlock": "잠금 해제",
+  "Unlock your email": "이메일 잠금 해제"
 }

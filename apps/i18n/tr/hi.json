@@ -1006,5 +1006,18 @@
   "Sent from %@, the site you made it for": "%@ से भेजा गया, वही साइट जिसके लिए आपने इसे बनाया था",
   "Turn off this address": "यह पता बंद करें",
   "Turn off this masked address?": "यह मास्क्ड पता बंद करें?",
-  "You made this address for %@, but this email came from %@.": "आपने यह पता %1$@ के लिए बनाया था, लेकिन यह ईमेल %2$@ से आया है।"
+  "You made this address for %@, but this email came from %@.": "आपने यह पता %1$@ के लिए बनाया था, लेकिन यह ईमेल %2$@ से आया है।",
+  "After 1 hour": "1 घंटे बाद",
+  "After 1 minute": "1 मिनट बाद",
+  "After 15 minutes": "15 मिनट बाद",
+  "Ask again": "फिर से पूछें",
+  "Asks for your face, fingerprint or passcode when you come back to JMAP Connect, and hides your mail in the app switcher. Alerts and widgets follow their own settings.": "JMAP Connect पर लौटने पर आपका चेहरा, फ़िंगरप्रिंट या पासकोड मांगता है, और ऐप स्विचर में आपका मेल छिपाता है। अलर्ट और विजेट अपनी सेटिंग्स मानते हैं।",
+  "Immediately": "तुरंत",
+  "JMAP Connect is locked": "JMAP Connect लॉक है",
+  "Lock with Face ID": "Face ID से लॉक करें",
+  "Lock with Optic ID": "Optic ID से लॉक करें",
+  "Lock with Touch ID": "Touch ID से लॉक करें",
+  "Lock with your passcode": "पासकोड से लॉक करें",
+  "Unlock": "अनलॉक",
+  "Unlock your email": "अपना ईमेल अनलॉक करें"
 }

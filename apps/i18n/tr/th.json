@@ -1002,5 +1002,18 @@
   "Sent from %@, the site you made it for": "ส่งจาก %@ ซึ่งเป็นเว็บไซต์ที่คุณสร้างที่อยู่นี้ไว้ให้",
   "Turn off this address": "ปิดที่อยู่นี้",
   "Turn off this masked address?": "ปิดที่อยู่แบบปิดบังนี้ไหม",
-  "You made this address for %@, but this email came from %@.": "คุณสร้างที่อยู่นี้ไว้สำหรับ %1$@ แต่อีเมลนี้มาจาก %2$@"
+  "You made this address for %@, but this email came from %@.": "คุณสร้างที่อยู่นี้ไว้สำหรับ %1$@ แต่อีเมลนี้มาจาก %2$@",
+  "After 1 hour": "หลัง 1 ชั่วโมง",
+  "After 1 minute": "หลัง 1 นาที",
+  "After 15 minutes": "หลัง 15 นาที",
+  "Ask again": "ขออีกครั้ง",
+  "Asks for your face, fingerprint or passcode when you come back to JMAP Connect, and hides your mail in the app switcher. Alerts and widgets follow their own settings.": "ขอใบหน้า ลายนิ้วมือ หรือรหัสเมื่อคุณกลับมาที่ JMAP Connect และซ่อนอีเมลของคุณในตัวสลับแอป การแจ้งเตือนและวิดเจ็ตทำตามการตั้งค่าของตัวเอง",
+  "Immediately": "ทันที",
+  "JMAP Connect is locked": "JMAP Connect ถูกล็อก",
+  "Lock with Face ID": "ล็อกด้วย Face ID",
+  "Lock with Optic ID": "ล็อกด้วย Optic ID",
+  "Lock with Touch ID": "ล็อกด้วย Touch ID",
+  "Lock with your passcode": "ล็อกด้วยรหัส",
+  "Unlock": "ปลดล็อก",
+  "Unlock your email": "ปลดล็อกอีเมลของคุณ"
 }

@@ -1006,5 +1006,18 @@
   "Sent from %@, the site you made it for": "Gestuur vanaf %@, die webwerf waarvoor jy dit gemaak het",
   "Turn off this address": "Skakel hierdie adres af",
   "Turn off this masked address?": "Skakel hierdie gemaskerde adres af?",
-  "You made this address for %@, but this email came from %@.": "Jy het hierdie adres vir %1$@ gemaak, maar hierdie e-pos kom van %2$@."
+  "You made this address for %@, but this email came from %@.": "Jy het hierdie adres vir %1$@ gemaak, maar hierdie e-pos kom van %2$@.",
+  "After 1 hour": "Na 1 uur",
+  "After 1 minute": "Na 1 minuut",
+  "After 15 minutes": "Na 15 minute",
+  "Ask again": "Vra weer",
+  "Asks for your face, fingerprint or passcode when you come back to JMAP Connect, and hides your mail in the app switcher. Alerts and widgets follow their own settings.": "Vra vir jou gesig, vingerafdruk of wagkode wanneer jy terugkom na JMAP Connect, en versteek jou e-pos in die appwisselaar. Waarskuwings en legstukke volg hul eie instellings.",
+  "Immediately": "Dadelik",
+  "JMAP Connect is locked": "JMAP Connect is gesluit",
+  "Lock with Face ID": "Sluit met Face ID",
+  "Lock with Optic ID": "Sluit met Optic ID",
+  "Lock with Touch ID": "Sluit met Touch ID",
+  "Lock with your passcode": "Sluit met jou wagkode",
+  "Unlock": "Ontsluit",
+  "Unlock your email": "Ontsluit jou e-pos"
 }

@@ -1002,5 +1002,18 @@
   "Sent from %@, the site you made it for": "Dikirim dari %@, situs tempat Anda membuatnya",
   "Turn off this address": "Matikan alamat ini",
   "Turn off this masked address?": "Matikan alamat samaran ini?",
-  "You made this address for %@, but this email came from %@.": "Anda membuat alamat ini untuk %1$@, tetapi email ini datang dari %2$@."
+  "You made this address for %@, but this email came from %@.": "Anda membuat alamat ini untuk %1$@, tetapi email ini datang dari %2$@.",
+  "After 1 hour": "Setelah 1 jam",
+  "After 1 minute": "Setelah 1 menit",
+  "After 15 minutes": "Setelah 15 menit",
+  "Ask again": "Minta lagi",
+  "Asks for your face, fingerprint or passcode when you come back to JMAP Connect, and hides your mail in the app switcher. Alerts and widgets follow their own settings.": "Meminta wajah, sidik jari atau kode sandi saat Anda kembali ke JMAP Connect, dan menyembunyikan email Anda di pengalih app. Peringatan dan widget mengikuti pengaturannya sendiri.",
+  "Immediately": "Segera",
+  "JMAP Connect is locked": "JMAP Connect terkunci",
+  "Lock with Face ID": "Kunci dengan Face ID",
+  "Lock with Optic ID": "Kunci dengan Optic ID",
+  "Lock with Touch ID": "Kunci dengan Touch ID",
+  "Lock with your passcode": "Kunci dengan kode sandi",
+  "Unlock": "Buka",
+  "Unlock your email": "Buka email Anda"
 }

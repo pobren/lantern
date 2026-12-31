@@ -1100,5 +1100,18 @@
   "Sent from %@, the site you made it for": "Послато са %@, сајта за који сте је направили",
   "Turn off this address": "Искључи ову адресу",
   "Turn off this masked address?": "Искључити ову маскирану адресу?",
-  "You made this address for %@, but this email came from %@.": "Ову адресу сте направили за %1$@, али ова порука је стигла са %2$@."
+  "You made this address for %@, but this email came from %@.": "Ову адресу сте направили за %1$@, али ова порука је стигла са %2$@.",
+  "After 1 hour": "Posle 1 sata",
+  "After 1 minute": "Posle 1 minuta",
+  "After 15 minutes": "Posle 15 minuta",
+  "Ask again": "Pitaj ponovo",
+  "Asks for your face, fingerprint or passcode when you come back to JMAP Connect, and hides your mail in the app switcher. Alerts and widgets follow their own settings.": "Traži vaše lice, otisak prsta ili šifru kada se vratite u JMAP Connect i sakriva poštu u izboru aplikacija. Obaveštenja i vidžeti prate svoja podešavanja.",
+  "Immediately": "Odmah",
+  "JMAP Connect is locked": "JMAP Connect je zaključan",
+  "Lock with Face ID": "Zaključaj pomoću Face ID-a",
+  "Lock with Optic ID": "Zaključaj pomoću Optic ID-a",
+  "Lock with Touch ID": "Zaključaj pomoću Touch ID-a",
+  "Lock with your passcode": "Zaključaj šifrom",
+  "Unlock": "Otključaj",
+  "Unlock your email": "Otključajte svoju poštu"
 }

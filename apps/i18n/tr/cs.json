@@ -1125,5 +1125,18 @@
   "Sent from %@, the site you made it for": "Odesláno z %@, webu, pro který jste ji vytvořili",
   "Turn off this address": "Vypnout tuto adresu",
   "Turn off this masked address?": "Vypnout tuto maskovanou adresu?",
-  "You made this address for %@, but this email came from %@.": "Tuto adresu jste vytvořili pro %1$@, ale tento e‑mail přišel z %2$@."
+  "You made this address for %@, but this email came from %@.": "Tuto adresu jste vytvořili pro %1$@, ale tento e‑mail přišel z %2$@.",
+  "After 1 hour": "Po 1 hodině",
+  "After 1 minute": "Po 1 minutě",
+  "After 15 minutes": "Po 15 minutách",
+  "Ask again": "Znovu se zeptat",
+  "Asks for your face, fingerprint or passcode when you come back to JMAP Connect, and hides your mail in the app switcher. Alerts and widgets follow their own settings.": "Při návratu do JMAP Connect požádá o obličej, otisk prstu nebo kód a skryje poštu v přepínači aplikací. Upozornění a widgety se řídí vlastním nastavením.",
+  "Immediately": "Okamžitě",
+  "JMAP Connect is locked": "JMAP Connect je zamčený",
+  "Lock with Face ID": "Zamykat pomocí Face ID",
+  "Lock with Optic ID": "Zamykat pomocí Optic ID",
+  "Lock with Touch ID": "Zamykat pomocí Touch ID",
+  "Lock with your passcode": "Zamykat kódem",
+  "Unlock": "Odemknout",
+  "Unlock your email": "Odemkněte svou poštu"
 }

@@ -1092,5 +1092,18 @@
   "Sent from %@, the site you made it for": "Trimis de pe %@, site-ul pentru care ai creat-o",
   "Turn off this address": "Dezactivează această adresă",
   "Turn off this masked address?": "Dezactivezi această adresă mascată?",
-  "You made this address for %@, but this email came from %@.": "Ai creat această adresă pentru %1$@, dar acest e-mail vine de la %2$@."
+  "You made this address for %@, but this email came from %@.": "Ai creat această adresă pentru %1$@, dar acest e-mail vine de la %2$@.",
+  "After 1 hour": "După 1 oră",
+  "After 1 minute": "După 1 minut",
+  "After 15 minutes": "După 15 minute",
+  "Ask again": "Cere din nou",
+  "Asks for your face, fingerprint or passcode when you come back to JMAP Connect, and hides your mail in the app switcher. Alerts and widgets follow their own settings.": "Cere fața, amprenta sau codul când revii în JMAP Connect și ascunde e-mailurile în comutatorul de aplicații. Alertele și widgeturile își urmează propriile configurări.",
+  "Immediately": "Imediat",
+  "JMAP Connect is locked": "JMAP Connect este blocat",
+  "Lock with Face ID": "Blochează cu Face ID",
+  "Lock with Optic ID": "Blochează cu Optic ID",
+  "Lock with Touch ID": "Blochează cu Touch ID",
+  "Lock with your passcode": "Blochează cu codul",
+  "Unlock": "Deblochează",
+  "Unlock your email": "Deblochează-ți e-mailul"
 }

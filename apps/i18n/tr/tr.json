@@ -1006,5 +1006,18 @@
   "Sent from %@, the site you made it for": "Oluşturduğunuz site olan %@ adresinden gönderildi",
   "Turn off this address": "Bu adresi kapat",
   "Turn off this masked address?": "Bu maskeli adres kapatılsın mı?",
-  "You made this address for %@, but this email came from %@.": "Bu adresi %1$@ için oluşturdunuz, ancak bu e-posta %2$@ adresinden geldi."
+  "You made this address for %@, but this email came from %@.": "Bu adresi %1$@ için oluşturdunuz, ancak bu e-posta %2$@ adresinden geldi.",
+  "After 1 hour": "1 saat sonra",
+  "After 1 minute": "1 dakika sonra",
+  "After 15 minutes": "15 dakika sonra",
+  "Ask again": "Yeniden sor",
+  "Asks for your face, fingerprint or passcode when you come back to JMAP Connect, and hides your mail in the app switcher. Alerts and widgets follow their own settings.": "JMAP Connect'e döndüğünüzde yüzünüzü, parmak izinizi veya parolanızı ister ve uygulama değiştiricide e-postanızı gizler. Bildirimler ve araçlar kendi ayarlarını izler.",
+  "Immediately": "Hemen",
+  "JMAP Connect is locked": "JMAP Connect kilitli",
+  "Lock with Face ID": "Face ID ile kilitle",
+  "Lock with Optic ID": "Optic ID ile kilitle",
+  "Lock with Touch ID": "Touch ID ile kilitle",
+  "Lock with your passcode": "Parolayla kilitle",
+  "Unlock": "Kilidi aç",
+  "Unlock your email": "E-postanızın kilidini açın"
 }

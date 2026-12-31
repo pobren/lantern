@@ -1088,5 +1088,18 @@
   "Sent from %@, the site you made it for": "נשלח מ-%@, האתר שבשבילו יצרת אותה",
   "Turn off this address": "כבה את הכתובת הזו",
   "Turn off this masked address?": "לכבות את הכתובת המוסווית הזו?",
-  "You made this address for %@, but this email came from %@.": "יצרת את הכתובת הזו עבור %1$@, אבל הדוא״ל הזה הגיע מ-%2$@."
+  "You made this address for %@, but this email came from %@.": "יצרת את הכתובת הזו עבור %1$@, אבל הדוא״ל הזה הגיע מ-%2$@.",
+  "After 1 hour": "אחרי שעה",
+  "After 1 minute": "אחרי דקה",
+  "After 15 minutes": "אחרי 15 דקות",
+  "Ask again": "לבקש שוב",
+  "Asks for your face, fingerprint or passcode when you come back to JMAP Connect, and hides your mail in the app switcher. Alerts and widgets follow their own settings.": "מבקש את הפנים, טביעת האצבע או הקוד כשחוזרים ל־JMAP Connect, ומסתיר את הדואר במחליף האפליקציות. התראות ווידג׳טים פועלים לפי ההגדרות שלהם.",
+  "Immediately": "מיד",
+  "JMAP Connect is locked": "JMAP Connect נעול",
+  "Lock with Face ID": "נעילה עם Face ID",
+  "Lock with Optic ID": "נעילה עם Optic ID",
+  "Lock with Touch ID": "נעילה עם Touch ID",
+  "Lock with your passcode": "נעילה עם הקוד",
+  "Unlock": "ביטול נעילה",
+  "Unlock your email": "ביטול נעילת הדואר"
 }

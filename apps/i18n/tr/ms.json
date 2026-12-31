@@ -1002,5 +1002,18 @@
   "Sent from %@, the site you made it for": "Dihantar dari %@, laman yang anda cipta alamat ini untuknya",
   "Turn off this address": "Matikan alamat ini",
   "Turn off this masked address?": "Matikan alamat bertopeng ini?",
-  "You made this address for %@, but this email came from %@.": "Anda mencipta alamat ini untuk %1$@, tetapi e-mel ini datang dari %2$@."
+  "You made this address for %@, but this email came from %@.": "Anda mencipta alamat ini untuk %1$@, tetapi e-mel ini datang dari %2$@.",
+  "After 1 hour": "Selepas 1 jam",
+  "After 1 minute": "Selepas 1 minit",
+  "After 15 minutes": "Selepas 15 minit",
+  "Ask again": "Minta lagi",
+  "Asks for your face, fingerprint or passcode when you come back to JMAP Connect, and hides your mail in the app switcher. Alerts and widgets follow their own settings.": "Meminta wajah, cap jari atau kod laluan anda apabila kembali ke JMAP Connect, dan menyembunyikan mel anda dalam penukar apl. Amaran dan widget mengikut tetapan sendiri.",
+  "Immediately": "Serta-merta",
+  "JMAP Connect is locked": "JMAP Connect dikunci",
+  "Lock with Face ID": "Kunci dengan Face ID",
+  "Lock with Optic ID": "Kunci dengan Optic ID",
+  "Lock with Touch ID": "Kunci dengan Touch ID",
+  "Lock with your passcode": "Kunci dengan kod laluan",
+  "Unlock": "Buka kunci",
+  "Unlock your email": "Buka kunci e-mel anda"
 }

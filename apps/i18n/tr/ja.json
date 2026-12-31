@@ -1002,5 +1002,18 @@
   "Sent from %@, the site you made it for": "作成したサイト %@ から送信されています",
   "Turn off this address": "このアドレスをオフにする",
   "Turn off this masked address?": "このマスクアドレスをオフにしますか?",
-  "You made this address for %@, but this email came from %@.": "このアドレスは %1$@ 用に作成しましたが、このメールは %2$@ から届いています。"
+  "You made this address for %@, but this email came from %@.": "このアドレスは %1$@ 用に作成しましたが、このメールは %2$@ から届いています。",
+  "After 1 hour": "1時間後",
+  "After 1 minute": "1分後",
+  "After 15 minutes": "15分後",
+  "Ask again": "再要求",
+  "Asks for your face, fingerprint or passcode when you come back to JMAP Connect, and hides your mail in the app switcher. Alerts and widgets follow their own settings.": "JMAP Connectに戻るときに顔、指紋、またはパスコードを求め、Appスイッチャーではメールを隠します。通知とウィジェットはそれぞれの設定に従います。",
+  "Immediately": "すぐに",
+  "JMAP Connect is locked": "JMAP Connectはロックされています",
+  "Lock with Face ID": "Face IDでロック",
+  "Lock with Optic ID": "Optic IDでロック",
+  "Lock with Touch ID": "Touch IDでロック",
+  "Lock with your passcode": "パスコードでロック",
+  "Unlock": "ロックを解除",
+  "Unlock your email": "メールのロックを解除"
 }

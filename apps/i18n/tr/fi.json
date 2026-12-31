@@ -1018,5 +1018,18 @@
   "Sent from %@, the site you made it for": "Lähetetty sivustolta %@, jota varten loit sen",
   "Turn off this address": "Laita tämä osoite pois",
   "Turn off this masked address?": "Laitetaanko tämä peiteosoite pois?",
-  "You made this address for %@, but this email came from %@.": "Loit tämän osoitteen sivustolle %1$@, mutta tämä viesti tuli osoitteesta %2$@."
+  "You made this address for %@, but this email came from %@.": "Loit tämän osoitteen sivustolle %1$@, mutta tämä viesti tuli osoitteesta %2$@.",
+  "After 1 hour": "1 tunnin kuluttua",
+  "After 1 minute": "1 minuutin kuluttua",
+  "After 15 minutes": "15 minuutin kuluttua",
+  "Ask again": "Kysy uudelleen",
+  "Asks for your face, fingerprint or passcode when you come back to JMAP Connect, and hides your mail in the app switcher. Alerts and widgets follow their own settings.": "Pyytää kasvojasi, sormenjälkeäsi tai pääsykoodia, kun palaat JMAP Connectiin, ja piilottaa postisi apinvaihtajassa. Ilmoitukset ja widgetit noudattavat omia asetuksiaan.",
+  "Immediately": "Heti",
+  "JMAP Connect is locked": "JMAP Connect on lukittu",
+  "Lock with Face ID": "Lukitse Face ID:llä",
+  "Lock with Optic ID": "Lukitse Optic ID:llä",
+  "Lock with Touch ID": "Lukitse Touch ID:llä",
+  "Lock with your passcode": "Lukitse pääsykoodilla",
+  "Unlock": "Avaa",
+  "Unlock your email": "Avaa sähköpostisi"
 }

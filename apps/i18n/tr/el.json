@@ -1036,5 +1036,18 @@
   "Sent from %@, the site you made it for": "Στάλθηκε από %@, τον ιστότοπο για τον οποίο τη δημιουργήσατε",
   "Turn off this address": "Απενεργοποίηση αυτής της διεύθυνσης",
   "Turn off this masked address?": "Απενεργοποίηση αυτής της κρυφής διεύθυνσης;",
-  "You made this address for %@, but this email came from %@.": "Δημιουργήσατε αυτή τη διεύθυνση για %1$@, αλλά αυτό το email ήρθε από %2$@."
+  "You made this address for %@, but this email came from %@.": "Δημιουργήσατε αυτή τη διεύθυνση για %1$@, αλλά αυτό το email ήρθε από %2$@.",
+  "After 1 hour": "Μετά από 1 ώρα",
+  "After 1 minute": "Μετά από 1 λεπτό",
+  "After 15 minutes": "Μετά από 15 λεπτά",
+  "Ask again": "Ερώτηση ξανά",
+  "Asks for your face, fingerprint or passcode when you come back to JMAP Connect, and hides your mail in the app switcher. Alerts and widgets follow their own settings.": "Ζητά το πρόσωπο, το δακτυλικό αποτύπωμα ή τον κωδικό σας όταν επιστρέφετε στο JMAP Connect και κρύβει την αλληλογραφία σας στην εναλλαγή εφαρμογών. Οι ειδοποιήσεις και τα widget ακολουθούν τις δικές τους ρυθμίσεις.",
+  "Immediately": "Αμέσως",
+  "JMAP Connect is locked": "Το JMAP Connect είναι κλειδωμένο",
+  "Lock with Face ID": "Κλείδωμα με Face ID",
+  "Lock with Optic ID": "Κλείδωμα με Optic ID",
+  "Lock with Touch ID": "Κλείδωμα με Touch ID",
+  "Lock with your passcode": "Κλείδωμα με κωδικό",
+  "Unlock": "Ξεκλείδωμα",
+  "Unlock your email": "Ξεκλειδώστε το email σας"
 }

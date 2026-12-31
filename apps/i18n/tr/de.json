@@ -1006,5 +1006,18 @@
   "Sent from %@, the site you made it for": "Gesendet von %@, der Website, für die du sie erstellt hast",
   "Turn off this address": "Diese Adresse ausschalten",
   "Turn off this masked address?": "Diese maskierte Adresse ausschalten?",
-  "You made this address for %@, but this email came from %@.": "Du hast diese Adresse für %1$@ erstellt, aber diese E-Mail kommt von %2$@."
+  "You made this address for %@, but this email came from %@.": "Du hast diese Adresse für %1$@ erstellt, aber diese E-Mail kommt von %2$@.",
+  "After 1 hour": "Nach 1 Stunde",
+  "After 1 minute": "Nach 1 Minute",
+  "After 15 minutes": "Nach 15 Minuten",
+  "Ask again": "Erneut fragen",
+  "Asks for your face, fingerprint or passcode when you come back to JMAP Connect, and hides your mail in the app switcher. Alerts and widgets follow their own settings.": "Fragt nach deinem Gesicht, Fingerabdruck oder Code, wenn du zu JMAP Connect zurückkehrst, und verbirgt deine E-Mails im App-Umschalter. Mitteilungen und Widgets folgen ihren eigenen Einstellungen.",
+  "Immediately": "Sofort",
+  "JMAP Connect is locked": "JMAP Connect ist gesperrt",
+  "Lock with Face ID": "Mit Face ID sperren",
+  "Lock with Optic ID": "Mit Optic ID sperren",
+  "Lock with Touch ID": "Mit Touch ID sperren",
+  "Lock with your passcode": "Mit deinem Code sperren",
+  "Unlock": "Entsperren",
+  "Unlock your email": "Entsperre deine E-Mails"
 }

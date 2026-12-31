@@ -85,6 +85,8 @@ targets:
         INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: UIInterfaceOrientationPortrait
         INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad: "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
         INFOPLIST_KEY_NSHumanReadableCopyright: © Paul O'Brien
+        # Lock with Face ID (1.9, Settings, Reading).
+        INFOPLIST_KEY_NSFaceIDUsageDescription: JMAP Connect uses Face ID to unlock your email when you turn on Lock with Face ID in Settings.
         CODE_SIGN_ENTITLEMENTS: Lantern/Lantern-iOS.entitlements
         "CODE_SIGN_ENTITLEMENTS[sdk=macosx*]": Lantern/Lantern-macOS.entitlements
         "ENABLE_HARDENED_RUNTIME[sdk=macosx*]": YES
