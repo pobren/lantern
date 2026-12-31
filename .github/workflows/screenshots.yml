@@ -85,7 +85,13 @@ jobs:
               xcrun simctl terminate "$udid" dev.paulobrien.lantern 2>/dev/null || true
               xcrun simctl launch "$udid" dev.paulobrien.lantern -JCDemo -JCScreen "$arg"
               sleep 8
-              xcrun simctl io "$udid" screenshot "screenshots/raw/$device/$n-$screen.png"
+              # The iPhone Duo has two screens: then each one is shot (display numbers from simctl's own message).
+              if ! xcrun simctl io "$udid" screenshot "screenshots/raw/$device/$n-$screen.png" 2>/tmp/shot.err; then
+                cat /tmp/shot.err
+                for d in $(grep -o -- '--display=[0-9]*' /tmp/shot.err | cut -d= -f2); do
+                  xcrun simctl io "$udid" screenshot --display="$d" "screenshots/raw/$device/$n-$screen-display$d.png"
+                done
+              fi
             done
             xcrun simctl shutdown "$udid" || true
           }
