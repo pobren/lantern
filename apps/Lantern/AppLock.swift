@@ -182,7 +182,9 @@ struct AppLockSetting: View {
     var body: some View {
         if AppLock.available {
             Section {
-                Toggle(isOn: Binding(get: { on }, set: { want in
+                // While Face ID asks, the switch shows on (and goes back off if it fails). It used to stay off until the
+                // answer came, so the switch froze half way under the prompt (Paul, 2 Jan 2027: "looks corrupt").
+                Toggle(isOn: Binding(get: { on || turningOn }, set: { want in
                     // Turning it on asks once first, so you know it works before it locks you out of the app.
                     if want {
                         guard !turningOn else { return }
