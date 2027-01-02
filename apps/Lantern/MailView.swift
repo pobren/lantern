@@ -190,6 +190,8 @@ struct RootView: View {
             else { _ = MailLinks.shared.open(url, store: store) }
         }
         .modifier(EmailFileSheet())
+        // Apple's rating prompt, a moment after a send, once JMAP Connect has been in use a while (RatingPrompt.swift).
+        .modifier(RatingPromptHost())
         #if os(macOS)
         // Mail links open a new email in this window rather than a second main window.
         .handlesExternalEvents(preferring: ["mailto"], allowing: ["*"])

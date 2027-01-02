@@ -974,6 +974,8 @@ struct ComposeView: View {
                 FollowUps.track(account: account, subject: draft.subject, to: EmailAddress.parse(draft.to), days: days, sendAt: sendAt)
             }
             if sendAt == nil { SentSound.play() }
+            // A calm moment to maybe ask for an App Store rating (RatingPrompt.swift).
+            RatingPrompt.shared.noteSent(sample: account.kind == Demo.kind)
             dismiss()
         } catch {
             problem = error.localizedDescription
