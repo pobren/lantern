@@ -306,9 +306,16 @@ extension JMAPClient {
         do {
             try await connect()
             let token = UUID().uuidString
-            let r = try await call([["Core/echo", ["hello": token], "e"]], using: [Self.core])
+            do {
+                let r = try await call([["Core/echo", ["hello": token], "e"]], using: [Self.core])
+                let ms = Int(Date().timeIntervalSince(started) * 1000)
+                guard r["e"]?["hello"] as? String == token else { return .init(ok: false, milliseconds: ms, detail: String(localized: "Your mail server answered, but not as expected.")) }
+            } catch JMAPError.method(let kind, _) where ["forbidden", "unknownMethod", "accountNotSupportedByMethod"].contains(kind) {
+                // Some servers refuse Core/echo although RFC 8620 asks for it (Jevid answers forbidden, 2 Jan 2027).
+                // Sign in already worked, so reading the folder list is the real test.
+                _ = try await mailboxes()
+            }
             let ms = Int(Date().timeIntervalSince(started) * 1000)
-            guard r["e"]?["hello"] as? String == token else { return .init(ok: false, milliseconds: ms, detail: String(localized: "Your mail server answered, but not as expected.")) }
             return .init(ok: true, milliseconds: ms, detail: nil, server: serverSummary)
         } catch {
             return .init(ok: false, milliseconds: Int(Date().timeIntervalSince(started) * 1000), detail: error.localizedDescription)
