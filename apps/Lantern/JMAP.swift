@@ -96,6 +96,8 @@ struct ServerKind: Identifiable, Hashable {
     var usesPassword = false
     /// Self hosted, so the server's address is asked for (or found from the email address).
     var asksServer = false
+    /// A help page on making the app password, shown as a link under the help text.
+    var passwordHelp: URL? = nil
 
     /// Fastmail stays the main choice; the other JMAP providers sit underneath it, smaller (Paul, 19 Nov).
     static let otherProviders = true
@@ -118,7 +120,8 @@ struct ServerKind: Identifiable, Hashable {
         id: "thundermail", name: "Thundermail",
         sessionURL: "https://mail.thundermail.com/.well-known/jmap",
         tokenHelp: "In your Thundermail dashboard, open Email Settings and press Create app password. Use your Thundermail address and that app password.",
-        usesPassword: true)
+        usesPassword: true,
+        passwordHelp: URL(string: "https://support.tb.pro/hc/en-us/articles/46805020320275-Create-an-App-Password"))
     static let mailbux = ServerKind(
         id: "mailbux", name: "Mailbux",
         sessionURL: "https://my.mailbux.com/jmap/session",

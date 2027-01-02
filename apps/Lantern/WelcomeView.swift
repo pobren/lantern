@@ -310,6 +310,10 @@ struct OtherAccountView: View {
                 .font(.callout).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
             }
             Text(provider.tokenHelp).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+            if let help = provider.passwordHelp {
+                Link(destination: help) { Label("How to create an app password", systemImage: "questionmark.circle") }
+                    .font(.callout)
+            }
             TextField("Email address", text: $email)
                 .textFieldStyle(.roundedBorder)
                 .textContentType(.username)
