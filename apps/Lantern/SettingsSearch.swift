@@ -5,13 +5,14 @@ import SwiftUI
 /// Matching uses the words in your language and in English, so "badge" still finds the app icon count.
 enum SettingsSearch {
     enum Page: String, CaseIterable {
-        case notifications, sending, reading, appearance, offline, fastmail, accounts, watch
+        case notifications, sending, reading, security, appearance, offline, fastmail, accounts, watch
 
         var title: String {
             switch self {
             case .notifications: return "Notifications"
             case .sending: return "Sending and signatures"
             case .reading: return "Reading"
+            case .security: return "Security and sign in"
             case .appearance: return "Appearance"
             case .offline: return "Offline"
             case .fastmail: return "Fastmail"
@@ -42,13 +43,13 @@ enum SettingsSearch {
             Entry(title: "Email list", page: .reading, words: ["compact", "comfortable", "density", "list"]),
             Entry(title: "Group into conversations", page: .reading, words: ["threads", "conversations", "grouping"]),
             Entry(title: "Text size", page: .reading, words: ["font", "bigger", "smaller", "size"]),
-            Entry(title: "Load pictures from the web", page: .reading, words: ["images", "pictures", "remote", "privacy"]),
+            Entry(title: "Load pictures from the web", page: .security, words: ["images", "pictures", "remote", "privacy"]),
             Entry(title: "Show sender pictures", page: .reading, words: ["gravatar", "avatars", "photos", "initials"]),
-            Entry(title: "Block trackers", page: .reading, words: ["tracking", "pixels", "privacy", "spy"]),
+            Entry(title: "Block trackers", page: .security, words: ["tracking", "pixels", "privacy", "spy"]),
             Entry(title: "Find mail in Spotlight", page: .reading, words: ["spotlight", "search", "index"]),
             Entry(title: "Newsletter manager", page: .reading, words: ["newsletters", "unsubscribe", "mailing lists"]),
             Entry(title: "Private AI", page: .reading, words: ["ai", "summarise", "summary", "apple intelligence"]),
-            Entry(title: "Lock with Face ID", page: .reading, words: ["lock", "face id", "touch id", "passcode", "security", "privacy"]),
+            Entry(title: "Lock with Face ID", page: .security, words: ["lock", "face id", "touch id", "passcode", "security", "privacy"]),
             Entry(title: "Colour", page: .appearance, words: ["theme", "accent", "color", "colour"]),
             Entry(title: "Match the app icon", page: .appearance, words: ["icon", "app icon"]),
             Entry(title: "Background", page: .appearance, words: ["warm paper", "true black", "dark", "light"]),
@@ -68,7 +69,7 @@ enum SettingsSearch {
         ]
         #else
         all += [
-            Entry(title: "Let AI apps use my email", page: .reading, words: ["mcp", "claude", "cursor", "chatgpt", "ai"]),
+            Entry(title: "Let AI apps use my email", page: .security, words: ["mcp", "claude", "cursor", "chatgpt", "ai"]),
             Entry(title: "Toolbar", page: .appearance, words: ["toolbar", "buttons", "order", "reorder"])
         ]
         #endif

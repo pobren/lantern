@@ -487,6 +487,7 @@ struct SettingsView: View {
                     NavigationLink { page("Notifications") { notifications } } label: { Row(title: "Notifications", icon: "bell.badge.fill", tint: .red, detail: alertsDetail) }
                     NavigationLink { page("Sending and signatures") { sending; addresses; LargeFilesSection() } } label: { Row(title: "Sending and signatures", icon: "paperplane.fill", tint: Look.accent) }
                     NavigationLink { page("Reading") { reading } } label: { Row(title: "Reading", icon: "eye.fill", tint: .teal) }
+                    NavigationLink { page("Security and sign in") { security } } label: { Row(title: "Security and sign in", icon: "lock.shield.fill", tint: .blue) }
                     NavigationLink { page("Appearance") { AppearanceSettings() } } label: { Row(title: "Appearance", icon: "paintpalette.fill", tint: .purple, detail: theme.name.localised) }
                     NavigationLink { page("Offline") { OfflineSection() } } label: { Row(title: "Offline", icon: "arrow.down.circle.fill", tint: .green) }
                     if WatchLink.shared.watchReady {
@@ -609,7 +610,8 @@ struct SettingsView: View {
         switch p {
         case .notifications: notifications
         case .sending: sending; addresses; LargeFilesSection()
-        case .reading: reading; MCPSection()
+        case .reading: reading
+        case .security: security
         case .appearance: AppearanceSettings()
         case .offline: OfflineSection()
         case .fastmail: fastmailTools
@@ -631,6 +633,7 @@ struct SettingsView: View {
         case .notifications: page("Notifications") { notifications }
         case .sending: page("Sending and signatures") { sending; addresses; LargeFilesSection() }
         case .reading: page("Reading") { reading }
+        case .security: page("Security and sign in") { security }
         case .appearance: page("Appearance") { AppearanceSettings() }
         case .offline: page("Offline") { OfflineSection() }
         case .fastmail: page(onlyFastmail ? "Fastmail" : "Extras") { fastmailTools }
@@ -786,19 +789,9 @@ struct SettingsView: View {
             #endif
         }
         Section {
-            Toggle("Load pictures from the web", isOn: $remoteImages)
-        } footer: {
-            Text("Turn this off to stop senders seeing when you open their emails. You can still show pictures on any email.")
-        }
-        Section {
             Toggle("Show sender pictures", isOn: $gravatar)
         } footer: {
             Text("Each sender's Gravatar picture, or their initials. Turn this off for a tidier list.")
-        }
-        Section {
-            Toggle(isOn: $blockTrackers) { Label("Block trackers", systemImage: "eye.trianglebadge.exclamationmark") }
-        } footer: {
-            Text("Takes out the hidden pictures that tell senders when and where you opened their email, and says how many were blocked. Done on this device.")
         }
         Section {
             Toggle(isOn: $spotlight) { Label("Find mail in Spotlight", systemImage: "magnifyingglass") }
@@ -814,7 +807,25 @@ struct SettingsView: View {
             Text("Adds Newsletters to the sidebar: every mailing list that's emailed you lately, how often it sends and how much you read, with Unsubscribe and Archive all.")
         }
         PrivateAISetting()
+    }
+
+    /// Security and sign in (Paul, 2 Jan 2027: "a separate settings option for Security & Login"): locking the app,
+    /// what senders can learn when you open their email, and (on the Mac) which AI apps can read your mail.
+    @ViewBuilder private var security: some View {
         AppLockSetting()
+        Section {
+            Toggle(isOn: $blockTrackers) { Label("Block trackers", systemImage: "eye.trianglebadge.exclamationmark") }
+        } footer: {
+            Text("Takes out the hidden pictures that tell senders when and where you opened their email, and says how many were blocked. Done on this device.")
+        }
+        Section {
+            Toggle("Load pictures from the web", isOn: $remoteImages)
+        } footer: {
+            Text("Turn this off to stop senders seeing when you open their emails. You can still show pictures on any email.")
+        }
+        #if os(macOS)
+        MCPSection()
+        #endif
     }
 
     @ViewBuilder private var fastmailTools: some View {
@@ -1070,16 +1081,17 @@ func signInProblem(_ error: Error) -> String {
 #if os(macOS)
 /// The pages of Settings on the Mac, each with its own icon and colour.
 enum MacPane: String, CaseIterable, Identifiable, Hashable {
-    case notifications, sending, reading, appearance, offline, fastmail, accounts
+    case notifications, sending, reading, security, appearance, offline, fastmail, accounts
     var id: String { rawValue }
     /// The sidebar name: short enough never to be cut off.
-    var short: String { self == .sending ? "Sending" : title }
+    var short: String { self == .sending ? "Sending" : self == .security ? "Security" : title }
 
     var title: String {
         switch self {
         case .notifications: return "Notifications"
         case .sending: return "Sending and signatures"
         case .reading: return "Reading"
+        case .security: return "Security and sign in"
         case .appearance: return "Appearance"
         case .offline: return "Offline"
         case .fastmail: return "Fastmail"
@@ -1091,6 +1103,7 @@ enum MacPane: String, CaseIterable, Identifiable, Hashable {
         case .notifications: return "bell.badge.fill"
         case .sending: return "paperplane.fill"
         case .reading: return "eye.fill"
+        case .security: return "lock.shield.fill"
         case .appearance: return "paintpalette.fill"
         case .offline: return "arrow.down.circle.fill"
         case .fastmail: return "theatermasks.fill"
@@ -1102,6 +1115,7 @@ enum MacPane: String, CaseIterable, Identifiable, Hashable {
         case .notifications: return .red
         case .sending: return Look.accent
         case .reading: return .teal
+        case .security: return .blue
         case .appearance: return .purple
         case .offline: return .green
         case .fastmail: return .indigo
@@ -1112,7 +1126,8 @@ enum MacPane: String, CaseIterable, Identifiable, Hashable {
         switch self {
         case .notifications: return "How JMAP Connect tells you about new mail."
         case .sending: return "Who your emails come from, where replies go, your signatures and large files."
-        case .reading: return "Pictures and sender photos in the emails you open."
+        case .reading: return "Your email list, conversations, text size and sender photos."
+        case .security: return "Locking the app, trackers and pictures, and which AI apps can read your email."
         case .appearance: return "Your colour, background, sidebar and how emails look in dark mode."
         case .offline: return "Mail kept on this Mac, so you can read and search without a connection."
         case .fastmail: return "Masked Email and Out of office, saved in your Fastmail account."

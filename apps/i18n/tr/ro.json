@@ -1191,5 +1191,9 @@
   "claude mcp add --transport http jmap-connect %@ --header \"Authorization: Bearer %@\"": "claude mcp add --transport http jmap-connect %@ --header \"Authorization: Bearer %@\"",
   "⌫ or ⌘⌫": "⌫ or ⌘⌫",
   "Search settings": "Caută în setări",
-  "No settings match": "Nicio setare nu se potrivește"
+  "No settings match": "Nicio setare nu se potrivește",
+  "Security": "Securitate",
+  "Security and sign in": "Securitate și conectare",
+  "Locking the app, trackers and pictures, and which AI apps can read your email.": "Blocarea aplicației, urmăritori și imagini, și ce aplicații AI îți pot citi e-mailul.",
+  "Your email list, conversations, text size and sender photos.": "Lista de e-mailuri, conversațiile, dimensiunea textului și fotografiile expeditorilor."
 }

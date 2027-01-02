@@ -1224,5 +1224,9 @@
   "claude mcp add --transport http jmap-connect %@ --header \"Authorization: Bearer %@\"": "claude mcp add --transport http jmap-connect %@ --header \"Authorization: Bearer %@\"",
   "⌫ or ⌘⌫": "⌫ or ⌘⌫",
   "Search settings": "Пошук у параметрах",
-  "No settings match": "Немає відповідних параметрів"
+  "No settings match": "Немає відповідних параметрів",
+  "Security": "Безпека",
+  "Security and sign in": "Безпека і вхід",
+  "Locking the app, trackers and pictures, and which AI apps can read your email.": "Блокування програми, трекери й зображення, а також які ШІ-програми можуть читати вашу пошту.",
+  "Your email list, conversations, text size and sender photos.": "Список листів, розмови, розмір тексту та фото відправників."
 }

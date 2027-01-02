@@ -1101,5 +1101,9 @@
   "claude mcp add --transport http jmap-connect %@ --header \"Authorization: Bearer %@\"": "claude mcp add --transport http jmap-connect %@ --header \"Authorization: Bearer %@\"",
   "⌫ or ⌘⌫": "⌫ or ⌘⌫",
   "Search settings": "搜尋設定",
-  "No settings match": "沒有相符的設定"
+  "No settings match": "沒有相符的設定",
+  "Security": "安全性",
+  "Security and sign in": "安全性與登入",
+  "Locking the app, trackers and pictures, and which AI apps can read your email.": "鎖定 App、追蹤器和圖片，以及哪些 AI App 可以讀取你的郵件。",
+  "Your email list, conversations, text size and sender photos.": "你的郵件列表、對話、文字大小和寄件人照片。"
 }

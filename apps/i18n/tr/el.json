@@ -1135,5 +1135,9 @@
   "claude mcp add --transport http jmap-connect %@ --header \"Authorization: Bearer %@\"": "claude mcp add --transport http jmap-connect %@ --header \"Authorization: Bearer %@\"",
   "⌫ or ⌘⌫": "⌫ or ⌘⌫",
   "Search settings": "Αναζήτηση ρυθμίσεων",
-  "No settings match": "Καμία ρύθμιση δεν ταιριάζει"
+  "No settings match": "Καμία ρύθμιση δεν ταιριάζει",
+  "Security": "Ασφάλεια",
+  "Security and sign in": "Ασφάλεια και σύνδεση",
+  "Locking the app, trackers and pictures, and which AI apps can read your email.": "Κλείδωμα της εφαρμογής, ιχνηλάτες και εικόνες, και ποιες εφαρμογές AI μπορούν να διαβάσουν το email σας.",
+  "Your email list, conversations, text size and sender photos.": "Η λίστα email, οι συζητήσεις, το μέγεθος κειμένου και οι φωτογραφίες αποστολέων."
 }

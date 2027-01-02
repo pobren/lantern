@@ -1105,5 +1105,9 @@
   "claude mcp add --transport http jmap-connect %@ --header \"Authorization: Bearer %@\"": "claude mcp add --transport http jmap-connect %@ --header \"Authorization: Bearer %@\"",
   "⌫ or ⌘⌫": "⌫ or ⌘⌫",
   "Search settings": "Tafuta mipangilio",
-  "No settings match": "Hakuna mipangilio inayolingana"
+  "No settings match": "Hakuna mipangilio inayolingana",
+  "Security": "Usalama",
+  "Security and sign in": "Usalama na kuingia",
+  "Locking the app, trackers and pictures, and which AI apps can read your email.": "Kufunga programu, vifuatiliaji na picha, na programu zipi za AI zinaweza kusoma barua zako.",
+  "Your email list, conversations, text size and sender photos.": "Orodha ya barua pepe zako, mazungumzo, ukubwa wa maandishi na picha za watumaji."
 }

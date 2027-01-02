@@ -1120,5 +1120,9 @@
   "claude mcp add --transport http jmap-connect %@ --header \"Authorization: Bearer %@\"": "claude mcp add --transport http jmap-connect %@ --header \"Authorization: Bearer %@\"",
   "⌫ or ⌘⌫": "⌫ or ⌘⌫",
   "Search settings": "Sök i inställningar",
-  "No settings match": "Inga inställningar matchar"
+  "No settings match": "Inga inställningar matchar",
+  "Security": "Säkerhet",
+  "Security and sign in": "Säkerhet och inloggning",
+  "Locking the app, trackers and pictures, and which AI apps can read your email.": "Låsning av appen, spårare och bilder, och vilka AI-appar som kan läsa din e-post.",
+  "Your email list, conversations, text size and sender photos.": "Din mejllista, konversationer, textstorlek och avsändarbilder."
 }
