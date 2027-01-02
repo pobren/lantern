@@ -474,8 +474,13 @@ struct AutoSortAccount: View {
                         .labelStyle(.iconOnly)
                         .buttonStyle(.borderless)
                     }
-                    TextField("What belongs here, in your own words", text: binding(r).brief, axis: .vertical)
+                    // No label: on the Mac a Form puts a TextField's title on the left and squeezes the box to
+                    // nothing (Paul, 2 Jan 2027: nowhere to type). The words show as the prompt inside the box.
+                    TextField("", text: binding(r).brief, prompt: Text("What belongs here, in your own words"), axis: .vertical)
+                        .labelsHidden()
+                        .textFieldStyle(.roundedBorder)
                         .lineLimit(2...4)
+                        .frame(maxWidth: .infinity, alignment: .leading)
                 }
                 .padding(.vertical, 2)
             }
