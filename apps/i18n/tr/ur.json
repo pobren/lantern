@@ -1103,5 +1103,7 @@
   "Claude Desktop": "Claude Desktop",
   "Cursor": "Cursor",
   "claude mcp add --transport http jmap-connect %@ --header \"Authorization: Bearer %@\"": "claude mcp add --transport http jmap-connect %@ --header \"Authorization: Bearer %@\"",
-  "⌫ or ⌘⌫": "⌫ or ⌘⌫"
+  "⌫ or ⌘⌫": "⌫ or ⌘⌫",
+  "Search settings": "ترتیبات تلاش کریں",
+  "No settings match": "کوئی ترتیب میل نہیں کھاتی"
 }

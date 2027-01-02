@@ -1099,5 +1099,7 @@
   "Claude Desktop": "Claude Desktop",
   "Cursor": "Cursor",
   "claude mcp add --transport http jmap-connect %@ --header \"Authorization: Bearer %@\"": "claude mcp add --transport http jmap-connect %@ --header \"Authorization: Bearer %@\"",
-  "⌫ or ⌘⌫": "⌫ or ⌘⌫"
+  "⌫ or ⌘⌫": "⌫ or ⌘⌫",
+  "Search settings": "설정 검색",
+  "No settings match": "일치하는 설정이 없습니다"
 }

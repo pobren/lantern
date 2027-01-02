@@ -1099,5 +1099,7 @@
   "Claude Desktop": "Claude Desktop",
   "Cursor": "Cursor",
   "claude mcp add --transport http jmap-connect %@ --header \"Authorization: Bearer %@\"": "claude mcp add --transport http jmap-connect %@ --header \"Authorization: Bearer %@\"",
-  "⌫ or ⌘⌫": "⌫ or ⌘⌫"
+  "⌫ or ⌘⌫": "⌫ or ⌘⌫",
+  "Search settings": "設定を検索",
+  "No settings match": "一致する設定はありません"
 }

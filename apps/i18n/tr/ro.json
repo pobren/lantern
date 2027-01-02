@@ -1189,5 +1189,7 @@
   "Claude Desktop": "Claude Desktop",
   "Cursor": "Cursor",
   "claude mcp add --transport http jmap-connect %@ --header \"Authorization: Bearer %@\"": "claude mcp add --transport http jmap-connect %@ --header \"Authorization: Bearer %@\"",
-  "⌫ or ⌘⌫": "⌫ or ⌘⌫"
+  "⌫ or ⌘⌫": "⌫ or ⌘⌫",
+  "Search settings": "Caută în setări",
+  "No settings match": "Nicio setare nu se potrivește"
 }

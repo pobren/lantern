@@ -407,6 +407,10 @@ struct SettingsView: View {
     #if os(macOS)
     @State private var pane: MacPane? = .notifications
     #endif
+    /// Search settings (Paul, 2 Jan 2027).
+    @State private var query = ""
+    private var found: [SettingsSearch.Entry] { SettingsSearch.find(query, fastmail: hasFastmailTools, onlyFastmail: onlyFastmail) }
+    private var hasFastmailTools: Bool { store.accounts.contains { $0.account.kind == "fastmail" || $0.client.canMasked || $0.client.canVacation } }
 
     private func remove(forgetKey: Bool) {
         guard let s = removing else { return }
@@ -466,6 +470,19 @@ struct SettingsView: View {
     private var full: some View {
         NavigationStack {
             List {
+              if !query.trimmingCharacters(in: .whitespaces).isEmpty {
+                Section {
+                    ForEach(found) { e in
+                        NavigationLink { destination(e.page) } label: {
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(LocalizedStringKey(e.title))
+                                Text(LocalizedStringKey(e.page.title)).font(.caption).foregroundStyle(.secondary)
+                            }
+                        }
+                    }
+                    if found.isEmpty { Text("No settings match").foregroundStyle(.secondary) }
+                }
+              } else {
                 Section {
                     NavigationLink { page("Notifications") { notifications } } label: { Row(title: "Notifications", icon: "bell.badge.fill", tint: .red, detail: alertsDetail) }
                     NavigationLink { page("Sending and signatures") { sending; addresses; LargeFilesSection() } } label: { Row(title: "Sending and signatures", icon: "paperplane.fill", tint: Look.accent) }
@@ -486,7 +503,9 @@ struct SettingsView: View {
                     Text("Opens the JMAP Connect community, where people help each other and we answer.")
                 }
                 Section { about }
+              }
             }
+            .searchable(text: $query, prompt: Text("Search settings"))
             .navigationTitle("Settings")
             .navigationBarTitleDisplayMode(.large)
             .toolbar {
@@ -504,9 +523,17 @@ struct SettingsView: View {
             List(selection: $pane) {
                 // Small, softer icons like System Settings, and short names so nothing is cut off.
                 // (Paul: the colours were too bold and the names were truncated.)
-                ForEach(MacPane.allCases.filter { $0 != .fastmail || hasFastmail }) { p in
+                ForEach(macPanes) { p in
                     Label {
-                        Text(p == .fastmail && !onlyFastmail ? "Extras" : p.short)
+                        VStack(alignment: .leading, spacing: 1) {
+                            Text(p == .fastmail && !onlyFastmail ? "Extras" : p.short)
+                            // While searching, each page lists the settings on it that match.
+                            let here = found.filter { $0.page.rawValue == p.rawValue }
+                            if !here.isEmpty {
+                                Text(here.map { String(localized: String.LocalizationValue($0.title)) }.joined(separator: ", "))
+                                    .font(.caption).foregroundStyle(.secondary).lineLimit(3)
+                            }
+                        }
                     } icon: {
                         Image(systemName: p.icon)
                             .font(.system(size: 11, weight: .semibold))
@@ -516,6 +543,14 @@ struct SettingsView: View {
                     }
                     .tag(p)
                 }
+            }
+            .overlay {
+                if macPanes.isEmpty { Text("No settings match").foregroundStyle(.secondary) }
+            }
+            .searchable(text: $query, placement: .sidebar, prompt: Text("Search settings"))
+            .onChange(of: query) {
+                // Open the first page that has a match, so what you searched for is on screen.
+                if let first = macPanes.first, pane.map({ !macPanes.contains($0) }) ?? true { pane = first }
             }
             .navigationSplitViewColumnWidth(min: 190, ideal: 200)
             .toolbar(removing: .sidebarToggle)
@@ -560,6 +595,14 @@ struct SettingsView: View {
     // MARK: Pages
 
     #if os(macOS)
+    /// The pages in the sidebar: all of them, or while searching only those with a match.
+    private var macPanes: [MacPane] {
+        let all = MacPane.allCases.filter { $0 != .fastmail || hasFastmail }
+        guard !query.trimmingCharacters(in: .whitespaces).isEmpty else { return all }
+        let pages = Set(found.map(\.page.rawValue))
+        return all.filter { pages.contains($0.rawValue) }
+    }
+
     private var hasFastmail: Bool { store.accounts.contains { $0.account.kind == "fastmail" || $0.client.canVacation } }
 
     @ViewBuilder private func macPage(_ p: MacPane) -> some View {
@@ -581,6 +624,19 @@ struct SettingsView: View {
             .formStyle(.grouped)
             .navigationTitle(title)
             .navigationBarTitleDisplayMode(.inline)
+    }
+
+    @ViewBuilder private func destination(_ p: SettingsSearch.Page) -> some View {
+        switch p {
+        case .notifications: page("Notifications") { notifications }
+        case .sending: page("Sending and signatures") { sending; addresses; LargeFilesSection() }
+        case .reading: page("Reading") { reading }
+        case .appearance: page("Appearance") { AppearanceSettings() }
+        case .offline: page("Offline") { OfflineSection() }
+        case .fastmail: page(onlyFastmail ? "Fastmail" : "Extras") { fastmailTools }
+        case .accounts: page("Accounts") { Section("Accounts") { accounts }; Section { about } }
+        case .watch: WatchSettingsPage().environmentObject(store)
+        }
     }
 
     private var alertsDetail: String {
