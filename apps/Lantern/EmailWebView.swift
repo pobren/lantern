@@ -37,6 +37,9 @@ struct EmailWebView: PlatformViewRepresentable {
         view.backgroundColor = .clear
         view.scrollView.backgroundColor = .clear
         view.scrollView.delegate = context.coordinator
+        // Drawn under the bottom buttons (ReadingPane): scroll insets follow the safe area, so the end of the email
+        // can still be scrolled clear of them.
+        view.scrollView.contentInsetAdjustmentBehavior = .always
         context.coordinator.onScroll = onScroll
         #endif
         return view
