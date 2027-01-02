@@ -28,7 +28,7 @@
       "APP_DESKTOP": "mac-"
     }
   },
-  "build": "409",
+  "build": "422",
   "keepScreenshots": true,
   "whatsNew": "Lock the app, delete for good and the JMAP standards in full.\n\n• Lock JMAP Connect with Face ID, Touch ID or your passcode, on the new Security and sign in page in Settings\n• Search Settings to find any option quickly\n• Delete emails for good and empty the Bin or Spam in one go\n• JMAP Connect now follows the JMAP standards in full, so it works better with every JMAP server\n• Search results highlight the words you searched for\n• Open email files (.eml) and save them into your folders\n• Test connection in Settings checks that your mail server is answering\n• Clearer messages when your mail server can't do something\n• New mail still arrives within a couple of minutes on servers without live updates\n• The end of an email now scrolls clear of the buttons on iPhone\n• Fills the bigger screen on folding iPhones\n• Add to Calendar now uses the right day for times written without a date\n• Adding a Thundermail account is simpler, with a link to create the app password you need\n• On the Mac, a clearer Send button and smoother swipes in the email list"
 }
