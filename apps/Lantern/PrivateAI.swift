@@ -119,7 +119,7 @@ struct AIEmailTools: View {
                         Label("Summarise conversation", systemImage: "bubble.left.and.text.bubble.right")
                     }
                 }
-                Button { Task { await draft() } } label: { Label("Draft a reply", systemImage: "square.and.pencil")  // pencil.and.sparkles drew nothing on some Macs (Paul, 2 Jan 2027) }
+                Button { Task { await draft() } } label: { Label("Draft a reply", systemImage: "square.and.pencil") }  // pencil.and.sparkles drew nothing on some Macs (Paul, 2 Jan 2027)
                 if let working {
                     ProgressView().controlSize(.small)
                     Text(working).font(.caption).foregroundStyle(.secondary)
