@@ -112,6 +112,8 @@ struct FoundItem: Identifiable, Hashable {
                 guard let found = m.date else { continue }
                 let d = anchored(found, words: words, sent: sent)
                 guard d > Date().addingTimeInterval(-3600) else { continue }   // only what's still ahead
+                // A time that had already passed when the email was sent is a record ("changed at 21:27"), not a plan.
+                guard d > sent.addingTimeInterval(-300) else { continue }
                 // A bare weekday or "today" on its own isn't worth a button; a time or a real date is.
                 guard words.count > 5 else { continue }
                 let end = m.duration > 0 ? d.addingTimeInterval(m.duration) : nil
@@ -159,7 +161,9 @@ extension FoundItem {
             let shift = calendar.dateComponents([.day], from: today, to: calendar.startOfDay(for: date)).day ?? 0
             return at(calendar.date(byAdding: .day, value: shift, to: sentDay) ?? sentDay)
         }
-        return date
+        // A time on its own ("21:27 UTC") means that time on the day it was sent, not the next 21:27 from now
+        // (Paul, 2 Jan 2027: a security notice sent at 21:28 offered "Add Sat 2 Jan, 21:27" the next morning).
+        return at(sentDay)
     }
 }
 
