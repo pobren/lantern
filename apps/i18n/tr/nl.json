@@ -1019,5 +1019,7 @@
   "Lock with Touch ID": "Vergrendel met Touch ID",
   "Lock with your passcode": "Vergrendel met je toegangscode",
   "Unlock": "Ontgrendel",
-  "Unlock your email": "Ontgrendel je e-mail"
+  "Unlock your email": "Ontgrendel je e-mail",
+  "Send (⌘↩)": "Verstuur (⌘↩)",
+  "Schedule (⌘↩)": "Plan (⌘↩)"
 }

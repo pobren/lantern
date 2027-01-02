@@ -1138,5 +1138,7 @@
   "Lock with Touch ID": "Блокировка с Touch ID",
   "Lock with your passcode": "Блокировка код-паролем",
   "Unlock": "Разблокировать",
-  "Unlock your email": "Разблокируйте почту"
+  "Unlock your email": "Разблокируйте почту",
+  "Send (⌘↩)": "Отправить (⌘↩)",
+  "Schedule (⌘↩)": "Запланировать (⌘↩)"
 }

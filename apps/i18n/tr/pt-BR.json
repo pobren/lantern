@@ -1034,5 +1034,7 @@
   "Lock with Touch ID": "Bloquear com Touch ID",
   "Lock with your passcode": "Bloquear com o código",
   "Unlock": "Desbloquear",
-  "Unlock your email": "Desbloqueie seus e-mails"
+  "Unlock your email": "Desbloqueie seus e-mails",
+  "Send (⌘↩)": "Enviar (⌘↩)",
+  "Schedule (⌘↩)": "Agendar (⌘↩)"
 }

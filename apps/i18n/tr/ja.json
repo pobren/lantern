@@ -1015,5 +1015,7 @@
   "Lock with Touch ID": "Touch IDでロック",
   "Lock with your passcode": "パスコードでロック",
   "Unlock": "ロックを解除",
-  "Unlock your email": "メールのロックを解除"
+  "Unlock your email": "メールのロックを解除",
+  "Send (⌘↩)": "送信 (⌘↩)",
+  "Schedule (⌘↩)": "日時指定 (⌘↩)"
 }

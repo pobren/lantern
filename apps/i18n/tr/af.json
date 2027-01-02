@@ -1019,5 +1019,7 @@
   "Lock with Touch ID": "Sluit met Touch ID",
   "Lock with your passcode": "Sluit met jou wagkode",
   "Unlock": "Ontsluit",
-  "Unlock your email": "Ontsluit jou e-pos"
+  "Unlock your email": "Ontsluit jou e-pos",
+  "Send (⌘↩)": "Stuur (⌘↩)",
+  "Schedule (⌘↩)": "Skeduleer (⌘↩)"
 }

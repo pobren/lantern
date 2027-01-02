@@ -406,8 +406,9 @@ struct ComposeView: View {
                     .keyboardShortcut("a", modifiers: [.command, .shift])
                 templatesMenu
                 Spacer()
-                Text("⌘↩ to send").font(.caption).foregroundStyle(.secondary)
-                sendButton.buttonStyle(.borderedProminent)
+                // A proper Send button with its word (Paul, 2 Jan 2027: the icon alone in a small red box looked unfinished).
+                // The shortcut moves to the tooltip and the menu instead of faint text beside it.
+                sendButton.buttonStyle(.borderedProminent).controlSize(.large)
             }
             .padding(.horizontal, 20).frame(height: 54)
         }
@@ -495,8 +496,9 @@ struct ComposeView: View {
                 if sending { ProgressView().controlSize(.small) }
                 // Spelt out, not just an icon: Paul picked "In an hour" and couldn't tell which clock sends it.
                 else if sendAt != nil { Label("Schedule", systemImage: "clock.badge.checkmark").labelStyle(.titleAndIcon).bold() }
-                else { Label("Send", systemImage: "paperplane") }
+                else { Label("Send", systemImage: "paperplane.fill").labelStyle(.titleAndIcon).bold().padding(.horizontal, 6) }
             }
+            .help(sendAt != nil ? "Schedule (⌘↩)" : "Send (⌘↩)")
             .keyboardShortcut(.return, modifiers: .command)
             .disabled(!canSend)
         }

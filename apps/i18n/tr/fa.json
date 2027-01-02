@@ -1016,5 +1016,7 @@
   "Lock with Touch ID": "قفل با Touch ID",
   "Lock with your passcode": "قفل با رمز عبور",
   "Unlock": "باز کردن قفل",
-  "Unlock your email": "قفل ایمیل خود را باز کنید"
+  "Unlock your email": "قفل ایمیل خود را باز کنید",
+  "Send (⌘↩)": "ارسال (⌘↩)",
+  "Schedule (⌘↩)": "زمان‌بندی (⌘↩)"
 }

@@ -1019,5 +1019,7 @@
   "Lock with Touch ID": "I-lock gamit ang Touch ID",
   "Lock with your passcode": "I-lock gamit ang iyong passcode",
   "Unlock": "I-unlock",
-  "Unlock your email": "I-unlock ang iyong email"
+  "Unlock your email": "I-unlock ang iyong email",
+  "Send (⌘↩)": "Ipadala (⌘↩)",
+  "Schedule (⌘↩)": "Iiskedyul (⌘↩)"
 }

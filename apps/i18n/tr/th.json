@@ -1015,5 +1015,7 @@
   "Lock with Touch ID": "ล็อกด้วย Touch ID",
   "Lock with your passcode": "ล็อกด้วยรหัส",
   "Unlock": "ปลดล็อก",
-  "Unlock your email": "ปลดล็อกอีเมลของคุณ"
+  "Unlock your email": "ปลดล็อกอีเมลของคุณ",
+  "Send (⌘↩)": "ส่ง (⌘↩)",
+  "Schedule (⌘↩)": "ตั้งเวลา (⌘↩)"
 }

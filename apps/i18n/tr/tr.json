@@ -1019,5 +1019,7 @@
   "Lock with Touch ID": "Touch ID ile kilitle",
   "Lock with your passcode": "Parolayla kilitle",
   "Unlock": "Kilidi aç",
-  "Unlock your email": "E-postanızın kilidini açın"
+  "Unlock your email": "E-postanızın kilidini açın",
+  "Send (⌘↩)": "Gönder (⌘↩)",
+  "Schedule (⌘↩)": "Zamanla (⌘↩)"
 }

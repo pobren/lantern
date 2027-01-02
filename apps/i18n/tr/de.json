@@ -1019,5 +1019,7 @@
   "Lock with Touch ID": "Mit Touch ID sperren",
   "Lock with your passcode": "Mit deinem Code sperren",
   "Unlock": "Entsperren",
-  "Unlock your email": "Entsperre deine E-Mails"
+  "Unlock your email": "Entsperre deine E-Mails",
+  "Send (⌘↩)": "Senden (⌘↩)",
+  "Schedule (⌘↩)": "Planen (⌘↩)"
 }

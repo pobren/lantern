@@ -1019,5 +1019,7 @@
   "Lock with Touch ID": "Zárolás Touch ID-val",
   "Lock with your passcode": "Zárolás jelkóddal",
   "Unlock": "Feloldás",
-  "Unlock your email": "Oldd fel a leveleidet"
+  "Unlock your email": "Oldd fel a leveleidet",
+  "Send (⌘↩)": "Küldés (⌘↩)",
+  "Schedule (⌘↩)": "Ütemezés (⌘↩)"
 }

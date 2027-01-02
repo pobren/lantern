@@ -1015,5 +1015,7 @@
   "Lock with Touch ID": "Touch ID로 잠그기",
   "Lock with your passcode": "암호로 잠그기",
   "Unlock": "잠금 해제",
-  "Unlock your email": "이메일 잠금 해제"
+  "Unlock your email": "이메일 잠금 해제",
+  "Send (⌘↩)": "보내기 (⌘↩)",
+  "Schedule (⌘↩)": "예약 (⌘↩)"
 }

@@ -1049,5 +1049,7 @@
   "Lock with Touch ID": "Κλείδωμα με Touch ID",
   "Lock with your passcode": "Κλείδωμα με κωδικό",
   "Unlock": "Ξεκλείδωμα",
-  "Unlock your email": "Ξεκλειδώστε το email σας"
+  "Unlock your email": "Ξεκλειδώστε το email σας",
+  "Send (⌘↩)": "Αποστολή (⌘↩)",
+  "Schedule (⌘↩)": "Προγραμματισμός (⌘↩)"
 }

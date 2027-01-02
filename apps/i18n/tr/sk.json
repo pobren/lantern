@@ -1138,5 +1138,7 @@
   "Lock with Touch ID": "Zamykať pomocou Touch ID",
   "Lock with your passcode": "Zamykať kódom",
   "Unlock": "Odomknúť",
-  "Unlock your email": "Odomknite svoju poštu"
+  "Unlock your email": "Odomknite svoju poštu",
+  "Send (⌘↩)": "Odoslať (⌘↩)",
+  "Schedule (⌘↩)": "Naplánovať (⌘↩)"
 }

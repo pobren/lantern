@@ -1015,5 +1015,7 @@
   "Lock with Touch ID": "使用 Touch ID 鎖定",
   "Lock with your passcode": "使用密碼鎖定",
   "Unlock": "解鎖",
-  "Unlock your email": "解鎖你的郵件"
+  "Unlock your email": "解鎖你的郵件",
+  "Send (⌘↩)": "傳送 (⌘↩)",
+  "Schedule (⌘↩)": "排程 (⌘↩)"
 }

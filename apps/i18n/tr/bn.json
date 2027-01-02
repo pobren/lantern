@@ -1019,5 +1019,7 @@
   "Lock with Touch ID": "Touch ID দিয়ে লক করুন",
   "Lock with your passcode": "পাসকোড দিয়ে লক করুন",
   "Unlock": "আনলক",
-  "Unlock your email": "আপনার ইমেল আনলক করুন"
+  "Unlock your email": "আপনার ইমেল আনলক করুন",
+  "Send (⌘↩)": "পাঠান (⌘↩)",
+  "Schedule (⌘↩)": "শিডিউল করুন (⌘↩)"
 }

@@ -1031,5 +1031,7 @@
   "Lock with Touch ID": "Lukitse Touch ID:llä",
   "Lock with your passcode": "Lukitse pääsykoodilla",
   "Unlock": "Avaa",
-  "Unlock your email": "Avaa sähköpostisi"
+  "Unlock your email": "Avaa sähköpostisi",
+  "Send (⌘↩)": "Lähetä (⌘↩)",
+  "Schedule (⌘↩)": "Ajasta (⌘↩)"
 }

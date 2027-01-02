@@ -1167,5 +1167,7 @@
   "Lock with Touch ID": "القفل باستخدام Touch ID",
   "Lock with your passcode": "القفل برمز الدخول",
   "Unlock": "فتح القفل",
-  "Unlock your email": "افتح بريدك"
+  "Unlock your email": "افتح بريدك",
+  "Send (⌘↩)": "إرسال (⌘↩)",
+  "Schedule (⌘↩)": "جدولة (⌘↩)"
 }

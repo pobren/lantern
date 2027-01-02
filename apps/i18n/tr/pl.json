@@ -1138,5 +1138,7 @@
   "Lock with Touch ID": "Blokuj za pomocą Touch ID",
   "Lock with your passcode": "Blokuj kodem",
   "Unlock": "Odblokuj",
-  "Unlock your email": "Odblokuj pocztę"
+  "Unlock your email": "Odblokuj pocztę",
+  "Send (⌘↩)": "Wyślij (⌘↩)",
+  "Schedule (⌘↩)": "Zaplanuj (⌘↩)"
 }

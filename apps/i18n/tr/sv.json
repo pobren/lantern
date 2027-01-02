@@ -1034,5 +1034,7 @@
   "Lock with Touch ID": "Lås med Touch ID",
   "Lock with your passcode": "Lås med lösenkod",
   "Unlock": "Lås upp",
-  "Unlock your email": "Lås upp din e-post"
+  "Unlock your email": "Lås upp din e-post",
+  "Send (⌘↩)": "Skicka (⌘↩)",
+  "Schedule (⌘↩)": "Schemalägg (⌘↩)"
 }
