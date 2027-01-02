@@ -946,29 +946,45 @@ final class JMAPClient: @unchecked Sendable {
     }
 
     /// Opens the server's push channel. Each time mail changes, `changed` runs; the stream ends when the task is cancelled.
+    /// A server with no push channel, or one that refuses it, is checked every two minutes instead, so new mail still turns up.
     func listen(changed: @escaping @Sendable () async -> Void) async {
-        guard let template = session?.eventSourceUrl else { return }
+        let checkEvery: UInt64 = 120_000_000_000
+        guard let template = session?.eventSourceUrl else {
+            while !Task.isCancelled {
+                try? await Task.sleep(nanoseconds: checkEvery)
+                if !Task.isCancelled { await changed() }
+            }
+            return
+        }
         let address = template.replacingOccurrences(of: "{types}", with: "Email,Mailbox")
             .replacingOccurrences(of: "{closeafter}", with: "no")
             .replacingOccurrences(of: "{ping}", with: "60")
         guard let url = URL(string: address) else { return }
         while !Task.isCancelled {
+            var heard = false
             do {
                 // Made afresh each time round, so a Fastmail sign in reconnects with a current access token.
                 var r = try await request(url)
                 r.setValue("text/event-stream", forHTTPHeaderField: "Accept")
                 r.timeoutInterval = 600
-                let (bytes, _) = try await http.bytes(for: r)
-                for try await line in bytes.lines {
-                    if Task.isCancelled { return }
-                    if line.hasPrefix("event: state") {
-                        await changed()
+                let (bytes, response) = try await http.bytes(for: r)
+                if let code = (response as? HTTPURLResponse)?.statusCode, code == 200 {
+                    for try await line in bytes.lines {
+                        if Task.isCancelled { return }
+                        // "event: state" or "event:state": the space is optional in an event stream.
+                        let t = line.replacingOccurrences(of: " ", with: "")
+                        if t.hasPrefix("event:") { heard = true }
+                        if t == "event:state" { await changed() }
                     }
                 }
             } catch {
                 // Dropped connections are normal (sleep, Wi-Fi changes): wait a little and listen again.
-                try? await Task.sleep(nanoseconds: 15_000_000_000)
             }
+            if Task.isCancelled { return }
+            // The stream was refused or ended. Check for mail now, in case something arrived meanwhile,
+            // then wait before listening again: briefly after a working stream, longer if it never said anything.
+            await changed()
+            try? await Task.sleep(nanoseconds: heard ? 15_000_000_000 : checkEvery)
         }
     }
 }
