@@ -1219,6 +1219,10 @@ final class Store: ObservableObject {
 
     func move(_ item: Item, to target: Mailbox, also extra: [String: Any] = [:], keepLabels: Bool = false) async {
         guard let s = state(for: item.account), let from = source(for: item, in: s), from.id != target.id else { return }
+        // Take the row off the list at once, while the swipe is still closing. It used to wait for the server to
+        // send the conversation first, so the row slid back, sat there and then jumped out (Paul, 2 Jan 2027, Mac:
+        // "it becomes shaky once clicked").
+        withAnimation(.easeOut(duration: 0.2)) { takeOut(item) }
         var thread: [Email]
         do { thread = try await s.client.thread(item.email.threadId) } catch {
             report(s, error, quietly: true)
@@ -1262,7 +1266,6 @@ final class Store: ObservableObject {
         if extra.isEmpty && !keepLabels && !exclusive && target.role != "archive" {
             lastMove = (account: s.id, box: target.id)
         }
-        takeOut(item)
         if from.role == "inbox" || exclusive { s.inbox.removeAll { $0.threadId == item.email.threadId } }
         await apply(patches, in: s)
     }
