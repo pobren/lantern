@@ -12,7 +12,7 @@ options:
   createIntermediateGroups: true
 settings:
   base:
-    MARKETING_VERSION: "1.8"   # faster flicking, sent sound switch (1.7: large file links (1.6: colour themes, dark emails, Siri and Shortcuts, Spotlight, open mail links (1.5: snooze, templates and snippets, follow up reminders, VIPs and pause inbox, Mac menu bar (1.4: alert folders, folding iPhone header, Stalwart provider sign in (1.3: calendar); calendar (day and week, invitations); send later, out of office, unsubscribe, contacts, Apple Watch (1.1 is build 149)
+    MARKETING_VERSION: "1.9"   # JMAP standards in full (1.8: faster flicking, sent sound switch (1.7: large file links (1.6: colour themes, dark emails, Siri and Shortcuts, Spotlight, open mail links (1.5: snooze, templates and snippets, follow up reminders, VIPs and pause inbox, Mac menu bar (1.4: alert folders, folding iPhone header, Stalwart provider sign in (1.3: calendar); calendar (day and week, invitations); send later, out of office, unsubscribe, contacts, Apple Watch (1.1 is build 149)
     CURRENT_PROJECT_VERSION: "1"
     SWIFT_VERSION: "5.0"
     DEVELOPMENT_TEAM: ${DEVELOPMENT_TEAM}
@@ -56,6 +56,13 @@ targets:
           - CFBundleURLName: dev.paulobrien.lantern.mailto
             CFBundleTypeRole: Editor
             CFBundleURLSchemes: [mailto]
+        # Email files (.eml) open in JMAP Connect from Files and Finder (1.9, Email/parse). Alternate, so Apple Mail
+        # stays the default for them unless the person picks JMAP Connect.
+        CFBundleDocumentTypes:
+          - CFBundleTypeName: Email message
+            CFBundleTypeRole: Viewer
+            LSHandlerRank: Alternate
+            LSItemContentTypes: [com.apple.mail.email, public.email-message]
         # Emails still link pictures over plain http; let the email viewer (only) load them like any mail app.
         NSAppTransportSecurity:
           NSAllowsArbitraryLoadsInWebContent: true
@@ -78,6 +85,8 @@ targets:
         INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: UIInterfaceOrientationPortrait
         INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad: "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
         INFOPLIST_KEY_NSHumanReadableCopyright: © Paul O'Brien
+        # Lock with Face ID (1.9, Settings, Reading).
+        INFOPLIST_KEY_NSFaceIDUsageDescription: JMAP Connect uses Face ID to unlock your email when you turn on Lock with Face ID in Settings.
         CODE_SIGN_ENTITLEMENTS: Lantern/Lantern-iOS.entitlements
         "CODE_SIGN_ENTITLEMENTS[sdk=macosx*]": Lantern/Lantern-macOS.entitlements
         "ENABLE_HARDENED_RUNTIME[sdk=macosx*]": YES

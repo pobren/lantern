@@ -22,10 +22,66 @@ enum JMAPError: LocalizedError {
         case .fastmailSignIn: return "Fastmail didn't accept this sign in. Remove the account in Settings, then add it again with Sign in with Fastmail."
         case .http(let code): return String(localized: "The server answered with an error (\(code)). Try again in a moment.")
         case .refused(let code, let why): return String(localized: "The server answered with an error (\(code): \(why)).")
-        case .method(let type, let detail): return "The server couldn't do that (\(type)\(detail.map { ": \($0)" } ?? ""))."
+        case .method(let type, let detail):
+            if let plain = JMAPError.plain(type) { return plain }
+            return "The server couldn't do that (\(type)\(detail.map { ": \($0)" } ?? ""))."
         case .missing(let what): return String(localized: "The server left out \(what).")
         case .notFound: return "Couldn't find a JMAP server for that email address. Enter the server's address instead."
         case .needServer: return "Enter your email address or the server's address."
+        }
+    }
+}
+
+extension JMAPError {
+    /// The error type a server gave for one method call or one record (RFC 8620 3.6.2 and 5.3, RFC 8621), if any.
+    var methodType: String? {
+        if case .method(let type, _) = self { return type }
+        return nil
+    }
+
+    /// Plain words for every error type RFC 8620 and RFC 8621 define that a person could meet. Types that only
+    /// mean the app asked wrongly (invalidArguments, invalidResultReference, unknownMethod) keep the server's
+    /// own detail, which is what we need to see in a bug report.
+    static func plain(_ type: String) -> String? {
+        switch type {
+        // RFC 8620 method level errors
+        case "serverUnavailable": return String(localized: "Your mail server is busy for a moment. Try again shortly.")
+        case "serverFail", "serverPartialFail": return String(localized: "Your mail server ran into a problem. Try again in a moment.")
+        case "accountNotFound": return String(localized: "Your mail server no longer has this account. Remove it in Settings and add it again.")
+        case "accountNotSupportedByMethod": return String(localized: "This account doesn't offer that on your mail server.")
+        case "accountReadOnly": return String(localized: "This account is read only, so it can't be changed from here.")
+        case "forbidden": return String(localized: "Your mail server didn't allow that for this account.")
+        case "requestTooLarge": return String(localized: "That's too much for your mail server in one go. Try fewer emails at a time.")
+        case "cannotCalculateChanges": return String(localized: "Your mail server lost track of recent changes, so we're fetching everything again.")
+        case "anchorNotFound": return String(localized: "That email has moved, so the list started again from the top.")
+        case "unsupportedSort": return String(localized: "Your mail server can't sort that way.")
+        case "unsupportedFilter": return String(localized: "Your mail server can't search for that.")
+        case "tooManyChanges": return String(localized: "There were too many changes to fetch at once, so we're fetching everything again.")
+        case "fromAccountNotFound", "fromAccountNotSupportedByMethod": return String(localized: "Your mail server can't copy from that account.")
+        case "rateLimit": return String(localized: "Your mail server asked us to slow down. Try again in a minute.")
+        // RFC 8620 record level (SetError) errors
+        case "stateMismatch": return String(localized: "Something changed on your mail server at the same time. Try again.")
+        case "notFound": return String(localized: "That's no longer on your mail server. It may have been moved or deleted elsewhere.")
+        case "invalidPatch", "invalidProperties": return String(localized: "Your mail server didn't accept those details.")
+        case "willDestroy": return String(localized: "That's being deleted, so it can't be changed.")
+        case "singleton": return String(localized: "There can only be one of these, so it can't be added or removed.")
+        case "alreadyExists": return String(localized: "That's already there.")
+        case "tooLarge": return String(localized: "That's too big for your mail server.")
+        case "overQuota": return String(localized: "Your mailbox is full. Delete some mail, or empty the Bin, and try again.")
+        // RFC 8621 mail errors
+        case "mailboxHasChild": return String(localized: "Move or delete the folders inside this folder first.")
+        case "mailboxHasEmail": return String(localized: "This folder still has emails in it. Move or delete them first.")
+        case "blobNotFound": return String(localized: "An attachment is no longer on your mail server. Attach it again.")
+        case "tooManyKeywords": return String(localized: "That email has too many labels and flags for your mail server.")
+        case "tooManyMailboxes": return String(localized: "That email is in too many folders for your mail server.")
+        case "invalidEmail": return String(localized: "Your mail server says that isn't a valid email.")
+        case "tooManyRecipients": return String(localized: "Too many people for one email on your mail server. Split it into smaller groups.")
+        case "noRecipients": return String(localized: "Add at least one person to send to.")
+        case "invalidRecipients": return String(localized: "One of the addresses isn't valid. Check the To, Cc and Bcc lines.")
+        case "forbiddenMailFrom", "forbiddenFrom": return String(localized: "Your mail server doesn't let you send from that address.")
+        case "forbiddenToSend": return String(localized: "Your mail server isn't letting this account send right now.")
+        case "cannotUnsend": return String(localized: "It's too late to stop that email: it has already gone.")
+        default: return nil
         }
     }
 }
@@ -40,6 +96,8 @@ struct ServerKind: Identifiable, Hashable {
     var usesPassword = false
     /// Self hosted, so the server's address is asked for (or found from the email address).
     var asksServer = false
+    /// A help page on making the app password, shown as a link under the help text.
+    var passwordHelp: URL? = nil
 
     /// Fastmail stays the main choice; the other JMAP providers sit underneath it, smaller (Paul, 19 Nov).
     static let otherProviders = true
@@ -62,7 +120,8 @@ struct ServerKind: Identifiable, Hashable {
         id: "thundermail", name: "Thundermail",
         sessionURL: "https://mail.thundermail.com/.well-known/jmap",
         tokenHelp: "In your Thundermail dashboard, open Email Settings and press Create app password. Use your Thundermail address and that app password.",
-        usesPassword: true)
+        usesPassword: true,
+        passwordHelp: URL(string: "https://support.tb.pro/hc/en-us/articles/46805020320275-Create-an-App-Password"))
     static let mailbux = ServerKind(
         id: "mailbux", name: "Mailbux",
         sessionURL: "https://my.mailbux.com/jmap/session",
@@ -88,10 +147,13 @@ struct ServerKind: Identifiable, Hashable {
 
     /// Stalwart based servers have their own sign in page (ServerOAuth): Thundermail, Mailbux, Stalwart itself, and
     /// "another JMAP server" such as Faivelo. Mail App and Cyrus don't, so they keep the app password only.
-    var offersBrowserSignIn: Bool { ["thundermail", "mailbux", "stalwart", "other"].contains(id) }
+    /// Thundermail left this list in 1.9 (Paul, 2 Jan 2027): its plain server page isn't the auth.tb.pro page people
+    /// know, and Nidhal got stuck on it. It asks for an app password until Thunderbird registers JMAP Connect.
+    /// Accounts already signed in that way keep working.
+    var offersBrowserSignIn: Bool { ["mailbux", "stalwart", "other"].contains(id) }
 
     /// Servers whose sign in page turns JMAP Connect away, so "another JMAP server" mustn't offer it for them either.
-    static let noBrowserSignIn = ["kagimail.com"]
+    static let noBrowserSignIn = ["kagimail.com", "thundermail.com", "tb.pro"]
     static func refusesBrowserSignIn(_ text: String) -> Bool {
         var host = text.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
         if let at = host.lastIndex(of: "@") { host = String(host[host.index(after: at)...]) }
@@ -156,6 +218,11 @@ final class JMAPClient: @unchecked Sendable {
     /// What the server says it can do (the session's capabilities), and what the mail account can do.
     private(set) var capabilities: [String: Any] = [:]
     private(set) var accountCapabilities: [String: Any] = [:]
+    /// Every account the sign in can reach (the session's "accounts"), for copying between them (Email/copy).
+    private(set) var rawAccounts: [String: Any]?
+    /// The last state seen for each type (Email, Mailbox, Thread, Identity, EmailSubmission) and each list's query
+    /// state, so a push asks only what changed (RFC 8620 /changes and /queryChanges).
+    let states = SyncStates()
     private let http: URLSession
     /// False for a client that only makes Masked Email addresses (a Masked Email only API token has no mail account).
     private let needsMail: Bool
@@ -220,8 +287,10 @@ final class JMAPClient: @unchecked Sendable {
         if let raw = try? JSONSerialization.jsonObject(with: data) as? [String: Any] {
             capabilities = raw["capabilities"] as? [String: Any] ?? [:]
             accountCapabilities = ((raw["accounts"] as? [String: Any])?[mailAccount] as? [String: Any])?["accountCapabilities"] as? [String: Any] ?? [:]
+            rawAccounts = raw["accounts"] as? [String: Any]
         }
         session = s
+        sessionFetched = Date()
         return s
     }
 
@@ -243,9 +312,49 @@ final class JMAPClient: @unchecked Sendable {
         return why.isEmpty ? .http(code) : .refused(code, why)
     }
 
+    /// The most method calls the server takes in one request (RFC 8620 maxCallsInRequest). Fastmail allows 64,
+    /// Stalwart 16 by default. The app rarely sends more than three, but long runs are split to fit.
+    var maxCallsInRequest: Int {
+        max(1, ((capabilities[Self.core] as? [String: Any])?["maxCallsInRequest"] as? NSNumber)?.intValue ?? 16)
+    }
+
+    /// The most records one /set may create, change or delete together (RFC 8620 maxObjectsInSet).
+    var maxObjectsInSet: Int {
+        max(1, ((capabilities[Self.core] as? [String: Any])?["maxObjectsInSet"] as? NSNumber)?.intValue ?? 500)
+    }
+
+    /// The largest file the server takes in one upload, in bytes (RFC 8620 maxSizeUpload), when it says.
+    var maxSizeUpload: Int? {
+        ((capabilities[Self.core] as? [String: Any])?["maxSizeUpload"] as? NSNumber)?.intValue
+    }
+
+    /// Set when an answer carries a sessionState different from the session we hold (RFC 8620 3.4): the server's
+    /// addresses, limits or accounts changed, so the session is fetched again before the next request.
+    private let sessionLock = NSLock()
+    private var _sessionStale = false
+    private var sessionFetched = Date.distantPast
+    private var sessionStale: Bool {
+        get { sessionLock.lock(); defer { sessionLock.unlock() }; return _sessionStale }
+        set { sessionLock.lock(); _sessionStale = newValue; sessionLock.unlock() }
+    }
+
     /// One round trip with any number of method calls. Returns each call's arguments by its call id.
+    /// More calls than the server takes in one request go in several, one after another; each part keeps its own
+    /// back references, so a caller that chains calls keeps them within maxCallsInRequest (every caller does).
     func call(_ calls: [[Any]], using: [String] = [JMAPClient.core, JMAPClient.mail]) async throws -> [String: [String: Any]] {
-        if session == nil { try await connect() }
+        if session == nil || sessionStale {
+            sessionStale = false
+            try await connect()
+        }
+        let most = maxCallsInRequest
+        if calls.count > most {
+            var out: [String: [String: Any]] = [:]
+            for start in stride(from: 0, to: calls.count, by: most) {
+                let part = try await call(Array(calls[start..<min(start + most, calls.count)]), using: using)
+                out.merge(part) { _, new in new }
+            }
+            return out
+        }
         guard let s = session, let url = URL(string: s.apiUrl) else { throw JMAPError.badServer }
         let body = try JSONSerialization.data(withJSONObject: ["using": using, "methodCalls": calls], options: [.withoutEscapingSlashes])
         // Servers cap how many requests may run at once (Faivelo and Stalwart's default: 4). Keep within it, and if
@@ -274,6 +383,9 @@ final class JMAPClient: @unchecked Sendable {
         }
         guard let root = try JSONSerialization.jsonObject(with: data) as? [String: Any],
               let responses = root["methodResponses"] as? [[Any]] else { throw JMAPError.missing("an answer") }
+        // At most once every five minutes, in case a server hands out a fresh sessionState with every answer.
+        if let state = root["sessionState"] as? String, let held = session?.state, state != held,
+           Date().timeIntervalSince(sessionFetched) > 300 { sessionStale = true }
         var out: [String: [String: Any]] = [:]
         for r in responses where r.count == 3 {
             guard let name = r[0] as? String, let args = r[1] as? [String: Any], let id = r[2] as? String else { continue }
@@ -432,8 +544,14 @@ final class JMAPClient: @unchecked Sendable {
     func emails(ids: [String]) async throws -> [Email] {
         guard let acc = accountId else { throw JMAPError.missing("an account") }
         guard !ids.isEmpty else { return [] }
-        let r = try await call([["Email/get", ["accountId": acc, "ids": ids, "properties": Email.listProperties], "g"]])
-        return try Self.decode([Email].self, from: r["g"]?["list"])
+        // No more per request than the server hands back from one /get (maxObjectsInGet).
+        var out: [Email] = []
+        for start in stride(from: 0, to: ids.count, by: maxObjectsInGet) {
+            let part = Array(ids[start..<min(start + maxObjectsInGet, ids.count)])
+            let r = try await call([["Email/get", ["accountId": acc, "ids": part, "properties": Email.listProperties], "g"]])
+            out += try Self.decode([Email].self, from: r["g"]?["list"])
+        }
+        return out
     }
 
     /// The readable text of several emails at once, for reading and searching offline. Pictures sent inside an
@@ -441,6 +559,13 @@ final class JMAPClient: @unchecked Sendable {
     func contents(of ids: [String]) async throws -> [String: SavedPage] {
         guard let acc = accountId else { throw JMAPError.missing("an account") }
         guard !ids.isEmpty else { return [:] }
+        if ids.count > maxObjectsInGet {
+            var all: [String: SavedPage] = [:]
+            for start in stride(from: 0, to: ids.count, by: maxObjectsInGet) {
+                all.merge(try await contents(of: Array(ids[start..<min(start + maxObjectsInGet, ids.count)]))) { a, _ in a }
+            }
+            return all
+        }
         let r = try await call([["Email/get", ["accountId": acc, "ids": ids,
                                                "properties": ["id", "htmlBody", "textBody", "bodyValues", "attachments"],
                                                "bodyProperties": ["partId", "blobId", "type", "cid", "name", "size"],
@@ -585,13 +710,15 @@ final class JMAPClient: @unchecked Sendable {
     func upload(_ data: Data, type: String) async throws -> String {
         if session == nil { try await connect() }
         guard let s = session, let acc = accountId else { throw JMAPError.missing("an account") }
+        if let most = maxSizeUpload, most > 0, data.count > most { throw JMAPError.method("tooLarge", nil) }
         let enc = acc.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed.subtracting(CharacterSet(charactersIn: "/"))) ?? acc
         guard let url = URL(string: s.uploadUrl.replacingOccurrences(of: "{accountId}", with: enc)) else { throw JMAPError.badServer }
         var r = try await request(url, method: "POST", body: data, contentType: type)
         r.timeoutInterval = 300
         let (out, response) = try await http.data(for: r)
         let code = (response as? HTTPURLResponse)?.statusCode ?? 0
-        guard code == 200 || code == 201 else { throw JMAPError.http(code) }
+        if code == 413 { throw JMAPError.method("tooLarge", nil) }
+        guard code == 200 || code == 201 else { throw Self.failure(code, out) }
         guard let root = try JSONSerialization.jsonObject(with: out) as? [String: Any], let blobId = root["blobId"] as? String else {
             throw JMAPError.missing("the uploaded file")
         }
@@ -634,18 +761,65 @@ final class JMAPClient: @unchecked Sendable {
     }
 
     /// Changes keywords or mailboxes on several emails at once, as JMAP patches ("keywords/$seen": true).
+    /// Big selections (moving 2,000 emails) go in parts the server accepts (maxObjectsInSet).
     func update(_ patches: [String: [String: Any]]) async throws {
         guard let acc = accountId, !patches.isEmpty else { return }
-        let r = try await call([["Email/set", ["accountId": acc, "update": patches], "u"]])
-        if let failed = r["u"]?["notUpdated"] as? [String: Any], let first = failed.values.first as? [String: Any] {
-            throw JMAPError.method(first["type"] as? String ?? "notUpdated", first["description"] as? String)
+        let ids = Array(patches.keys)
+        for start in stride(from: 0, to: ids.count, by: maxObjectsInSet) {
+            var part: [String: [String: Any]] = [:]
+            for id in ids[start..<min(start + maxObjectsInSet, ids.count)] { part[id] = patches[id] }
+            let r = try await call([["Email/set", ["accountId": acc, "update": part], "u"]])
+            if let failed = r["u"]?["notUpdated"] as? [String: Any], let first = failed.values.first as? [String: Any] {
+                throw JMAPError.method(first["type"] as? String ?? "notUpdated", first["description"] as? String)
+            }
         }
     }
 
     /// Removes emails for good (a draft kept while writing that was then thrown away).
     func destroy(_ ids: [String]) async throws {
         guard let acc = accountId, !ids.isEmpty else { return }
-        _ = try await call([["Email/set", ["accountId": acc, "destroy": ids], "d"]])
+        for start in stride(from: 0, to: ids.count, by: maxObjectsInSet) {
+            _ = try await call([["Email/set", ["accountId": acc, "destroy": Array(ids[start..<min(start + maxObjectsInSet, ids.count)])], "d"]])
+        }
+    }
+
+    /// Deletes emails for good, the way Empty Bin does on the web (George, community, 25 Dec 2026). Unlike `destroy`
+    /// it says when the server refused any of them, so the app can tell you instead of quietly leaving them.
+    func destroyForGood(_ ids: [String]) async throws {
+        guard let acc = accountId, !ids.isEmpty else { return }
+        for start in stride(from: 0, to: ids.count, by: maxObjectsInSet) {
+            let part = Array(ids[start..<min(start + maxObjectsInSet, ids.count)])
+            let r = try await call([["Email/set", ["accountId": acc, "destroy": part], "d"]])
+            if let failed = r["d"]?["notDestroyed"] as? [String: Any], let first = failed.values.first as? [String: Any] {
+                throw JMAPError.method(first["type"] as? String ?? "notDestroyed", first["description"] as? String)
+            }
+        }
+    }
+
+    /// Every email in one folder, with the folders each is in, a page at a time (for emptying the Bin or Spam).
+    func emailsIn(mailbox id: String) async throws -> [(id: String, mailboxIds: [String: Bool])] {
+        guard let acc = accountId else { throw JMAPError.missing("an account") }
+        let page = min(maxObjectsInGet, 500)
+        var out: [(id: String, mailboxIds: [String: Bool])] = []
+        var position = 0
+        for _ in 0..<200 {
+            let r = try await call([
+                ["Email/query", ["accountId": acc, "filter": ["inMailbox": id], "collapseThreads": false,
+                                 "position": position, "limit": page], "q"],
+                ["Email/get", ["accountId": acc, "#ids": ["resultOf": "q", "name": "Email/query", "path": "/ids"],
+                               "properties": ["id", "mailboxIds"]], "g"]
+            ])
+            let ids = (r["q"]?["ids"] as? [String]) ?? []
+            let list = (r["g"]?["list"] as? [[String: Any]]) ?? []
+            for e in list {
+                guard let eid = e["id"] as? String else { continue }
+                out.append((eid, (e["mailboxIds"] as? [String: Bool]) ?? [id: true]))
+            }
+            position += ids.count
+            if ids.isEmpty || ids.count < page { break }
+            if let total = (r["q"]?["total"] as? NSNumber)?.intValue, position >= total { break }
+        }
+        return out
     }
 
     /// The email as JMAP wants it, ready to save in Drafts (and, when sending, to submit).
@@ -778,30 +952,74 @@ final class JMAPClient: @unchecked Sendable {
     }
 
     /// Opens the server's push channel. Each time mail changes, `changed` runs; the stream ends when the task is cancelled.
+    /// A server with no push channel, or one that refuses it, is checked every two minutes instead, so new mail still turns up.
     func listen(changed: @escaping @Sendable () async -> Void) async {
-        guard let template = session?.eventSourceUrl else { return }
+        let checkEvery: UInt64 = 120_000_000_000
+        guard let template = session?.eventSourceUrl else {
+            while !Task.isCancelled {
+                try? await Task.sleep(nanoseconds: checkEvery)
+                if !Task.isCancelled { await changed() }
+            }
+            return
+        }
         let address = template.replacingOccurrences(of: "{types}", with: "Email,Mailbox")
             .replacingOccurrences(of: "{closeafter}", with: "no")
             .replacingOccurrences(of: "{ping}", with: "60")
         guard let url = URL(string: address) else { return }
+        // Some servers accept the push channel and then never send a change (Jevid, 2 Jan 2027: Paul's test email
+        // only showed after a manual refresh). Until the channel has sent a real change, check every two minutes anyway.
+        let proven = PushProof()
+        let watchdog = Task {
+            while !Task.isCancelled {
+                try? await Task.sleep(nanoseconds: checkEvery)
+                if Task.isCancelled { return }
+                if !proven.value { await changed() }
+            }
+        }
+        defer { watchdog.cancel() }
         while !Task.isCancelled {
+            var heard = false
+            var states = 0
             do {
                 // Made afresh each time round, so a Fastmail sign in reconnects with a current access token.
                 var r = try await request(url)
                 r.setValue("text/event-stream", forHTTPHeaderField: "Accept")
                 r.timeoutInterval = 600
-                let (bytes, _) = try await http.bytes(for: r)
-                for try await line in bytes.lines {
-                    if Task.isCancelled { return }
-                    if line.hasPrefix("event: state") {
-                        await changed()
+                let (bytes, response) = try await http.bytes(for: r)
+                if let code = (response as? HTTPURLResponse)?.statusCode, code == 200 {
+                    for try await line in bytes.lines {
+                        if Task.isCancelled { return }
+                        // "event: state" or "event:state": the space is optional in an event stream.
+                        let t = line.replacingOccurrences(of: " ", with: "")
+                        if t.hasPrefix("event:") { heard = true }
+                        if t == "event:state" {
+                            // Many servers send one state as soon as you connect. Only a later one proves changes come through.
+                            states += 1
+                            if states > 1 { proven.value = true }
+                            await changed()
+                        }
                     }
                 }
             } catch {
                 // Dropped connections are normal (sleep, Wi-Fi changes): wait a little and listen again.
-                try? await Task.sleep(nanoseconds: 15_000_000_000)
             }
+            if Task.isCancelled { return }
+            // The stream was refused or ended. Check for mail now, in case something arrived meanwhile,
+            // then wait before listening again: briefly after a working stream, longer if it never said anything.
+            await changed()
+            proven.value = false   // a new connection has to show it works again
+            try? await Task.sleep(nanoseconds: heard ? 15_000_000_000 : checkEvery)
         }
+    }
+}
+
+/// Whether the push channel has sent a real change since it connected, shared with the two minute check.
+final class PushProof: @unchecked Sendable {
+    private let lock = NSLock()
+    private var _value = false
+    var value: Bool {
+        get { lock.lock(); defer { lock.unlock() }; return _value }
+        set { lock.lock(); _value = newValue; lock.unlock() }
     }
 }
 

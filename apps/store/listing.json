@@ -1,5 +1,5 @@
 {
-  "version": "1.8",
+  "version": "1.9",
   "copyright": "2026 Paul O'Brien",
   "primaryCategory": "PRODUCTIVITY",
   "secondaryCategory": "BUSINESS",
@@ -28,7 +28,7 @@
       "APP_DESKTOP": "mac-"
     }
   },
-  "build": "409",
+  "build": "422",
   "keepScreenshots": true,
-  "whatsNew": "Faster emails, clearer conversations and AI apps on the Mac.\n\n• Emails now load faster as you flick through them\n• Conversations show who is in them and how many emails there are. You can turn grouping off in Settings, Reading\n• Earlier emails in a conversation show as tidy cards\n• Copy a sign in code with one tap\n• Translate emails written in another language\n• Summarise a whole conversation with Apple Intelligence\n• Drag to reorder folders, labels and toolbar buttons in Settings\n• Press Delete on a keyboard to delete the selected email\n• Turn off the sound when sending (iPhone)\n• See what each masked email is for, right beside the To address, with a warning if the sender doesn't match the site you made it for\n• On the Mac, let Claude and other AI apps read your email and write drafts. It's off until you turn it on in Settings, Reading"
+  "whatsNew": "Lock the app, delete for good and the JMAP standards in full.\n\n• Lock JMAP Connect with Face ID, Touch ID or your passcode, on the new Security and sign in page in Settings\n• Search Settings to find any option quickly\n• Delete emails for good and empty the Bin or Spam in one go\n• JMAP Connect now follows the JMAP standards in full, so it works better with every JMAP server\n• Search results highlight the words you searched for\n• Open email files (.eml) and save them into your folders\n• Test connection in Settings checks that your mail server is answering\n• Clearer messages when your mail server can't do something\n• New mail still arrives within a couple of minutes on servers without live updates\n• The end of an email now scrolls clear of the buttons on iPhone\n• Fills the bigger screen on folding iPhones\n• Add to Calendar now uses the right day for times written without a date\n• Adding a Thundermail account is simpler, with a link to create the app password you need\n• On the Mac, a clearer Send button and smoother swipes in the email list"
 }

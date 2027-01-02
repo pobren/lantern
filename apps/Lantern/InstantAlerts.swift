@@ -138,6 +138,21 @@ final class InstantAlerts: ObservableObject {
     }
 
     private func keep(_ s: AccountState, device: String) async throws {
+        // What the server itself holds for this sign in (PushSubscription/get, 1.9): tidy away any subscription this
+        // install made that isn't the current one (left by a set up that stopped half way), and notice when the server
+        // has dropped ours, so alerts don't quietly stop. Only this install's own deviceClientId is touched, so the
+        // same account on another iPhone or iPad keeps its alerts.
+        let theirs = await s.client.pushSubscriptions()
+        if !theirs.isEmpty {
+            let current = PushRecords.read(s.id)?.subscriptionId
+            let stale = theirs.filter { $0.deviceClientId == deviceClientId(s) && $0.id != current }.map(\.id)
+            if !stale.isEmpty { _ = try? await s.client.call([["PushSubscription/set", ["destroy": stale], "d"]], using: [JMAPClient.core]) }
+            if let r = PushRecords.read(s.id), r.live, !theirs.contains(where: { $0.id == r.subscriptionId }) {
+                await turnOff(r)
+                try await create(s, device: device)
+                return
+            }
+        }
         if var r = PushRecords.read(s.id), r.live {
             if r.device != device {
                 _ = try await relay("v1/device", r, body: ["device": device, "sandbox": Self.sandbox])
@@ -161,6 +176,9 @@ final class InstantAlerts: ObservableObject {
         try await create(s, device: device)
     }
 
+    /// Names this install's subscription for an account, so PushSubscription/get can tell ours apart.
+    private func deviceClientId(_ s: AccountState) -> String { "jmap-connect-\(Self.installId)-\(s.id)" }
+
     private func create(_ s: AccountState, device: String) async throws {
         let session = try await s.client.connect()
         guard let mailAccount = session.primaryAccounts[JMAPClient.mail], let token = Keychain.read(s.id) else { throw Failure.noCode }
@@ -175,7 +193,7 @@ final class InstantAlerts: ObservableObject {
         _ = auth.withUnsafeMutableBytes { SecRandomCopyBytes(kSecRandomDefault, 16, $0.baseAddress!) }
         let want = Date().addingTimeInterval(30 * 86_400)
         let res = try await s.client.call([["PushSubscription/set", ["create": ["p": [
-            "deviceClientId": "jmap-connect-\(Self.installId)-\(s.id)",
+            "deviceClientId": deviceClientId(s),
             "url": url,
             "types": ["EmailDelivery"],
             "keys": ["p256dh": key.publicKey.x963Representation.base64URL, "auth": auth.base64URL],

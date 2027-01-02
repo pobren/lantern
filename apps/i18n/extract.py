@@ -8,14 +8,15 @@ Run from apps/: python3 i18n/extract.py
 """
 import json, os, re, sys
 
-SKIP_FILES = {"MCPServer.swift", "ClaudeExtension.swift", "DemoServer.swift", "Cache.swift", "PushCrypto.swift", "CalDAV.swift", "ICal.swift"}
+SKIP_FILES = {"MCPServer.swift", "SettingsSearch.swift", "ClaudeExtension.swift", "DemoServer.swift", "Cache.swift", "PushCrypto.swift", "CalDAV.swift", "ICal.swift"}
 SKIP_DIRS = {"i18n", "screenshots", "store", "TapTest", "MacClickTest"}
 # Literal text that is never shown: prompts, sample mail, wire formats.
 SKIP_TEXT = re.compile(r"px;|^[a-z-]+: [^;]+;|^(SELECT|INSERT|DELETE|UPDATE|CREATE|PRAGMA|DROP)\b|https?://|urn:|^Bearer|^Basic|Content-|^[a-z]+:[a-z]|"
                        r"UK English|^You (summarise|give|draft)|^Here are my|^Draft a reply to this|^Summarise this email|"
                        r"^From: |^Date: |^Subject: |^To: |^Re: |^Fwd: |^JCDEBUG|^\$\(|@jmapconnect|^EEE|^yyyy|^HH:|DTSTART|DTEND|SUMMARY:|UID:|default-src|^Write in |^<|^JMAP Connect: "
                        r"|^[A-Z][A-Z-]+[:;]|^ATTENDEE|^ORGANIZER|^MMMM|^EEEE|^d MMM"
-                       r"|^AWS4|^ABCDEFGHIJ|^Summarise this conversation|^-----Original Message$|^From:$|^\(jan\||^(code|passcode|one-time|one time|verification|verify|otp|2fa|two-factor|two factor|sign in|sign-in|log in|login|security|pin|confirm|authentication|today|tonight|tomorrow|yesterday|this morning|this afternoon|this evening|sunday|monday|tuesday|wednesday|thursday|friday|saturday|next )$|^JMAP Connect large file links test$|^Large file link$|^Code$")
+                       r"|^AWS4|^ABCDEFGHIJ|^Summarise this conversation|^-----Original Message$|^From:$|^\(jan\||^(code|passcode|one-time|one time|verification|verify|otp|2fa|two-factor|two factor|sign in|sign-in|log in|login|security|pin|confirm|authentication|today|tonight|tomorrow|yesterday|this morning|this afternoon|this evening|sunday|monday|tuesday|wednesday|thursday|friday|saturday|next )$|^JMAP Connect large file links test$|^Large file link$|^Code$"
+                       r"|^[A-Z][A-Za-z]+/[a-zA-Z]+$|^(Identity|Thread)$")
 SAMPLE = re.compile(r"Maya|Tom Okafor|Kestrel|Hillside|Sam Patel|The Times|Sketches for|Saturday|monthly summary|Lunch on|"
                     r"three directions|climb|statement for November|books left us|order is on its way|November statement")
 INT_HINT = re.compile(r"(\.count\b|^count$|^n$|unread|total|number|perMonth|^Int\(|days|hours|minutes|seconds|^limit$|"

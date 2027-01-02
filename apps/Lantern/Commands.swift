@@ -104,7 +104,7 @@ struct HelpCommands: Commands {
             Button("Suggest an idea") { openURL(Community.new(.idea)) }
             Button("Ask the community") { openURL(Community.home) }
             Divider()
-            Button("Contact") { openURL(URL(string: "https://paulobrien.dev/contact/")!) }
+            Button("Contact") { openURL(URL(string: "https://jmapconnect.app/contact/")!) }
             Button("Privacy") { openURL(URL(string: "https://jmapconnect.app/privacy/")!) }
         }
     }

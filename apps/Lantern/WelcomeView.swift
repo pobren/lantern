@@ -310,6 +310,10 @@ struct OtherAccountView: View {
                 .font(.callout).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
             }
             Text(provider.tokenHelp).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+            if let help = provider.passwordHelp {
+                Link(destination: help) { Label("How to create an app password", systemImage: "questionmark.circle") }
+                    .font(.callout)
+            }
             TextField("Email address", text: $email)
                 .textFieldStyle(.roundedBorder)
                 .textContentType(.username)
@@ -401,9 +405,16 @@ struct SettingsView: View {
     @State private var masking: AccountState?
     @State private var away: AccountState?
     @State private var removing: AccountState?
+    /// Test connection (1.9, Core/echo): which account is being tested, and what it found.
+    @State private var testing: String?
+    @State private var tested: (title: String, message: String)?
     #if os(macOS)
     @State private var pane: MacPane? = .notifications
     #endif
+    /// Search settings (Paul, 2 Jan 2027).
+    @State private var query = ""
+    private var found: [SettingsSearch.Entry] { SettingsSearch.find(query, fastmail: hasFastmailTools, onlyFastmail: onlyFastmail) }
+    private var hasFastmailTools: Bool { store.accounts.contains { $0.account.kind == "fastmail" || $0.client.canMasked || $0.client.canVacation } }
 
     private func remove(forgetKey: Bool) {
         guard let s = removing else { return }
@@ -463,10 +474,24 @@ struct SettingsView: View {
     private var full: some View {
         NavigationStack {
             List {
+              if !query.trimmingCharacters(in: .whitespaces).isEmpty {
+                Section {
+                    ForEach(found) { e in
+                        NavigationLink { destination(e.page) } label: {
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(LocalizedStringKey(e.title))
+                                Text(LocalizedStringKey(e.page.title)).font(.caption).foregroundStyle(.secondary)
+                            }
+                        }
+                    }
+                    if found.isEmpty { Text("No settings match").foregroundStyle(.secondary) }
+                }
+              } else {
                 Section {
                     NavigationLink { page("Notifications") { notifications } } label: { Row(title: "Notifications", icon: "bell.badge.fill", tint: .red, detail: alertsDetail) }
                     NavigationLink { page("Sending and signatures") { sending; addresses; LargeFilesSection() } } label: { Row(title: "Sending and signatures", icon: "paperplane.fill", tint: Look.accent) }
                     NavigationLink { page("Reading") { reading } } label: { Row(title: "Reading", icon: "eye.fill", tint: .teal) }
+                    NavigationLink { page("Security and sign in") { security } } label: { Row(title: "Security and sign in", icon: "lock.shield.fill", tint: .blue) }
                     NavigationLink { page("Appearance") { AppearanceSettings() } } label: { Row(title: "Appearance", icon: "paintpalette.fill", tint: .purple, detail: theme.name.localised) }
                     NavigationLink { page("Offline") { OfflineSection() } } label: { Row(title: "Offline", icon: "arrow.down.circle.fill", tint: .green) }
                     if WatchLink.shared.watchReady {
@@ -483,7 +508,9 @@ struct SettingsView: View {
                     Text("Opens the JMAP Connect community, where people help each other and we answer.")
                 }
                 Section { about }
+              }
             }
+            .searchable(text: $query, prompt: Text("Search settings"))
             .navigationTitle("Settings")
             .navigationBarTitleDisplayMode(.large)
             .toolbar {
@@ -501,9 +528,17 @@ struct SettingsView: View {
             List(selection: $pane) {
                 // Small, softer icons like System Settings, and short names so nothing is cut off.
                 // (Paul: the colours were too bold and the names were truncated.)
-                ForEach(MacPane.allCases.filter { $0 != .fastmail || hasFastmail }) { p in
+                ForEach(macPanes) { p in
                     Label {
-                        Text(p == .fastmail && !onlyFastmail ? "Extras" : p.short)
+                        VStack(alignment: .leading, spacing: 1) {
+                            Text(p == .fastmail && !onlyFastmail ? "Extras" : p.short)
+                            // While searching, each page lists the settings on it that match.
+                            let here = found.filter { $0.page.rawValue == p.rawValue }
+                            if !here.isEmpty {
+                                Text(here.map { String(localized: String.LocalizationValue($0.title)) }.joined(separator: ", "))
+                                    .font(.caption).foregroundStyle(.secondary).lineLimit(3)
+                            }
+                        }
                     } icon: {
                         Image(systemName: p.icon)
                             .font(.system(size: 11, weight: .semibold))
@@ -513,6 +548,14 @@ struct SettingsView: View {
                     }
                     .tag(p)
                 }
+            }
+            .overlay {
+                if macPanes.isEmpty { Text("No settings match").foregroundStyle(.secondary) }
+            }
+            .searchable(text: $query, placement: .sidebar, prompt: Text("Search settings"))
+            .onChange(of: query) {
+                // Open the first page that has a match, so what you searched for is on screen.
+                if let first = macPanes.first, pane.map({ !macPanes.contains($0) }) ?? true { pane = first }
             }
             .navigationSplitViewColumnWidth(min: 190, ideal: 200)
             .toolbar(removing: .sidebarToggle)
@@ -557,13 +600,22 @@ struct SettingsView: View {
     // MARK: Pages
 
     #if os(macOS)
+    /// The pages in the sidebar: all of them, or while searching only those with a match.
+    private var macPanes: [MacPane] {
+        let all = MacPane.allCases.filter { $0 != .fastmail || hasFastmail }
+        guard !query.trimmingCharacters(in: .whitespaces).isEmpty else { return all }
+        let pages = Set(found.map(\.page.rawValue))
+        return all.filter { pages.contains($0.rawValue) }
+    }
+
     private var hasFastmail: Bool { store.accounts.contains { $0.account.kind == "fastmail" || $0.client.canVacation } }
 
     @ViewBuilder private func macPage(_ p: MacPane) -> some View {
         switch p {
         case .notifications: notifications
         case .sending: sending; addresses; LargeFilesSection()
-        case .reading: reading; MCPSection()
+        case .reading: reading
+        case .security: security
         case .appearance: AppearanceSettings()
         case .offline: OfflineSection()
         case .fastmail: fastmailTools
@@ -578,6 +630,20 @@ struct SettingsView: View {
             .formStyle(.grouped)
             .navigationTitle(title)
             .navigationBarTitleDisplayMode(.inline)
+    }
+
+    @ViewBuilder private func destination(_ p: SettingsSearch.Page) -> some View {
+        switch p {
+        case .notifications: page("Notifications") { notifications }
+        case .sending: page("Sending and signatures") { sending; addresses; LargeFilesSection() }
+        case .reading: page("Reading") { reading }
+        case .security: page("Security and sign in") { security }
+        case .appearance: page("Appearance") { AppearanceSettings() }
+        case .offline: page("Offline") { OfflineSection() }
+        case .fastmail: page(onlyFastmail ? "Fastmail" : "Extras") { fastmailTools }
+        case .accounts: page("Accounts") { Section("Accounts") { accounts }; Section { about } }
+        case .watch: WatchSettingsPage().environmentObject(store)
+        }
     }
 
     private var alertsDetail: String {
@@ -727,19 +793,9 @@ struct SettingsView: View {
             #endif
         }
         Section {
-            Toggle("Load pictures from the web", isOn: $remoteImages)
-        } footer: {
-            Text("Turn this off to stop senders seeing when you open their emails. You can still show pictures on any email.")
-        }
-        Section {
             Toggle("Show sender pictures", isOn: $gravatar)
         } footer: {
             Text("Each sender's Gravatar picture, or their initials. Turn this off for a tidier list.")
-        }
-        Section {
-            Toggle(isOn: $blockTrackers) { Label("Block trackers", systemImage: "eye.trianglebadge.exclamationmark") }
-        } footer: {
-            Text("Takes out the hidden pictures that tell senders when and where you opened their email, and says how many were blocked. Done on this device.")
         }
         Section {
             Toggle(isOn: $spotlight) { Label("Find mail in Spotlight", systemImage: "magnifyingglass") }
@@ -755,6 +811,25 @@ struct SettingsView: View {
             Text("Adds Newsletters to the sidebar: every mailing list that's emailed you lately, how often it sends and how much you read, with Unsubscribe and Archive all.")
         }
         PrivateAISetting()
+    }
+
+    /// Security and sign in (Paul, 2 Jan 2027: "a separate settings option for Security & Login"): locking the app,
+    /// what senders can learn when you open their email, and (on the Mac) which AI apps can read your mail.
+    @ViewBuilder private var security: some View {
+        AppLockSetting()
+        Section {
+            Toggle(isOn: $blockTrackers) { Label("Block trackers", systemImage: "eye.trianglebadge.exclamationmark") }
+        } footer: {
+            Text("Takes out the hidden pictures that tell senders when and where you opened their email, and says how many were blocked. Done on this device.")
+        }
+        Section {
+            Toggle("Load pictures from the web", isOn: $remoteImages)
+        } footer: {
+            Text("Turn this off to stop senders seeing when you open their emails. You can still show pictures on any email.")
+        }
+        #if os(macOS)
+        MCPSection()
+        #endif
     }
 
     @ViewBuilder private var fastmailTools: some View {
@@ -796,12 +871,25 @@ struct SettingsView: View {
                     Text(s.account.kindName).font(.caption).foregroundStyle(.secondary)
                 }
                 Spacer()
+                if testing == s.id {
+                    ProgressView().controlSize(.small)
+                } else if s.account.kind != Demo.kind {
+                    Button { test(s) } label: { Label("Test connection", systemImage: "antenna.radiowaves.left.and.right") }
+                    .labelStyle(.iconOnly).buttonStyle(.borderless)
+                    .help("Test connection")
+                    .accessibilityLabel("Test connection for \(s.account.label)")
+                }
                 Button(role: .destructive) { removing = s } label: { Label("Remove", systemImage: "minus.circle") }
                 .labelStyle(.iconOnly).buttonStyle(.borderless).foregroundStyle(.red)
                 .accessibilityLabel("Remove \(s.account.label)")
             }
         }
         Color.clear.frame(height: 0)
+            .alert(tested?.title ?? "", isPresented: Binding(get: { tested != nil }, set: { if !$0 { tested = nil } })) {
+                Button("OK", role: .cancel) { tested = nil }
+            } message: {
+                Text(tested?.message ?? "")
+            }
             .confirmationDialog("Remove \(removing?.account.label ?? "this account")?",
                                 isPresented: Binding(get: { removing != nil }, set: { if !$0 { removing = nil } }),
                                 titleVisibility: .visible) {
@@ -816,6 +904,21 @@ struct SettingsView: View {
         Button { adding = .fastmail } label: { Label("Add a Fastmail account", systemImage: "plus.circle.fill") }
         if ServerKind.otherProviders {
             Button { addingOther = true } label: { Label("Add another JMAP provider", systemImage: "server.rack") }
+        }
+    }
+
+    /// Signs in afresh and bounces a message off the server (Core/echo), then says plainly how it went.
+    private func test(_ s: AccountState) {
+        testing = s.id
+        Task {
+            let r = await s.client.testConnection()
+            testing = nil
+            if r.ok {
+                let offers = r.server.isEmpty ? "" : String(localized: " Your server offers \(r.server).")
+                tested = (String(localized: "Connected"), String(localized: "\(s.account.label) answered in \(r.milliseconds) ms.") + offers)
+            } else {
+                tested = (String(localized: "Couldn't connect"), r.detail ?? String(localized: "Your mail server didn't answer."))
+            }
         }
     }
 
@@ -982,16 +1085,17 @@ func signInProblem(_ error: Error) -> String {
 #if os(macOS)
 /// The pages of Settings on the Mac, each with its own icon and colour.
 enum MacPane: String, CaseIterable, Identifiable, Hashable {
-    case notifications, sending, reading, appearance, offline, fastmail, accounts
+    case notifications, sending, reading, security, appearance, offline, fastmail, accounts
     var id: String { rawValue }
     /// The sidebar name: short enough never to be cut off.
-    var short: String { self == .sending ? "Sending" : title }
+    var short: String { self == .sending ? "Sending" : self == .security ? "Security" : title }
 
     var title: String {
         switch self {
         case .notifications: return "Notifications"
         case .sending: return "Sending and signatures"
         case .reading: return "Reading"
+        case .security: return "Security and sign in"
         case .appearance: return "Appearance"
         case .offline: return "Offline"
         case .fastmail: return "Fastmail"
@@ -1003,6 +1107,7 @@ enum MacPane: String, CaseIterable, Identifiable, Hashable {
         case .notifications: return "bell.badge.fill"
         case .sending: return "paperplane.fill"
         case .reading: return "eye.fill"
+        case .security: return "lock.shield.fill"
         case .appearance: return "paintpalette.fill"
         case .offline: return "arrow.down.circle.fill"
         case .fastmail: return "theatermasks.fill"
@@ -1014,6 +1119,7 @@ enum MacPane: String, CaseIterable, Identifiable, Hashable {
         case .notifications: return .red
         case .sending: return Look.accent
         case .reading: return .teal
+        case .security: return .blue
         case .appearance: return .purple
         case .offline: return .green
         case .fastmail: return .indigo
@@ -1024,7 +1130,8 @@ enum MacPane: String, CaseIterable, Identifiable, Hashable {
         switch self {
         case .notifications: return "How JMAP Connect tells you about new mail."
         case .sending: return "Who your emails come from, where replies go, your signatures and large files."
-        case .reading: return "Pictures and sender photos in the emails you open."
+        case .reading: return "Your email list, conversations, text size and sender photos."
+        case .security: return "Locking the app, trackers and pictures, and which AI apps can read your email."
         case .appearance: return "Your colour, background, sidebar and how emails look in dark mode."
         case .offline: return "Mail kept on this Mac, so you can read and search without a connection."
         case .fastmail: return "Masked Email and Out of office, saved in your Fastmail account."

@@ -120,7 +120,11 @@ struct ReadingPane: View {
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(spacing: 8) {
                         ForEach(files) { a in
-                            Button { Task { preview = await store.file(a, account: item.account) } } label: {
+                            Button {
+                                // A forwarded email opens as an email, not as a file (Email/parse, 1.9).
+                                if EmailFiles.isEmail(a) { EmailFiles.shared.open = EmailFileRequest(account: item.account, source: .blob(a.blobId)) }
+                                else { Task { preview = await store.file(a, account: item.account) } }
+                            } label: {
                                 Label { (Text("\(a.name)  ") + Text(a.sizeText).foregroundColor(.secondary)).lineLimit(1) }
                                     icon: { Image(systemName: a.icon) }
                                     .font(Look.size(12.5))
@@ -257,6 +261,10 @@ struct ReadingPane: View {
                         .padding(.horizontal, 24).padding(.top, 10)
                         #else
                         .padding(.horizontal, 10).padding(.top, 4)
+                        // The email runs on under the bottom buttons to the edge of the screen, as the list
+                        // and Apple Mail do, instead of stopping above them (Dan on iPhone Duo, 2 Jan 2027).
+                        // The web view keeps its last lines clear of the buttons by itself, so nothing is hidden.
+                        .ignoresSafeArea(.container, edges: .bottom)
                         #endif
                 } else if loading {
                     ProgressView().frame(maxWidth: .infinity, maxHeight: .infinity)

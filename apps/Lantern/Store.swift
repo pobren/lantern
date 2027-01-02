@@ -56,6 +56,10 @@ final class AccountState: ObservableObject, Identifiable {
     /// The address book (Fastmail contacts) plus people in the inbox, for filling in To, Cc and Bcc.
     @Published var contacts: [Contact] = []
     var contactsLoaded = false
+    /// Each folder's place in the server's own order (Mailbox/query with sortAsTree), when the server offers it.
+    var serverOrder: [String: Int] = [:]
+    /// When Scheduled was last checked for mail that has gone (see Store.releaseIfNeeded).
+    var releasedAt: Date?
     var id: String { account.id }
 
     func loadContacts() async {
@@ -93,6 +97,8 @@ final class AccountState: ObservableObject, Identifiable {
                 if ai != bi { return ai < bi }
                 if (a.sortOrder ?? 0) != (b.sortOrder ?? 0) { return (a.sortOrder ?? 0) < (b.sortOrder ?? 0) }
                 if a.rank != b.rank { return a.rank < b.rank }
+                // Same sortOrder: the server's own order, which uses the same collation as its webmail.
+                if let x = serverOrder[a.id], let y = serverOrder[b.id], x != y { return x < y }
                 return a.name.localizedStandardCompare(b.name) == .orderedAscending
             }
             let children = SidebarLayout.shared.arrange(sorted, account: account.id, parent: parent)
@@ -127,6 +133,8 @@ final class Store: ObservableObject {
 
     @Published var accounts: [AccountState] = []
     @Published var problem: String?
+    /// Waiting for a yes before deleting for good: conversations in the Bin, or a whole Bin or Spam folder.
+    @Published var forGood: ForGood?
 
     // The middle column.
     @Published var folder: Folder = .allInboxes
@@ -429,15 +437,13 @@ final class Store: ObservableObject {
     private func load(_ state: AccountState) async {
         do {
             if state.client.session == nil { try await state.client.connect() }
-            state.mailboxes = try await state.client.mailboxes()
-            if let scheduled = state.scheduledBox, let sent = state.box("sent"), !isSample(state) {
-                try? await state.client.releaseScheduled(scheduled: scheduled.id, sent: sent.id)
-            }
-            if state.identities.isEmpty { state.identities = (try? await state.client.identities()) ?? [] }
+            try await syncMailboxes(state)
+            await releaseIfNeeded(state)
+            await syncIdentities(state)
             await wakeSnoozed(state)
             await checkFollowUps(state)
             if let inbox = state.box("inbox") {
-                state.inbox = try await state.client.emails(filter: ["inMailbox": inbox.id], limit: 100)
+                try await syncInbox(state, inbox: inbox.id)
                 await sweepKeepOut(state)
                 Notifier.newMail(in: await alertMail(state, inbox: inbox.id), account: state.account)
             }
@@ -449,6 +455,164 @@ final class Store: ObservableObject {
         }
         objectWillChange.send()
         Notifier.badge(unreadInboxes)
+    }
+
+    // MARK: Asking only what changed (RFC 8620 /changes and /queryChanges, 1.9)
+    // Each push used to fetch every folder and the whole Inbox again. Now the app keeps the state strings the server
+    // gave and asks what changed since. Any trouble (a server without these calls, cannotCalculateChanges, too
+    // many changes) falls back to the full fetch, exactly as before.
+
+    /// Folders: Mailbox/changes, then only the folders that changed. Mailbox/queryChanges says whether the order moved.
+    private func syncMailboxes(_ state: AccountState) async throws {
+        let c = state.client
+        if !state.mailboxes.isEmpty, !isSample(state), let since = c.states["Mailbox"] {
+            do {
+                let changes = try await c.allChanges("Mailbox", since: since)
+                if changes.isEmpty { c.states["Mailbox"] = changes.newState; return }
+                var boxes = state.mailboxes
+                let gone = Set(changes.destroyed)
+                boxes.removeAll { gone.contains($0.id) }
+                let fetched = try JMAPClient.decode([Mailbox].self, from: try await c.mailboxes(ids: changes.changedIds))
+                for box in fetched {
+                    if let i = boxes.firstIndex(where: { $0.id == box.id }) { boxes[i] = box } else { boxes.append(box) }
+                }
+                state.mailboxes = boxes
+                c.states["Mailbox"] = changes.newState
+                // Only the counts changed (updatedProperties): names, places and order all stand.
+                let countsOnly = changes.created.isEmpty && changes.destroyed.isEmpty
+                    && (changes.updatedProperties.map { Set($0).isSubset(of: ["totalEmails", "unreadEmails", "totalThreads", "unreadThreads"]) } ?? false)
+                if !countsOnly { await syncMailboxOrder(state) }
+                return
+            } catch {
+                // Fall through to fetching every folder.
+            }
+        }
+        let all = try await c.mailboxesWithState()
+        state.mailboxes = all.boxes
+        c.states["Mailbox"] = all.state
+        if state.serverOrder.isEmpty && !isSample(state) { await syncMailboxOrder(state) }
+    }
+
+    /// The server's folder order (Mailbox/query), asked again only when Mailbox/queryChanges says it moved.
+    private func syncMailboxOrder(_ state: AccountState) async {
+        let c = state.client
+        let sort: [[String: Any]] = [["property": "sortOrder", "isAscending": true], ["property": "name", "isAscending": true]]
+        if !state.serverOrder.isEmpty, let since = c.states["mailbox-order"],
+           let moved = try? await c.queryChanges("Mailbox", filter: nil, sort: sort, since: since) {
+            c.states["mailbox-order"] = moved.newQueryState
+            if moved.removed.isEmpty && moved.added.isEmpty { return }
+        }
+        if let order = await c.mailboxOrderWithState() {
+            state.serverOrder = order.places
+            c.states["mailbox-order"] = order.queryState
+        }
+    }
+
+    /// The Inbox: Email/changes says whether anything changed at all; Email/queryChanges says which emails came and
+    /// went from the Inbox; only those, and changed emails already shown, are fetched.
+    private func syncInbox(_ state: AccountState, inbox: String) async throws {
+        let c = state.client
+        let filter: [String: Any] = ["inMailbox": inbox]
+        let grouped = Conversations.grouped
+        let key = "inbox/\(inbox)/\(grouped)"
+        if !state.inbox.isEmpty, !isSample(state), let queryState = c.states[key], let emailState = c.states["Email"] {
+            do {
+                let changes = try await c.allChanges("Email", since: emailState)
+                if changes.isEmpty { c.states["Email"] = changes.newState; return }
+                let moved = try await c.queryChanges("Email", filter: filter, sort: JMAPClient.newestFirst, collapseThreads: grouped,
+                                                     since: queryState, upToId: state.inbox.last?.id)
+                var ids = state.inbox.map(\.id)
+                let removed = Set(moved.removed)
+                ids.removeAll { removed.contains($0) }
+                for added in moved.added.sorted(by: { $0.index < $1.index }) { ids.insert(added.id, at: min(added.index, ids.count)) }
+                if ids.count > 100 { ids = Array(ids.prefix(100)) }
+                // Emails left the Inbox and more wait further down: a full fetch fills the list back up to 100.
+                if ids.count < min(100, state.inbox.count), (moved.total ?? 0) > ids.count { throw JMAPError.method("tooManyChanges", nil) }
+                let shown = Set(ids)
+                let wanted = Set(changes.changedIds + moved.added.map(\.id)).intersection(shown)
+                let fresh = Dictionary(try await c.emails(ids: Array(wanted)).map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
+                let known = Dictionary(state.inbox.map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
+                let next = ids.compactMap { fresh[$0] ?? known[$0] }
+                // An id we couldn't fill means something is off: fetch the whole Inbox instead.
+                if next.count == ids.count {
+                    state.inbox = next
+                    c.states["Email"] = changes.newState
+                    c.states[key] = moved.newQueryState
+                    return
+                }
+            } catch {
+                // Fall through to the full fetch.
+            }
+        }
+        let r = try await c.emailsWithState(filter: filter, limit: 100, collapseThreads: grouped)
+        state.inbox = r.emails
+        c.states[key] = r.queryState
+        c.states["Email"] = r.emailState
+    }
+
+    /// Addresses you send from: fetched once, then again only when Identity/changes says they changed (an address
+    /// added or a signature edited in webmail shows up without signing in again).
+    private func syncIdentities(_ state: AccountState) async {
+        let c = state.client
+        if state.identities.isEmpty || isSample(state) {
+            let st = try? await c.state(of: "Identity")
+            state.identities = (try? await c.identities()) ?? state.identities
+            c.states["Identity"] = st
+            return
+        }
+        guard let since = c.states["Identity"] else {
+            c.states["Identity"] = try? await c.state(of: "Identity")
+            return
+        }
+        do {
+            let changes = try await c.allChanges("Identity", since: since)
+            if !changes.isEmpty { state.identities = (try? await c.identities()) ?? state.identities }
+            c.states["Identity"] = changes.newState
+        } catch {
+            c.states["Identity"] = nil
+            state.identities = (try? await c.identities()) ?? state.identities
+        }
+    }
+
+    /// Scheduled mail that has gone moves on to Sent. Skipped when Scheduled is empty, or when EmailSubmission/changes
+    /// says no send changed and we looked in the last ten minutes.
+    private func releaseIfNeeded(_ state: AccountState) async {
+        guard let scheduled = state.scheduledBox, let sent = state.box("sent"), !isSample(state) else { return }
+        if scheduled.totalEmails == 0 { return }
+        let c = state.client
+        if let since = c.states["EmailSubmission"], let at = state.releasedAt, Date().timeIntervalSince(at) < 600,
+           let changes = try? await c.allChanges("EmailSubmission", since: since) {
+            c.states["EmailSubmission"] = changes.newState
+            if changes.isEmpty { return }
+        } else if c.states["EmailSubmission"] == nil {
+            c.states["EmailSubmission"] = try? await c.state(of: "EmailSubmission")
+        }
+        try? await c.releaseScheduled(scheduled: scheduled.id, sent: sent.id)
+        state.releasedAt = Date()
+    }
+
+    /// Conversations whose emails changed (Thread/changes) are counted again, so the row's count and names stay right.
+    private func syncThreads(_ state: AccountState) async {
+        let c = state.client
+        guard !isSample(state), Conversations.grouped else { return }
+        guard let since = c.states["Thread"] else {
+            c.states["Thread"] = try? await c.state(of: "Thread")
+            return
+        }
+        guard let changes = try? await c.allChanges("Thread", since: since) else {
+            c.states["Thread"] = try? await c.state(of: "Thread")
+            conversationAsked = conversationAsked.filter { !$0.hasPrefix(state.id + "/") }
+            await fillConversations()
+            return
+        }
+        c.states["Thread"] = changes.newState
+        guard !changes.isEmpty else { return }
+        let threads = Set(changes.changedIds + changes.destroyed)
+        conversationAsked = conversationAsked.filter { key in
+            let parts = key.split(separator: "/", maxSplits: 2).map(String.init)
+            return !(parts.count == 3 && parts[0] == state.id && threads.contains(parts[1]))
+        }
+        await fillConversations()
     }
 
     /// For iPhone and iPad in the background: check every inbox once, notify about anything new, update the badge.
@@ -472,6 +636,7 @@ final class Store: ObservableObject {
         guard let state = state(id: id) else { return }
         await load(state)
         keepSynced(state)
+        await syncThreads(state)
         switch folder {
         case .allInboxes: await reloadList(quietly: true)
         case .mailbox(let account, _) where account == id: await reloadList(quietly: true)
@@ -531,11 +696,14 @@ final class Store: ObservableObject {
         var items: [Item] = []
         var reached = false
         let query = SearchQuery(words)
+        /// The search filter used for each account, to ask the server which words matched (SearchSnippet/get).
+        var searched: [String: [String: Any]] = [:]
         if !words.isEmpty && scope == .allMail {
             for s in shownAccounts {
                 let skip = [s.box("trash")?.id, s.box("junk")?.id].compactMap { $0 }
                 let base: [String: Any] = skip.isEmpty ? [:] : ["inMailboxOtherThan": skip]
                 let filter = narrowed(query.filter(adding: base))
+                searched[s.id] = filter
                 do {
                     items += try await s.client.emails(filter: filter, limit: listLimit).map { Item(account: s.account, email: $0) }
                     reached = true
@@ -551,6 +719,7 @@ final class Store: ObservableObject {
                     for s in shownAccounts {
                         guard let inbox = s.box("inbox") else { continue }
                         let filter = narrowed(words.isEmpty ? ["inMailbox": inbox.id] : query.filter(adding: ["inMailbox": inbox.id]))
+                        if !words.isEmpty { searched[s.id] = filter }
                         do {
                             items += try await s.client.emails(filter: filter, limit: listLimit).map { Item(account: s.account, email: $0) }
                             reached = true
@@ -560,6 +729,7 @@ final class Store: ObservableObject {
             case .mailbox(let accountId, let boxId):
                 guard let s = state(id: accountId) else { break }
                 let filter = narrowed(words.isEmpty ? ["inMailbox": boxId] : query.filter(adding: ["inMailbox": boxId]))
+                if !words.isEmpty { searched[s.id] = filter }
                 do {
                     items = try await s.client.emails(filter: filter, limit: listLimit).map { Item(account: s.account, email: $0) }
                     reached = true
@@ -576,6 +746,24 @@ final class Store: ObservableObject {
         list = shown.sorted { $0.email.date > $1.email.date }
         mayHaveMore = items.count >= listLimit
         await remember(items)
+        await highlight(shown, filters: searched, stillCurrent: current)
+    }
+
+    /// Search results: the server's own highlighted subject and preview (SearchSnippet/get), which also catch
+    /// matches the app can't see itself, such as words found only in the body.
+    @Published var snippets: [String: SearchSnippet] = [:]
+
+    private func highlight(_ items: [Item], filters: [String: [String: Any]], stillCurrent: () -> Bool) async {
+        guard !filters.isEmpty else { if !snippets.isEmpty { snippets = [:] }; return }
+        var found: [String: SearchSnippet] = [:]
+        for (accountId, filter) in filters {
+            guard let s = state(id: accountId), !isSample(s) else { continue }
+            let ids = items.filter { $0.account.id == accountId }.map(\.email.id)
+            for (emailId, snippet) in await s.client.searchSnippets(filter: filter, emailIds: ids) {
+                found[accountId + "/" + emailId] = snippet
+            }
+        }
+        if stillCurrent() { snippets = found }
     }
 
     /// Searches saved mail as you type, before anything goes to the server.
@@ -884,13 +1072,74 @@ final class Store: ObservableObject {
         await move(item, to: archive, keepLabels: true)
     }
 
+    /// Delete moves a conversation to the Bin. One that's already in the Bin is deleted for good, after asking
+    /// (George, community, 25 Dec 2026: it used to say it was already in the bin, with no way to get rid of it).
     func delete(_ item: Item) async {
         guard let s = state(for: item.account), let trash = s.box("trash") else { return }
         if source(for: item, in: s)?.id == trash.id {
-            problem = "That conversation is already in the bin."
+            forGood = .conversations([item])
             return
         }
         await move(item, to: trash)
+    }
+
+    /// Whether you're looking at this conversation in the Bin, where Delete means delete for good.
+    func inBin(_ item: Item) -> Bool {
+        guard let s = state(for: item.account), let trash = s.box("trash") else { return false }
+        return source(for: item, in: s)?.id == trash.id
+    }
+
+    /// The folder on screen, when it's one folder of one account.
+    var shownBox: (state: AccountState, box: Mailbox)? {
+        guard case .mailbox(let a, let id) = folder, let s = state(id: a), let box = s.box(id: id) else { return nil }
+        return (s, box)
+    }
+
+    /// Deletes these conversations' emails in the Bin for good. An email that also has another label (Fastmail with
+    /// labels) only leaves the Bin, so nothing filed elsewhere is lost.
+    func deleteForGood(_ items: [Item]) async {
+        for (accountId, group) in Dictionary(grouping: items, by: { $0.account.id }) {
+            guard let s = state(id: accountId), let trash = s.box("trash") else { continue }
+            var gone: [String] = []
+            var keep: [String: [String: Any]] = [:]
+            for item in group {
+                var thread = (try? await s.client.thread(item.email.threadId)) ?? []
+                if thread.isEmpty { thread = [item.email] }
+                for e in thread where e.mailboxIds[trash.id] == true {
+                    if e.mailboxIds.contains(where: { $0.key != trash.id && $0.value }) {
+                        keep[e.id] = ["mailboxIds/\(trash.id)": NSNull()]
+                    } else {
+                        gone.append(e.id)
+                    }
+                }
+                takeOut(item)
+            }
+            do {
+                try await s.client.destroyForGood(gone)
+                if !keep.isEmpty { try await s.client.update(keep) }
+            } catch {
+                report(s, error)
+            }
+            await load(s)
+        }
+        await reloadList(quietly: true)
+    }
+
+    /// Empty Bin (or Spam): deletes every email in the folder for good, as Fastmail's web app does.
+    func empty(_ box: Mailbox, in s: AccountState) async {
+        do {
+            let all = try await s.client.emailsIn(mailbox: box.id)
+            let gone = all.filter { e in !e.mailboxIds.contains { $0.key != box.id && $0.value } }.map(\.id)
+            let keep = Dictionary(uniqueKeysWithValues: all.filter { e in e.mailboxIds.contains { $0.key != box.id && $0.value } }
+                .map { ($0.id, ["mailboxIds/\(box.id)": NSNull()] as [String: Any]) })
+            if case .mailbox(let a, let id) = folder, a == s.id, id == box.id { list = []; selection = nil }
+            try await s.client.destroyForGood(gone)
+            if !keep.isEmpty { try await s.client.update(keep) }
+        } catch {
+            report(s, error)
+        }
+        await load(s)
+        await reloadList(quietly: true)
     }
 
     /// Whether you're looking at this conversation in Spam, so the button offers Not spam instead.
@@ -915,8 +1164,65 @@ final class Store: ObservableObject {
     /// - Archive (keepLabels) only takes the Inbox label off, and files it in Archive when nothing else is left.
     /// - Any other move swaps the label you're looking at for the new one and keeps the rest.
     /// With folders an email is only ever in one mailbox, so all three come out the same as a plain move.
+    // MARK: Between accounts on the same server (Email/copy, 1.9)
+
+    /// A draft's files when it switches to another account: copied on the server (Blob/copy) when one sign in reaches
+    /// both accounts, otherwise downloaded and uploaded again. Files that can't be brought along are left out.
+    func carry(_ files: [Outgoing], from: Account, to: Account) async -> [Outgoing] {
+        guard let a = state(for: from), let b = state(for: to), a.id != b.id, !files.isEmpty else { return files }
+        if let client = copier(from: a, to: b), let fromId = a.client.accountId, let toId = b.client.accountId,
+           let copied = try? await client.copyBlobs(files.map(\.blobId), from: fromId, to: toId),
+           files.allSatisfy({ copied[$0.blobId] != nil }) {
+            return files.map { Outgoing(blobId: copied[$0.blobId] ?? $0.blobId, name: $0.name, type: $0.type, size: $0.size) }
+        }
+        var out: [Outgoing] = []
+        for f in files {
+            guard let data = try? await a.client.download(blobId: f.blobId, type: f.type),
+                  let blob = try? await b.client.upload(data, type: f.type) else { continue }
+            out.append(Outgoing(blobId: blob, name: f.name, type: f.type, size: f.size))
+        }
+        return out
+    }
+
+    /// The sign in that can reach both accounts, when one can: a server that shares accounts (a shared mailbox, or
+    /// two accounts you can both open) lists both in one session, and Email/copy works between them.
+    func copier(from source: AccountState, to target: AccountState) -> JMAPClient? {
+        guard source.id != target.id, !isSample(source), !isSample(target),
+              let from = source.client.accountId, let to = target.client.accountId, from != to else { return nil }
+        if source.client.reachableAccounts.contains(where: { $0.id == to && !$0.readOnly }) { return source.client }
+        if target.client.reachableAccounts.contains(where: { $0.id == from }) && !(target.client.reachableAccounts.first { $0.id == to }?.readOnly ?? false) {
+            return target.client
+        }
+        return nil
+    }
+
+    /// Copies (or moves) a conversation's emails in their folder into a folder of another account on the same server.
+    func copyAcross(_ item: Item, to target: AccountState, box: Mailbox, move: Bool) async {
+        guard let s = state(for: item.account), let client = copier(from: s, to: target),
+              let fromAccount = s.client.accountId, let toAccount = target.client.accountId else { return }
+        let here = source(for: item, in: s)?.id
+        var ids = [item.email.id]
+        if let thread = try? await s.client.thread(item.email.threadId) {
+            let inFolder = thread.filter { e in here.map { e.mailboxIds[$0] == true } ?? true }.map(\.id)
+            if !inFolder.isEmpty { ids = inFolder }
+        }
+        do {
+            try await client.copyEmails(ids, from: fromAccount, to: toAccount, into: box.id, move: move)
+            if move, selection == item.id { selection = nil }
+            await load(s)
+            await load(target)
+            await reloadList(quietly: true)
+        } catch {
+            report(s, error)
+        }
+    }
+
     func move(_ item: Item, to target: Mailbox, also extra: [String: Any] = [:], keepLabels: Bool = false) async {
         guard let s = state(for: item.account), let from = source(for: item, in: s), from.id != target.id else { return }
+        // Take the row off the list at once, while the swipe is still closing. It used to wait for the server to
+        // send the conversation first, so the row slid back, sat there and then jumped out (Paul, 2 Jan 2027, Mac:
+        // "it becomes shaky once clicked").
+        withAnimation(.easeOut(duration: 0.2)) { takeOut(item) }
         var thread: [Email]
         do { thread = try await s.client.thread(item.email.threadId) } catch {
             report(s, error, quietly: true)
@@ -960,7 +1266,6 @@ final class Store: ObservableObject {
         if extra.isEmpty && !keepLabels && !exclusive && target.role != "archive" {
             lastMove = (account: s.id, box: target.id)
         }
-        takeOut(item)
         if from.role == "inbox" || exclusive { s.inbox.removeAll { $0.threadId == item.email.threadId } }
         await apply(patches, in: s)
     }

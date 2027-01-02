@@ -344,7 +344,17 @@ struct ComposeView: View {
                 let parts = key.split(separator: "|").map(String.init)
                 guard parts.count == 2 else { return }
                 let old = identity(draft.account, draft.identityId).map { ComposeDraft.signed(store.signature(for: $0)) } ?? ""
+                let before = draft.account
                 draft.account = store.accounts.first { $0.id == parts[0] }?.account
+                // Files belong to the account they were uploaded to; bring them along (Blob/copy when it can, 1.9).
+                if let before, let after = draft.account, before.id != after.id, !files.isEmpty {
+                    let moving = files
+                    uploading += 1
+                    Task {
+                        files = await store.carry(moving, from: before, to: after)
+                        uploading -= 1
+                    }
+                }
                 draft.identityId = parts[1]
                 let new = identity(draft.account, draft.identityId).map { ComposeDraft.signed(store.signature(for: $0)) } ?? ""
                 if !old.isEmpty, draft.text.contains(old) {
@@ -396,8 +406,9 @@ struct ComposeView: View {
                     .keyboardShortcut("a", modifiers: [.command, .shift])
                 templatesMenu
                 Spacer()
-                Text("⌘↩ to send").font(.caption).foregroundStyle(.secondary)
-                sendButton.buttonStyle(.borderedProminent)
+                // A proper Send button with its word (Paul, 2 Jan 2027: the icon alone in a small red box looked unfinished).
+                // The shortcut moves to the tooltip and the menu instead of faint text beside it.
+                sendButton.buttonStyle(.borderedProminent).controlSize(.large)
             }
             .padding(.horizontal, 20).frame(height: 54)
         }
@@ -485,8 +496,9 @@ struct ComposeView: View {
                 if sending { ProgressView().controlSize(.small) }
                 // Spelt out, not just an icon: Paul picked "In an hour" and couldn't tell which clock sends it.
                 else if sendAt != nil { Label("Schedule", systemImage: "clock.badge.checkmark").labelStyle(.titleAndIcon).bold() }
-                else { Label("Send", systemImage: "paperplane") }
+                else { Label("Send", systemImage: "paperplane.fill").labelStyle(.titleAndIcon).bold().padding(.horizontal, 6) }
             }
+            .help(sendAt != nil ? "Schedule (⌘↩)" : "Send (⌘↩)")
             .keyboardShortcut(.return, modifiers: .command)
             .disabled(!canSend)
         }
@@ -964,6 +976,8 @@ struct ComposeView: View {
                 FollowUps.track(account: account, subject: draft.subject, to: EmailAddress.parse(draft.to), days: days, sendAt: sendAt)
             }
             if sendAt == nil { SentSound.play() }
+            // A calm moment to maybe ask for an App Store rating (RatingPrompt.swift).
+            RatingPrompt.shared.noteSent(sample: account.kind == Demo.kind)
             dismiss()
         } catch {
             problem = error.localizedDescription

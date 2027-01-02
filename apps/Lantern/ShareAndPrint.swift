@@ -98,6 +98,9 @@ struct FoundItem: Identifiable, Hashable {
 
     /// `sent` is when the email arrived: "tonight" or "tomorrow" in an email from last week means then, not now
     /// (Paul, 19 Dec 2026: his own reply's "tonight" showed as the day he read it).
+    /// The words mail apps put in a reply's header line, in the languages people most often write in.
+    private static let quoteHeader = ["wrote:", "schrieb:", "a écrit", "escribió:", "ha scritto:", "schreef:", "skrev:", "napisał:", "escreveu:", "-----original message-----"]
+
     static func find(in text: String, sent: Date = Date()) -> [FoundItem] {
         let types: NSTextCheckingResult.CheckingType = [.date, .address, .phoneNumber]
         guard let detector = try? NSDataDetector(types: types.rawValue) else { return [] }
@@ -110,8 +113,14 @@ struct FoundItem: Identifiable, Hashable {
             switch m.resultType {
             case .date:
                 guard let found = m.date else { continue }
+                // Dates in quoted mail ("> ...") or a reply header ("On 2 Jan at 14:21, Paul wrote:") are history,
+                // not plans (Paul, 2 Jan 2027: his reply offered "Add Sat 2 Jan, 14:21" from its own quote header).
+                let line = ns.substring(with: ns.lineRange(for: m.range)).trimmingCharacters(in: .whitespacesAndNewlines)
+                if line.hasPrefix(">") || ["date:", "sent:"].contains(where: { line.lowercased().hasPrefix($0) }) || quoteHeader.contains(where: { line.lowercased().contains($0) }) { continue }
                 let d = anchored(found, words: words, sent: sent)
                 guard d > Date().addingTimeInterval(-3600) else { continue }   // only what's still ahead
+                // A time that had already passed when the email was sent is a record ("changed at 21:27"), not a plan.
+                guard d > sent.addingTimeInterval(-300) else { continue }
                 // A bare weekday or "today" on its own isn't worth a button; a time or a real date is.
                 guard words.count > 5 else { continue }
                 let end = m.duration > 0 ? d.addingTimeInterval(m.duration) : nil
@@ -159,7 +168,9 @@ extension FoundItem {
             let shift = calendar.dateComponents([.day], from: today, to: calendar.startOfDay(for: date)).day ?? 0
             return at(calendar.date(byAdding: .day, value: shift, to: sentDay) ?? sentDay)
         }
-        return date
+        // A time on its own ("21:27 UTC") means that time on the day it was sent, not the next 21:27 from now
+        // (Paul, 2 Jan 2027: a security notice sent at 21:28 offered "Add Sat 2 Jan, 21:27" the next morning).
+        return at(sentDay)
     }
 }
 

@@ -117,7 +117,7 @@ struct RootView: View {
             w.makeKeyAndOrderFront(nil)
         }
         #else
-        let openEmail = screen == "email" || UIDevice.current.userInterfaceIdiom == .pad
+        let openEmail = screen == "email" || regular
         #endif
         if openEmail { store.selection = store.list.first?.id }
         try? await Task.sleep(nanoseconds: 600_000_000)
@@ -148,6 +148,10 @@ struct RootView: View {
                     // Screenshots start on the column the shot needs. In normal use the iPhone opens on the inbox,
                     // and tapping a folder always moves on to its conversations.
                     NavigationSplitView(columnVisibility: $columns, preferredCompactColumn: $compact) { sidebar } content: { middle } detail: { detail }
+                        #if os(iOS)
+                        // The columns themselves report a compact width even on iPad, so they're told the whole screen's.
+                        .environment(\.wideScreen, regular)
+                        #endif
                         // Redrawn when the text size changes, so every screen picks up the new size at once.
                         .id("\(textSize.rawValue)-\(String(describing: systemTextSize))")
                 }
@@ -180,7 +184,14 @@ struct RootView: View {
             store.search = words
             Task { await store.reloadList() }
         }
-        .onOpenURL { url in _ = MailLinks.shared.open(url, store: store) }
+        .onOpenURL { url in
+            // An email file (.eml) opened from Files or Finder: the mail server reads it (Email/parse, 1.9).
+            if EmailFiles.isEmail(url) { EmailFiles.shared.openFile(url, store: store) }
+            else { _ = MailLinks.shared.open(url, store: store) }
+        }
+        .modifier(EmailFileSheet())
+        // Apple's rating prompt, a moment after a send, once JMAP Connect has been in use a while (RatingPrompt.swift).
+        .modifier(RatingPromptHost())
         #if os(macOS)
         // Mail links open a new email in this window rather than a second main window.
         .handlesExternalEvents(preferring: ["mailto"], allowing: ["*"])
@@ -203,6 +214,8 @@ struct RootView: View {
         .overlay(alignment: .bottom) {
             UndoMoveBar()
         }
+        // Deleting for good (in the Bin) and Empty Bin ask here first (DeleteForGood.swift).
+        .modifier(ForGoodQuestion())
         // A Focus changed which accounts show: redraw and reload the list.
         .onReceive(NotificationCenter.default.publisher(for: FocusAccounts.changed)) { _ in
             store.objectWillChange.send()
@@ -498,6 +511,9 @@ struct FolderRow: View {
             if SidebarLayout.shared.canMove(box, by: 1, in: state) {
                 Button { SidebarLayout.shared.move(box, by: 1, in: state) } label: { Label("Move down", systemImage: "arrow.down") }
             }
+            if store.canEmpty(box) {
+                Button(role: .destructive) { store.askToEmpty(box, in: state) } label: { Label(String(localized: "Empty \(box.name)"), systemImage: "trash.slash") }
+            }
             if box.role != "inbox" {
                 Button { SidebarLayout.shared.setHidden(box, account: state.id, true) } label: { Label("Hide from sidebar", systemImage: "eye.slash") }
             }
@@ -515,6 +531,10 @@ struct FolderRow: View {
 // MARK: The list
 
 struct MessageList: View {
+    #if os(iOS)
+    /// True on iPad and on the iPhone Duo's inner screen, false on other iPhones and the Duo's outer screen.
+    @Environment(\.wideScreen) private var wideScreen
+    #endif
     @EnvironmentObject var store: Store
     #if os(macOS)
     @Environment(\.openWindow) private var openWindow
@@ -586,7 +606,8 @@ struct MessageList: View {
                     }
                     Row(item: item, showAccount: store.accounts.count > 1 && (store.folder == .allInboxes || store.searchingAllMail),
                         place: store.searchingAllMail ? store.place(of: item) : nil, query: query,
-                        thread: Conversations.grouped ? store.conversationInfo[Conversations.key(item)] : nil)
+                        thread: Conversations.grouped ? store.conversationInfo[Conversations.key(item)] : nil,
+                        snippet: query == nil ? nil : store.snippets[item.id])
                 }
                     .contentShape(Rectangle())
                     // Found by the tap test that runs before every TestFlight build (TapTest/TapTest.swift).
@@ -710,6 +731,7 @@ struct MessageList: View {
             Task { if words.isEmpty { await store.reloadList() } else { await store.searchSaved() } }
         }
         .safeAreaInset(edge: .top, spacing: 0) { PausedBar() }
+        .safeAreaInset(edge: .top, spacing: 0) { EmptyFolderBar() }
         .safeAreaInset(edge: .bottom, spacing: 0) {
             if store.selecting { SelectionBar() }
             else if store.offline || store.outbox > 0 { OfflineBar() }
@@ -740,9 +762,10 @@ struct MessageList: View {
             ToolbarItem(placement: .topBarTrailing) { CatchUpButton() }
             ToolbarItem(placement: .bottomBar) { PauseMenu() }
             ToolbarItem(placement: .bottomBar) { Spacer() }
-            // iPad: at the top of the list, as in Apple's Mail. Down in the corner it sat over the emails and got lost
-            // (Paul, 9 Dec). iPhone keeps it at the bottom, within reach of a thumb.
-            ToolbarItem(placement: UIDevice.current.userInterfaceIdiom == .pad ? .topBarTrailing : .bottomBar) {
+            // Wide screens (iPad, the iPhone Duo's inner screen): at the top of the list, as in Apple's Mail. Down in the
+            // corner it sat over the emails and got lost (Paul, 9 Dec). Narrow screens (iPhone, the Duo's outer screen)
+            // keep it at the bottom, within reach of a thumb. Screen size, not device, as the Duo is both.
+            ToolbarItem(placement: wideScreen ? .topBarTrailing : .bottomBar) {
                 Button(action: compose) { Label("New message", systemImage: "square.and.pencil") }
             }
         }
@@ -820,6 +843,8 @@ struct Row: View {
     var query: SearchQuery? = nil
     /// Who's in the conversation and how many emails it holds, once the store has counted them.
     var thread: Conversations.Info? = nil
+    /// While searching: the server's highlighted subject and preview (SearchSnippet/get), when it gives them.
+    var snippet: SearchSnippet? = nil
     @AppStorage(ListStyle.key) private var style = ListStyle.comfortable
 
     private var compact: Bool { style == .compact }
@@ -861,14 +886,14 @@ struct Row: View {
                         .foregroundStyle(e.isUnread ? Look.accent : .secondary)
                 }
                 HStack(spacing: 6) {
-                    Text.highlighting(e.title, query?.highlights ?? [])
+                    (snippet?.subject.map(Text.marked) ?? Text.highlighting(e.title, query?.highlights ?? []))
                         .font(Look.size(14, weight: e.isUnread ? .medium : .regular))
                         .lineLimit(1)
                     Spacer(minLength: 0)
                     LabelChips(email: e, small: true).layoutPriority(-1)
                 }
                 if !compact {
-                    Text.highlighting(e.preview ?? "", query?.highlights ?? [])
+                    (snippet?.preview.map(Text.marked) ?? Text.highlighting(e.preview ?? "", query?.highlights ?? []))
                         .font(Look.size(13.5))
                         .foregroundStyle(.secondary)
                         .lineLimit(2)
@@ -917,6 +942,25 @@ struct MoveMenu: View {
                 ForEach(s.tree) { entry in
                     Button(String(repeating: "  ", count: entry.depth) + entry.box.name) {
                         Task { await store.move(item, to: entry.box) }
+                    }
+                }
+                // Other accounts on the same server that this sign in can reach (Email/copy, 1.9).
+                let others = store.accounts.filter { store.copier(from: s, to: $0) != nil }
+                if !others.isEmpty {
+                    Divider()
+                    ForEach(others) { other in
+                        Menu {
+                            ForEach(other.tree) { entry in
+                                Menu(String(repeating: "  ", count: entry.depth) + entry.box.name) {
+                                    Button { Task { await store.copyAcross(item, to: other, box: entry.box, move: true) } } label: {
+                                        Label("Move here", systemImage: "folder")
+                                    }
+                                    Button { Task { await store.copyAcross(item, to: other, box: entry.box, move: false) } } label: {
+                                        Label("Copy here", systemImage: "doc.on.doc")
+                                    }
+                                }
+                            }
+                        } label: { Label(other.account.label, systemImage: "person.crop.circle") }
                     }
                 }
             }
@@ -1031,3 +1075,15 @@ private struct SolidForScreenshots: ViewModifier {
         #endif
     }
 }
+
+#if os(iOS)
+/// Whether the whole screen is wide (regular width), as on iPad and the iPhone Duo's inner screen. Set once on the
+/// mail columns, because a column on its own reports a compact width even on a wide screen.
+private struct WideScreenKey: EnvironmentKey { static let defaultValue = false }
+extension EnvironmentValues {
+    var wideScreen: Bool {
+        get { self[WideScreenKey.self] }
+        set { self[WideScreenKey.self] = newValue }
+    }
+}
+#endif
