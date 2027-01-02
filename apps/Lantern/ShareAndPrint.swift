@@ -98,6 +98,9 @@ struct FoundItem: Identifiable, Hashable {
 
     /// `sent` is when the email arrived: "tonight" or "tomorrow" in an email from last week means then, not now
     /// (Paul, 19 Dec 2026: his own reply's "tonight" showed as the day he read it).
+    /// The words mail apps put in a reply's header line, in the languages people most often write in.
+    private static let quoteHeader = ["wrote:", "schrieb:", "a écrit", "escribió:", "ha scritto:", "schreef:", "skrev:", "napisał:", "escreveu:", "-----original message-----"]
+
     static func find(in text: String, sent: Date = Date()) -> [FoundItem] {
         let types: NSTextCheckingResult.CheckingType = [.date, .address, .phoneNumber]
         guard let detector = try? NSDataDetector(types: types.rawValue) else { return [] }
@@ -110,6 +113,10 @@ struct FoundItem: Identifiable, Hashable {
             switch m.resultType {
             case .date:
                 guard let found = m.date else { continue }
+                // Dates in quoted mail ("> ...") or a reply header ("On 2 Jan at 14:21, Paul wrote:") are history,
+                // not plans (Paul, 2 Jan 2027: his reply offered "Add Sat 2 Jan, 14:21" from its own quote header).
+                let line = ns.substring(with: ns.lineRange(for: m.range)).trimmingCharacters(in: .whitespacesAndNewlines)
+                if line.hasPrefix(">") || ["date:", "sent:"].contains(where: { line.lowercased().hasPrefix($0) }) || quoteHeader.contains(where: { line.lowercased().contains($0) }) { continue }
                 let d = anchored(found, words: words, sent: sent)
                 guard d > Date().addingTimeInterval(-3600) else { continue }   // only what's still ahead
                 // A time that had already passed when the email was sent is a record ("changed at 21:27"), not a plan.
