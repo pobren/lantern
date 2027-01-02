@@ -966,8 +966,20 @@ final class JMAPClient: @unchecked Sendable {
             .replacingOccurrences(of: "{closeafter}", with: "no")
             .replacingOccurrences(of: "{ping}", with: "60")
         guard let url = URL(string: address) else { return }
+        // Some servers accept the push channel and then never send a change (Jevid, 2 Jan 2027: Paul's test email
+        // only showed after a manual refresh). Until the channel has sent a real change, check every two minutes anyway.
+        let proven = PushProof()
+        let watchdog = Task {
+            while !Task.isCancelled {
+                try? await Task.sleep(nanoseconds: checkEvery)
+                if Task.isCancelled { return }
+                if !proven.value { await changed() }
+            }
+        }
+        defer { watchdog.cancel() }
         while !Task.isCancelled {
             var heard = false
+            var states = 0
             do {
                 // Made afresh each time round, so a Fastmail sign in reconnects with a current access token.
                 var r = try await request(url)
@@ -980,7 +992,12 @@ final class JMAPClient: @unchecked Sendable {
                         // "event: state" or "event:state": the space is optional in an event stream.
                         let t = line.replacingOccurrences(of: " ", with: "")
                         if t.hasPrefix("event:") { heard = true }
-                        if t == "event:state" { await changed() }
+                        if t == "event:state" {
+                            // Many servers send one state as soon as you connect. Only a later one proves changes come through.
+                            states += 1
+                            if states > 1 { proven.value = true }
+                            await changed()
+                        }
                     }
                 }
             } catch {
@@ -990,8 +1007,19 @@ final class JMAPClient: @unchecked Sendable {
             // The stream was refused or ended. Check for mail now, in case something arrived meanwhile,
             // then wait before listening again: briefly after a working stream, longer if it never said anything.
             await changed()
+            proven.value = false   // a new connection has to show it works again
             try? await Task.sleep(nanoseconds: heard ? 15_000_000_000 : checkEvery)
         }
+    }
+}
+
+/// Whether the push channel has sent a real change since it connected, shared with the two minute check.
+final class PushProof: @unchecked Sendable {
+    private let lock = NSLock()
+    private var _value = false
+    var value: Bool {
+        get { lock.lock(); defer { lock.unlock() }; return _value }
+        set { lock.lock(); _value = newValue; lock.unlock() }
     }
 }
 
