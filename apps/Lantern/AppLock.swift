@@ -50,8 +50,7 @@ enum AppLock {
     }
 
     /// Asks for Face ID, Touch ID or the passcode. True when the person is who they should be.
-    static func check() async -> Bool {
-        let context = LAContext()
+    static func check(_ context: LAContext = LAContext()) async -> Bool {
         context.localizedCancelTitle = String(localized: "Cancel")
         do {
             return try await context.evaluatePolicy(.deviceOwnerAuthentication,
@@ -73,12 +72,22 @@ final class AppLockModel: ObservableObject {
     @Published private(set) var covered = false
     private var awaySince: Date?
     private var asking = false
+    /// The Face ID prompt showing now, so a second try can cancel a stuck one.
+    private var context: LAContext?
+    /// When the last unlock finished. The Face ID prompt itself makes the app inactive and active again, which used to
+    /// count as "away" and lock straight after unlocking, so the prompt came round again and again (Paul, 2 Jan 2027).
+    private var unlockedAt = Date.distantPast
 
     private var on: Bool { UserDefaults.standard.bool(forKey: AppLock.key) }
     private var after: Int { UserDefaults.standard.integer(forKey: AppLock.afterKey) }
 
     func phaseChanged(to phase: ScenePhase) {
         guard on else { locked = false; covered = false; awaySince = nil; return }
+        // Phase changes caused by the prompt itself (or just after it) aren't the person leaving the app.
+        if asking || Date().timeIntervalSince(unlockedAt) < 2 {
+            if phase == .active { covered = false }
+            if phase != .background { return }
+        }
         switch phase {
         case .active:
             covered = false
@@ -98,10 +107,18 @@ final class AppLockModel: ObservableObject {
     }
 
     func unlock() async {
-        guard locked, !asking else { return }
+        guard locked else { return }
+        // Pressing Unlock while a prompt is stuck cancels it and asks afresh.
+        if asking { context?.invalidate() }
+        let mine = LAContext()
+        context = mine
         asking = true
-        defer { asking = false }
-        if await AppLock.check() { locked = false }
+        let ok = await AppLock.check(mine)
+        guard context === mine else { return }   // a newer try took over
+        context = nil
+        asking = false
+        unlockedAt = Date()
+        if ok { locked = false; covered = false }
     }
 
     /// Turning the lock off (or on) in Settings: no lock until the app is next away.
