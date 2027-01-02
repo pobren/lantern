@@ -144,10 +144,13 @@ struct ServerKind: Identifiable, Hashable {
 
     /// Stalwart based servers have their own sign in page (ServerOAuth): Thundermail, Mailbux, Stalwart itself, and
     /// "another JMAP server" such as Faivelo. Mail App and Cyrus don't, so they keep the app password only.
-    var offersBrowserSignIn: Bool { ["thundermail", "mailbux", "stalwart", "other"].contains(id) }
+    /// Thundermail left this list in 1.9 (Paul, 2 Jan 2027): its plain server page isn't the auth.tb.pro page people
+    /// know, and Nidhal got stuck on it. It asks for an app password until Thunderbird registers JMAP Connect.
+    /// Accounts already signed in that way keep working.
+    var offersBrowserSignIn: Bool { ["mailbux", "stalwart", "other"].contains(id) }
 
     /// Servers whose sign in page turns JMAP Connect away, so "another JMAP server" mustn't offer it for them either.
-    static let noBrowserSignIn = ["kagimail.com"]
+    static let noBrowserSignIn = ["kagimail.com", "thundermail.com", "tb.pro"]
     static func refusesBrowserSignIn(_ text: String) -> Bool {
         var host = text.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
         if let at = host.lastIndex(of: "@") { host = String(host[host.index(after: at)...]) }
