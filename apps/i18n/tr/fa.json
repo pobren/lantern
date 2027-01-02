@@ -1107,5 +1107,9 @@
   "Security and sign in": "امنیت و ورود",
   "Locking the app, trackers and pictures, and which AI apps can read your email.": "قفل برنامه، ردیاب‌ها و تصاویر، و اینکه کدام برنامه‌های هوش مصنوعی می‌توانند ایمیل شما را بخوانند.",
   "Your email list, conversations, text size and sender photos.": "فهرست ایمیل‌ها، گفتگوها، اندازه متن و عکس فرستندگان.",
-  "How to create an app password": "چگونه رمز عبور برنامه بسازید"
+  "How to create an app password": "چگونه رمز عبور برنامه بسازید",
+  "Other AI apps": "برنامه‌های هوش مصنوعی دیگر",
+  "Copy setup": "کپی تنظیمات",
+  "Adds JMAP Connect to the Claude app": "JMAP Connect را به برنامه Claude اضافه می‌کند",
+  "Cursor, Claude Code or Claude's own config file": "Cursor، Claude Code یا فایل پیکربندی خود Claude"
 }

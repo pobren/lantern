@@ -1110,5 +1110,9 @@
   "Security and sign in": "Seguretat i inici de sessió",
   "Locking the app, trackers and pictures, and which AI apps can read your email.": "Bloquejar l'app, rastrejadors i imatges, i quines apps d'IA poden llegir el teu correu.",
   "Your email list, conversations, text size and sender photos.": "La teva llista de correus, converses, mida del text i fotos dels remitents.",
-  "How to create an app password": "Com crear una contrasenya d'aplicació"
+  "How to create an app password": "Com crear una contrasenya d'aplicació",
+  "Other AI apps": "Altres apps d'IA",
+  "Copy setup": "Copia la configuració",
+  "Adds JMAP Connect to the Claude app": "Afegeix JMAP Connect a l'app Claude",
+  "Cursor, Claude Code or Claude's own config file": "Cursor, Claude Code o el fitxer de configuració de Claude"
 }

@@ -1204,5 +1204,9 @@
   "Security and sign in": "Безбедност и пријава",
   "Locking the app, trackers and pictures, and which AI apps can read your email.": "Закључавање апликације, трагачи и слике, и које AI апликације могу да читају твоју пошту.",
   "Your email list, conversations, text size and sender photos.": "Твоја листа порука, разговори, величина текста и слике пошиљалаца.",
-  "How to create an app password": "Како направити лозинку за апликацију"
+  "How to create an app password": "Како направити лозинку за апликацију",
+  "Other AI apps": "Друге AI апликације",
+  "Copy setup": "Копирај подешавање",
+  "Adds JMAP Connect to the Claude app": "Додаје JMAP Connect у апликацију Claude",
+  "Cursor, Claude Code or Claude's own config file": "Cursor, Claude Code или Claude-ова конфигурациона датотека"
 }

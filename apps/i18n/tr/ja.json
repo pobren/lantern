@@ -1106,5 +1106,9 @@
   "Security and sign in": "セキュリティとサインイン",
   "Locking the app, trackers and pictures, and which AI apps can read your email.": "アプリのロック、トラッカーと画像、メールを読めるAIアプリ。",
   "Your email list, conversations, text size and sender photos.": "メール一覧、会話、文字サイズ、送信者の写真。",
-  "How to create an app password": "アプリパスワードの作成方法"
+  "How to create an app password": "アプリパスワードの作成方法",
+  "Other AI apps": "その他のAIアプリ",
+  "Copy setup": "設定をコピー",
+  "Adds JMAP Connect to the Claude app": "JMAP ConnectをClaudeアプリに追加します",
+  "Cursor, Claude Code or Claude's own config file": "Cursor、Claude Code、またはClaude自体の設定ファイル"
 }

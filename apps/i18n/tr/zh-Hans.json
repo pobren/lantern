@@ -1106,5 +1106,9 @@
   "Security and sign in": "安全与登录",
   "Locking the app, trackers and pictures, and which AI apps can read your email.": "锁定 App、跟踪器和图片，以及哪些 AI App 可以读取你的邮件。",
   "Your email list, conversations, text size and sender photos.": "你的邮件列表、对话、文字大小和发件人照片。",
-  "How to create an app password": "如何创建 App 专用密码"
+  "How to create an app password": "如何创建 App 专用密码",
+  "Other AI apps": "其他 AI 应用",
+  "Copy setup": "拷贝设置",
+  "Adds JMAP Connect to the Claude app": "将 JMAP Connect 添加到 Claude 应用",
+  "Cursor, Claude Code or Claude's own config file": "Cursor、Claude Code 或 Claude 自己的配置文件"
 }

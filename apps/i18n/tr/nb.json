@@ -1122,5 +1122,9 @@
   "Security and sign in": "Sikkerhet og pålogging",
   "Locking the app, trackers and pictures, and which AI apps can read your email.": "Låsing av appen, sporere og bilder, og hvilke KI-apper som kan lese e-posten din.",
   "Your email list, conversations, text size and sender photos.": "E-postlisten din, samtaler, tekststørrelse og avsenderbilder.",
-  "How to create an app password": "Slik lager du et app-passord"
+  "How to create an app password": "Slik lager du et app-passord",
+  "Other AI apps": "Andre KI-apper",
+  "Copy setup": "Kopier oppsett",
+  "Adds JMAP Connect to the Claude app": "Legger JMAP Connect til i Claude-appen",
+  "Cursor, Claude Code or Claude's own config file": "Cursor, Claude Code eller Claudes egen konfigurasjonsfil"
 }

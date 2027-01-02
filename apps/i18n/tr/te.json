@@ -1110,5 +1110,9 @@
   "Security and sign in": "భద్రత మరియు సైన్ ఇన్",
   "Locking the app, trackers and pictures, and which AI apps can read your email.": "యాప్ లాక్, ట్రాకర్లు మరియు చిత్రాలు, మీ ఇమెయిల్ చదవగల AI యాప్‌లు.",
   "Your email list, conversations, text size and sender photos.": "మీ ఇమెయిల్ జాబితా, సంభాషణలు, టెక్స్ట్ పరిమాణం మరియు పంపినవారి చిత్రాలు.",
-  "How to create an app password": "యాప్ పాస్‌వర్డ్ ఎలా సృష్టించాలి"
+  "How to create an app password": "యాప్ పాస్‌వర్డ్ ఎలా సృష్టించాలి",
+  "Other AI apps": "ఇతర AI యాప్‌లు",
+  "Copy setup": "సెటప్ కాపీ చేయండి",
+  "Adds JMAP Connect to the Claude app": "Claude యాప్‌కు JMAP Connect జోడిస్తుంది",
+  "Cursor, Claude Code or Claude's own config file": "Cursor, Claude Code లేదా Claude స్వంత కాన్ఫిగ్ ఫైల్"
 }

@@ -1196,5 +1196,9 @@
   "Security and sign in": "Securitate și conectare",
   "Locking the app, trackers and pictures, and which AI apps can read your email.": "Blocarea aplicației, urmăritori și imagini, și ce aplicații AI îți pot citi e-mailul.",
   "Your email list, conversations, text size and sender photos.": "Lista de e-mailuri, conversațiile, dimensiunea textului și fotografiile expeditorilor.",
-  "How to create an app password": "Cum creezi o parolă de aplicație"
+  "How to create an app password": "Cum creezi o parolă de aplicație",
+  "Other AI apps": "Alte aplicații AI",
+  "Copy setup": "Copiază configurarea",
+  "Adds JMAP Connect to the Claude app": "Adaugă JMAP Connect în aplicația Claude",
+  "Cursor, Claude Code or Claude's own config file": "Cursor, Claude Code sau fișierul de configurare al Claude"
 }

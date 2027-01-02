@@ -1110,5 +1110,9 @@
   "Security and sign in": "Sekuriteit en aanmelding",
   "Locking the app, trackers and pictures, and which AI apps can read your email.": "Die app sluit, spoorsnyers en prente, en watter KI-apps jou e-pos kan lees.",
   "Your email list, conversations, text size and sender photos.": "Jou e-poslys, gesprekke, teksgrootte en senderfoto's.",
-  "How to create an app password": "Hoe om 'n app-wagwoord te skep"
+  "How to create an app password": "Hoe om 'n app-wagwoord te skep",
+  "Other AI apps": "Ander KI-toepassings",
+  "Copy setup": "Kopieer opstelling",
+  "Adds JMAP Connect to the Claude app": "Voeg JMAP Connect by die Claude-toep",
+  "Cursor, Claude Code or Claude's own config file": "Cursor, Claude Code of Claude se eie konfigurasielêer"
 }

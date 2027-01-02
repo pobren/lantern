@@ -27348,6 +27348,251 @@
         }
       }
     },
+    "Adds JMAP Connect to the Claude app": {
+      "extractionState": "manual",
+      "localizations": {
+        "af": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voeg JMAP Connect by die Claude-toep"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يضيف JMAP Connect إلى تطبيق Claude"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claude অ্যাপে JMAP Connect যোগ করে"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afegeix JMAP Connect a l'app Claude"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Přidá JMAP Connect do aplikace Claude"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Føjer JMAP Connect til Claude-appen"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fügt JMAP Connect zur Claude-App hinzu"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Προσθέτει το JMAP Connect στην εφαρμογή Claude"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añade JMAP Connect a la app Claude"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "JMAP Connect را به برنامه Claude اضافه می‌کند"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lisää JMAP Connectin Claude-sovellukseen"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Idinadagdag ang JMAP Connect sa Claude app"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajoute JMAP Connect à l'app Claude"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מוסיף את JMAP Connect לאפליקציית Claude"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claude ऐप में JMAP Connect जोड़ता है"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dodaje JMAP Connect u aplikaciju Claude"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hozzáadja a JMAP Connectet a Claude apphoz"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menambahkan JMAP Connect ke aplikasi Claude"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aggiunge JMAP Connect all'app Claude"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "JMAP ConnectをClaudeアプリに追加します"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claude 앱에 JMAP Connect를 추가합니다"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menambah JMAP Connect pada apl Claude"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Legger JMAP Connect til i Claude-appen"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voegt JMAP Connect toe aan de Claude-app"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dodaje JMAP Connect do aplikacji Claude"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adiciona o JMAP Connect ao app Claude"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adaugă JMAP Connect în aplicația Claude"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Добавляет JMAP Connect в приложение Claude"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pridá JMAP Connect do aplikácie Claude"
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Додаје JMAP Connect у апликацију Claude"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lägger till JMAP Connect i Claude-appen"
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Huongeza JMAP Connect kwenye programu ya Claude"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claude యాప్‌కు JMAP Connect జోడిస్తుంది"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เพิ่ม JMAP Connect ลงในแอป Claude"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "JMAP Connect'i Claude uygulamasına ekler"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Додає JMAP Connect у застосунок Claude"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claude ایپ میں JMAP Connect شامل کرتا ہے"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thêm JMAP Connect vào ứng dụng Claude"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "将 JMAP Connect 添加到 Claude 应用"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "將 JMAP Connect 加入 Claude App"
+          }
+        }
+      }
+    },
     "Adds Newsletters to the sidebar: every mailing list that's emailed you lately, how often it sends and how much you read, with Unsubscribe and Archive all.": {
       "extractionState": "manual",
       "localizations": {
@@ -34449,251 +34694,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Apple 沒有提供推播位址給此裝置。請在「設定」App 中確認 JMAP Connect 的通知已開啟。"
-          }
-        }
-      }
-    },
-    "Apps using the old key stop working until you give them the new one": {
-      "extractionState": "manual",
-      "localizations": {
-        "af": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Programme met die ou sleutel hou op werk totdat jy hulle die nuwe een gee"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "تتوقف التطبيقات التي تستخدم المفتاح القديم عن العمل حتى تعطيها المفتاح الجديد"
-          }
-        },
-        "bn": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "পুরোনো কী ব্যবহার করা অ্যাপগুলো নতুন কী না দেওয়া পর্যন্ত কাজ করবে না"
-          }
-        },
-        "ca": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Les apps que fan servir la clau antiga deixen de funcionar fins que els donis la nova"
-          }
-        },
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aplikace se starým klíčem přestanou fungovat, dokud jim nedáte nový"
-          }
-        },
-        "da": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Apps med den gamle nøgle holder op med at virke, indtil du giver dem den nye"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Apps mit dem alten Schlüssel funktionieren erst wieder, wenn du ihnen den neuen gibst"
-          }
-        },
-        "el": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Οι εφαρμογές με το παλιό κλειδί σταματούν να λειτουργούν μέχρι να τους δώσετε το νέο"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Las apps que usan la clave antigua dejan de funcionar hasta que les des la nueva"
-          }
-        },
-        "fa": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "برنامه‌هایی که از کلید قدیمی استفاده می‌کنند تا وقتی کلید جدید را به آن‌ها ندهید کار نمی‌کنند"
-          }
-        },
-        "fi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Vanhaa avainta käyttävät apit lakkaavat toimimasta, kunnes annat niille uuden"
-          }
-        },
-        "fil": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Titigil gumana ang mga app na gumagamit ng lumang key hanggang ibigay mo sa kanila ang bago"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Les apps qui utilisent l’ancienne clé cessent de fonctionner jusqu’à ce que vous leur donniez la nouvelle"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "אפליקציות עם המפתח הישן יפסיקו לעבוד עד שתיתן להן את החדש"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "पुरानी की इस्तेमाल करने वाले ऐप्स तब तक काम नहीं करेंगे जब तक आप उन्हें नई की नहीं देते"
-          }
-        },
-        "hr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aplikacije sa starim ključem prestaju raditi dok im ne date novi"
-          }
-        },
-        "hu": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "A régi kulcsot használó appok addig nem működnek, amíg meg nem kapják az újat"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "App yang memakai kunci lama berhenti berfungsi sampai Anda memberikan kunci baru"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Le app che usano la vecchia chiave smettono di funzionare finché non dai loro quella nuova"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "古いキーを使っている App は、新しいキーを設定するまで動作しなくなります"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "이전 키를 사용하는 앱은 새 키를 입력할 때까지 작동하지 않습니다"
-          }
-        },
-        "ms": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "App yang menggunakan kunci lama berhenti berfungsi sehingga anda memberikan kunci baharu"
-          }
-        },
-        "nb": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Apper med den gamle nøkkelen slutter å virke til du gir dem den nye"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Apps met de oude sleutel werken pas weer als je ze de nieuwe geeft"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aplikacje ze starym kluczem przestaną działać, dopóki nie dasz im nowego"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Os apps que usam a chave antiga param de funcionar até você dar a nova a eles"
-          }
-        },
-        "ro": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aplicațiile cu cheia veche nu mai funcționează până nu le dai cheia nouă"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Приложения со старым ключом перестанут работать, пока вы не дадите им новый"
-          }
-        },
-        "sk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aplikácie so starým kľúčom prestanú fungovať, kým im nedáte nový"
-          }
-        },
-        "sr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Апликације са старим кључем престају да раде док им не дате нови"
-          }
-        },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Appar med den gamla nyckeln slutar fungera tills du ger dem den nya"
-          }
-        },
-        "sw": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Programu zinazotumia ufunguo wa zamani zitaacha kufanya kazi hadi uzipe ufunguo mpya"
-          }
-        },
-        "te": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "పాత కీ వాడే యాప్‌లు మీరు కొత్త కీ ఇచ్చే వరకు పనిచేయవు"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "แอปที่ใช้คีย์เก่าจะหยุดทำงานจนกว่าคุณจะให้คีย์ใหม่"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Eski anahtarı kullanan uygulamalar, onlara yenisini verene kadar çalışmaz"
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Програми зі старим ключем перестануть працювати, доки ви не дасте їм новий"
-          }
-        },
-        "ur": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "پرانی کلید استعمال کرنے والی ایپس تب تک کام نہیں کریں گی جب تک آپ انہیں نئی کلید نہ دیں"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Các ứng dụng dùng khóa cũ sẽ ngừng hoạt động cho đến khi bạn cung cấp khóa mới"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "使用旧密钥的 App 将停止工作，直到你为它们提供新密钥"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "使用舊密鑰的 App 會停止運作，直到你提供新的密鑰"
           }
         }
       }
@@ -56738,737 +56738,247 @@
         }
       }
     },
-    "Copy setup for Claude Code": {
+    "Copy setup": {
       "extractionState": "manual",
       "localizations": {
         "af": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kopieer opstelling vir Claude Code"
+            "value": "Kopieer opstelling"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "نسخ الإعداد لـ Claude Code"
+            "value": "نسخ الإعداد"
           }
         },
         "bn": {
           "stringUnit": {
             "state": "translated",
-            "value": "Claude Code-এর সেটআপ কপি করুন"
+            "value": "সেটআপ কপি করুন"
           }
         },
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copia la configuració per a Claude Code"
+            "value": "Copia la configuració"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kopírovat nastavení pro Claude Code"
+            "value": "Kopírovat nastavení"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kopiér opsætning til Claude Code"
+            "value": "Kopiér opsætning"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Einrichtung für Claude Code kopieren"
+            "value": "Einrichtung kopieren"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Αντιγραφή ρύθμισης για το Claude Code"
+            "value": "Αντιγραφή ρύθμισης"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copiar configuración para Claude Code"
+            "value": "Copiar configuración"
           }
         },
         "fa": {
           "stringUnit": {
             "state": "translated",
-            "value": "کپی تنظیمات برای Claude Code"
+            "value": "کپی تنظیمات"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kopioi asetukset Claude Codelle"
+            "value": "Kopioi asetukset"
           }
         },
         "fil": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kopyahin ang setup para sa Claude Code"
+            "value": "Kopyahin ang setup"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copier la configuration pour Claude Code"
+            "value": "Copier la configuration"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "העתק הגדרה ל-Claude Code"
+            "value": "העתקת הגדרה"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Claude Code के लिए सेटअप कॉपी करें"
+            "value": "सेटअप कॉपी करें"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kopiraj postavke za Claude Code"
+            "value": "Kopiraj postavke"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Beállítás másolása a Claude Code-hoz"
+            "value": "Beállítás másolása"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Salin pengaturan untuk Claude Code"
+            "value": "Salin pengaturan"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copia configurazione per Claude Code"
+            "value": "Copia configurazione"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Claude Code 用の設定をコピー"
+            "value": "設定をコピー"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "Claude Code용 설정 복사"
+            "value": "설정 복사"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Salin tetapan untuk Claude Code"
+            "value": "Salin persediaan"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kopier oppsett for Claude Code"
+            "value": "Kopier oppsett"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kopieer instellingen voor Claude Code"
+            "value": "Instellingen kopiëren"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kopiuj konfigurację dla Claude Code"
+            "value": "Kopiuj konfigurację"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copiar configuração para Claude Code"
+            "value": "Copiar configuração"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copiază configurarea pentru Claude Code"
+            "value": "Copiază configurarea"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Скопировать настройку для Claude Code"
+            "value": "Скопировать настройку"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kopírovať nastavenie pre Claude Code"
+            "value": "Kopírovať nastavenie"
           }
         },
         "sr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Копирај подешавање за Claude Code"
+            "value": "Копирај подешавање"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kopiera inställning för Claude Code"
+            "value": "Kopiera inställning"
           }
         },
         "sw": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nakili mipangilio ya Claude Code"
+            "value": "Nakili usanidi"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "Claude Code కోసం సెటప్ కాపీ చేయండి"
+            "value": "సెటప్ కాపీ చేయండి"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "คัดลอกการตั้งค่าสำหรับ Claude Code"
+            "value": "คัดลอกการตั้งค่า"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Claude Code için kurulumu kopyala"
+            "value": "Kurulumu kopyala"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Скопіювати налаштування для Claude Code"
+            "value": "Скопіювати налаштування"
           }
         },
         "ur": {
           "stringUnit": {
             "state": "translated",
-            "value": "Claude Code کے لیے سیٹ اپ کاپی کریں"
+            "value": "سیٹ اپ کاپی کریں"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sao chép cài đặt cho Claude Code"
+            "value": "Sao chép thiết lập"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "拷贝 Claude Code 设置"
+            "value": "拷贝设置"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "拷貝 Claude Code 設定"
-          }
-        }
-      }
-    },
-    "Copy setup for Claude Desktop": {
-      "extractionState": "manual",
-      "localizations": {
-        "af": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kopieer opstelling vir Claude Desktop"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "نسخ الإعداد لـ Claude Desktop"
-          }
-        },
-        "bn": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Claude Desktop-এর সেটআপ কপি করুন"
-          }
-        },
-        "ca": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Copia la configuració per a Claude Desktop"
-          }
-        },
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kopírovat nastavení pro Claude Desktop"
-          }
-        },
-        "da": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kopiér opsætning til Claude Desktop"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Einrichtung für Claude Desktop kopieren"
-          }
-        },
-        "el": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Αντιγραφή ρύθμισης για το Claude Desktop"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Copiar configuración para Claude Desktop"
-          }
-        },
-        "fa": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "کپی تنظیمات برای Claude Desktop"
-          }
-        },
-        "fi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kopioi asetukset Claude Desktopille"
-          }
-        },
-        "fil": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kopyahin ang setup para sa Claude Desktop"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Copier la configuration pour Claude Desktop"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "העתק הגדרה ל-Claude Desktop"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Claude Desktop के लिए सेटअप कॉपी करें"
-          }
-        },
-        "hr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kopiraj postavke za Claude Desktop"
-          }
-        },
-        "hu": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Beállítás másolása a Claude Desktophoz"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Salin pengaturan untuk Claude Desktop"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Copia configurazione per Claude Desktop"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Claude Desktop 用の設定をコピー"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Claude Desktop용 설정 복사"
-          }
-        },
-        "ms": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Salin tetapan untuk Claude Desktop"
-          }
-        },
-        "nb": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kopier oppsett for Claude Desktop"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kopieer instellingen voor Claude Desktop"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kopiuj konfigurację dla Claude Desktop"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Copiar configuração para Claude Desktop"
-          }
-        },
-        "ro": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Copiază configurarea pentru Claude Desktop"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Скопировать настройку для Claude Desktop"
-          }
-        },
-        "sk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kopírovať nastavenie pre Claude Desktop"
-          }
-        },
-        "sr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Копирај подешавање за Claude Desktop"
-          }
-        },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kopiera inställning för Claude Desktop"
-          }
-        },
-        "sw": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nakili mipangilio ya Claude Desktop"
-          }
-        },
-        "te": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Claude Desktop కోసం సెటప్ కాపీ చేయండి"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "คัดลอกการตั้งค่าสำหรับ Claude Desktop"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Claude Desktop için kurulumu kopyala"
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Скопіювати налаштування для Claude Desktop"
-          }
-        },
-        "ur": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Claude Desktop کے لیے سیٹ اپ کاپی کریں"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sao chép cài đặt cho Claude Desktop"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "拷贝 Claude Desktop 设置"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "拷貝 Claude Desktop 設定"
-          }
-        }
-      }
-    },
-    "Copy setup for Cursor": {
-      "extractionState": "manual",
-      "localizations": {
-        "af": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kopieer opstelling vir Cursor"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "نسخ الإعداد لـ Cursor"
-          }
-        },
-        "bn": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cursor-এর সেটআপ কপি করুন"
-          }
-        },
-        "ca": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Copia la configuració per a Cursor"
-          }
-        },
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kopírovat nastavení pro Cursor"
-          }
-        },
-        "da": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kopiér opsætning til Cursor"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Einrichtung für Cursor kopieren"
-          }
-        },
-        "el": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Αντιγραφή ρύθμισης για το Cursor"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Copiar configuración para Cursor"
-          }
-        },
-        "fa": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "کپی تنظیمات برای Cursor"
-          }
-        },
-        "fi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kopioi asetukset Cursorille"
-          }
-        },
-        "fil": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kopyahin ang setup para sa Cursor"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Copier la configuration pour Cursor"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "העתק הגדרה ל-Cursor"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cursor के लिए सेटअप कॉपी करें"
-          }
-        },
-        "hr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kopiraj postavke za Cursor"
-          }
-        },
-        "hu": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Beállítás másolása a Cursorhoz"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Salin pengaturan untuk Cursor"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Copia configurazione per Cursor"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cursor 用の設定をコピー"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cursor용 설정 복사"
-          }
-        },
-        "ms": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Salin tetapan untuk Cursor"
-          }
-        },
-        "nb": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kopier oppsett for Cursor"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kopieer instellingen voor Cursor"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kopiuj konfigurację dla Cursor"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Copiar configuração para Cursor"
-          }
-        },
-        "ro": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Copiază configurarea pentru Cursor"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Скопировать настройку для Cursor"
-          }
-        },
-        "sk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kopírovať nastavenie pre Cursor"
-          }
-        },
-        "sr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Копирај подешавање за Cursor"
-          }
-        },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kopiera inställning för Cursor"
-          }
-        },
-        "sw": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nakili mipangilio ya Cursor"
-          }
-        },
-        "te": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cursor కోసం సెటప్ కాపీ చేయండి"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "คัดลอกการตั้งค่าสำหรับ Cursor"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cursor için kurulumu kopyala"
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Скопіювати налаштування для Cursor"
-          }
-        },
-        "ur": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cursor کے لیے سیٹ اپ کاپی کریں"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sao chép cài đặt cho Cursor"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "拷贝 Cursor 设置"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "拷貝 Cursor 設定"
+            "value": "拷貝設定"
           }
         }
       }
@@ -63839,6 +63349,251 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cursor"
+          }
+        }
+      }
+    },
+    "Cursor, Claude Code or Claude's own config file": {
+      "extractionState": "manual",
+      "localizations": {
+        "af": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cursor, Claude Code of Claude se eie konfigurasielêer"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cursor أو Claude Code أو ملف إعدادات Claude نفسه"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cursor, Claude Code বা Claude-এর নিজস্ব কনফিগ ফাইল"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cursor, Claude Code o el fitxer de configuració de Claude"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cursor, Claude Code nebo vlastní konfigurační soubor Claude"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cursor, Claude Code eller Claudes egen konfigurationsfil"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cursor, Claude Code oder Claudes eigene Konfigurationsdatei"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cursor, Claude Code ή το αρχείο ρυθμίσεων του Claude"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cursor, Claude Code o el archivo de configuración de Claude"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cursor، Claude Code یا فایل پیکربندی خود Claude"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cursor, Claude Code tai Clauden oma asetustiedosto"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cursor, Claude Code o sariling config file ng Claude"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cursor, Claude Code ou le fichier de configuration de Claude"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cursor, ‏Claude Code או קובץ ההגדרות של Claude"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cursor, Claude Code या Claude की अपनी कॉन्फ़िग फ़ाइल"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cursor, Claude Code ili Claudeova konfiguracijska datoteka"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cursor, Claude Code vagy a Claude saját konfigurációs fájlja"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cursor, Claude Code atau file konfigurasi Claude sendiri"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cursor, Claude Code o il file di configurazione di Claude"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cursor、Claude Code、またはClaude自体の設定ファイル"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cursor, Claude Code 또는 Claude 자체 설정 파일"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cursor, Claude Code atau fail konfigurasi Claude sendiri"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cursor, Claude Code eller Claudes egen konfigurasjonsfil"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cursor, Claude Code of het eigen configuratiebestand van Claude"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cursor, Claude Code lub własny plik konfiguracyjny Claude"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cursor, Claude Code ou o arquivo de configuração do Claude"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cursor, Claude Code sau fișierul de configurare al Claude"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cursor, Claude Code или собственный файл настроек Claude"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cursor, Claude Code alebo vlastný konfiguračný súbor Claude"
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cursor, Claude Code или Claude-ова конфигурациона датотека"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cursor, Claude Code eller Claudes egen konfigurationsfil"
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cursor, Claude Code au faili ya usanidi ya Claude"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cursor, Claude Code లేదా Claude స్వంత కాన్ఫిగ్ ఫైల్"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cursor, Claude Code หรือไฟล์การตั้งค่าของ Claude เอง"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cursor, Claude Code veya Claude'un kendi yapılandırma dosyası"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cursor, Claude Code або власний файл налаштувань Claude"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cursor، Claude Code یا Claude کی اپنی کنفیگ فائل"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cursor, Claude Code hoặc tệp cấu hình riêng của Claude"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cursor、Claude Code 或 Claude 自己的配置文件"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cursor、Claude Code 或 Claude 自己的設定檔"
           }
         }
       }
@@ -152490,6 +152245,251 @@
           "stringUnit": {
             "state": "translated",
             "value": "主辦人"
+          }
+        }
+      }
+    },
+    "Other AI apps": {
+      "extractionState": "manual",
+      "localizations": {
+        "af": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ander KI-toepassings"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تطبيقات ذكاء اصطناعي أخرى"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "অন্যান্য AI অ্যাপ"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Altres apps d'IA"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Další aplikace AI"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Andre AI-apps"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Andere KI-Apps"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Άλλες εφαρμογές AI"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otras apps de IA"
+          }
+        },
+        "fa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "برنامه‌های هوش مصنوعی دیگر"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Muut tekoälysovellukset"
+          }
+        },
+        "fil": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Iba pang AI app"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autres apps d'IA"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אפליקציות AI אחרות"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अन्य AI ऐप्स"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Druge AI aplikacije"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Más MI-appok"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aplikasi AI lain"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Altre app di IA"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "その他のAIアプリ"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "기타 AI 앱"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apl AI lain"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Andre KI-apper"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Andere AI-apps"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inne aplikacje AI"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outros apps de IA"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alte aplicații AI"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Другие ИИ-приложения"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ďalšie aplikácie AI"
+          }
+        },
+        "sr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Друге AI апликације"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Andra AI-appar"
+          }
+        },
+        "sw": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Programu nyingine za AI"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ఇతర AI యాప్‌లు"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "แอป AI อื่น"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diğer yapay zekâ uygulamaları"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Інші ШІ-застосунки"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "دیگر AI ایپس"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ứng dụng AI khác"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "其他 AI 应用"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "其他 AI App"
           }
         }
       }

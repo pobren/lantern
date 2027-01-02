@@ -19,21 +19,37 @@ struct MCPSection: View {
                     HStack { Text(server.url).textSelection(.enabled).font(.callout.monospaced()); copy(server.url, "address") }
                 }
                 LabeledContent("Key") {
-                    HStack { Text(String(server.token.prefix(6)) + "…").font(.callout.monospaced()); copy(server.token, "key") }
+                    HStack {
+                        Text(String(server.token.prefix(6)) + "…").font(.callout.monospaced())
+                        copy(server.token, "key")
+                        Button { server.newToken() } label: { Image(systemName: "arrow.triangle.2.circlepath") }
+                            .buttonStyle(.borderless)
+                            .help("Make a new key")
+                    }
                 }
-                Button { ClaudeExtension.save(url: server.url, key: server.token, message: String(localized: "Save the extension, then drag it into Claude, Settings, Extensions, or double click it.")) } label: {
-                    Label("Add to Claude", systemImage: "puzzlepiece.extension")
+                LabeledContent {
+                    Button { ClaudeExtension.save(url: server.url, key: server.token, message: String(localized: "Save the extension, then drag it into Claude, Settings, Extensions, or double click it.")) } label: {
+                        Label("Add to Claude", systemImage: "puzzlepiece.extension")
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .help("Save the extension, then drag it into Claude, Settings, Extensions, or double click it.")
+                } label: {
+                    Text(verbatim: "Claude")
+                    Text("Adds JMAP Connect to the Claude app")
                 }
-                .buttonStyle(.borderedProminent)
-                .help("Save the extension, then drag it into Claude, Settings, Extensions, or double click it.")
-                HStack {
-                    copy(claudeDesktop, "Claude Desktop", label: "Copy setup for Claude Desktop")
-                    copy(cursor, "Cursor", label: "Copy setup for Cursor")
-                    copy("claude mcp add --transport http jmap-connect \(server.url) --header \"Authorization: Bearer \(server.token)\"", "Claude Code", label: "Copy setup for Claude Code")
+                LabeledContent {
+                    Menu {
+                        setup(claudeDesktop, "Claude Desktop")
+                        setup(cursor, "Cursor")
+                        setup("claude mcp add --transport http jmap-connect \(server.url) --header \"Authorization: Bearer \(server.token)\"", "Claude Code")
+                    } label: {
+                        Label(copied.map { _ in String(localized: "Copied") } ?? String(localized: "Copy setup"), systemImage: copied == nil ? "doc.on.doc" : "checkmark")
+                    }
+                    .fixedSize()
+                } label: {
+                    Text("Other AI apps")
+                    Text("Cursor, Claude Code or Claude's own config file")
                 }
-                .buttonStyle(.bordered).controlSize(.small)
-                Button { server.newToken() } label: { Label("Make a new key", systemImage: "arrow.triangle.2.circlepath") }
-                    .help("Apps using the old key stop working until you give them the new one")
                 if let p = server.problem { Text(p).font(.caption).foregroundStyle(.red) }
                 else if let used = server.lastUse { Text("Last used \(used.formatted(.relative(presentation: .named)))").font(.caption).foregroundStyle(.secondary) }
             }
@@ -68,6 +84,16 @@ struct MCPSection: View {
           }
         }
         """
+    }
+
+    /// One app in the Copy setup menu: copies its setup and shows Copied for a moment.
+    private func setup(_ text: String, _ app: String) -> some View {
+        Button {
+            NSPasteboard.general.clearContents()
+            NSPasteboard.general.setString(text, forType: .string)
+            copied = app
+            Task { try? await Task.sleep(for: .seconds(2)); if copied == app { copied = nil } }
+        } label: { Text(verbatim: app) }
     }
 
     private func copy(_ text: String, _ what: String, label: String? = nil) -> some View {

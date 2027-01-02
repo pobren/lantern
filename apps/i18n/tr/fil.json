@@ -1110,5 +1110,9 @@
   "Security and sign in": "Seguridad at pag-sign in",
   "Locking the app, trackers and pictures, and which AI apps can read your email.": "Pag-lock ng app, mga tracker at larawan, at kung aling AI app ang puwedeng magbasa ng email mo.",
   "Your email list, conversations, text size and sender photos.": "Ang listahan ng email mo, mga usapan, laki ng teksto at larawan ng mga nagpadala.",
-  "How to create an app password": "Paano gumawa ng app password"
+  "How to create an app password": "Paano gumawa ng app password",
+  "Other AI apps": "Iba pang AI app",
+  "Copy setup": "Kopyahin ang setup",
+  "Adds JMAP Connect to the Claude app": "Idinadagdag ang JMAP Connect sa Claude app",
+  "Cursor, Claude Code or Claude's own config file": "Cursor, Claude Code o sariling config file ng Claude"
 }

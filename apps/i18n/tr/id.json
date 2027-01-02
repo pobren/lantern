@@ -1106,5 +1106,9 @@
   "Security and sign in": "Keamanan dan masuk",
   "Locking the app, trackers and pictures, and which AI apps can read your email.": "Mengunci app, pelacak dan gambar, serta app AI mana yang dapat membaca email Anda.",
   "Your email list, conversations, text size and sender photos.": "Daftar email, percakapan, ukuran teks, dan foto pengirim Anda.",
-  "How to create an app password": "Cara membuat kata sandi aplikasi"
+  "How to create an app password": "Cara membuat kata sandi aplikasi",
+  "Other AI apps": "Aplikasi AI lain",
+  "Copy setup": "Salin pengaturan",
+  "Adds JMAP Connect to the Claude app": "Menambahkan JMAP Connect ke aplikasi Claude",
+  "Cursor, Claude Code or Claude's own config file": "Cursor, Claude Code atau file konfigurasi Claude sendiri"
 }

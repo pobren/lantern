@@ -1106,5 +1106,9 @@
   "Security and sign in": "Bảo mật và đăng nhập",
   "Locking the app, trackers and pictures, and which AI apps can read your email.": "Khóa ứng dụng, trình theo dõi và hình ảnh, và ứng dụng AI nào có thể đọc email của bạn.",
   "Your email list, conversations, text size and sender photos.": "Danh sách email, cuộc hội thoại, cỡ chữ và ảnh người gửi.",
-  "How to create an app password": "Cách tạo mật khẩu ứng dụng"
+  "How to create an app password": "Cách tạo mật khẩu ứng dụng",
+  "Other AI apps": "Ứng dụng AI khác",
+  "Copy setup": "Sao chép thiết lập",
+  "Adds JMAP Connect to the Claude app": "Thêm JMAP Connect vào ứng dụng Claude",
+  "Cursor, Claude Code or Claude's own config file": "Cursor, Claude Code hoặc tệp cấu hình riêng của Claude"
 }

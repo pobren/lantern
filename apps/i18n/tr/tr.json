@@ -1110,5 +1110,9 @@
   "Security and sign in": "Güvenlik ve giriş",
   "Locking the app, trackers and pictures, and which AI apps can read your email.": "Uygulama kilidi, izleyiciler ve resimler, ve hangi yapay zekâ uygulamalarının postanı okuyabileceği.",
   "Your email list, conversations, text size and sender photos.": "E-posta listen, konuşmalar, metin boyutu ve gönderen fotoğrafları.",
-  "How to create an app password": "Uygulama şifresi nasıl oluşturulur"
+  "How to create an app password": "Uygulama şifresi nasıl oluşturulur",
+  "Other AI apps": "Diğer yapay zekâ uygulamaları",
+  "Copy setup": "Kurulumu kopyala",
+  "Adds JMAP Connect to the Claude app": "JMAP Connect'i Claude uygulamasına ekler",
+  "Cursor, Claude Code or Claude's own config file": "Cursor, Claude Code veya Claude'un kendi yapılandırma dosyası"
 }

@@ -1140,5 +1140,9 @@
   "Security and sign in": "Ασφάλεια και σύνδεση",
   "Locking the app, trackers and pictures, and which AI apps can read your email.": "Κλείδωμα της εφαρμογής, ιχνηλάτες και εικόνες, και ποιες εφαρμογές AI μπορούν να διαβάσουν το email σας.",
   "Your email list, conversations, text size and sender photos.": "Η λίστα email, οι συζητήσεις, το μέγεθος κειμένου και οι φωτογραφίες αποστολέων.",
-  "How to create an app password": "Πώς να δημιουργήσετε κωδικό εφαρμογής"
+  "How to create an app password": "Πώς να δημιουργήσετε κωδικό εφαρμογής",
+  "Other AI apps": "Άλλες εφαρμογές AI",
+  "Copy setup": "Αντιγραφή ρύθμισης",
+  "Adds JMAP Connect to the Claude app": "Προσθέτει το JMAP Connect στην εφαρμογή Claude",
+  "Cursor, Claude Code or Claude's own config file": "Cursor, Claude Code ή το αρχείο ρυθμίσεων του Claude"
 }
